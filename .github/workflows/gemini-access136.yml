@@ -1,0 +1,21 @@
+name: Veldio Gemini access check
+on:
+  push:
+    branches: [lab/136-model-comparison]
+    paths: ['.github/workflows/gemini-access136.yml']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check configuration only (no model requests)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          GEMINI_FREE_TIER_CONFIRMED: ${{ vars.GEMINI_FREE_TIER_CONFIRMED }}
+        run: |
+          python3 - <<'PY'
+          import os,json
+          print(json.dumps({"geminiKeyPresent":bool(os.getenv("GEMINI_API_KEY")),"googleKeyPresent":bool(os.getenv("GOOGLE_API_KEY")),"freeTierConfirmed":os.getenv("GEMINI_FREE_TIER_CONFIRMED")=="true","paidRequests":0}))
+          PY
