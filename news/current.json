@@ -1,8 +1,1188 @@
 {
   "rightsPolicyVersion": 26,
-  "rightsExpiresAt": 1795982167857,
-  "count": 13,
+  "rightsExpiresAt": 1796198629157,
+  "count": 23,
   "articles": [
+    {
+      "id": "e4b72daa-c8f1-5748-a431-39bb60ffe6ca",
+      "matchId": "sm-19722093",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Arsenal en Manchester City spelen gelijk in Premier League",
+      "standfirst": "In de Premier League eindigde de wedstrijd tussen Arsenal en Manchester City op 29 november 2026 in een 2-2 gelijkspel. De ruststand was 1-1.",
+      "body": [
+        "De wedstrijd tussen Arsenal en Manchester City vond plaats op 29 november 2026 in de twaalfde speelronde van de Premier League. Bij rust stond het 1-1, waarbij Arsenal 56% balbezit had tegenover 44% voor Manchester City. Beide teams hadden vijf schoten op doel en Arsenal kreeg zes hoekschoppen, terwijl Manchester City er drie kreeg.",
+        "In de eerste helft opende Erling Haaland de score voor Manchester City in de 34e minuut, waarna Kai Havertz in de 40e minuut namens Arsenal de gelijkmaker scoorde. Deze doelpunten bepaalden de ruststand op 1-1.",
+        "Na de rust bracht Enzo Fernández Manchester City opnieuw op voorsprong in de 48e minuut. In de 83e minuut maakte Jurriën Timber namens Arsenal de gelijkmaker, waarmee de eindstand op 2-2 kwam te staan. Beide teams hadden respectievelijk 13 en 15 schoten in totaal tijdens de wedstrijd."
+      ],
+      "why_it_matters": "",
+      "category": "Premier League",
+      "publishedAt": "2026-11-30T00:35:56.727Z",
+      "match": {
+        "homeTeam": "Arsenal",
+        "awayTeam": "Manchester City",
+        "homeScore": 2,
+        "awayScore": 2,
+        "playedAt": "2026-11-29"
+      },
+      "verifiedFacts": [
+        "Arsenal – Manchester City eindigde in 2-2.",
+        "Premier League, speelronde 12, gespeeld op 2026-11-29.",
+        "Ruststand 1-1.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 34 een doelpunt van Erling Haaland, waarna de stand 0-1 was. De Sportmonks-participantregistratie koppelt Erling Haaland als doelpuntenmaker aan Manchester City.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 40 een doelpunt van Kai Havertz, waarna de stand 1-1 was. De Sportmonks-participantregistratie koppelt Kai Havertz als doelpuntenmaker aan Arsenal.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 48 een doelpunt van Enzo Fernández, waarna de stand 1-2 was. De Sportmonks-participantregistratie koppelt Enzo Fernández als doelpuntenmaker aan Manchester City.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 83 een doelpunt van Jurriën Timber, waarna de stand 2-2 was. De Sportmonks-participantregistratie koppelt Jurriën Timber als doelpuntenmaker aan Arsenal.",
+        "Sportmonks registreerde voor Arsenal 13 en voor Manchester City 15 bij schoten.",
+        "Sportmonks registreerde voor Arsenal 5 en voor Manchester City 5 bij schoten op doel.",
+        "Sportmonks registreerde voor Arsenal 6 en voor Manchester City 3 bij hoekschoppen.",
+        "Sportmonks registreerde voor Arsenal 56% en voor Manchester City 44% bij balbezit."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "2fd2afc6b1ab36d7a6b76458891626731b31b0353dffbbf461271c7be566d4c1",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "2fd2afc6b1ab36d7a6b76458891626731b31b0353dffbbf461271c7be566d4c1",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Arsenal",
+            "Manchester City"
+          ],
+          "fixtureId": "sm-19722093",
+          "competition": "Premier League",
+          "lighting": "neutral",
+          "daypart": "neutral",
+          "venueName": "",
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "home:arsenal",
+          "imageIdentity": "2fd2afc6b1ab36d7a6b76458891626731b31b0353dffbbf461271c7be566d4c1"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
+    {
+      "id": "000f3493-5ae4-52e0-a249-a5495919ba4f",
+      "matchId": "sm-19714577",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "PEC Zwolle en AZ Alkmaar delen punten na 1-1 gelijkspel",
+      "standfirst": "PEC Zwolle en AZ Alkmaar speelden op 29 november 2026 in speelronde 14 van de Eredivisie gelijk: 1-1.",
+      "body": [
+        "De wedstrijd tussen PEC Zwolle en AZ Alkmaar in de Eredivisie eindigde in een 1-1 gelijkspel. De ruststand was 1-0 in het voordeel van PEC Zwolle. Tijdens de wedstrijd had AZ Alkmaar met 64% het meeste balbezit, tegenover 36% voor PEC Zwolle. Daarnaast registreerde AZ Alkmaar 11 hoekschoppen, terwijl PEC Zwolle er 2 kreeg.",
+        "In de 44e minuut opende Sydney van Hooijdonk namens PEC Zwolle de score, waarmee hij de ruststand op 1-0 bracht. Dit doelpunt was het enige in de eerste helft van de wedstrijd.",
+        "In de 81e minuut maakte Jordy Clasie namens AZ Alkmaar de gelijkmaker, waardoor de eindstand op 1-1 kwam. AZ Alkmaar had in totaal 23 schoten, waarvan 5 op doel, terwijl PEC Zwolle 10 schoten had met 3 op doel."
+      ],
+      "why_it_matters": "",
+      "category": "Eredivisie",
+      "publishedAt": "2026-11-29T22:54:42.944Z",
+      "match": {
+        "homeTeam": "PEC Zwolle",
+        "awayTeam": "AZ Alkmaar",
+        "homeScore": 1,
+        "awayScore": 1,
+        "playedAt": "2026-11-29"
+      },
+      "verifiedFacts": [
+        "PEC Zwolle – AZ Alkmaar eindigde in 1-1.",
+        "Eredivisie, speelronde 14, gespeeld op 2026-11-29.",
+        "Ruststand 1-0.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 44 een doelpunt van Sydney van Hooijdonk, waarna de stand 1-0 was. De Sportmonks-participantregistratie koppelt Sydney van Hooijdonk als doelpuntenmaker aan PEC Zwolle.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 81 een doelpunt van Jordy Clasie, waarna de stand 1-1 was. De Sportmonks-participantregistratie koppelt Jordy Clasie als doelpuntenmaker aan AZ Alkmaar.",
+        "Sportmonks registreerde voor PEC Zwolle 10 en voor AZ Alkmaar 23 bij schoten.",
+        "Sportmonks registreerde voor PEC Zwolle 3 en voor AZ Alkmaar 5 bij schoten op doel.",
+        "Sportmonks registreerde voor PEC Zwolle 2 en voor AZ Alkmaar 11 bij hoekschoppen.",
+        "Sportmonks registreerde voor PEC Zwolle 36% en voor AZ Alkmaar 64% bij balbezit."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "630832c9c76a6c4f98aa41a15d8a1ac9b8b697d51922904464674e9e623c424c",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "630832c9c76a6c4f98aa41a15d8a1ac9b8b697d51922904464674e9e623c424c",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "PEC Zwolle",
+            "AZ Alkmaar"
+          ],
+          "fixtureId": "sm-19714577",
+          "competition": "Eredivisie",
+          "lighting": "neutral",
+          "daypart": "neutral",
+          "venueName": "",
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "home:peczwolle",
+          "imageIdentity": "630832c9c76a6c4f98aa41a15d8a1ac9b8b697d51922904464674e9e623c424c"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
+    {
+      "id": "1fb723ce-d528-575d-a85c-0d37a0e5c6ad",
+      "matchId": "sm-19722084",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Tottenham Hotspur wint met 0-2 bij Sunderland ondanks rode kaart",
+      "standfirst": "In de Premier League-speelronde 12 versloeg Tottenham Hotspur Sunderland met 0-2. De ruststand was 0-1.",
+      "body": [
+        "De wedstrijd tussen Sunderland en Tottenham Hotspur in de Premier League op 29 november 2026 kende een opvallend balbezitpatroon. Tottenham Hotspur had 76% balbezit tegenover 24% voor Sunderland. Daarnaast waren er 10 schoten voor Tottenham Hotspur en 7 voor Sunderland, waarvan respectievelijk 4 en 1 op doel. Tottenham Hotspur kreeg ook 5 hoekschoppen, Sunderland 1. De ruststand was 0-1.",
+        "Al vroeg in de wedstrijd kreeg Thomas Meunier een directe rode kaart in de twaalfde minuut. Ondanks dat speelde Tottenham Hotspur verder met tien man. In de 35e minuut opende James Maddison de score voor Tottenham Hotspur, waarmee de stand op 0-1 kwam.",
+        "In de zeventigste minuut verdubbelde James Maddison de voorsprong van Tottenham Hotspur door opnieuw te scoren. Dit doelpunt bepaalde de eindstand op 0-2 in het voordeel van Tottenham Hotspur."
+      ],
+      "why_it_matters": "",
+      "category": "Premier League",
+      "publishedAt": "2026-11-29T18:25:30.474Z",
+      "match": {
+        "homeTeam": "Sunderland",
+        "awayTeam": "Tottenham Hotspur",
+        "homeScore": 0,
+        "awayScore": 2,
+        "playedAt": "2026-11-29"
+      },
+      "verifiedFacts": [
+        "Sunderland – Tottenham Hotspur eindigde in 0-2.",
+        "Premier League, speelronde 12, gespeeld op 2026-11-29.",
+        "Ruststand 0-1.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 35 een doelpunt van James Maddison, waarna de stand 0-1 was. De Sportmonks-participantregistratie koppelt James Maddison als doelpuntenmaker aan Tottenham Hotspur.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 70 een doelpunt van James Maddison, waarna de stand 0-2 was. De Sportmonks-participantregistratie koppelt James Maddison als doelpuntenmaker aan Tottenham Hotspur.",
+        "Volgens de Sportmonks-wedstrijdregistratie kreeg Thomas Meunier een directe rode kaart in minuut 12.",
+        "Sportmonks registreerde voor Sunderland 7 en voor Tottenham Hotspur 10 bij schoten.",
+        "Sportmonks registreerde voor Sunderland 1 en voor Tottenham Hotspur 4 bij schoten op doel.",
+        "Sportmonks registreerde voor Sunderland 1 en voor Tottenham Hotspur 5 bij hoekschoppen.",
+        "Sportmonks registreerde voor Sunderland 24% en voor Tottenham Hotspur 76% bij balbezit."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "304e6383335af662b04fec1359c90dde991c020cb0a921b60b7e9fb8064e6554",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "304e6383335af662b04fec1359c90dde991c020cb0a921b60b7e9fb8064e6554",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Sunderland",
+            "Tottenham Hotspur"
+          ],
+          "fixtureId": "sm-19722084",
+          "competition": "Premier League",
+          "lighting": "neutral",
+          "daypart": "neutral",
+          "venueName": "",
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "home:sunderland",
+          "imageIdentity": "304e6383335af662b04fec1359c90dde991c020cb0a921b60b7e9fb8064e6554"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
+    {
+      "id": "a8d4fb21-6819-52e5-a85d-4d207848e523",
+      "matchId": "sm-19714583",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "FC Utrecht wint met 3-4 bij ADO Den Haag na spannende wedstrijd",
+      "standfirst": "In speelronde 14 van de Eredivisie versloeg FC Utrecht ADO Den Haag met 3-4. De ruststand was 1-2 in het voordeel van de bezoekers.",
+      "body": [
+        "De Eredivisie-wedstrijd tussen ADO Den Haag en FC Utrecht vond plaats op 29 november 2026. Bij rust stond FC Utrecht met 1-2 voor. ADO Den Haag had 59% balbezit tegenover 41% voor FC Utrecht. ADO Den Haag schoot 22 keer, waarvan 10 op doel, terwijl FC Utrecht 8 schoten had met 5 op doel. Beide teams kregen vier hoekschoppen.",
+        "FC Utrecht kwam vroeg op voorsprong via Nordin Amrabat in de 6e minuut. Een minuut later maakte Yannick Ferreira Eduardo gelijk voor ADO Den Haag. Vlak voor rust bracht Artem Stepanov FC Utrecht opnieuw op voorsprong met de 1-2.",
+        "Na rust breidde FC Utrecht de voorsprong uit door een doelpunt van Yoann Cathline in de 48e minuut. ADO Den Haag reageerde snel met een treffer van Evan Rottier in de 52e minuut. Artem Stepanov maakte in de 54e minuut zijn tweede doelpunt en zette FC Utrecht weer op een marge van twee goals. Yannick Ferreira Eduardo bracht de spanning terug met zijn tweede doelpunt in de 66e minuut, maar het bleef 3-4."
+      ],
+      "why_it_matters": "",
+      "category": "Eredivisie",
+      "publishedAt": "2026-11-29T18:19:06.078Z",
+      "match": {
+        "homeTeam": "ADO Den Haag",
+        "awayTeam": "FC Utrecht",
+        "homeScore": 3,
+        "awayScore": 4,
+        "playedAt": "2026-11-29"
+      },
+      "verifiedFacts": [
+        "ADO Den Haag – FC Utrecht eindigde in 3-4.",
+        "Eredivisie, speelronde 14, gespeeld op 2026-11-29.",
+        "Ruststand 1-2.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 6 een doelpunt van Nordin Amrabat, waarna de stand 0-1 was. De Sportmonks-participantregistratie koppelt Nordin Amrabat als doelpuntenmaker aan FC Utrecht.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 7 een doelpunt van Yannick Ferreira Eduardo, waarna de stand 1-1 was. De Sportmonks-participantregistratie koppelt Yannick Ferreira Eduardo als doelpuntenmaker aan ADO Den Haag.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 42 een doelpunt van Artem Stepanov, waarna de stand 1-2 was. De Sportmonks-participantregistratie koppelt Artem Stepanov als doelpuntenmaker aan FC Utrecht.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 48 een doelpunt van Yoann Cathline, waarna de stand 1-3 was. De Sportmonks-participantregistratie koppelt Yoann Cathline als doelpuntenmaker aan FC Utrecht.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 52 een doelpunt van Evan Rottier, waarna de stand 2-3 was. De Sportmonks-participantregistratie koppelt Evan Rottier als doelpuntenmaker aan ADO Den Haag.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 54 een doelpunt van Artem Stepanov, waarna de stand 2-4 was. De Sportmonks-participantregistratie koppelt Artem Stepanov als doelpuntenmaker aan FC Utrecht.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 66 een doelpunt van Yannick Ferreira Eduardo, waarna de stand 3-4 was. De Sportmonks-participantregistratie koppelt Yannick Ferreira Eduardo als doelpuntenmaker aan ADO Den Haag.",
+        "Sportmonks registreerde voor ADO Den Haag 22 en voor FC Utrecht 8 bij schoten.",
+        "Sportmonks registreerde voor ADO Den Haag 10 en voor FC Utrecht 5 bij schoten op doel.",
+        "Sportmonks registreerde voor ADO Den Haag 4 en voor FC Utrecht 4 bij hoekschoppen.",
+        "Sportmonks registreerde voor ADO Den Haag 59% en voor FC Utrecht 41% bij balbezit."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "e6bb227895d46f7c38c73db5302c3f43cbc62218a3398d76eb4b4ba918b6356b",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "e6bb227895d46f7c38c73db5302c3f43cbc62218a3398d76eb4b4ba918b6356b",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "ADO Den Haag",
+            "FC Utrecht"
+          ],
+          "fixtureId": "sm-19714583",
+          "competition": "Eredivisie",
+          "lighting": "neutral",
+          "daypart": "neutral",
+          "venueName": "",
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "home:adodenhaag",
+          "imageIdentity": "e6bb227895d46f7c38c73db5302c3f43cbc62218a3398d76eb4b4ba918b6356b"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
+    {
+      "id": "a533cd20-e457-5199-afc9-35c7743a732d",
+      "matchId": "sm-19722089",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "AFC Bournemouth wint met 1-2 van Fulham na late rode kaart Kluivert",
+      "standfirst": "In de Premier League-speelronde 12 versloeg AFC Bournemouth Fulham met 1-2. De ruststand was 1-1 in de wedstrijd op 29 november 2026.",
+      "body": [
+        "De wedstrijd tussen Fulham en AFC Bournemouth in de Premier League op 29 november 2026 stond na de rust op 1-1. Fulham had 52% balbezit tegenover 48% voor AFC Bournemouth. Fulham kreeg 8 schoten waarvan 3 op doel, AFC Bournemouth 11 schoten met 6 op doel. Fulham nam 3 hoekschoppen, AFC Bournemouth 2.",
+        "Marcus Tavernier bracht AFC Bournemouth op voorsprong in de 21e minuut met een doelpunt. Fulham maakte gelijk via een benutte strafschop van Rodrigo Muniz in de 28e minuut, waarmee de ruststand op 1-1 kwam.",
+        "In de tweede helft scoorde Justin Kluivert in de 62e minuut het winnende doelpunt voor AFC Bournemouth. In de blessuretijd van de wedstrijd, in minuut 90+6, kreeg Justin Kluivert een tweede gele kaart en moest hij het veld verlaten. De wedstrijd eindigde in 1-2 voor AFC Bournemouth."
+      ],
+      "why_it_matters": "",
+      "category": "Premier League",
+      "publishedAt": "2026-11-29T16:43:03.379Z",
+      "match": {
+        "homeTeam": "Fulham",
+        "awayTeam": "AFC Bournemouth",
+        "homeScore": 1,
+        "awayScore": 2,
+        "playedAt": "2026-11-29"
+      },
+      "verifiedFacts": [
+        "Fulham – AFC Bournemouth eindigde in 1-2.",
+        "Premier League, speelronde 12, gespeeld op 2026-11-29.",
+        "Ruststand 1-1.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 21 een doelpunt van Marcus Tavernier, waarna de stand 0-1 was. De Sportmonks-participantregistratie koppelt Marcus Tavernier als doelpuntenmaker aan AFC Bournemouth.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 28 een benutte strafschop van Rodrigo Muniz, waarna de stand 1-1 was. De Sportmonks-participantregistratie koppelt Rodrigo Muniz als doelpuntenmaker aan Fulham.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 62 een doelpunt van Justin Kluivert, waarna de stand 1-2 was. De Sportmonks-participantregistratie koppelt Justin Kluivert als doelpuntenmaker aan AFC Bournemouth.",
+        "Volgens de Sportmonks-wedstrijdregistratie kreeg Justin Kluivert een tweede gele kaart in minuut 90+6.",
+        "Sportmonks registreerde voor Fulham 8 en voor AFC Bournemouth 11 bij schoten.",
+        "Sportmonks registreerde voor Fulham 3 en voor AFC Bournemouth 6 bij schoten op doel.",
+        "Sportmonks registreerde voor Fulham 3 en voor AFC Bournemouth 2 bij hoekschoppen.",
+        "Sportmonks registreerde voor Fulham 52% en voor AFC Bournemouth 48% bij balbezit."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "4b943162fcc7369637d019a9bb81f78fb14585d9d1d7799a578c6bc6dc315da8",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "4b943162fcc7369637d019a9bb81f78fb14585d9d1d7799a578c6bc6dc315da8",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Fulham",
+            "AFC Bournemouth"
+          ],
+          "fixtureId": "sm-19722089",
+          "competition": "Premier League",
+          "lighting": "neutral",
+          "daypart": "neutral",
+          "venueName": "",
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "home:fulham",
+          "imageIdentity": "4b943162fcc7369637d019a9bb81f78fb14585d9d1d7799a578c6bc6dc315da8"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
+    {
+      "id": "d2a7fee1-9e90-54b4-aaa3-9b9040b2ca92",
+      "matchId": "sm-19722091",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Hull City verrast Crystal Palace met 2-3 zege",
+      "standfirst": "In de Premier League-wedstrijd op 29 november 2026 versloeg Hull City Crystal Palace met 2-3, na een ruststand van 0-1.",
+      "body": [
+        "De wedstrijd tussen Crystal Palace en Hull City in speelronde 12 van de Premier League eindigde in 2-3. Bij rust stond Hull City met 0-1 voor dankzij een doelpunt van Oli McBurnie in de 38e minuut. Crystal Palace had het meeste balbezit met 67 procent, terwijl Hull City 33 procent bezat. Crystal Palace schoot 9 keer, waarvan 4 op doel, Hull City kwam tot 11 schoten met 5 op doel. Beide teams kregen 5 hoekschoppen.",
+        "Het eerste doelpunt van de wedstrijd viel in de 38e minuut toen Oli McBurnie Hull City op voorsprong bracht. Kort na rust verdubbelde Sorba Thomas de voorsprong voor Hull City met een treffer in de 48e minuut, waarmee de stand op 0-2 kwam.",
+        "In de tweede helft maakte Regan Slater in de 80e minuut het derde doelpunt voor Hull City. Crystal Palace kwam in de slotfase nog terug met twee doelpunten: Jørgen Strand Larsen scoorde in de 90e minuut en Adam Wharton maakte in de 90+5e minuut de 2-3. Daarmee bleef Hull City aan de leiding en won de wedstrijd."
+      ],
+      "why_it_matters": "",
+      "category": "Premier League",
+      "publishedAt": "2026-11-29T16:41:18.397Z",
+      "match": {
+        "homeTeam": "Crystal Palace",
+        "awayTeam": "Hull City",
+        "homeScore": 2,
+        "awayScore": 3,
+        "playedAt": "2026-11-29"
+      },
+      "verifiedFacts": [
+        "Crystal Palace – Hull City eindigde in 2-3.",
+        "Premier League, speelronde 12, gespeeld op 2026-11-29.",
+        "Ruststand 0-1.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 38 een doelpunt van Oli McBurnie, waarna de stand 0-1 was. De Sportmonks-participantregistratie koppelt Oli McBurnie als doelpuntenmaker aan Hull City.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 48 een doelpunt van Sorba Thomas, waarna de stand 0-2 was. De Sportmonks-participantregistratie koppelt Sorba Thomas als doelpuntenmaker aan Hull City.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 80 een doelpunt van Regan Slater, waarna de stand 0-3 was. De Sportmonks-participantregistratie koppelt Regan Slater als doelpuntenmaker aan Hull City.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 90 een doelpunt van Jørgen Strand Larsen, waarna de stand 1-3 was. De Sportmonks-participantregistratie koppelt Jørgen Strand Larsen als doelpuntenmaker aan Crystal Palace.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 90+5 een doelpunt van Adam Wharton, waarna de stand 2-3 was. De Sportmonks-participantregistratie koppelt Adam Wharton als doelpuntenmaker aan Crystal Palace.",
+        "Sportmonks registreerde voor Crystal Palace 9 en voor Hull City 11 bij schoten.",
+        "Sportmonks registreerde voor Crystal Palace 4 en voor Hull City 5 bij schoten op doel.",
+        "Sportmonks registreerde voor Crystal Palace 5 en voor Hull City 5 bij hoekschoppen.",
+        "Sportmonks registreerde voor Crystal Palace 67% en voor Hull City 33% bij balbezit."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "3a4ca62bb5bfbedd81f8ed19e9112eb00da41b50e53a93cf35ea5793851cfa10",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "3a4ca62bb5bfbedd81f8ed19e9112eb00da41b50e53a93cf35ea5793851cfa10",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Crystal Palace",
+            "Hull City"
+          ],
+          "fixtureId": "sm-19722091",
+          "competition": "Premier League",
+          "lighting": "neutral",
+          "daypart": "neutral",
+          "venueName": "",
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "home:crystalpalace",
+          "imageIdentity": "3a4ca62bb5bfbedd81f8ed19e9112eb00da41b50e53a93cf35ea5793851cfa10"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
+    {
+      "id": "9af3a32a-17e0-5562-a0c4-6cd6a7e404ae",
+      "matchId": "sm-19714575",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "SC Cambuur en Sparta Rotterdam delen punten na 2-2",
+      "standfirst": "In de Eredivisie eindigde de wedstrijd tussen SC Cambuur en Sparta Rotterdam op 28 november 2026 in een 2-2 gelijkspel.",
+      "body": [
+        "De wedstrijd tussen SC Cambuur en Sparta Rotterdam vond plaats op 28 november 2026 in de Eredivisie, speelronde 14. Bij rust stond SC Cambuur met 1-0 voor. SC Cambuur had 55% balbezit tegenover 45% voor Sparta Rotterdam. Daarnaast registreerde SC Cambuur 4 hoekschoppen, terwijl Sparta Rotterdam er 2 kreeg.",
+        "Ilyes Hamache bracht SC Cambuur in de 16e minuut op voorsprong. Na de rust maakte Milan Zonneveld in de 47e minuut gelijk voor Sparta Rotterdam. Verder had SC Cambuur tot dat moment 17 schoten, waarvan 3 op doel, terwijl Sparta Rotterdam 14 schoten had met 5 op doel.",
+        "In de 50e minuut scoorde Rafik El Arguioui opnieuw voor SC Cambuur, waarmee de thuisploeg weer op voorsprong kwam. Joel Ideho maakte in de 64e minuut de gelijkmaker voor Sparta Rotterdam, waardoor de eindstand op 2-2 kwam te staan. Sparta Rotterdam had in totaal 5 schoten op doel tegenover 3 van SC Cambuur."
+      ],
+      "why_it_matters": "",
+      "category": "Eredivisie",
+      "publishedAt": "2026-11-29T01:39:53.146Z",
+      "match": {
+        "homeTeam": "SC Cambuur",
+        "awayTeam": "Sparta Rotterdam",
+        "homeScore": 2,
+        "awayScore": 2,
+        "playedAt": "2026-11-28"
+      },
+      "verifiedFacts": [
+        "SC Cambuur – Sparta Rotterdam eindigde in 2-2.",
+        "Eredivisie, speelronde 14, gespeeld op 2026-11-28.",
+        "Ruststand 1-0.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 16 een doelpunt van Ilyes Hamache, waarna de stand 1-0 was. De Sportmonks-participantregistratie koppelt Ilyes Hamache als doelpuntenmaker aan SC Cambuur.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 47 een doelpunt van Milan Zonneveld, waarna de stand 1-1 was. De Sportmonks-participantregistratie koppelt Milan Zonneveld als doelpuntenmaker aan Sparta Rotterdam.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 50 een doelpunt van Rafik El Arguioui, waarna de stand 2-1 was. De Sportmonks-participantregistratie koppelt Rafik El Arguioui als doelpuntenmaker aan SC Cambuur.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 64 een doelpunt van Joel Ideho, waarna de stand 2-2 was. De Sportmonks-participantregistratie koppelt Joel Ideho als doelpuntenmaker aan Sparta Rotterdam.",
+        "Sportmonks registreerde voor SC Cambuur 17 en voor Sparta Rotterdam 14 bij schoten.",
+        "Sportmonks registreerde voor SC Cambuur 3 en voor Sparta Rotterdam 5 bij schoten op doel.",
+        "Sportmonks registreerde voor SC Cambuur 4 en voor Sparta Rotterdam 2 bij hoekschoppen.",
+        "Sportmonks registreerde voor SC Cambuur 55% en voor Sparta Rotterdam 45% bij balbezit."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "eabcf29bb8f6402888bd554c22024873418a7bd95aaa47dc000da46f46bb108b",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "eabcf29bb8f6402888bd554c22024873418a7bd95aaa47dc000da46f46bb108b",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "SC Cambuur",
+            "Sparta Rotterdam"
+          ],
+          "fixtureId": "sm-19714575",
+          "competition": "Eredivisie",
+          "lighting": "neutral",
+          "daypart": "neutral",
+          "venueName": "",
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "home:sccambuur",
+          "imageIdentity": "eabcf29bb8f6402888bd554c22024873418a7bd95aaa47dc000da46f46bb108b"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
+    {
+      "id": "6186b6f7-321f-56ae-a58d-4195e9172e92",
+      "matchId": "sm-19714576",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "PSV wint met 4-0 van Go Ahead Eagles in Eredivisie",
+      "standfirst": "PSV versloeg Go Ahead Eagles op 28 november 2026 met 4-0 in speelronde 14 van de Eredivisie. De ruststand was 2-0 in het voordeel van PSV.",
+      "body": [
+        "De Eredivisiewedstrijd tussen PSV en Go Ahead Eagles op 28 november 2026 eindigde in een 4-0 overwinning voor PSV. Bij rust stond het al 2-0. PSV had 64% balbezit tegenover 36% voor Go Ahead Eagles. PSV kreeg 22 schoten, waarvan 7 op doel, terwijl Go Ahead Eagles 21 schoten had met 10 op doel. Daarnaast kreeg PSV 6 hoekschoppen en Go Ahead Eagles 8.",
+        "De eerste helft kende twee doelpunten van PSV. Filip Kostic opende de score in de 30e minuut, waarna Ruben van Bommel in de 36e minuut de 2-0 ruststand op het bord zette.",
+        "In de tweede helft breidde Ruben van Bommel de voorsprong uit met een doelpunt in de 82e minuut. Kiliann Sildillia maakte in de 90e minuut het slotakkoord, waardoor PSV met 4-0 won van Go Ahead Eagles."
+      ],
+      "why_it_matters": "",
+      "category": "Eredivisie",
+      "publishedAt": "2026-11-29T00:14:08.482Z",
+      "match": {
+        "homeTeam": "PSV",
+        "awayTeam": "Go Ahead Eagles",
+        "homeScore": 4,
+        "awayScore": 0,
+        "playedAt": "2026-11-28"
+      },
+      "verifiedFacts": [
+        "PSV – Go Ahead Eagles eindigde in 4-0.",
+        "Eredivisie, speelronde 14, gespeeld op 2026-11-28.",
+        "Ruststand 2-0.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 30 een doelpunt van Filip Kostic, waarna de stand 1-0 was. De Sportmonks-participantregistratie koppelt Filip Kostic als doelpuntenmaker aan PSV.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 36 een doelpunt van Ruben van Bommel, waarna de stand 2-0 was. De Sportmonks-participantregistratie koppelt Ruben van Bommel als doelpuntenmaker aan PSV.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 82 een doelpunt van Ruben van Bommel, waarna de stand 3-0 was. De Sportmonks-participantregistratie koppelt Ruben van Bommel als doelpuntenmaker aan PSV.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 90 een doelpunt van Kiliann Sildillia, waarna de stand 4-0 was. De Sportmonks-participantregistratie koppelt Kiliann Sildillia als doelpuntenmaker aan PSV.",
+        "Sportmonks registreerde voor PSV 22 en voor Go Ahead Eagles 21 bij schoten.",
+        "Sportmonks registreerde voor PSV 7 en voor Go Ahead Eagles 10 bij schoten op doel.",
+        "Sportmonks registreerde voor PSV 6 en voor Go Ahead Eagles 8 bij hoekschoppen.",
+        "Sportmonks registreerde voor PSV 64% en voor Go Ahead Eagles 36% bij balbezit."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "0ddb359d7bea303d9bf2cd69997fe957d340816310bd05f10c48cff6a0ebf4ee",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "0ddb359d7bea303d9bf2cd69997fe957d340816310bd05f10c48cff6a0ebf4ee",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "PSV",
+            "Go Ahead Eagles"
+          ],
+          "fixtureId": "sm-19714576",
+          "competition": "Eredivisie",
+          "lighting": "neutral",
+          "daypart": "neutral",
+          "venueName": "",
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "home:psv",
+          "imageIdentity": "0ddb359d7bea303d9bf2cd69997fe957d340816310bd05f10c48cff6a0ebf4ee"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
+    {
+      "id": "96e613f9-d444-51a2-aabd-f7a163f10d8b",
+      "matchId": "sm-19722088",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Aston Villa en Ipswich Town delen punten na 2-2 in Premier League",
+      "standfirst": "In de Premier League-speelronde 12 eindigde de wedstrijd tussen Ipswich Town en Aston Villa in een 2-2 gelijkspel. De ruststand was 1-2 in het voordeel van Aston Villa.",
+      "body": [
+        "De wedstrijd tussen Ipswich Town en Aston Villa vond plaats op 28 november 2026 in de Premier League, speelronde 12. Bij rust stond Aston Villa met 1-2 voor. Aston Villa had in de eerste helft 66% balbezit tegenover 34% voor Ipswich Town. Daarnaast registreerde Aston Villa 21 schoten waarvan 8 op doel, terwijl Ipswich Town 14 schoten en 5 op doel noteerde. Ook bij hoekschoppen had Aston Villa met 7 een voorsprong op Ipswich Town, dat er 4 kreeg.",
+        "De openingsgoal van de wedstrijd viel in de 16e minuut toen Alysson voor Aston Villa scoorde, waarmee de stand op 0-1 kwam. Daarna maakte Emersonn namens Ipswich Town gelijk: 1-1. In de 26e minuut bracht João Gomes Aston Villa opnieuw op voorsprong met de 1-2.",
+        "Na de rust wist Ipswich Town in de 56e minuut de gelijkmaker te scoren via Leif Davis, waardoor de stand op 2-2 kwam te staan. Deze stand bleef ongewijzigd tot het einde van de wedstrijd."
+      ],
+      "why_it_matters": "",
+      "category": "Premier League",
+      "publishedAt": "2026-11-28T20:39:06.763Z",
+      "match": {
+        "homeTeam": "Ipswich Town",
+        "awayTeam": "Aston Villa",
+        "homeScore": 2,
+        "awayScore": 2,
+        "playedAt": "2026-11-28"
+      },
+      "verifiedFacts": [
+        "Ipswich Town – Aston Villa eindigde in 2-2.",
+        "Premier League, speelronde 12, gespeeld op 2026-11-28.",
+        "Ruststand 1-2.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 16 een doelpunt van Alysson, waarna de stand 0-1 was. De Sportmonks-participantregistratie koppelt Alysson als doelpuntenmaker aan Aston Villa.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 18 een doelpunt van Emersonn, waarna de stand 1-1 was. De Sportmonks-participantregistratie koppelt Emersonn als doelpuntenmaker aan Ipswich Town.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 26 een doelpunt van João Gomes, waarna de stand 1-2 was. De Sportmonks-participantregistratie koppelt João Gomes als doelpuntenmaker aan Aston Villa.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 56 een doelpunt van Leif Davis, waarna de stand 2-2 was. De Sportmonks-participantregistratie koppelt Leif Davis als doelpuntenmaker aan Ipswich Town.",
+        "Sportmonks registreerde voor Ipswich Town 14 en voor Aston Villa 21 bij schoten.",
+        "Sportmonks registreerde voor Ipswich Town 5 en voor Aston Villa 8 bij schoten op doel.",
+        "Sportmonks registreerde voor Ipswich Town 4 en voor Aston Villa 7 bij hoekschoppen.",
+        "Sportmonks registreerde voor Ipswich Town 34% en voor Aston Villa 66% bij balbezit."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "67970c3d3fc3febf40e0456c4d78406b8ddb61d2bafcc48605e2d4ab78e4bbf3",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "67970c3d3fc3febf40e0456c4d78406b8ddb61d2bafcc48605e2d4ab78e4bbf3",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Ipswich Town",
+            "Aston Villa"
+          ],
+          "fixtureId": "sm-19722088",
+          "competition": "Premier League",
+          "lighting": "neutral",
+          "daypart": "neutral",
+          "venueName": "",
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "home:ipswichtown",
+          "imageIdentity": "67970c3d3fc3febf40e0456c4d78406b8ddb61d2bafcc48605e2d4ab78e4bbf3"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
+    {
+      "id": "635c9ad4-674b-5d74-a491-cab5b5314764",
+      "matchId": "sm-19722087",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Leeds United wint overtuigend van Coventry City met 3-0",
+      "standfirst": "In de Premier League-speelronde 12 versloeg Leeds United Coventry City met 3-0. De ruststand was 2-0 in het voordeel van Leeds United.",
+      "body": [
+        "De wedstrijd tussen Leeds United en Coventry City vond plaats op 28 november 2026 in de Premier League, speelronde 12. Bij rust stond Leeds United met 2-0 voor. Leeds had 54% balbezit tegenover 46% voor Coventry City. Leeds United nam met 22 schoten en 6 schoten op doel duidelijk het initiatief, terwijl Coventry City 8 schoten en 3 schoten op doel noteerde. Ook bij hoekschoppen was Leeds met 9 tegen 3 in het voordeel.",
+        "Dominic Calvert-Lewin opende de score voor Leeds United in de 40e minuut, waarmee de stand op 1-0 kwam. Vlak voor rust, in de 45e minuut, verdubbelde Sean Longstaff de voorsprong voor Leeds United door te scoren, waardoor de ruststand 2-0 werd.",
+        "In de tweede helft maakte Sean Longstaff zijn tweede doelpunt van de wedstrijd in de 66e minuut, waarmee hij de eindstand op 3-0 bracht. Leeds United zette daarmee de overwinning overtuigend veilig tegen Coventry City."
+      ],
+      "why_it_matters": "",
+      "category": "Premier League",
+      "publishedAt": "2026-11-28T18:57:38.292Z",
+      "match": {
+        "homeTeam": "Leeds United",
+        "awayTeam": "Coventry City",
+        "homeScore": 3,
+        "awayScore": 0,
+        "playedAt": "2026-11-28"
+      },
+      "verifiedFacts": [
+        "Leeds United – Coventry City eindigde in 3-0.",
+        "Premier League, speelronde 12, gespeeld op 2026-11-28.",
+        "Ruststand 2-0.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 40 een doelpunt van Dominic Calvert-Lewin, waarna de stand 1-0 was. De Sportmonks-participantregistratie koppelt Dominic Calvert-Lewin als doelpuntenmaker aan Leeds United.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 45 een doelpunt van Sean Longstaff, waarna de stand 2-0 was. De Sportmonks-participantregistratie koppelt Sean Longstaff als doelpuntenmaker aan Leeds United.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 66 een doelpunt van Sean Longstaff, waarna de stand 3-0 was. De Sportmonks-participantregistratie koppelt Sean Longstaff als doelpuntenmaker aan Leeds United.",
+        "Sportmonks registreerde voor Leeds United 22 en voor Coventry City 8 bij schoten.",
+        "Sportmonks registreerde voor Leeds United 6 en voor Coventry City 3 bij schoten op doel.",
+        "Sportmonks registreerde voor Leeds United 9 en voor Coventry City 3 bij hoekschoppen.",
+        "Sportmonks registreerde voor Leeds United 54% en voor Coventry City 46% bij balbezit."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "8cb2c4428bd9791d9c945842e2693c68449f231dc9a3b0d386d4c0b8da4f4293",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "8cb2c4428bd9791d9c945842e2693c68449f231dc9a3b0d386d4c0b8da4f4293",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Leeds United",
+            "Coventry City"
+          ],
+          "fixtureId": "sm-19722087",
+          "competition": "Premier League",
+          "lighting": "neutral",
+          "daypart": "neutral",
+          "venueName": "",
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "home:leedsunited",
+          "imageIdentity": "8cb2c4428bd9791d9c945842e2693c68449f231dc9a3b0d386d4c0b8da4f4293"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
     {
       "id": "7af44c5c-d598-5095-ab3c-c66afbf691e1",
       "matchId": "sm-19714581",
@@ -1921,6 +3101,6 @@
     }
   ],
   "imagePolicyVersion": 69,
-  "mirroredAt": "2026-11-28T07:56:07.569Z",
+  "mirroredAt": "2026-11-30T20:03:48.948Z",
   "source": "https://voetbalhub-redactie.onrender.com/articles"
 }
