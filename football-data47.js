@@ -130,12 +130,16 @@ function create({fetcher=fetch,redis,clock=Date.now,resultsToken=process.env.FOO
       try{
        const fixtures=await sportmonks.load({fetcher,token:sportmonksToken,now,sourceBody,competition:key});
        const value=envelope(key,fixtures,now,sportmonks.SOURCE);
+       if(key==='eredivisieplayoffs'&&fixtures.length===0){
+        value.message='Sportmonks heeft nog geen play-offwedstrijden geleverd voor dit seizoen.';
+        value.coverage='empty_season_window';
+       }
        if(['knvbbeker','eredivisieplayoffs'].includes(key)){value.standings=[];value.standingsNote='Beker en play-offs hebben geen reguliere competitieranglijst.';}
        if(fixtures.some(f=>f.status==='AWAITING'&&Date.parse(f.date)<now)){
         value.standings=[];value.standingsNote='Niet alle eindstanden zijn bevestigd; stand tijdelijk verborgen.';
        }
        cache.set(key,{at:now,value,ttl:15*60000});return value;
-      }catch(error){console.warn('football47 Sportmonks fallback:',error.message);}
+      }catch(error){console.warn('football47 Sportmonks fallback:',key,error.message);}
      }
      if(key!=='eredivisie'){
       // No subscription is a configured absence, not a failed source call.
