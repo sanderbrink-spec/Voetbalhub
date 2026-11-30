@@ -42,7 +42,7 @@ function bank(c){
   const result=m.homeScore===1?h+' won in eigen huis met '+score+' van '+a+'.':a+' won op bezoek bij '+h+'; de eindstand was '+score+'.';
   const incidentParagraph=[event,...cardSentences].join(' ');
   if(shots&&losingShots>=12&&losingShots>=2*winningShots){
-   const intro=result.slice(0,-1)+' bij '+losingShots+' schoten van '+l+' tegenover '+winningShots+' van '+w+'.';
+   const intro=result+' '+l+' noteerde '+losingShots+' schoten, tegenover '+winningShots+' voor '+w+'.';
    add(w+' wint bij '+l+' met minder schoten',intro,[incidentParagraph+(statSentence?' '+statSentence:'')]);
   }
   add(w+' wint van '+l+' door één doelpunt',result,[incidentParagraph,...(statSentence?[statSentence]:[])]);
