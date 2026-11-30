@@ -8,15 +8,15 @@ const production=require('../../editorial-production45');
 const {verifyDraft}=require('../../scripts/automatic-publication');
 const {EditorialProviderRouter}=require('../../editorial-provider-router');
 const fixture=require('./cases.json');
+const protectedCopy=require('./protected-copy');
 const SM='https://www.sportmonks.com/football-api/';
-const report={mode:'offline_historical_evidence_replay',sourceRun:fixture.sourceRun,sourceArtifact:fixture.sourceArtifact,replayAt:fixture.replayAt,productionWrites:0,limit:12,attempts:[],results:[],limitations:['Frozen previously extracted facts; not fresh independent source retrieval.','No production registration, duplication, artwork or feed verification.','Hand-authored evidence assignments are a lab intervention, not yet autonomous.','One trial per candidate per dossier is screening only. Repeat and expand before deployment. Existing OpenAI reviewer may incur metered usage; no new subscriptions.']};
+const report={mode:'protected_evidence_variant_screen',sourceRun:fixture.sourceRun,sourceArtifact:fixture.sourceArtifact,replayAt:fixture.replayAt,productionWrites:0,limit:12,attempts:[],results:[],limitations:['Frozen previously extracted facts; not fresh independent source retrieval.','No production registration, duplication, artwork or feed verification.','Hand-authored evidence assignments are a lab intervention, not yet autonomous.','One trial per dossier using immutable variants is screening only. The AI selects copy; it is not a general free-form journalist. Repeat and expand before deployment. Existing OpenAI reviewer may incur metered usage; no new subscriptions.']};
 function save(){fs.mkdirSync('.editorial-lab',{recursive:true});fs.writeFileSync('.editorial-lab/report.json',JSON.stringify(report,null,2)+'\n');}
 function attempt(event){if(report.attempts.length>=report.limit)throw Error('LAB_REQUEST_LIMIT');report.attempts.push(event);save();}
 // Fixed candidate identities, never substitute another model or a paid route.
 // Gemini requires the existing explicit free-project confirmation.
 const geminiEnabled=Boolean(process.env.GEMINI_API_KEY||process.env.GOOGLE_API_KEY)&&process.env.GEMINI_FREE_TIER_CONFIRMED==='true';
 const candidates=[
- {id:'gemini-3.8-flash',provider:'gemini',enabled:geminiEnabled},
  {id:'gemini-3.5-flash-lite',provider:'gemini',enabled:geminiEnabled}
 ];
 report.models=candidates;
@@ -36,7 +36,7 @@ function makeWriter(c){
   }
   if(!String(url).startsWith('https://generativelanguage.googleapis.com/v1beta/models/'))throw Error('LAB_ENDPOINT');
   const endpoint='https://generativelanguage.googleapis.com/v1beta/models/'+c.id+':generateContent';
-  body.generationConfig={...body.generationConfig,thinkingConfig:{thinkingLevel:'LOW'},responseJsonSchema:{type:'object',properties:{skip:{type:'boolean'},headline:{type:'string'},standfirst:{type:'string'},body:{type:'array',items:{type:'string'}}},required:['skip','headline','standfirst','body']}};
+  body.generationConfig={...body.generationConfig,thinkingConfig:{thinkingLevel:'LOW'},responseJsonSchema:{type:'object',properties:{choice:{type:'string'}},required:['choice'],additionalProperties:false}};
   const started=Date.now();
   let response;
   try {
@@ -78,26 +78,20 @@ async function main(){
    const writer=writers.get(candidate.id);
    if(!writer){result.status='blocked_missing_key_or_unconfirmed_free_tier';save();continue;}
    try{
-    const brief=M.briefEligible(payloadFor(c,{},index));
-    const format=c.match?'Een of twee inhoudelijke bodyalinea’s van elk 10-65 woorden.':brief?'Een of twee inhoudelijke bodyalinea’s van elk 10-65 woorden.':'Drie inhoudelijk verschillende bodyalinea’s van elk 18-120 woorden en minimaal 70 tekens.';
-    const instruction='Schrijf een zelfstandig Nederlands voetbalnieuwsbericht uit uitsluitend de gegeven feiten. Volg het redactionele feitenplan. Kop 5-14 woorden, intro 8-35 woorden. '+format+' Herhaal geen kernfeit in intro en body. Schrijf geen kalenderzinnen, opvulling, statistieklijst, onbewezen gevolg of nieuwe naam. Schrijf exact bewezen minuten inclusief blessuretijd. Bronverantwoording blijft bij wedstrijden in metadata; bij clubbesluiten schrijf je de details in een inhoudelijke alinea expliciet toe aan de club. Controleer iedere zin. Geef JSON met skip, headline, standfirst en body. Als het bewijs niet volstaat, skip.';
-    const messages=[{role:'system',content:instruction},{role:'user',content:JSON.stringify({topic:c.topic,verifiedFacts:c.facts,editorialAssignment:c.assignment,trial})}];
-    const options={task:'writing',articleId:index+'-'+candidate.id};
-    let draft;
-    try{draft=await writer.complete(messages,options);}
-    catch(e){
-     // One retry only for a recorded HTTP 5xx, respecting the router's
-     // existing cooldown. Never retry a quota, authentication or 4xx error.
-     const last=report.transport?.at(-1);
-     if(index!==0||last?.model!==candidate.id||last.http<500||last.http>599||!e.attempts?.some(a=>a.reason==='temporary')||!Number.isInteger(last.http))throw e;
-     const wait=writer.slot(candidate.provider).blockedUntil-Date.now();
-     if(wait>90000)throw e;
-     if(wait>0)await new Promise(resolve=>setTimeout(resolve,wait+100));
-     draft=await writer.complete(messages,options);
-    }
+    const variants=protectedCopy.bank(c);
+    const evaluated=variants.map(v=>({...v,issues:localIssues(c,payloadFor(c,v.draft,index))}));
+    result.variantDiagnostics=evaluated.map(v=>({id:v.id,issues:v.issues}));
+    const eligible=evaluated.filter(v=>v.issues.length===0);
+    if(!eligible.length){result.status='protected_compiler_no_eligible_variant';result.localIssues=[...new Set(evaluated.flatMap(v=>v.issues))];continue;}
+    // Selection is the only operation granted to Gemini. No generated prose,
+    // numbers, source links or arbitrary fields enter the manuscript.
+    const selection=await writer.complete([{role:'system',content:'Kies de journalistiek sterkste complete variant. Geef uitsluitend JSON met choice: de exacte aangeboden ID. Kies op een concrete nieuwswaardige invalshoek, vloeiend Nederlands en geen herhaling. Geef geen nieuwe tekst. Als geen variant voldoet, kies NONE.'},{role:'user',content:JSON.stringify({topic:c.topic,verifiedFacts:c.facts,variants:eligible.map(({id,draft})=>({id,draft}))})}],{task:'extraction',articleId:index+'-'+candidate.id});
     result.writer=writer.trace.at(-1);
     if(result.writer?.model!==candidate.id)throw Error('LAB_MODEL_MISMATCH');
-    if(draft.skip){result.status='writer_skip';continue;}
+    if(!selection||Object.keys(selection).length!==1||selection.choice==='NONE'){result.status='editor_skip';continue;}
+    const draft=protectedCopy.select(eligible,selection.choice);
+    if(!draft){result.status='invalid_variant_selection';continue;}
+    result.chosenVariant=selection.choice;
     result.draft=draft;
     const payload=payloadFor(c,draft,index);
     result.localIssues=localIssues(c,payload);
@@ -120,4 +114,4 @@ async function main(){
  report.status=report.comparison.some(c=>c.passed===3)?'candidate_initial_screen_passed':'not_proven';
  save();
 }
-main().catch(e=>{report.status='lab_error';report.error=e.code||e.name;save();}).finally(()=>{console.log(JSON.stringify({status:report.status,comparison:report.comparison,transport:report.transport,passed:report.passed||0,total:report.results.length,requests:report.attempts.length,results:report.results.map(x=>({topic:x.topic,model:x.model,trial:x.trial,status:x.status,baseline:x.baselineJournalism,score:x.assessment?.scores,issues:x.localIssues?.length?x.localIssues:x.assessment?.reasons,error:x.error}))}));process.exitCode=report.status==='candidate_initial_screen_passed'?0:1;});
+main().catch(e=>{report.status='lab_error';report.error=e.code||e.name;save();}).finally(()=>{console.log(JSON.stringify({status:report.status,comparison:report.comparison,transport:report.transport,passed:report.passed||0,total:report.results.length,requests:report.attempts.length,results:report.results.map(x=>({topic:x.topic,model:x.model,trial:x.trial,status:x.status,baseline:x.baselineJournalism,score:x.assessment?.scores,issues:x.localIssues?.length?x.localIssues:x.assessment?.reasons,variantDiagnostics:x.variantDiagnostics,chosenVariant:x.chosenVariant,error:x.error}))}));process.exitCode=report.status==='candidate_initial_screen_passed'?0:1;});
