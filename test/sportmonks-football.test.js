@@ -212,5 +212,15 @@ test('136: complete but empty playoff windows do not imply a provider outage',as
 test('136: sparse regular season and unknown pagination remain rejected',async()=>{
  const args={token:'mock',now,sourceBody:async r=>r.text(),competition:'eredivisie'};
  await assert.rejects(SM.load({...args,fetcher:async()=>new Response(JSON.stringify({data:[],pagination:{has_more:false}}))}),/onvolledige seizoensdekking: eredivisie \(0 wedstrijden/);
- await assert.rejects(SM.load({...args,competition:'eredivisieplayoffs',fetcher:async()=>new Response(JSON.stringify({data:[]}))}),/onbekende paginering/);
+ await assert.rejects(SM.load({...args,competition:'eredivisieplayoffs',fetcher:async()=>new Response(JSON.stringify({data:[{...match(1),league_id:1353}]}))}),/onbekende paginering/);
+});
+
+test('136: empty successful knockout windows without pagination do not trigger a false outage',async()=>{
+ let calls=0;
+ const args={token:'mock',now,sourceBody:async r=>r.text(),competition:'eredivisieplayoffs'};
+ const fixtures=await SM.load({...args,fetcher:async()=>{calls++;return Response.json({data:[]});}});
+ assert.equal(calls,4);
+ assert.deepEqual(fixtures,[]);
+ await assert.rejects(SM.load({...args,competition:'knvbbeker',fetcher:async()=>Response.json({data:[]})}),/onvolledige seizoensdekking/);
+ await assert.rejects(SM.load({...args,competition:'eredivisie',fetcher:async()=>Response.json({data:[]})}),/onbekende paginering/);
 });
