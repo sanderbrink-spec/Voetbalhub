@@ -63,12 +63,12 @@ function bank(c){
   if(!name.endsWith(' '+assistant[1])||assistant[1]!==career[1])return [];
   const surname=assistant[1];
   const intro=club+' bevestigt de aanstelling van '+name+' als trainer. Hij tekent tot '+contract[2]+'.';
-  const age='De '+contract[1]+'-jarige Nederlander volgt '+successor[2]+' op, die volgens '+club+' naar '+successor[1]+' is vertrokken.';
+  const age='De '+contract[1]+'-jarige Nederlander is de opvolger van '+successor[2]+', die volgens de bekendmaking van '+club+' naar '+successor[1]+' is vertrokken.';
   const last='Afgelopen seizoen was '+surname+' assistent-trainer bij '+assistant[2]+'.';
-  const first='Zijn eerste club als trainer was '+career[2]+'. Vervolgens ging '+surname+' naar '+career[3]+'.';
-  const later='Na zijn tijd in België werkte hij in Nederland bij '+next[1]+'.';
-  add(name+' wordt de nieuwe trainer van '+club,intro,[age+' '+last,first+' '+later]);
-  add(club+' stelt '+name+' aan als trainer',intro,[last+' '+age,first+' '+later]);
+  const first=surname+' begon zijn loopbaan als trainer bij '+career[2]+'. Daarna ging hij in België aan de slag bij '+career[3]+'.';
+  const later='Na die periode in België ging hij in Nederland aan de slag bij '+next[1]+'.';
+  add(name+' wordt de nieuwe trainer van '+club,intro,[age,first,later+' '+last]);
+  add(club+' stelt '+name+' aan als trainer',intro,[age,last+' '+later,first]);
   // Only add a long format if each paragraph can stand on its own.
   return entries;
  }
