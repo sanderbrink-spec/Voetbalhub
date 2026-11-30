@@ -1,0 +1,78 @@
+{
+  "sourceRun": 46500748370,
+  "sourceArtifact": 15418892966,
+  "replayAt": "2026-11-30T19:58:34.101Z",
+  "cases": [
+    {
+      "topic": "NEC Nijmegen – FC Twente",
+      "kind": "score_update",
+      "category": "Eredivisie",
+      "publishedAt": "2026-11-29",
+      "match": {
+        "homeTeam": "NEC Nijmegen",
+        "awayTeam": "FC Twente",
+        "homeScore": 0,
+        "awayScore": 1,
+        "playedAt": "2026-11-29"
+      },
+      "facts": [
+        "NEC Nijmegen – FC Twente eindigde in 0-1.",
+        "Eredivisie, speelronde 14, gespeeld op 2026-11-29.",
+        "Ruststand 0-1.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 43 een doelpunt van Sondre Ørjasæter, waarna de stand 0-1 was. De Sportmonks-participantregistratie koppelt Sondre Ørjasæter als doelpuntenmaker aan FC Twente.",
+        "Volgens de Sportmonks-wedstrijdregistratie kreeg Bryan Linssen een tweede gele kaart in minuut 90+1.",
+        "Sportmonks registreerde voor NEC Nijmegen 14 en voor FC Twente 12 bij schoten.",
+        "Sportmonks registreerde voor NEC Nijmegen 3 en voor FC Twente 4 bij schoten op doel.",
+        "Sportmonks registreerde voor NEC Nijmegen 4 en voor FC Twente 4 bij hoekschoppen.",
+        "Sportmonks registreerde voor NEC Nijmegen 59% en voor FC Twente 41% bij balbezit."
+      ],
+      "baseline": 80,
+      "assignment": "Kern: Twente wint uit. Intro: uitslag, geen doelpuntenmaker of minuut. Eerste alinea: enige doelpunt (maker en minuut) plus tweede gele kaart van Linssen zonder clubtoewijzing. Schrijf 90+1, niet 91. Eventueel tweede alinea: schoten tegenover schoten op doel; geen balbezit of corners."
+    },
+    {
+      "topic": "Brighton & Hove Albion – Newcastle United",
+      "kind": "score_update",
+      "category": "Premier League",
+      "publishedAt": "2026-11-29",
+      "match": {
+        "homeTeam": "Brighton & Hove Albion",
+        "awayTeam": "Newcastle United",
+        "homeScore": 0,
+        "awayScore": 1,
+        "playedAt": "2026-11-29"
+      },
+      "facts": [
+        "Brighton & Hove Albion – Newcastle United eindigde in 0-1.",
+        "Premier League, speelronde 12, gespeeld op 2026-11-29.",
+        "Ruststand 0-1.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 8 een benutte strafschop van Harvey Barnes, waarna de stand 0-1 was. De Sportmonks-participantregistratie koppelt Harvey Barnes als doelpuntenmaker aan Newcastle United.",
+        "Sportmonks registreerde voor Brighton & Hove Albion 26 en voor Newcastle United 6 bij schoten.",
+        "Sportmonks registreerde voor Brighton & Hove Albion 8 en voor Newcastle United 2 bij schoten op doel.",
+        "Sportmonks registreerde voor Brighton & Hove Albion 3 en voor Newcastle United 5 bij hoekschoppen.",
+        "Sportmonks registreerde voor Brighton & Hove Albion 65% en voor Newcastle United 35% bij balbezit."
+      ],
+      "baseline": 80,
+      "assignment": "Kern: Newcastle wint bij Brighton met veel minder schoten. Intro: 0-1 en 26 tegenover 6 schoten, met correcte teams. Body: strafschop Barnes en minuut 8; 8 tegen 2 schoten op doel indien nuttig. Geen herhaling van de intro, geen corners of balbezit, geen woorden als overwicht, dominantie of verdiend."
+    },
+    {
+      "topic": "Dirk Kuyt nieuwe trainer OH Leuven",
+      "kind": "announcement",
+      "category": "Buitenlands voetbal",
+      "publishedAt": "2026-11-30T08:59:35Z",
+      "primaryAuthority": "club_decision",
+      "url": "https://ohleuven.com/news/dirk-kuyt-nieuwe-trainer-oh-leuven/",
+      "facts": [
+        "OH Leuven heeft Dirk Kuyt aangesteld als nieuwe trainer.",
+        "De 46-jarige Nederlander tekent een contract tot juni 2028.",
+        "Afgelopen seizoen was Kuyt assistent-trainer bij Fenerbahçe.",
+        "Hij tekent een contract tot juni 2028.",
+        "Hij volgt de naar KRC Genk vertrokken Timmy Simons op.",
+        "Zijn trainerscarrière startte Kuyt bij ADO Den Haag, waarna hij naar Beerschot vertrok.",
+        "Na het avontuur in België trok de trainer terug naar Nederland waar hij aan de slag ging bij FC Dordrecht.",
+        "Nu zet Kuyt zijn trainerscarrière verder bij OH Leuven."
+      ],
+      "baseline": 75,
+      "assignment": "Kern: Kuyt keert terug naar België als trainer van OH Leuven. Intro: officiële bevestiging, aanstelling en contract. Eerste alinea: opvolging Simons en afgelopen functie bij Fenerbahçe. Tweede alinea: eerdere loopbaan ADO, Beerschot en FC Dordrecht in eigen woorden. Gebruik zo nodig drie korte alinea’s volgens de bestaande publicatievorm. Geen herhaalde contractduur, clubambitie, verzonnen motivering of niet-onderbouwde competitie."
+    }
+  ]
+}
