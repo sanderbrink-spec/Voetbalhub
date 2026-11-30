@@ -1,0 +1,21 @@
+name: Veldio editorial feedback contract
+on:
+  push:
+    branches: [lab/136-editorial-feedback]
+    paths:
+      - '.github/workflows/editorial-feedback136.yml'
+      - 'lab/editorial136/feedback*.js'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test lab/editorial136/feedback.test.js
