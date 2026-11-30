@@ -63,7 +63,7 @@ const {verifiedOfficialDisciplinaryDecision}=require('../editorial-official-deci
 const {reopenVerifiedOfficialBrief,reopenVerifiedOfficialPublisher}=require('../editorial-brief-recovery71');
 const matchEvidence122=require('../editorial-match-evidence122');
 const {CREDIT}=require('../football-results52');
-const {articleUrl,officialSourceAuthority,discoverGdelt,discoverCorroboration,confirmedClubSquad,scanOfficialIndexes}=require('./editorial-discovery53');
+const {articleUrl,officialSourceAuthority,discoverGdelt,discoverCorroboration,linkedOfficialArticles,confirmedClubSquad,scanOfficialIndexes}=require('./editorial-discovery53');
 const international=require('./editorial-international');
 const {oranjeDrawGroup}=require('./editorial-oranje-draw');
 const {drawWritingBrief}=require('./editorial-draw-copy339');
@@ -119,13 +119,28 @@ function onsOranjePublishedAt(label,responseDate){
  return candidates.length===1?new Date(candidates[0]).toISOString():'';
 }
 function extractPage(html,url,responseDate){
+ const domain=host(url);
+ // Both templates show links to other articles alongside the current post.
+ // Bind copy and publication time to the requested article.
+ if(domain==='keukenkampioendivisie.nl'&&articleUrl(url,config.newsIndexes)){
+  const data=html.match(/<script\b[^>]*\bid=["']__NEXT_DATA__["'][^>]*>([\s\S]*?)<\/script>/i);
+  let post;
+  try{post=JSON.parse(data?.[1]).props.pageProps.post;}catch{}
+  const slug=new URL(url).pathname.split('/').filter(Boolean).at(-1);
+  if(!post||post.slug!==slug||typeof post.content!=='string')return {url,title:'',publishedAt:'',text:''};
+  const local=/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):\d{2}$/.exec(post.date);
+  const publishedAt=local?onsOranjePublishedAt(local[3]+' '+dutchMonths[Number(local[2])-1]+' '+local[1]+', '+local[4]+':'+local[5]):'';
+  return {url,title:plain(post.title||''),publishedAt,text:plain(post.content).slice(0,14000)};
+ }
  // Ajax puts related <article> cards inside its real <main> report.
  const ajaxMain = ['ajax.nl','english.ajax.nl'].includes(host(url))
   ? html.match(/<main\b[^>]*class=["'][^"']*\bfull-article\b[^"']*["'][^>]*>([\s\S]*?)<\/main>/i)?.[1]
   : undefined;
  const article=ajaxMain?.split(/<[^>]+class=["'][^"']*full-article__related-articles\b/i,1)[0] ||
   html.match(/<article\b[^>]*>([\s\S]*?)<\/article>/i)?.[1];
- const title=plain(((article||html).match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)||html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)||[])[1]||'');
+ const leuvenPost=domain==='ohleuven.com'&&articleUrl(url,config.newsIndexes);
+ const leuvenTitle=leuvenPost&&html.match(/<h2\b[^>]*class=["'][^"']*\bhero__title\b[^"']*["'][^>]*>([\s\S]*?)<\/h2>/i)?.[1];
+ const title=plain(leuvenTitle||((article||html).match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)||html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)||[])[1]||'');
  let publishedAt='';
  for(const match of html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)){
   try{const walk=x=>{if(!x||typeof x!=='object')return; if(typeof x.datePublished==='string'&&Number.isFinite(Date.parse(x.datePublished))&&!publishedAt)publishedAt=x.datePublished;for(const v of Object.values(x))if(typeof v==='object')if(Array.isArray(v))v.forEach(walk);else walk(v);};walk(JSON.parse(match[1]));}catch{}
@@ -139,6 +154,15 @@ function extractPage(html,url,responseDate){
  }
  const oranjeArticle=host(url)==='onsoranje.nl'&&/^\/nieuws\/nederlands-elftal-mannen\/\d+\//.test(new URL(url).pathname);
  let main=article||html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1];
+ if(leuvenPost){
+  const intro=html.match(/<p\b[^>]*class=["']hero__intro["'][^>]*>([\s\S]*?)<\/p>/i)?.[1];
+  const body=html.match(/<div\b[^>]*class=["']wysiwyg["'][^>]*>([\s\S]*?)<\/div>/i)?.[1];
+  main=leuvenTitle&&body?[intro,body].filter(Boolean).join(' '):'';
+ }
+ if(domain==='eurojackpotknvbbeker.nl'&&!publishedAt){
+  const byline=html.match(/<div class="HeroCover-authorDate">([\s\S]*?)<\/div>/i)?.[1];
+  if(byline)publishedAt=onsOranjePublishedAt(plain(byline),responseDate);
+ }
  if(oranjeArticle){
   main=html.match(/<div\b[^>]*class=["'][^"']*\bTemplate--article\b[^"']*["'][^>]*>([\s\S]*?)<div\b[^>]*class=["'][^"']*\b(?:PageTags|ShareOptions--article)\b/i)?.[1];
   const label=plain(html.match(/<div class="HeroCover-authorDate">([\s\S]*?)<\/div>/i)?.[1]||'');
@@ -314,6 +338,7 @@ function nationallyRelevant(doc,scoring=internationalScoring(doc)){
  const title=normalize(doc.title||'');
  const body=normalize((doc.text||'').slice(0,1600));
  if(!title||!body)return false;
+ if(confirmedLeagueRescheduling(doc))return true;
  // KKD is exceptional coverage only, never routine previews or match listings.
  if(/\b(kkd|keuken kampioen divisie|eerste divisie)\b/.test(title)&&!/\b(promotie|degradatie|kampioen|kampioenschap|titel|ontslag|hoofdtrainer|trainerswissel|fraude|faillissement|knvb|licentie|record)\b/.test(title))return false;
  if(/^(alle informatie|match center|wedstrijdprogramma|wedstrijden|nieuws|home|tickets|ticketinformatie|kaartverkoop|veelgestelde vragen|faq|contact|agenda|overzicht)$/.test(title))return false;
@@ -517,6 +542,11 @@ function confirmedFederationCoachReaction(doc){
   teams:[],primaryAuthority:'association_decision',officialReaction:true,
   sharedEventEvidence:[],facts:conciseFacts};
 }
+function confirmedLeagueRescheduling(doc){
+ return articleUrl(doc.url,config.newsIndexes)&&host(doc.url)==='keukenkampioendivisie.nl'&&
+  /\bafgelaste wedstrijden\b/i.test(doc.title)&&/\bopnieuw ingepland\b/i.test(doc.title)&&
+  /\bcompetitiebestuur betaald voetbal heeft de nieuwe speeldata vastgesteld\b/i.test(doc.text);
+}
 function primaryAuthority(doc){
  const url=articleUrl(doc.url,config.newsIndexes);
  if(!url)return '';
@@ -526,6 +556,11 @@ function primaryAuthority(doc){
  if(/\b(gerucht|geruchten|rumour|rumours|rumor|rumors|mogelijk|liveblog|samenvatting|highlights)\b/.test(title))return '';
  // This is a verified organising-body status, not a UEFA writer's opinion.
  // The server independently rechecks the exact eligible official URL.
+ if(confirmedLeagueRescheduling(doc))return 'association_decision';
+ const publisher=require('../editorial-facts').officialPublisherName(url);
+ if(publisher&&officialSourceAuthority(url)==='club_decision'&&/\bnieuwe (?:hoofd)?trainer\b/.test(title)&&
+    normalize(doc.text.slice(0,450)).includes(normalize(publisher)+' heeft ')&&
+    /\baangesteld als (?:nieuwe )?(?:hoofd)?trainer\b/.test(normalize(doc.text.slice(0,450))))return 'club_decision';
  if(host(url)==='uefa.com'&&officialSourceAuthority(url)==='association_decision'&&
     /\b(nations league|league a|quarter finals|quarter final|kwalificatie|qualification|promotion|relegation)\b/.test(title+' '+normalize((doc.text||'').slice(0,900))))
    return 'association_decision';
@@ -1008,9 +1043,10 @@ function verifiedOfficialCoachDecision(doc){
  }
  // Prefer different aspects of the official decision instead of the first six
  // sentences. Those may omit the staff changes and force the writer to infer.
- const plainFacts=sentences.filter(sentence=>sentence.length>=30&&sentence.length<=650&&
+ const narrative=source.replace(/“[^”]*”/gu,' ');
+ const plainFacts=sentences.filter(sentence=>narrative.includes(sentence)&&sentence.length>=30&&sentence.length<=650&&
    !/,,|[“”]/u.test(sentence)&&
-   /\b(?:aangesteld|benoemd|contract|tekent|maandag|assistent|keeperstrainer|stoppen|stopte|20\d{2}|keert|keren|terug|leiding|aanstelling|functie)\b/i.test(sentence));
+   /\b(?:aangesteld|benoemd|contract|tekent|maandag|assistent|keeperstrainer|stoppen|stopte|20\d{2}|keert|keren|terug|leiding|aanstelling|functie|volgt|volgde|trainerscarrière|assistent-trainer)\b/i.test(sentence));
  const priorities=[
   /\b(?:aangesteld|benoemd)\b/i,
   /\b(?:contract|tekent|tekende)\b/i,
@@ -2157,7 +2193,7 @@ function reusableCheckpointPriority(job,group,secret,now=Date.now()){
 // A partial match window is never used for Android standings. If it is empty,
 // stale or unavailable, the existing league feed remains the fallback.
 async function editorialMatchSnapshot(competition,endpoint,api,now,signals=[]){
- if(['eredivisie','premierleague','knvbbeker','kkd','championsleague','europaleague','conferenceleague'].includes(competition)){
+ if(['eredivisie','premierleague','knvbbeker','eredivisieplayoffs','kkd','championsleague','europaleague','conferenceleague'].includes(competition)){
   try{
    const recent=await api('/editorial-sportmonks-recent?competition='+competition);
    if(recent?.status==='available'&&recent.coverage==='verified_recent_finals_only'&&
@@ -2561,7 +2597,10 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
   const scoutSearch=require('./editorial-scout-search127').selectScoutSearch({leads,notes:researchNotes,now,existing:research});
   // Replace at most one of three search slots; preserve all evidence checks.
   if(scoutSearch){if(research.length===3)research.pop();research.push(scoutSearch);}
-  const results=report.sources.gdelt.status==='ok'?await Promise.allSettled(research.map(doc=>discoverCorroboration(doc,config.newsIndexes,fetcher,sourceText))):[];
+  const hasSearch=report.sources.gdelt.status==='ok';
+  const results=await Promise.allSettled(hasSearch
+   ?research.map(doc=>discoverCorroboration(doc,config.newsIndexes,fetcher,sourceText))
+   :research.map(doc=>linkedOfficialArticles(doc,config.newsIndexes,fetcher,sourceText)));
   const extra=new Set();
   results.forEach((result,index)=>{
    if(result.status==='fulfilled'){
@@ -2572,9 +2611,9 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
   for(const url of extra)links.add(url);
   const recovered=await Promise.all([...extra].slice(0,12).map(load));
   for(const doc of recovered)if(doc&&!discovered.some(item=>item.url===doc.url))discovered.push(doc);
-  report.sources.targetedCorroboration={attempted:results.length,skippedUnavailableProvider:research.length-results.length,additionalLinks:extra.size,readable:recovered.filter(Boolean).length,
+  report.sources.targetedCorroboration={attempted:results.length,method:hasSearch?'gdelt':'publisher_links',skippedUnavailableProvider:0,additionalLinks:extra.size,readable:recovered.filter(Boolean).length,
    scoutSearch:scoutSearch?{groupKey:scoutSearch.groupKey,agentId:scoutSearch.agentId,questionCount:scoutSearch.questionCount,
-    attempted:report.sources.gdelt.status==='ok',publicationAllowed:false}:null};
+    attempted:true,publicationAllowed:false}:null};
  }
  report.counts.found=focusSourceUrl||fixtureFocus?linksToRead.length:links.size;
  report.counts.readable=discovered.length;
@@ -2986,7 +3025,10 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
    if(retryFederationStorageFailure(job,group[0],now))
     report.signals.push({route:'news',topic:group[0].title,outcome:'federation_storage_retry'});
    const officialCoach=verifiedOfficialCoachDecision(group[0]);
-   if(officialCoach){group.officialCoachCandidate=officialCoach;recoverOfficialCoachDecision(job,now);recoverCoachStoryline(job,now);recoverFullStoryOverlap(job,now);recoverIndependentOriginalityV73(job,now);recoverVerifiedPhraseRewriteV74(job,now);recoverOfficialStatementsV88(job,now);recoverCoachCoverageV89(job,now);}
+   if(officialCoach)group.officialCoachCandidate=officialCoach;
+   // Historical repair attempts were calibrated against this earlier appointment.
+   // New appointments already start with the corrected evidence and writer.
+   if(officialCoach&&group[0].url===require('../editorial-evidence/pec-zwolle-pastoor-2026-11-07.json').sourceUrl){recoverOfficialCoachDecision(job,now);recoverCoachStoryline(job,now);recoverFullStoryOverlap(job,now);recoverIndependentOriginalityV73(job,now);recoverVerifiedPhraseRewriteV74(job,now);recoverOfficialStatementsV88(job,now);recoverCoachCoverageV89(job,now);}
   }
   // Fase 71: the accepted official disciplinary settlement was previously
   // reduced to too few literal facts, making the writer skip it. Use multiple
