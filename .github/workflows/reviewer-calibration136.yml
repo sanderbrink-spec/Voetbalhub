@@ -1,0 +1,38 @@
+name: Veldio blind reviewer calibration
+on:
+  push:
+    branches: [lab/136-review-calibration]
+    paths:
+      - '.github/workflows/reviewer-calibration136.yml'
+      - 'lab/editorial136/calibrate.js'
+permissions:
+  contents: read
+concurrency:
+  group: reviewer-calibration136
+  cancel-in-progress: true
+jobs:
+  calibrate:
+    if: github.ref == 'refs/heads/lab/136-review-calibration'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --ignore-scripts --no-audit --no-fund
+      - name: Blind evaluation without publication access
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: node lab/editorial136/calibrate.js
+      - name: Retain all scores and concrete findings
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reviewer-calibration136
+          path: .editorial-lab/calibration.json
+          if-no-files-found: error
+          retention-days: 14
