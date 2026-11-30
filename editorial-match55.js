@@ -68,7 +68,7 @@ function candidate(fixture, now) {
   category + ', ' + round.toLowerCase() + ', gespeeld op ' + match.playedAt + '.'
  ];
  if (hasHalf) verifiedFacts.push('Ruststand ' + half.home + '-' + half.away + '.');
- const timeline=sportmonks&&Array.isArray(fixture.goalTimeline)&&fixture.goalTimeline.length===home+away&&home+away>=2?fixture.goalTimeline:[];
+ const timeline=sportmonks&&Array.isArray(fixture.goalTimeline)&&fixture.goalTimeline.length===home+away&&home+away>=1?fixture.goalTimeline:[];
  if(timeline.length){
   for(const event of timeline){
    const time=String(event.minute)+(event.extra?'+'+event.extra:'');
