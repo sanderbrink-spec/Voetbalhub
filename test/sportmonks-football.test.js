@@ -195,3 +195,22 @@ test('109C stadium coordinates need matching venue_id and valid Sportmonks venue
   assert.equal(invalid.venueName,undefined);
  }
 });
+
+test('136: complete but empty playoff windows do not imply a provider outage',async()=>{
+ let calls=0;
+ const service=Football.create({clock:()=>now,sportmonksToken:'mock',fetcher:async()=>{
+  calls++;return new Response(JSON.stringify({data:[],pagination:{has_more:false}}));
+ }});
+ const snap=await service.get('eredivisieplayoffs');
+ assert.equal(calls,4);
+ assert.equal(snap.source,SM.CREDIT);
+ assert.equal(snap.status,'unavailable');
+ assert.equal(snap.coverage,'empty_season_window');
+ assert.deepEqual(snap.fixtures,[]);
+ assert.deepEqual(snap.standings,[]);
+});
+test('136: sparse regular season and unknown pagination remain rejected',async()=>{
+ const args={token:'mock',now,sourceBody:async r=>r.text(),competition:'eredivisie'};
+ await assert.rejects(SM.load({...args,fetcher:async()=>new Response(JSON.stringify({data:[],pagination:{has_more:false}}))}),/onvolledige seizoensdekking: eredivisie \(0 wedstrijden/);
+ await assert.rejects(SM.load({...args,competition:'eredivisieplayoffs',fetcher:async()=>new Response(JSON.stringify({data:[]}))}),/onbekende paginering/);
+});
