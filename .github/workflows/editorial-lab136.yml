@@ -1,18 +1,18 @@
-name: Veldio isolated editorial proof
+name: Veldio model comparison
 on:
   push:
-    branches: [lab/136-editorial-proof]
+    branches: [lab/136-model-comparison]
     paths:
       - '.github/workflows/editorial-lab136.yml'
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: editorial-lab136
+  group: editorial-model-comparison136
   cancel-in-progress: false
 jobs:
   replay:
-    if: github.ref == 'refs/heads/lab/136-editorial-proof'
+    if: github.ref == 'refs/heads/lab/136-model-comparison'
     runs-on: ubuntu-24.04
     timeout-minutes: 18
     steps:
@@ -26,13 +26,16 @@ jobs:
       - name: Replay fixed dossiers with separate writer and reviewer
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          GEMINI_FREE_TIER_CONFIRMED: ${{ vars.GEMINI_FREE_TIER_CONFIRMED }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: node lab/editorial136/replay.js
       - name: Save evidence and scores
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: editorial-lab136-report
+          name: editorial-model-comparison136-report
           path: .editorial-lab/report.json
           if-no-files-found: error
           retention-days: 14
