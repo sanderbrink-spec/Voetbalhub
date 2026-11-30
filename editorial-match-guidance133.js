@@ -26,7 +26,7 @@ function paragraphPlan(record = {}) {
  }).sort((a,b)=>a.order-b.order);
  const eventIds=new Set(event.map(fact=>fact.id));
  const context=ids.filter(x=>!eventIds.has(x.id)&&x.id!=='F1');
- if(!isRichMatch(record)) return {format:'compact',lead:['F1'],body:[{section:1,factIds:context.map(x=>x.id)}],events:event.length};
+ if(!isRichMatch(record)) return {format:'compact',lead:['F1'],body:[{section:1,factIds:ids.filter(x=>x.id!=='F1').map(x=>x.id)}],events:event.length};
  // A verified halftime boundary takes priority over a numerical split.
  // 45+3 belongs before the break; minute 46 onwards belongs after it.
  // Do not send minute 56 into the first-half paragraph just because there
@@ -137,7 +137,7 @@ function writingPrompt(record = {}) {
   'Gebruik NOOIT een berekend tijdsverschil als "drie minuten later", "zes minuten daarna" of "vlak daarna". Verbind gebeurtenissen alleen met afzonderlijk vastgelegde minuten. Een twee-doelpunten-achterstand en het ombuigen daarvan mogen uitsluitend worden beschreven als een aparte afgeleide verificatiefact in verifiedFacts dat uit een complete gecontroleerde doelpuntenreeks is opgesteld. Anders geen achterstand- of comebacktaal.'
  ] : [
   'Schrijf een compact uitslagbericht: body bevat EXACT ÉÉN inhoudelijke alinea van 10-65 woorden, mits dit zonder herhaling of fictie kan. Dit is GEEN langwedstrijdverslag.',
-  'Gebruik de body alleen voor geverifieerde datum, competitie, speelronde, een expliciet bevestigde ruststand en bepalende geverifieerde wedstrijdincidenten. Zonder zulke aanvullende feiten: {"skip":true}.'
+  'Gebruik de body alleen voor geverifieerde datum, competitie, speelronde, een expliciet bevestigde ruststand, het enige geverifieerde doelpunt met maker en minuut indien beschikbaar, en bepalende geverifieerde wedstrijdincidenten. Zonder zulke aanvullende feiten: {"skip":true}.'
  ];
  return [...common,...form].join(' ');
 }
