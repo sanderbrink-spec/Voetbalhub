@@ -216,6 +216,9 @@ async function load({fetcher,token,now,sourceBody,competition='eredivisie'}){
    if(!Array.isArray(data.data)||data.data.length>50)throw Error('Sportmonks onvolledige respons');
    for(const row of data.data){const f=parseFixture(row,competition,now,leagueId);if(all.has(f.id))throw Error('Sportmonks dubbel wedstrijd-ID');all.set(f.id,f);}
    if(data.pagination?.has_more===false)break;
+   // A successful empty first page for a knockout date window is valid even
+   // if the provider omits pagination. Never accept unknown nonempty pages.
+   if(page===1&&data.data.length===0&&data.pagination==null&&['knvbbeker','eredivisieplayoffs'].includes(competition))break;
    if(data.pagination?.has_more!==true)throw Error('Sportmonks onbekende paginering: '+competition);
    if(page===10)throw Error('Sportmonks paginering overschrijdt limiet');
   }

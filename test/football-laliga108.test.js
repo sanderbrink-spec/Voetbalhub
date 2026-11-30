@@ -72,3 +72,16 @@ test('108A never silently falls back with partial or unauthorized source',async(
  assert.equal(result.fixtures.length,0);
  assert.equal(calls,2);
 });
+
+test('136: official v4 match list validates season in every match and does not require top-level season',()=>{
+ const data=dataset();
+ delete data.season;
+ data.filters={season:'2026'};
+ data.resultSet={count:380};
+ data.matches=data.matches.map(row=>({...row,season:{id:2026,startDate:'2026-08-01',endDate:'2027-05-30'}}));
+ assert.equal(LaLiga.parseSeason(data,2026,now).length,380);
+ data.matches[0].season.startDate='2025-08-01';
+ assert.throws(()=>LaLiga.parseSeason(data,2026,now),/afwijkend wedstrijdseizoen/);
+ delete data.matches[0].season;
+ assert.throws(()=>LaLiga.parseSeason(data,2026,now),/afwijkend wedstrijdseizoen/);
+});
