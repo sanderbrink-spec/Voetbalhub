@@ -4,6 +4,7 @@ on:
     branches: [lab/136-model-comparison]
     paths:
       - '.github/workflows/editorial-lab136.yml'
+      - 'lab/editorial136/replay.js'
   workflow_dispatch:
 permissions:
   contents: read
