@@ -105,3 +105,19 @@ test('106C: one source-backed replay for only two current, exact name rejections
  assert.equal(recovery.reopenVerifiedMatchNames106C({matchId:'sm-111',status:'review'},
   {matchId:'sm-111',articleKind:'match_report',publishedAt:'2026-11-21T18:00:00Z',verifiedFacts:['Bruno Martins Indi']},at),false);
 });
+
+test('136: a verified sole goal reaches compact body and permits one evidence-based new review',()=>{
+ const fixture={...base(),goals:{home:1,away:0},halfTime:{home:0,away:0},goalTimeline:[{minute:67,extra:0,kind:'goal',player:'Speler Een',home:1,away:0,scorerSide:'home'}]};
+ const record=matches.candidate(fixture,now);
+ assert.equal(record.articleKind,'score_update');
+ assert.match(record.verifiedFacts.at(-1),/minuut 67.*Speler Een/);
+ const plan=guidance.paragraphPlan(record);
+ assert.deepEqual(plan.body[0].factIds,['F2','F3','F4']);
+ const job={matchId:record.matchId,status:'review',failureStage:'quality',failureCategory:'journalistic_rejection',writerRecoveryRevision:recovery.REVISION,checkpoint:{draft:{}}};
+ assert.equal(recovery.reopenVerifiedMatch(job,record,now),true);
+ assert.equal(job.checkpoint,undefined);
+ job.status='review';
+ assert.equal(recovery.reopenVerifiedMatch(job,record,now),false);
+ const noGoal=matches.candidate({...fixture,goalTimeline:[]},now);
+ assert.equal(recovery.reopenVerifiedMatch({...job,singleGoalEvidenceRecovery136:false},noGoal,now),false);
+});
