@@ -113,7 +113,44 @@ function paragraphChronologyIssues(record = {},draft = {}) {
  });
  return [...new Set([...issues,...halfTimeIssues,...verifiedIncidentCoverageIssues(record,draft)])];
 }
+// Choose one news angle BEFORE asking the writer for prose. Use fact IDs,
+// not inferred match dynamics. Only a checked stat line can support a contrast.
+function compactNewsAssignment(record={}){
+ if(record.articleKind!=='score_update')return null;
+ const cards=(record.verifiedFacts||[]).map((text,i)=>({id:'F'+(i+1),text:String(text)}));
+ const goal=cards.find(c=>/^Volgens de Sportmonks-wedstrijdregistratie viel in minuut \d+.*(?:doelpunt|benutte strafschop)/.test(c.text));
+ const incident=cards.filter(c=>/^Volgens de Sportmonks-wedstrijdregistratie (?:kreeg|miste) /.test(c.text));
+ const context=cards.find(c=>/, gespeeld op \d{4}-\d{2}-\d{2}\./.test(c.text));
+ const half=cards.find(c=>/^Ruststand /.test(c.text));
+ const shots=cards.find(c=>/^Sportmonks registreerde voor .* bij schoten\.$/.test(c.text));
+ const target=cards.find(c=>/^Sportmonks registreerde voor .* bij schoten op doel\.$/.test(c.text));
+ const values=shots?.text.match(/^Sportmonks registreerde voor (.+) (\d+) en voor (.+) (\d+) bij schoten\.$/);
+ const match=record.match;
+ const verifiedPair=values&&match&&values[1]===match.homeTeam&&values[3]===match.awayTeam;
+ const home=Number(values?.[2]),away=Number(values?.[4]);
+ const contrast=verifiedPair&&((match.homeScore<match.awayScore&&home>=2*away&&home>=12)||(match.awayScore<match.homeScore&&away>=2*home&&away>=12));
+ const lead=['F1',...(contrast?[shots.id]:[])];
+ const first=[goal,...incident,context,half].filter(Boolean).map(c=>c.id);
+ const second=contrast?[]:[shots,target].filter(Boolean).map(c=>c.id);
+ return {angle:contrast?'uitslag_tegen_schotverhouding':goal?'beslissend_doelpunt':'uitslag_met_gecontroleerde_context',
+  leadFactIds:lead,bodySections:[{factIds:first,role:'beslissend moment en eventuele kaart; datum of ruststand alleen als aanvullend nieuws'},
+    ...(second.length?[{factIds:second,role:'selectieve vergelijking van schoten en schoten op doel; geen duiding van overwicht'}]:[])],
+  mandatoryIncidentIds:incident.map(c=>c.id),goalFactId:goal?.id||null,
+  rules:['Geen club van een kaartontvanger zonder expliciete koppeling in het bewijs.','Herhaal de uitslag of de doelpuntenminuut niet in de body wanneer de intro die al geeft.','Schoten zijn geen bewezen kansen of dominantie.','De kop mag de invalshoek aankondigen; de intro en body voegen telkens nieuwe informatie toe.']};
+}
+function compactWritingPrompt(){
+ return [
+ 'Schrijf één zelfstandig kort Nederlands voetbalnieuwsbericht. Je krijgt geverifieerde feiten en een compactNewsAssignment met de vooraf gekozen invalshoek. De feiten zijn de enige bewijsbron.',
+ 'Geef uitsluitend JSON met headline (5-14 woorden), standfirst (8-35 woorden) en body als array. EXACT ÉÉN inhoudelijke alinea van 10-65 woorden, of TWEE van elk 10-65 woorden wanneer het feitenplan een zelfstandige tweede sectie biedt. Geen extra velden.',
+ 'Kop: kies de concrete invalshoek, niet een kalenderopening. Intro: gebruik leadFactIds om de uitslag met de gekozen invalshoek te melden. Bij een opvallend verschil in schoten: benoem de bewezen getallen en uitslag, niet een verondersteld overwicht of oorzaak.',
+ 'Body: gebruik de afzonderlijke toegewezen facts. Beschrijf maker en minuut van het beslissende doelpunt als die zijn bewezen; noem een benutte strafschop expliciet. Neem de bewezen bepalende kaartincidenten op zonder zelf de club van de speler in te vullen. Vermijd herhaling van de opening, de uitslag en de doelpuntenminuut.',
+ 'Een tweede alinea is optioneel en bevat uitsluitend een betekenisvolle, nog niet gebruikte statistische vergelijking. Geen inventaris van cijfers, geen herhaalde ruststand als vultekst. Schoten zijn geen kansen; balbezit bewijst geen dominantie. Vermijd woorden als verdiend, overwicht of kansen wanneer alleen cijfers bekend zijn.',
+ 'Gebruik uitsluitend exact bewezen namen, cijfers, gebeurtenissen en scorevolgorde. Geen verzonnen clubrelaties, tijdsverschillen, spelbeeld of oorzaken. Bronvermelding blijft in metadata. Schrijf natuurlijk voetbal-Nederlands, niet als databank of agenda.',
+ 'Controleer iedere zin tegen verifiedFacts en allowedScores. Gebruik geen afgekeurde tekst als bewijs. Bij onvoldoende nieuwe inhoud geef {"skip":true}. De onafhankelijke beoordeling en alle feitelijke, journalistieke en beeldrechtennormen blijven verplicht.'
+ ].join(' ');
+}
 function writingPrompt(record = {}) {
+ if(record.articleKind==='score_update')return compactWritingPrompt();
  const rich = isRichMatch(record);
  const common = [
   'Je bent de onafhankelijke Nederlandstalige voetbalverslaggever van Veldio. Lever uitsluitend JSON met headline, standfirst en body als array van volledige Nederlandse alinea’s, of {"skip":true} wanneer een goed bericht feitelijk niet haalbaar is.',
@@ -150,6 +187,7 @@ function writingPrompt(record = {}) {
  return [...common,...form].join(' ');
 }
 function revisionPrompt(record = {}) {
+ if(record.articleKind==='score_update')return compactWritingPrompt()+' Dit is een nieuwe versie. Gebruik afwijzingen uitsluitend als waarschuwing. Repareer lage journalistieke kwaliteit door de gekozen invalshoek en feitentoewijzing te volgen, niet door de tekst langer te maken. Bij onvoldoende bewijs geef {"skip":true}.';
  return writingPrompt(record) + ' Dit is een VOLLEDIGE NIEUWE VERSIE na een afkeuring. Het afgekeurde concept is bewust niet beschikbaar. Gebruik rejection uitsluitend als waarschuwing over eerdere fouten, nooit als bron voor nieuwe feiten. Repareer lage journalistieke kwaliteit met afzonderlijke bewezen feiten per alinea. Repareer lage originaliteit met een nieuwe eigen informatievolgorde en zinsbouw, nooit met verzonnen analyse, extra feit of bronkop. Controleer alle numerieke claims en tussenstanden vóór het antwoord opnieuw tegen verifiedFacts en allowedScores. Bij een eerdere namenafwijzing: schrijf uitsluitend exacte volledige, geverifieerde spelersnamen en bewezen clubrelaties. Vermijd verkorte achternaam-plus-clubformules en samengeplakte clubnaam-spelerwoorden. Gebruik een onbewezen identiteit nooit opnieuw. Behoud het juiste rijke of compacte formaat. Neem geen eerdere beoordeling of goedkeuringsscore over. Als de afwijzing niet zonder nieuwe feiten te herstellen is: {"skip":true}.';
 }
 // Repair only layout, never remove, invent or rewrite any sentence.
@@ -170,4 +208,4 @@ function repairCompactLayout(record,draft){
  }
  return draft;
 }
-module.exports = {repairCompactLayout,isRichMatch,allowedNumbers,allowedScores,paragraphPlan,paragraphChronologyIssues,verifiedIncidentCoverageIssues,writingPrompt,revisionPrompt};
+module.exports = {compactNewsAssignment,repairCompactLayout,isRichMatch,allowedNumbers,allowedScores,paragraphPlan,paragraphChronologyIssues,verifiedIncidentCoverageIssues,writingPrompt,revisionPrompt};
