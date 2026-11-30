@@ -8,7 +8,7 @@
   'fcgroningen.nl':'FC Groningen','fortunasittard.nl':'Fortuna Sittard',
   'willem-ii.nl':'Willem II','fcemmen.nl':'FC Emmen','fcdenbosch.nl':'FC Den Bosch',
   'knvb.nl':'KNVB','onsoranje.nl':'KNVB','ussoccer.com':'U.S. Soccer','uefa.com':'UEFA','eurojackpotknvbbeker.nl':'KNVB Beker',
-  'eredivisie.nl':'Eredivisie','inter.it':'Inter','clubbrugge.be':'Club Brugge',
+  'eredivisie.nl':'Eredivisie','inter.it':'Inter','clubbrugge.be':'Club Brugge','ohleuven.com':'OH Leuven',
   'liverpoolfc.com':'Liverpool','fcm.dk':'FC Midtjylland',
   'keukenkampioendivisie.nl':'Keuken Kampioen Divisie'
  });

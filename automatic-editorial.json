@@ -31,7 +31,8 @@
     "onsoranje.nl",
     "uefa.com",
     "datencenter.dfb.de",
-    "ussoccer.com"
+    "ussoccer.com",
+    "ohleuven.com"
   ],
   "newsIndexes": [
     {
@@ -121,6 +122,18 @@
     {
       "url": "https://fortunasittard.nl/nieuws",
       "articlePath": "^/nieuws/[a-z0-9-]+/?$"
+    },
+    {
+      "url": "https://ohleuven.com/news/",
+      "articlePath": "^/news/[a-z0-9-]+/$"
+    },
+    {
+      "url": "https://keukenkampioendivisie.nl/nieuws",
+      "articlePath": "^/nieuws/[a-z0-9-]+/?$"
+    },
+    {
+      "url": "https://eredivisie.nl/nieuws/",
+      "articlePath": "^/nieuws/[a-z0-9-]+/$"
     }
   ],
   "sourceGroups": [],

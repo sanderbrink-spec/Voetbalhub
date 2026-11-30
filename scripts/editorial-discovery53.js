@@ -32,7 +32,7 @@ function officialSourceAuthority(canonicalUrl) {
     const decision = /^\/uefanationsleague\/news\/02[a-z0-9-]+--(?:20\d{2}-\d{2}-)?(?:uefa-)?(?:nations-league-)?(?:knockout-stage-and-play-off-draw|quarter-finals-last-eight-confirmed)\/?$/.test(url.pathname);
     return previouslyConfirmed || decision ? 'association_decision' : 'club_decision';
   }
-  return ['knvb.nl', 'eurojackpotknvbbeker.nl', 'onsoranje.nl', 'ussoccer.com'].includes(domain)
+  return ['keukenkampioendivisie.nl', 'eredivisie.nl', 'knvb.nl', 'eurojackpotknvbbeker.nl', 'onsoranje.nl', 'ussoccer.com'].includes(domain)
     ? 'association_decision' : 'club_decision';
 }
 
@@ -106,6 +106,28 @@ function confirmedClubSquad(doc){
  return confirmation.test(text);
 }
 
+// An outbound link is a lead only. The normal loader checks the publisher,
+ // freshness and literal evidence after following it.
+async function linkedOfficialArticles(doc,indexes,fetcher,readBody){
+ let html=doc.html;
+ if(!html&&doc.discoveryOnly){
+  const url=new URL(doc.url);
+  if(url.protocol!=='https:'||url.username||url.password||url.port||
+     !['www.vi.nl','www.voetbalprimeur.nl','nos.nl'].includes(url.hostname))return [];
+  const response=await fetcher(url.href,{redirect:'error',signal:AbortSignal.timeout(10000)});
+  if(!response.ok){await response.body?.cancel();throw Error('Scoutbron HTTP '+response.status);}
+  html=await readBody(response);
+ }
+ const sourceHost=new URL(doc.url).hostname.replace(/^www\./,'');
+ const urls=new Set();
+ for(const match of String(html||'').matchAll(/<a\b[^>]*\bhref=["'](https:\/\/[^"'<>]+)["']/gi)){
+  const url=articleUrl(match[1],indexes);
+  if(url&&new URL(url).hostname.replace(/^www\./,'')!==sourceHost)urls.add(url);
+  if(urls.size===4)break;
+ }
+ return [...urls];
+}
+
 // Preserve index order and isolate failed sources. Four independent origins may
 // be scanned concurrently; never issue simultaneous index requests to one host.
 async function scanOfficialIndexes(indexes, readIndex) {
@@ -130,4 +152,4 @@ async function scanOfficialIndexes(indexes, readIndex) {
  return results;
 }
 
-module.exports = { articleUrl, officialSourceAuthority, discoverGdelt, researchTerms, discoverCorroboration, confirmedClubSquad, scanOfficialIndexes };
+module.exports = { articleUrl, officialSourceAuthority, discoverGdelt, researchTerms, discoverCorroboration, linkedOfficialArticles, confirmedClubSquad, scanOfficialIndexes };
