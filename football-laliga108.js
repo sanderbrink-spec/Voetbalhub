@@ -11,13 +11,17 @@ const idOk=id=>Number.isSafeInteger(id)&&id>0;
 const scoreOk=x=>Number.isInteger(x)&&x>=0&&x<=30;
 function parseSeason(payload,season,now){
  if(payload?.competition?.code!=='PD'||
-   !String(payload?.season?.startDate||'').startsWith(String(season)+'-')||
+   !(payload?.season?String(payload.season.startDate||'').startsWith(String(season)+'-'):
+      String(payload?.filters?.season||'')===String(season))||
    !Array.isArray(payload.matches)||payload.matches.length!==380)
   throw Error('La Liga: onvolledige of verkeerde seizoensdataset');
  const seenIds=new Set(),teams=new Map(),homeCounts=new Map(),awayCounts=new Map();
  const fixtures=[];
  for(const row of payload.matches){
   const mid=row?.id,home=row?.homeTeam,away=row?.awayTeam;
+  // v4 match-list contract: season is inside each match, not the envelope.
+  if((!payload.season||row.season)&&!String(row?.season?.startDate||'').startsWith(String(season)+'-'))
+   throw Error('La Liga: afwijkend wedstrijdseizoen');
   const kickoff=Date.parse(row?.utcDate||'');
   if(!idOk(mid)||seenIds.has(mid)||row?.competition?.code&&row.competition.code!=='PD'||
    !idOk(home?.id)||!idOk(away?.id)||home.id===away.id||
