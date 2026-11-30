@@ -215,13 +215,17 @@ async function load({fetcher,token,now,sourceBody,competition='eredivisie'}){
    try{data=JSON.parse(await sourceBody(response));}catch{throw Error('Sportmonks antwoord ongeldig');}
    if(!Array.isArray(data.data)||data.data.length>50)throw Error('Sportmonks onvolledige respons');
    for(const row of data.data){const f=parseFixture(row,competition,now,leagueId);if(all.has(f.id))throw Error('Sportmonks dubbel wedstrijd-ID');all.set(f.id,f);}
-   if(!data.pagination||data.pagination.has_more===false)break;
+   if(data.pagination?.has_more===false)break;
+   if(data.pagination?.has_more!==true)throw Error('Sportmonks onbekende paginering: '+competition);
    if(page===10)throw Error('Sportmonks paginering overschrijdt limiet');
   }
  }
  // Reject unexpectedly sparse seasons rather than replacing existing data with a partial standings table.
  const minimum=competition==='eredivisieplayoffs'?2:competition==='knvbbeker'?16:100;
- if(all.size<minimum||all.size>500)throw Error('Sportmonks onvolledige seizoensdekking');
+ // Play-offs may not have fixtures assigned yet. All four windows were read
+  // successfully; an empty result is not evidence of missing subscription rights.
+  if(competition==='eredivisieplayoffs'&&all.size===0)return [];
+  if(all.size<minimum||all.size>500)throw Error('Sportmonks onvolledige seizoensdekking: '+competition+' ('+all.size+' wedstrijden, verwacht '+minimum+'–500)');
  return [...all.values()].sort((a,b)=>a.date.localeCompare(b.date));
 }
 // Editorial-only recent matches. The public league table still requires a
