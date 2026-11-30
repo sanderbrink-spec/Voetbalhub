@@ -121,3 +121,25 @@ test('136: a verified sole goal reaches compact body and permits one evidence-ba
  const noGoal=matches.candidate({...fixture,goalTimeline:[]},now);
  assert.equal(recovery.reopenVerifiedMatch({...job,singleGoalEvidenceRecovery136:false},noGoal,now),false);
 });
+
+test('136: compact writer and desk share a bounded two-paragraph contract; layout repair preserves every word',()=>{
+ const record={articleKind:'score_update',verifiedFacts:['Resultaat 0-1.','Speelronde 13.','Ruststand 0-0.','Volgens de Sportmonks-wedstrijdregistratie viel in minuut 24 een benutte strafschop van Speler Een, waarna de stand 0-1 was.','Sportmonks registreerde voor Ajax 4 en voor FC Twente 6 bij schoten.']};
+ assert.deepEqual(guidance.paragraphPlan(record).body.map(x=>x.factIds),[['F2','F3','F4'],['F5']]);
+ const draft={headline:'Ajax verliest thuisduel tegen FC Twente',standfirst:'Ajax verloor het duel met FC Twente met 0-1.',body:['De ontmoeting maakte deel uit van de dertiende speelronde.','Bij rust stond het nog 0-0.','Speler Een benutte in minuut 24 een strafschop voor FC Twente.']};
+ const fixed=guidance.repairCompactLayout(record,draft);
+ assert.equal(fixed.body.length,1);
+ assert.equal(fixed.body.join(' '),draft.body.join(' '));
+ assert.equal(desk.draftIssues(fixed,true).some(s=>s.startsWith('Compacte tekst')),false);
+ const excessive={...draft,body:[Array(140).fill('woord').join(' ')]};
+ assert.equal(guidance.repairCompactLayout(record,excessive),excessive);
+ assert.equal(guidance.repairCompactLayout({...record,articleKind:'match_report',matchEvidence:{}},draft),draft);
+});
+test('136: recorded compact layout rejection can be reopened once without carrying old approvals',()=>{
+ const crypto=require('node:crypto');
+ const record={matchId:'sm-123',articleKind:'score_update',verifiedFacts:['Resultaat.','Ruststand.'],publishedAt:'2026-11-09T09:00:00Z'};
+ const job={matchId:record.matchId,status:'review',failureStage:'quality',failureCategory:'journalistic_rejection',writerRecoveryRevision:recovery.REVISION,errorHash:crypto.createHash('sha256').update('Kwaliteitscontrole na 2 herschrijvingen: Compacte tekst: één of twee korte inhoudelijke alinea’s.').digest('hex'),checkpoint:{draft:{}}};
+ assert.equal(recovery.reopenVerifiedMatch(job,record,now),true);
+ assert.equal(job.checkpoint,undefined);
+ job.status='review';
+ assert.equal(recovery.reopenVerifiedMatch(job,record,now),false);
+});
