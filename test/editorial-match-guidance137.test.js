@@ -143,3 +143,23 @@ test('136: recorded compact layout rejection can be reopened once without carryi
  job.status='review';
  assert.equal(recovery.reopenVerifiedMatch(job,record,now),false);
 });
+
+test('136 evidence-first: select a proven result/shot contrast, not a list of numbers',()=>{
+ const record={articleKind:'score_update',match:{homeTeam:'Club A',awayTeam:'Club B',homeScore:0,awayScore:1},verifiedFacts:['Club A – Club B eindigde in 0-1.','Premier League, speelronde 12, gespeeld op 2026-11-29.','Ruststand 0-1.','Volgens de Sportmonks-wedstrijdregistratie viel in minuut 8 een benutte strafschop van Speler Een, waarna de stand 0-1 was.','Sportmonks registreerde voor Club A 26 en voor Club B 6 bij schoten.','Sportmonks registreerde voor Club A 8 en voor Club B 2 bij schoten op doel.','Sportmonks registreerde voor Club A 65% en voor Club B 35% bij balbezit.']};
+ const plan=guidance.compactNewsAssignment(record);
+ assert.equal(plan.angle,'uitslag_tegen_schotverhouding');
+ assert.deepEqual(plan.leadFactIds,['F1','F5']);
+ assert.deepEqual(plan.bodySections[0].factIds,['F4','F2','F3']);
+ assert.equal(plan.bodySections.length,1);
+ assert.match(guidance.writingPrompt(record),/compactNewsAssignment/);
+ assert.match(guidance.revisionPrompt(record),/niet door de tekst langer te maken/);
+ assert.equal(guidance.compactNewsAssignment({...record,match:{...record.match,homeScore:1,awayScore:0}}).angle,'beslissend_doelpunt');
+ assert.equal(guidance.compactNewsAssignment({...record,articleKind:'match_report'}),null);
+});
+test('136 evidence-first: a card is an incident, not evidence of a club relationship',()=>{
+ const record={articleKind:'score_update',verifiedFacts:['Club A – Club B eindigde in 0-1.','Volgens de Sportmonks-wedstrijdregistratie viel in minuut 43 een doelpunt van Speler Een, waarna de stand 0-1 was.','Volgens de Sportmonks-wedstrijdregistratie kreeg Speler Twee een tweede gele kaart in minuut 90+1.']};
+ const plan=guidance.compactNewsAssignment(record);
+ assert.deepEqual(plan.mandatoryIncidentIds,['F3']);
+ assert.deepEqual(plan.bodySections[0].factIds,['F2','F3']);
+ assert.match(guidance.writingPrompt(record),/zonder zelf de club van de speler in te vullen/);
+});
