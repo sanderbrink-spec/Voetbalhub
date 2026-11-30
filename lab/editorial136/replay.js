@@ -25,8 +25,13 @@ function makeWriter(c){
   const body=JSON.parse(init.body);
   if(c.provider==='groq'){
    if(url!=='https://api.groq.com/openai/v1/chat/completions')throw Error('LAB_ENDPOINT');
-   body.model=c.id;body.response_format={type:'json_object'};delete body.reasoning_effort;delete body.include_reasoning;
-   return fetch(url,{...init,body:JSON.stringify(body)});
+   body.model=c.id;body.reasoning_effort='none';body.reasoning_format='hidden';delete body.include_reasoning;
+   // Keep the router's strict JSON schema. Log only transport metadata.
+   const response=await fetch(url,{...init,body:JSON.stringify(body)});
+   try{const data=await response.clone().json();const choice=data.choices?.[0];const content=choice?.message?.content;
+    report.transport=report.transport||[];report.transport.push({model:c.id,http:response.status,errorCode:data.error?.code||null,finishReason:choice?.finish_reason||null,contentLength:typeof content==='string'?content.length:null,hasReasoning:Boolean(choice?.message?.reasoning)});save();
+   }catch{}
+   return response;
   }
   if(!String(url).startsWith('https://generativelanguage.googleapis.com/v1beta/models/'))throw Error('LAB_ENDPOINT');
   return fetch('https://generativelanguage.googleapis.com/v1beta/models/'+c.id+':generateContent',init);
