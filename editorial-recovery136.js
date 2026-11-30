@@ -14,7 +14,10 @@ function reopenVerifiedMatch(job,record,now=Date.now()){
  // New source evidence: previously omitted sole goal, assigned to the compact body.
  const singleGoal=record.articleKind==='score_update'&&record.match?.homeScore+record.match?.awayScore===1&&record.verifiedFacts.some(f=>/^Volgens de Sportmonks-wedstrijdregistratie viel in minuut \d+.*(?:doelpunt|benutte strafschop)/.test(f));
  const layoutRejection=record.articleKind==='score_update'&&job.errorHash===require('node:crypto').createHash('sha256').update('Kwaliteitscontrole na 2 herschrijvingen: Compacte tekst: één of twee korte inhoudelijke alinea’s.').digest('hex');
- if(job.writerRecoveryRevision===REVISION&&(!singleGoal||job.singleGoalEvidenceRecovery136)&&(!layoutRejection||job.compactLayoutRecovery136))return false;
+ const assigned=record.articleKind==='score_update'&&require('./editorial-match-guidance133').compactNewsAssignment(record);
+ const evidenceFirst=Boolean(assigned&&(assigned.goalFactId||assigned.angle==='uitslag_tegen_schotverhouding')&&!job.evidenceFirstRecovery136);
+ if(job.writerRecoveryRevision===REVISION&&(!singleGoal||job.singleGoalEvidenceRecovery136)&&(!layoutRejection||job.compactLayoutRecovery136)&&!evidenceFirst)return false;
+ if(evidenceFirst)job.evidenceFirstRecovery136=true;
  if(layoutRejection)job.compactLayoutRecovery136=true;
  if(singleGoal)job.singleGoalEvidenceRecovery136=true;
  job.writerRecoveryRevision=REVISION;
