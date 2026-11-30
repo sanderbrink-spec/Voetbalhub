@@ -9,7 +9,7 @@ permissions:
   contents: read
 concurrency:
   group: editorial-model-comparison136
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   replay:
     if: github.ref == 'refs/heads/lab/136-model-comparison'
