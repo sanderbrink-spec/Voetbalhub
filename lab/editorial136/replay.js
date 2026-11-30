@@ -20,7 +20,7 @@ const candidates=[
 ];
 report.models=candidates;
 function makeWriter(c){
- const options={onAttempt:event=>attempt({...event,model:c.id}),intervalMs:35000,limits:{groq:{requests:4,tokens:32000},gemini:{requests:4,tokens:32000}},
+ const options={onAttempt:event=>attempt({...event,model:c.id}),intervalMs:35000,limits:{groq:{requests:5,tokens:32000},gemini:{requests:5,tokens:32000}},
  fetcher:async(url,init)=>{
   const body=JSON.parse(init.body);
   if(c.provider==='groq'){
