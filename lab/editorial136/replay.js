@@ -1,0 +1,62 @@
+'use strict';
+// Historical replay only. No production API, publish secret, storage or feed.
+const fs=require('node:fs');
+const M=require('../../editorial-desk-model');
+const AI=require('../../editorial-ai');
+const guidance=require('../../editorial-match-guidance133');
+const production=require('../../editorial-production45');
+const {verifyDraft}=require('../../scripts/automatic-publication');
+const {EditorialProviderRouter}=require('../../editorial-provider-router');
+const fixture=require('./cases.json');
+const SM='https://www.sportmonks.com/football-api/';
+const report={mode:'offline_historical_evidence_replay',sourceRun:fixture.sourceRun,sourceArtifact:fixture.sourceArtifact,replayAt:fixture.replayAt,productionWrites:0,limit:12,attempts:[],results:[],limitations:['Frozen previously extracted facts; not fresh independent source retrieval.','No production registration, duplication, artwork or feed verification.','Hand-authored evidence assignments are a lab intervention, not yet autonomous.','Two trials per dossier are an initial proof, not a broad generalization.']};
+function save(){fs.mkdirSync('.editorial-lab',{recursive:true});fs.writeFileSync('.editorial-lab/report.json',JSON.stringify(report,null,2)+'\n');}
+function attempt(event){if(report.attempts.length>=report.limit)throw Error('LAB_REQUEST_LIMIT');report.attempts.push(event);save();}
+const writer=new EditorialProviderRouter({groqKey:process.env.GROQ_API_KEY,onAttempt:attempt,intervalMs:35000,limits:{groq:{requests:8,tokens:100000}}});
+const reviewer=new EditorialProviderRouter({openaiKey:process.env.OPENAI_API_KEY,onAttempt:attempt,intervalMs:35000,limits:{openai:{requests:6,tokens:60000}}});
+function payloadFor(c,draft,index){
+ return {draft,articleKind:c.kind,category:c.category,verifiedFacts:c.facts,sources:[{url:c.url||SM}],editorialChecks:Object.fromEntries(M.checks.map(k=>[k,true])),...(c.match?{matchId:'sm-'+(index+1),match:c.match,factChecks:{resultVerified:true,namesVerified:true,dateVerified:true,timelineVerified:true}}:{primaryAuthority:c.primaryAuthority})};
+}
+function localIssues(c,payload){
+ const d=payload.draft;
+ const issues=[...M.publicationIssues(payload),...AI.generationIssues(d,c.facts,c.match||null,Boolean(c.match)||M.briefEligible(payload),c.match?'Sportmonks Football API':c.url,c.kind)];
+ if(c.match)issues.push(...guidance.paragraphChronologyIssues(payload,d));
+ else {const args={primaryAuthority:c.primaryAuthority,sourceUrls:[c.url],facts:c.facts};issues.push(...AI.editorialAttributionIssues(d,args),...AI.officialCoachStructureIssues(d,{...args,topic:c.topic}),...AI.unsupportedInterpretationIssues(d,c.facts),...AI.unverifiedTimelineAndRoles(d,c.facts));}
+ return [...new Set(issues)];
+}
+async function main(){
+ save();
+ if(!process.env.GROQ_API_KEY||!process.env.OPENAI_API_KEY){report.status='blocked_missing_distinct_provider';save();return;}
+ for(const [index,c] of fixture.cases.entries()){
+  for(let trial=1;trial<=2;trial++){
+   const result={topic:c.topic,trial,baselineJournalism:c.baseline,status:'unproven'};
+   report.results.push(result);
+   try{
+    const brief=M.briefEligible(payloadFor(c,{},index));
+    const format=c.match?'Een of twee inhoudelijke bodyalinea’s van elk 10-65 woorden.':brief?'Een of twee inhoudelijke bodyalinea’s van elk 10-65 woorden.':'Drie inhoudelijk verschillende bodyalinea’s van elk 18-120 woorden en minimaal 70 tekens.';
+    const instruction='Schrijf een zelfstandig Nederlands voetbalnieuwsbericht uit uitsluitend de gegeven feiten. Volg het redactionele feitenplan. Kop 5-14 woorden, intro 8-35 woorden. '+format+' Herhaal geen kernfeit in intro en body. Schrijf geen kalenderzinnen, opvulling, statistieklijst, onbewezen gevolg of nieuwe naam. Schrijf exact bewezen minuten inclusief blessuretijd. Bronverantwoording blijft bij wedstrijden in metadata; bij clubbesluiten schrijf je de details in een inhoudelijke alinea expliciet toe aan de club. Controleer iedere zin. Geef JSON met skip, headline, standfirst en body. Als het bewijs niet volstaat, skip.';
+    const draft=await writer.complete([{role:'system',content:instruction},{role:'user',content:JSON.stringify({topic:c.topic,verifiedFacts:c.facts,editorialAssignment:c.assignment,trial})}],{task:'writing',articleId:index+'-'+trial});
+    result.writer=writer.trace.at(-1);
+    if(draft.skip){result.status='writer_skip';continue;}
+    result.draft=draft;
+    const payload=payloadFor(c,draft,index);
+    result.localIssues=localIssues(c,payload);
+    if(result.localIssues.length){result.status='local_rejection';continue;}
+    const docs=[{url:c.url||SM,title:c.topic,publishedAt:c.publishedAt,text:c.facts.join(' ')}];
+    // The very same independent review prompt used in the live workflow,
+    // but restricted to a separate provider and frozen historical evidence.
+    const review=await verifyDraft(payload,{kind:c.kind,topic:c.topic,category:c.category,primaryAuthority:c.primaryAuthority},docs,{router:reviewer},[]);
+    result.reviewer=reviewer.trace.at(-1);
+    result.review=review;
+    result.assessment=production.assess({review,docs,now:Date.parse(fixture.replayAt),threshold:85});
+    const distinct=result.writer?.family&&result.reviewer?.family&&result.writer.family!==result.reviewer.family;
+    result.status=distinct&&result.assessment.approved?'pass':'review_rejection';
+   }catch(e){result.status='blocked_or_error';result.error=e.code||e.availabilityCategory||e.name;result.providerAttempts=e.attempts||[];}
+   finally{save();}
+  }
+ }
+ report.passed=report.results.filter(x=>x.status==='pass').length;
+ report.status=report.results.length===6&&report.passed===6?'initial_proof_passed':'not_proven';
+ save();
+}
+main().catch(e=>{report.status='lab_error';report.error=e.code||e.name;save();}).finally(()=>{console.log(JSON.stringify({status:report.status,passed:report.passed||0,total:report.results.length,requests:report.attempts.length,results:report.results.map(x=>({topic:x.topic,trial:x.trial,status:x.status,baseline:x.baselineJournalism,score:x.assessment?.scores,issues:x.localIssues||x.assessment?.reasons,error:x.error}))}));process.exitCode=report.status==='initial_proof_passed'?0:1;});
