@@ -13,7 +13,9 @@ function reopenVerifiedMatch(job,record,now=Date.now()){
   job.failureCategory!=='journalistic_rejection' )return false;
  // New source evidence: previously omitted sole goal, assigned to the compact body.
  const singleGoal=record.articleKind==='score_update'&&record.match?.homeScore+record.match?.awayScore===1&&record.verifiedFacts.some(f=>/^Volgens de Sportmonks-wedstrijdregistratie viel in minuut \d+.*(?:doelpunt|benutte strafschop)/.test(f));
- if(job.writerRecoveryRevision===REVISION&&(!singleGoal||job.singleGoalEvidenceRecovery136))return false;
+ const layoutRejection=record.articleKind==='score_update'&&job.errorHash===require('node:crypto').createHash('sha256').update('Kwaliteitscontrole na 2 herschrijvingen: Compacte tekst: één of twee korte inhoudelijke alinea’s.').digest('hex');
+ if(job.writerRecoveryRevision===REVISION&&(!singleGoal||job.singleGoalEvidenceRecovery136)&&(!layoutRejection||job.compactLayoutRecovery136))return false;
+ if(layoutRejection)job.compactLayoutRecovery136=true;
  if(singleGoal)job.singleGoalEvidenceRecovery136=true;
  job.writerRecoveryRevision=REVISION;
  // This replaces, rather than stacks with, the older rich-match retry.

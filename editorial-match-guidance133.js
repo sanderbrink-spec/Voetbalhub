@@ -26,7 +26,15 @@ function paragraphPlan(record = {}) {
  }).sort((a,b)=>a.order-b.order);
  const eventIds=new Set(event.map(fact=>fact.id));
  const context=ids.filter(x=>!eventIds.has(x.id)&&x.id!=='F1');
- if(!isRichMatch(record)) return {format:'compact',lead:['F1'],body:[{section:1,factIds:ids.filter(x=>x.id!=='F1').map(x=>x.id)}],events:event.length};
+ if(!isRichMatch(record)){
+  const additional=ids.filter(x=>x.id!=='F1');
+  const statistics=additional.filter(x=>/^Sportmonks registreerde voor /.test(x.text));
+  const statIds=new Set(statistics.map(x=>x.id));
+  const narrative=additional.filter(x=>!statIds.has(x.id));
+  const body=[{section:1,factIds:narrative.map(x=>x.id)}];
+  if(statistics.length)body.push({section:2,factIds:statistics.map(x=>x.id)});
+  return {format:'compact',lead:['F1'],body,events:event.length};
+ }
  // A verified halftime boundary takes priority over a numerical split.
  // 45+3 belongs before the break; minute 46 onwards belongs after it.
  // Do not send minute 56 into the first-half paragraph just because there
@@ -136,12 +144,30 @@ function writingPrompt(record = {}) {
   'Een gebeurtenis op 45+3 valt vóór de rust en een gebeurtenis op 47 valt ná de rust. Schrijf bij die overgang expliciet dat de rust tussendoor viel, nooit dat beide gebeurtenissen twee minuten na elkaar plaatsvonden. De ruststand is een harde chronologische grens.',
   'Gebruik NOOIT een berekend tijdsverschil als "drie minuten later", "zes minuten daarna" of "vlak daarna". Verbind gebeurtenissen alleen met afzonderlijk vastgelegde minuten. Een twee-doelpunten-achterstand en het ombuigen daarvan mogen uitsluitend worden beschreven als een aparte afgeleide verificatiefact in verifiedFacts dat uit een complete gecontroleerde doelpuntenreeks is opgesteld. Anders geen achterstand- of comebacktaal.'
  ] : [
-  'Schrijf een compact uitslagbericht: body bevat EXACT ÉÉN inhoudelijke alinea van 10-65 woorden, mits dit zonder herhaling of fictie kan. Dit is GEEN langwedstrijdverslag.',
-  'Gebruik de body alleen voor geverifieerde datum, competitie, speelronde, een expliciet bevestigde ruststand, het enige geverifieerde doelpunt met maker en minuut indien beschikbaar, en bepalende geverifieerde wedstrijdincidenten. Zonder zulke aanvullende feiten: {"skip":true}.'
+  'Schrijf een compact uitslagbericht: body bevat EXACT ÉÉN inhoudelijke alinea van 10-65 woorden, of TWEE indien paragraphPlan afzonderlijke statistische context bevat. Iedere alinea maximaal 65 woorden. Kies alleen betekenisvolle feiten, geen verplichte opsomming. Dit is GEEN langwedstrijdverslag.',
+  'Gebruik de body alleen voor geverifieerde datum, competitie, speelronde, een expliciet bevestigde ruststand, het enige geverifieerde doelpunt met maker en minuut indien beschikbaar, en bepalende geverifieerde wedstrijdincidenten. Een tweede alinea mag alleen een relevante vergelijking uit expliciet geverifieerde statistieken bevatten. Benoem een geregistreerde benutte strafschop als strafschop, niet alleen als goal. Zonder zulke aanvullende feiten: {"skip":true}.'
  ];
  return [...common,...form].join(' ');
 }
 function revisionPrompt(record = {}) {
  return writingPrompt(record) + ' Dit is een VOLLEDIGE NIEUWE VERSIE na een afkeuring. Het afgekeurde concept is bewust niet beschikbaar. Gebruik rejection uitsluitend als waarschuwing over eerdere fouten, nooit als bron voor nieuwe feiten. Repareer lage journalistieke kwaliteit met afzonderlijke bewezen feiten per alinea. Repareer lage originaliteit met een nieuwe eigen informatievolgorde en zinsbouw, nooit met verzonnen analyse, extra feit of bronkop. Controleer alle numerieke claims en tussenstanden vóór het antwoord opnieuw tegen verifiedFacts en allowedScores. Bij een eerdere namenafwijzing: schrijf uitsluitend exacte volledige, geverifieerde spelersnamen en bewezen clubrelaties. Vermijd verkorte achternaam-plus-clubformules en samengeplakte clubnaam-spelerwoorden. Gebruik een onbewezen identiteit nooit opnieuw. Behoud het juiste rijke of compacte formaat. Neem geen eerdere beoordeling of goedkeuringsscore over. Als de afwijzing niet zonder nieuwe feiten te herstellen is: {"skip":true}.';
 }
-module.exports = {isRichMatch,allowedNumbers,allowedScores,paragraphPlan,paragraphChronologyIssues,verifiedIncidentCoverageIssues,writingPrompt,revisionPrompt};
+// Repair only layout, never remove, invent or rewrite any sentence.
+// All factual and editorial gates still run on the returned manuscript.
+function repairCompactLayout(record,draft){
+ if(isRichMatch(record)||!record||!['score_update','match_report'].includes(record.articleKind)||!Array.isArray(draft?.body)||draft.body.some(p=>typeof p!=='string'||!p.trim()))return draft;
+ const count=s=>s.trim().split(/\s+/).length;
+ const body=draft.body.map(p=>p.trim());
+ const valid=a=>a.length>=1&&a.length<=2&&a.every(p=>count(p)>=10&&count(p)<=65);
+ if(valid(body))return draft;
+ const joined=body.join(' ');
+ if(count(joined)>=10&&count(joined)<=65)return {...draft,body:[joined]};
+ // Split only at existing paragraph or sentence boundaries; preserve order.
+ const parts=body.flatMap(p=>p.split(/(?<=[.!?])\s+(?=[\p{Lu}])/u));
+ for(let i=1;i<parts.length;i++){
+  const proposed=[parts.slice(0,i).join(' '),parts.slice(i).join(' ')];
+  if(valid(proposed))return {...draft,body:proposed};
+ }
+ return draft;
+}
+module.exports = {repairCompactLayout,isRichMatch,allowedNumbers,allowedScores,paragraphPlan,paragraphChronologyIssues,verifiedIncidentCoverageIssues,writingPrompt,revisionPrompt};

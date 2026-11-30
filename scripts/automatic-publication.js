@@ -3475,7 +3475,7 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
     // The AI writer still cannot invent goals, moments, names or match dynamics.
     if(matchRecord){
      const scoreSafe=repairReversedVerifiedScores(draft,matchRecord);
-     const narrativeSafe=repairUnverifiedMatchComeback(scoreSafe,matchRecord);
+     const narrativeSafe=matchGuidance.repairCompactLayout(matchRecord,repairUnverifiedMatchComeback(scoreSafe,matchRecord));
      if(narrativeSafe!==draft){draft=narrativeSafe;payload.draft=draft;}
     }
     if(group.clubPreview?.fixture?.id==='sm-19714591'){
