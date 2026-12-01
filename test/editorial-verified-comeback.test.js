@@ -28,7 +28,7 @@ test('exact complete 4-3 timeline proves the two-goal comeback as derived, trans
  assert.match(fact,/AZ Alkmaar omgebogen naar een 4-3-zege/);
  const plan=guide.paragraphPlan(record);
  assert.equal(plan.format,'rich');
- assert.ok(plan.body[0].factIds.some(id=>record.verifiedFacts[Number(id.slice(1))-1]===fact));
+ assert.ok(plan.body[2].factIds.some(id=>record.verifiedFacts[Number(id.slice(1))-1]===fact));
  assert.equal(plan.events,7);
  assert.match(guide.writingPrompt(record),/Gebruik NOOIT een berekend tijdsverschil/);
  assert.match(guide.revisionPrompt(record),/verificatieproces niet in kop, intro of lopende artikeltekst/);

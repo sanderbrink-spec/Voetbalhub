@@ -19,25 +19,25 @@ const record={matchId:'sm-19714594',articleKind:'match_report',publishedAt:'2026
 test('Fase 71: verified half-time breaks match into 34,38 and 56,58,64',()=>{
  const p=paragraphPlan(record);
  assert.equal(p.format,'rich');
- assert.deepEqual(p.body[1].factIds,['F4','F5']);
- assert.deepEqual(p.body[2].factIds,['F6','F7','F8']);
+ assert.deepEqual(p.body[0].factIds,['F4','F5']);
+ assert.deepEqual(p.body[1].factIds,['F6','F7','F8']);
 });
 test('Fase 71: remove only unsupported subjective comeback, preserve all registered goals',()=>{
  const draft={headline:'NEC Nijmegen wint met 2-3 bij FC Utrecht na tweede helft',
   standfirst:'NEC Nijmegen versloeg FC Utrecht met 2-3.',
   body:[
-   'De Eredivisie-wedstrijd vond plaats op 8 november 2026. Volgens de Sportmonks-wedstrijdregistratie was de ruststand 0-2.',
    'In de eerste helft scoorde Kevin Kers in minuut 34 (0-1), gevolgd door Dusan Tadic in minuut 38 (0-2).',
-   'Na de rust kwam FC Utrecht sterk terug. In minuut 56 scoorde Yoann Cathline de 1-2, waarna Dusan Tadic in minuut 58 de 1-3 maakte. In minuut 64 bracht Dani de Wit FC Utrecht op 2-3, waarmee FC Utrecht de achterstand verkleinde.'
+   'Na de rust kwam FC Utrecht sterk terug. In minuut 56 scoorde Yoann Cathline de 1-2, waarna Dusan Tadic in minuut 58 de 1-3 maakte. In minuut 64 bracht Dani de Wit FC Utrecht op 2-3, waarmee FC Utrecht de achterstand verkleinde.',
+   'De Eredivisie-wedstrijd vond plaats op 8 november 2026. Volgens de Sportmonks-wedstrijdregistratie was de ruststand 0-2.'
   ]};
  const fixed=repairUnverifiedMatchComeback(draft,record);
- assert.doesNotMatch(fixed.body[2],/sterk terug|achterstand/);
- for(const minute of ['56','58','64'])assert.match(fixed.body[2],new RegExp('minuut '+minute));
+ assert.doesNotMatch(fixed.body[1],/sterk terug|achterstand/);
+ for(const minute of ['56','58','64'])assert.match(fixed.body[1],new RegExp('minuut '+minute));
  assert.equal(fixed.body[0],draft.body[0]);
- assert.equal(fixed.body[1],draft.body[1]);
+ assert.equal(fixed.body[2],draft.body[2]);
  assert.equal(paragraphChronologyIssues(record,fixed).filter(x=>/verkeerde bodyalinea|achterstand of comeback/.test(x)).length,0);
  assert.equal(evidenceIssues(fixed,facts,record.match,'Sportmonks Football API').filter(x=>/achterstand of comeback/.test(x)).length,0);
- assert.match(draft.body[2],/sterk terug/); // original untouched
+ assert.match(draft.body[1],/sterk terug/); // original untouched
  const verified={...record,verifiedFacts:[...facts,'FC Utrecht verkleinde de achterstand.']};
  assert.deepEqual(repairUnverifiedMatchComeback(draft,verified),draft);
 });

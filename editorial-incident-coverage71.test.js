@@ -75,5 +75,10 @@ test('getimede incidenten staan tussen de doelpunten op het juiste moment',()=>{
   'Volgens de Sportmonks-wedstrijdregistratie kreeg Hans Hateboer een directe rode kaart in minuut 90+10.'
  ]};
  const plan=guidance.paragraphPlan(fixture);
- assert.deepEqual(plan.body.map(part=>part.factIds),[['F2'],['F3','F6','F4'],['F5','F7']]);
+ assert.deepEqual(plan.body.map(part=>part.factIds),[['F3','F6','F4'],['F5','F7'],['F2']]);
+});
+
+test('een onvolledige incidentenregistratie bewijst geen exclusief spelbeeld',()=>{
+ const body=['Dit was het enige noemenswaardige incident na rust.'];
+ assert.ok(guidance.verifiedIncidentCoverageIssues(record,{body}).some(issue=>issue.includes('enige noemenswaardige')));
 });

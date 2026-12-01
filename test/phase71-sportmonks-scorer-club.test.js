@@ -34,12 +34,12 @@ test('Fase 71: Sportmonks participant IDs verify scorer-club associations, not o
  assert.match(text,/Yoann Cathline als doelpuntenmaker aan FC Utrecht/);
  assert.match(text,/Dani de Wit als doelpuntenmaker aan FC Utrecht/);
  const plan=paragraphPlan(record);
- assert.deepEqual(plan.body[1].factIds,['F4','F5']);
- assert.deepEqual(plan.body[2].factIds,['F6','F7','F8']);
+ assert.deepEqual(plan.body[0].factIds,['F4','F5']);
+ assert.deepEqual(plan.body[1].factIds,['F6','F7','F8']);
  const draft={body:[
-  'In speelronde 12 stond het bij rust 0-2.',
   'Kevin Kers scoorde in minuut 34 de 0-1. Dusan Tadic scoorde in minuut 38 de 0-2.',
-  'Yoann Cathline scoorde in minuut 56 de 1-2. Dusan Tadic scoorde in minuut 58 de 1-3. Dani de Wit scoorde in minuut 64 de 2-3.'
+  'Yoann Cathline scoorde in minuut 56 de 1-2. Dusan Tadic scoorde in minuut 58 de 1-3. Dani de Wit scoorde in minuut 64 de 2-3.',
+  'In speelronde 12 stond het bij rust 0-2.'
  ]};
  assert.equal(paragraphChronologyIssues(record,draft).filter(x=>/verkeerde bodyalinea/.test(x)).length,0);
 });
