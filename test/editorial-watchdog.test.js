@@ -8,7 +8,7 @@ const execute=new (Object.getPrototypeOf(async function(){}).constructor)('githu
 const workflowRequire=require('node:module').createRequire(process.cwd()+'/package.json');
 for(const state of ['stale','active','recent','fresh-lead','no-fresh-lead'])test('missing editorial schedule recovery: '+state,async()=>{
  const old={id:1,status:'completed',conclusion:'success',created_at:new Date(Date.now()-6*3600000).toISOString()};
- const latest=state==='active'?{...old,status:'in_progress'}:state==='recent'?{...old,created_at:new Date().toISOString()}:['fresh-lead','no-fresh-lead'].includes(state)?{...old,created_at:new Date(Date.now()-35*60000).toISOString()}:old;
+ const latest=state==='active'?{...old,status:'in_progress'}:state==='recent'?{...old,created_at:new Date().toISOString()}:['fresh-lead','no-fresh-lead'].includes(state)?{...old,created_at:new Date(Date.now()-20*60000).toISOString()}:old;
  const scoutState={lastScanAt:new Date(Date.now()-60000).toISOString(),leads:state==='fresh-lead'?[{seenAt:new Date(Date.now()-5*60000).toISOString(),publishedAt:new Date(Date.now()-10*60000).toISOString()}]:[]};
  const calls=[];
  const github={rest:{repos:{getContent:async()=>({data:JSON.stringify(scoutState)})},actions:{listWorkflowRuns:async args=>({data:{workflow_runs:[args.event==='schedule'?old:latest]}}),createWorkflowDispatch:async args=>calls.push(args)},issues:{listForRepo:async()=>({data:[]}),create:async()=>{}}}};

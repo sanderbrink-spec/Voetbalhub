@@ -25,8 +25,8 @@ function publicationOpportunity117(items,scoutState,now=Date.now()){
  const real=runs.filter(run=>run?.status==='completed'&&run.conclusion!=='skipped'&&!isSafeValidationOnly(run))
   .map(run=>Date.parse(run.created_at||'')).filter(at=>Number.isFinite(at)&&at<=now);
  const last=real.length?Math.max(...real):null;
- if(last===null||now-last>=75*60000)return {allowed:true,reason:'overdue'};
- if(now-last<30*60000)return {allowed:false,reason:'cooldown'};
+ if(last===null||now-last>=30*60000)return {allowed:true,reason:'overdue'};
+ if(now-last<15*60000)return {allowed:false,reason:'cooldown'};
  const scan=Date.parse(scoutState?.lastScanAt||'');
  const fresh=Number.isFinite(scan)&&scan<=now&&now-scan<=30*60000&&
   Array.isArray(scoutState?.leads)&&scoutState.leads.some(lead=>{
