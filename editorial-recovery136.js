@@ -2,7 +2,10 @@
 
 // One bounded recovery after fixing the observed November 9 production preflight:
 // rich verified matches were incorrectly checked as compact and stored in review. Never reuse a rejected article, reset standards or retry stale data.
-const REVISION='match-structure-gate-138';
+// The December 1 analytical assignment is shared by the writer and repair editor.
+// A current, fact-bound quality rejection may receive one new full assessment
+// under that genuinely changed writing policy. Stale and technical failures stay closed.
+const REVISION='match-analytical-writer-and-repair-136-dec01';
 function reopenVerifiedMatch(job,record,now=Date.now()){
  if(!job||!record||!/^sm-\d+$/.test(record.matchId||'')||
   job.matchId!==record.matchId||
