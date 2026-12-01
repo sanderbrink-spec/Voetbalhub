@@ -138,8 +138,30 @@ function compactNewsAssignment(record={}){
   mandatoryIncidentIds:incident.map(c=>c.id),goalFactId:goal?.id||null,
   rules:['Geen club van een kaartontvanger zonder expliciete koppeling in het bewijs.','Herhaal de uitslag of de doelpuntenminuut niet in de body wanneer de intro die al geeft.','Schoten zijn geen bewezen kansen of dominantie.','De kop mag de invalshoek aankondigen; de intro en body voegen telkens nieuwe informatie toe.']};
 }
+// Senior editorial decision exercise: rank evidence-bound angles, never invent facts.
+function editorialAngleTraining(record={}){
+ const facts=(Array.isArray(record.verifiedFacts)?record.verifiedFacts:[]).map((text,i)=>({id:'F'+(i+1),text:String(text)}));
+ const find=regex=>facts.filter(f=>regex.test(f.text)).map(f=>f.id);
+ const goals=find(/\b(?:doelpunt van|benutte strafschop van|door .+ naar \d+-\d+)\b/i);
+ const missed=find(/\bmiste .+? een strafschop\b/i);
+ const cards=find(/\b(?:rode kaart|tweede gele kaart)\b/i);
+ const varDecisions=find(/\b(?:VAR|videoscheidsrechter)\b/i);
+ const table=find(/\b(?:ranglijst|klassement|groepsstand|kwalificatie|koppositie|kampioenschap)\b/i);
+ const score=facts.length?['F1']:[];
+ const match=record.match;
+ const draw=Number.isInteger(match?.homeScore)&&match.homeScore===match.awayScore;
+ const candidates=[
+ {angle:'gemiste_strafschop_bij_gelijkspel',ids:[...score,...missed],priority:draw&&missed.length?100:0,question:'Welke bewezen gebeurtenis had de gelijke stand kunnen veranderen? Schrijf geen zekere overwinning toe aan een gemiste strafschop.'},
+ {angle:'geverifieerde_bepalende_incidenten',ids:[...score,...cards,...varDecisions,...missed],priority:cards.length||varDecisions.length||missed.length?80:0,question:'Welk concreet incident geeft het resultaat betekenis? Geen causale koppeling zonder bewijs.'},
+ {angle:'geverifieerd_sportief_belang',ids:[...score,...table],priority:table.length?70:0,question:'Welke expliciet bewezen sportieve consequentie maakt deze wedstrijd nieuwswaardig?'},
+ {angle:'scoreverloop',ids:[...score,...goals],priority:goals.length?60:0,question:'Wie opende de score, hoe veranderde die en wat was de uitkomst? Gebruik alleen de geregistreerde reeks.'},
+ {angle:'uitslag_zonder_extra_duiding',ids:score,priority:score.length?10:0,question:'Wat staat vast en welke informatie ontbreekt? Kies een kort bericht in plaats van geforceerde analyse.'}
+ ].filter(x=>x.priority>0).sort((a,b)=>b.priority-a.priority);
+ return {selected:candidates[0]||null,alternatives:candidates.slice(1),mustCover:[...new Set([...cards,...varDecisions,...missed])],rules:['Kies één nieuwskern; gebruik alleen gekoppelde bewijsnummers.','Onderzoek wat het resultaat betekent; laat gevolgen weg als bewijs ontbreekt.','Een statistiek bewijst geen tactiek of oorzaak.','Onderscheid nieuwsfeiten, toetsbare analyse en mening. Een wedstrijdverslag bevat geen onbewezen mening.','Geen imitatie van een individuele journalist; zelfstandig Veldio-geluid.']};
+}
 function compactWritingPrompt(){
  return [
+ "Redactieopleiding: beoordeel intern eerst de beschikbare invalshoeken, kies de best bewezen nieuwskern, zoek een tegenargument tegen een te stellige duiding, bepaal welke informatie ontbreekt en selecteer alleen details die de gekozen kern verdiepen. Gebruik editorialAngleTraining bij deze afweging; de geselecteerde optie is een voorstel, geen bewijs of verplichting om een onbewezen bewering te doen. Schrijf scherp maar neutraal: een gemiste strafschop bij gelijkspel is nieuws, maar bewijst geen zekere overwinning. Een schotenverschil bewijst geen dominantie. Als je een analyse niet kunt staven, laat die weg. Gebruik geen privékennis of stijl van een individuele journalist.",
  'Schrijf één zelfstandig kort Nederlands voetbalnieuwsbericht. Je krijgt geverifieerde feiten en een compactNewsAssignment met de vooraf gekozen invalshoek. De feiten zijn de enige bewijsbron.',
  'Geef uitsluitend JSON met headline (5-14 woorden), standfirst (8-35 woorden) en body als array. EXACT ÉÉN inhoudelijke alinea van 10-65 woorden, of TWEE van elk 10-65 woorden wanneer het feitenplan een zelfstandige tweede sectie biedt. Geen extra velden.',
  'Kop: kies de concrete invalshoek, niet een kalenderopening. Intro: gebruik leadFactIds om de uitslag met de gekozen invalshoek te melden. Bij een opvallend verschil in schoten: benoem de bewezen getallen en uitslag, niet een verondersteld overwicht of oorzaak.',
@@ -153,6 +175,7 @@ function writingPrompt(record = {}) {
  if(record.articleKind==='score_update')return compactWritingPrompt();
  const rich = isRichMatch(record);
  const common = [
+  "Redactieopleiding: beoordeel intern eerst de beschikbare invalshoeken, kies de best bewezen nieuwskern, zoek een tegenargument tegen een te stellige duiding, bepaal welke informatie ontbreekt en selecteer alleen details die de gekozen kern verdiepen. Gebruik editorialAngleTraining bij deze afweging; de geselecteerde optie is een voorstel, geen bewijs of verplichting om een onbewezen bewering te doen. Schrijf scherp maar neutraal: een gemiste strafschop bij gelijkspel is nieuws, maar bewijst geen zekere overwinning. Een schotenverschil bewijst geen dominantie. Als je een analyse niet kunt staven, laat die weg. Gebruik geen privékennis of stijl van een individuele journalist.",
   'Je bent de onafhankelijke Nederlandstalige voetbalverslaggever van Veldio. Lever uitsluitend JSON met headline, standfirst en body als array van volledige Nederlandse alinea’s, of {"skip":true} wanneer een goed bericht feitelijk niet haalbaar is.',
   'Gebruik alleen verifiedFacts als bewijs voor beweringen. Match en sourceName helpen bij de identificatie maar leveren geen extra gebeurtenissen of interpretaties. URL’s zijn geen door jou gelezen bronnen.',
   'Controleer vóór het schrijven thuisploeg, uitploeg, eindstand en eventuele ruststand. Neem uitslagen en tussenstanden alleen letterlijk en in exact dezelfde thuis-uit-volgorde over uit verifiedFacts; reconstrueer nooit ontbrekende tussenstanden.',
@@ -208,4 +231,4 @@ function repairCompactLayout(record,draft){
  }
  return draft;
 }
-module.exports = {compactNewsAssignment,repairCompactLayout,isRichMatch,allowedNumbers,allowedScores,paragraphPlan,paragraphChronologyIssues,verifiedIncidentCoverageIssues,writingPrompt,revisionPrompt};
+module.exports = {editorialAngleTraining,compactNewsAssignment,repairCompactLayout,isRichMatch,allowedNumbers,allowedScores,paragraphPlan,paragraphChronologyIssues,verifiedIncidentCoverageIssues,writingPrompt,revisionPrompt};

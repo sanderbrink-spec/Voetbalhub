@@ -173,3 +173,15 @@ test('136: statistics dump is rejected by the shared publication gate',()=>{
  assert.deepEqual(desk.matchNarrativeIssues(improved),[]);
  assert.deepEqual(desk.matchNarrativeIssues({...rejected,articleKind:'preview'}),[]);
 });
+
+// Evidence-only decision training, not a model-weight change.
+test('senior desk: choose a meaningful missed penalty angle over a statistic inventory',()=>{
+ const record={"articleKind":"match_report","match":{"homeScore":1,"awayScore":1},"verifiedFacts":["Club A – Club B eindigde in 1-1.","Volgens de Sportmonks-wedstrijdregistratie viel in minuut 4 een doelpunt van Speler Een, waarna de stand 0-1 was.","Volgens de Sportmonks-wedstrijdregistratie miste Speler Twee een strafschop in minuut 67.","Sportmonks registreerde voor Club A 16 en voor Club B 10 bij schoten."]};
+ const plan=guidance.editorialAngleTraining(record);
+ assert.equal(plan.selected.angle,'gemiste_strafschop_bij_gelijkspel');
+ assert.deepEqual(plan.selected.ids,['F1','F3']);
+ assert.deepEqual(plan.mustCover,['F3']);
+ assert.equal(guidance.editorialAngleTraining({verifiedFacts:[]}).selected,null);
+ assert.equal(guidance.editorialAngleTraining({match:{homeScore:1,awayScore:0},verifiedFacts:['Uitslag 1-0.']}).selected.angle,'uitslag_zonder_extra_duiding');
+ assert.match(guidance.writingPrompt(record),/Redactieopleiding/);
+});
