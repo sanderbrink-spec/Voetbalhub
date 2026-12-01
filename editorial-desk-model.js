@@ -139,6 +139,25 @@
       ? ['Wedstrijdverslag bevat bron- of leveranciersverantwoording in de lopende tekst. Schrijf de gebeurtenis direct, zonder Sportmonks, API, wedstrijdregistratie of verificatieclaims; behoud brongegevens afzonderlijk.']
       : [];
   }
+  // Deterministic editorial veto: verified data alone is not a readable article.
+  function matchNarrativeIssues(payload={}){
+ const d=payload.draft||{};
+ if(!['match_report','score_update'].includes(payload.articleKind))return [];
+ const blocks=[d.headline,d.standfirst,...(Array.isArray(d.body)?d.body:[])].filter(p=>typeof p==='string');
+ const statPattern=/\b(?:schoten op doel|doelpogingen op doel|schoten|doelpogingen|balbezit|hoekschoppen|corners|passes|passnauwkeurigheid|expected goals|xg|reddingen|overtredingen)\b/gi;
+ const statSentences=blocks.flatMap(p=>p.split(/(?<=[.!?])\s+/u)).filter(s=>/\d/.test(s)&&[...s.matchAll(statPattern)].length);
+ const types=new Set(statSentences.flatMap(s=>[...s.matchAll(statPattern)].map(m=>m[0].toLowerCase().replace(/^corners$/,'hoekschoppen').replace(/^doelpogingen/,'schoten'))));
+ const issues=[];
+ if(types.size>2||statSentences.length>2)issues.push('Statistiekenlijst in plaats van voetbaljournalistiek: kies hoogstens twee betekenisvolle statistische categorieën en maximaal twee cijferzinnen; schrap de rest.');
+ const opening=String(d.body?.[0]||'');
+ if(payload.articleKind==='match_report'&&/\d/.test(opening)&&[...opening.matchAll(statPattern)].length&&!/\b(?:scoorde|scoorden|opende|treffer|gelijkmaker|langszij|doelpunt|doelpunten|strafschop|penalty|rode kaart|VAR|raak|benutte|miste|maakte gelijk|op voorsprong|gelijkgemaakt)\b/i.test(opening))
+  issues.push('Begin het wedstrijdverhaal met een bewezen wedstrijdmoment, niet met statistieken.');
+ if(/^(?:de wedstrijd|het duel|de ontmoeting)\b[^.!?]{0,120}\b(?:vond plaats|werd gespeeld)\s+op\b/i.test(opening.trim()))
+  issues.push('Kalenderopening: begin met concreet voetbalnieuws, niet met datum en speelronde.');
+ if(/\b(?:het enige noemenswaardige incident|de enige noemenswaardige gebeurtenis|geen verdere noemenswaardige incidenten)\b/i.test(blocks.join(' ')))
+  issues.push('Geen algemene uitspraken over ontbrekende incidenten op basis van beperkte wedstrijdregistratie.');
+ return issues;
+}
   const storyStyle = 'Schrijf direct en natuurlijk Nederlands voetbalnieuws. Kies één bewezen invalshoek voor kop en intro. Laat iedere alinea daarop voortbouwen met nieuw bewijs. Vermijd herhaling en opvulling. Sla over als een onderbouwde invalshoek ontbreekt.';
   const previewStyle = 'Schrijf een bondige voorbeschouwing in natuurlijk voetbal-Nederlands. Kies zoals in de redactionele voorbeelden de gebeurtenissen die de sportieve inzet verklaren. Gebruik de kop voor één invalshoek en de intro om die met de bevestigde consequentie uit te werken. Vermeld de consequentie alleen in deze opening. Geef daarna bij voldoende feiten exact twee korte bodyalinea’s. Begin de eerste met een concreet moment uit de eerdere onderlinge ontmoeting, met de bevestigde uitslag als uitkomst. Begin de tweede met een afzonderlijk bewezen moment uit het meest recente duel en gebruik het resultaat als context. Als een van die twee onderdelen niet beschikbaar is, gebruik één inhoudelijk sterke alinea of geef skip. Noem geen speelwijze, voorspellende betekenis of oorzakelijk verband dat de bronnen niet vaststellen. Sla kalenderzinnen en algemene duiding over. Schrijf iedere alinea vanuit een nieuw feit, zonder de opening te herhalen, in andere zinsbouw dan de bron.';
   const federationCoachStyle = 'Zet de bevestigde nieuwe functie of bestemming in de kop als die de belangrijkste ontwikkeling is. Verbind in de body de laatste opdracht, het concrete resultaat van de vertrekkende coach en de tijdelijke opvolging. Gebruik de feiten die de overstap betekenis geven. Laat algemene verklaringen over het zoeken naar kandidaten weg als ze geen concreet nieuws toevoegen. Verzin geen reden voor de overstap. Geef de bond bronvermelding in de intro en bij minstens één inhoudelijk vervolgfeit.';
@@ -213,6 +232,7 @@
     issues.push(...draftIssues(d, (registeredMatch && !richMatch) || brief, payload.articleKind === 'preview'));
     issues.push(...storyIssues(payload));
     issues.push(...matchSourceStyleIssues(payload));
+    issues.push(...matchNarrativeIssues(payload));
     issues.push(...factAudit.audit(payload));
     if (!Array.isArray(payload.verifiedFacts) || payload.verifiedFacts.filter(x => typeof x === 'string' && x.trim()).length < (brief ? 1 : 2)) issues.push(brief ? 'Vul het gecontroleerde besluit in.' : 'Vul twee zelf gecontroleerde feiten in.');
     const sources = Array.isArray(payload.sources) ? payload.sources : [];
@@ -272,5 +292,5 @@
   function queue(items, options = {}, now = Date.now()) {
     return items.filter(x => !excludedBy(x, options, now)).sort((a,b) => options.sort === 'score' ? (Number(b.qualityReview?.qualityScore) || 0) - (Number(a.qualityReview?.qualityScore) || 0) : (date(b) || Date.parse(b.createdAt) || 0) - (date(a) || Date.parse(a.createdAt) || 0));
   }
-  return { storyStyle, previewStyle, previewWritingFacts, previewAssignment, federationCoachStyle, previewStructure, storyIssues, officialDisciplinaryCardNotice, briefEligible, compactStructure, standardStructure, factAuditIssues:factAudit.audit, needsMatch:factAudit.needsMatch, verifiedClubPreviewHistory:factAudit.verifiedClubPreviewHistory, verifiedUefaCompetitionStatus:factAudit.verifiedUefaCompetitionStatus, draftIssues, excludedBy, publicationIssues, officialInternationalFinal, matchSourceStyleIssues, requiresFlashscore, host, paragraphs, date, rssOnly, warnings, queue, checks };
+  return { storyStyle, previewStyle, previewWritingFacts, previewAssignment, federationCoachStyle, previewStructure, storyIssues, officialDisciplinaryCardNotice, briefEligible, compactStructure, standardStructure, factAuditIssues:factAudit.audit, needsMatch:factAudit.needsMatch, verifiedClubPreviewHistory:factAudit.verifiedClubPreviewHistory, verifiedUefaCompetitionStatus:factAudit.verifiedUefaCompetitionStatus, draftIssues, excludedBy, publicationIssues, officialInternationalFinal, matchSourceStyleIssues, matchNarrativeIssues, requiresFlashscore, host, paragraphs, date, rssOnly, warnings, queue, checks };
 });

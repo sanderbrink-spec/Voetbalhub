@@ -42,9 +42,9 @@ test('a verified four-goal sequence supports a three-section detailed plan',()=>
  const plan=guidance.paragraphPlan(record);
  assert.equal(plan.format,'rich');
  assert.equal(plan.body.length,3);
- assert.deepEqual(plan.body[0].factIds,['F2','F3']);
- assert.deepEqual(plan.body[1].factIds,['F4','F5']);
- assert.deepEqual(plan.body[2].factIds,['F6','F7']);
+ assert.deepEqual(plan.body[0].factIds,['F4','F5']);
+ assert.deepEqual(plan.body[1].factIds,['F6','F7']);
+ assert.deepEqual(plan.body[2].factIds,['F2','F3']);
  assert.equal(new Set(plan.body.flatMap(x=>x.factIds)).size,6);
  assert.match(guidance.writingPrompt(record),/EXACT DRIE/);
  assert.deepEqual(guidance.allowedScores(record.verifiedFacts).sort(),['1-0','1-1','2-1','2-2']);
@@ -162,4 +162,14 @@ test('136 evidence-first: a card is an incident, not evidence of a club relation
  assert.deepEqual(plan.mandatoryIncidentIds,['F3']);
  assert.deepEqual(plan.bodySections[0].factIds,['F2','F3']);
  assert.match(guidance.writingPrompt(record),/zonder zelf de club van de speler in te vullen/);
+});
+
+// Regression: owner-observed Klassieker article, dry data dump versus readable copy.
+test('136: statistics dump is rejected by the shared publication gate',()=>{
+ const rejected={"articleKind":"match_report","draft":{"headline":"Feyenoord en Ajax delen de punten","standfirst":"Feyenoord en Ajax eindigden hun competitieduel met een gelijkspel.","body":["De wedstrijd tussen Feyenoord en Ajax vond plaats op 29 november 2026 in de Eredivisie, speelronde 14. Bij rust stond het 1-1. Feyenoord had 59% balbezit tegenover 41% voor Ajax. Daarnaast registreerde Feyenoord 16 schoten waarvan 4 op doel, terwijl Ajax 10 schoten produceerde met 5 op doel. Ook waren er 8 hoekschoppen voor Feyenoord en 2 voor Ajax.","De openingstreffer kwam al vroeg in de wedstrijd toen Julian Brandt in de 4e minuut scoorde voor Ajax. Daarna maakte Luciano Valente namens Feyenoord gelijk.","In de tweede helft miste Nacho Ferri in de 67e minuut een strafschop voor Feyenoord. Dit was het enige noemenswaardige incident dat later in de wedstrijd plaatsvond."]}};
+ const improved={"articleKind":"match_report","draft":{"headline":"Feyenoord laat kans op zege tegen Ajax liggen","standfirst":"Feyenoord en Ajax deelden de punten in De Klassieker. Nacho Ferri miste na rust een strafschop.","body":["Julian Brandt zette Ajax in de vierde minuut op voorsprong. Luciano Valente bracht Feyenoord nog voor rust langszij.","Ferri kreeg in de 67e minuut de kans om Feyenoord op voorsprong te zetten vanaf de strafschopstip, maar miste.","Feyenoord kwam tot zestien schoten en Ajax tot tien. De Amsterdammers schoten vijf keer op doel, tegenover vier voor Feyenoord."]}};
+ assert.equal(desk.matchNarrativeIssues(rejected).length,4);
+ assert.ok(desk.publicationIssues(rejected).some(s=>s.includes('Statistiekenlijst')));
+ assert.deepEqual(desk.matchNarrativeIssues(improved),[]);
+ assert.deepEqual(desk.matchNarrativeIssues({...rejected,articleKind:'preview'}),[]);
 });
