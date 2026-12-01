@@ -37,6 +37,13 @@
  const validDate=value=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(value||''))return false;const d=new Date(value+'T12:00:00Z');return Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===value;};
  function evidenceIssues(draft,facts=[],match=null,sourceName=''){
   const article=text(draft),evidence=facts.filter(x=>typeof x==='string').join(' '),issues=[];
+  if(!match && /\bcontract\w*/i.test(article)) {
+   const roleGroups=[/\b(?:aanvaller|spits|vleugelaanvaller)s?\b/i,/\bverdedigers?\b/i,/\bmiddenvelders?\b/i,/\b(?:doelman|doelvrouw|keeper)\b/i];
+   for(const role of roleGroups) {
+    const claim=article.match(role);
+    if(claim&&!role.test(evidence)) issues.push('Spelerspositie ontbreekt in het gecontroleerde bewijs: '+claim[0]+'.');
+   }
+  }
   const anchored=match&&String(match.homeTeam||'').trim()&&String(match.awayTeam||'').trim()&&Number.isInteger(match.homeScore)&&Number.isInteger(match.awayScore);
   const anchor=anchored?`${match.homeTeam} ${match.awayTeam} ${match.homeScore}-${match.awayScore} ${match.playedAt||''}`:'';
   // Known source attribution is metadata, never proof of match events.
