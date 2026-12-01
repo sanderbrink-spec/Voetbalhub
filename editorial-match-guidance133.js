@@ -68,6 +68,8 @@ function verifiedIncidentCoverageIssues(record={},draft={}){
  const evidence=Array.isArray(record.verifiedFacts)?record.verifiedFacts:[];
  const text=[draft.headline,draft.standfirst,...(Array.isArray(draft.body)?draft.body:[])].filter(x=>typeof x==='string').join(' ');
  const issues=[];
+ if (/\b(?:het|de) enige (?:noemenswaardige|vermeldenswaardige) (?:incident|gebeurtenis)\b/i.test(text))
+  issues.push('De geregistreerde incidenten bewijzen niet dat dit het enige noemenswaardige incident was.');
  for(const rule of significantIncidentPatterns){
   // Do not let a bare mention of the VAR or a prospective red-card scenario
   // create an obligation. Facts should describe actual match incidents.

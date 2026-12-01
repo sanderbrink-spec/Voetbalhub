@@ -18,9 +18,9 @@ const facts=[
 ];
 const match={articleKind:'match_report',verifiedFacts:facts};
 test('chronological editorial audit rejects verified goal minutes allocated to the wrong section',()=>{
- const correct={body:['De geregistreerde ruststand was 1-1.','In minuut 14 viel een doelpunt. Later werd in minuut 21 gescoord.','In minuut 70 viel een doelpunt. De registratie noemt minuut 88 voor het slotdoelpunt.']};
+ const correct={body:['In minuut 14 viel een doelpunt. Later werd in minuut 21 gescoord.','In minuut 70 viel een doelpunt. De registratie noemt minuut 88 voor het slotdoelpunt.','De geregistreerde ruststand was 1-1.']};
  assert.deepEqual(guidance.paragraphChronologyIssues(match,correct),[]);
- const bad={body:[correct.body[0], 'De voorsprong volgde in minuut 70.', 'In minuut 14 maakte de eerste ploeg zijn doelpunt.']};
+ const bad={body:['De voorsprong volgde in minuut 70.', 'In minuut 14 maakte de eerste ploeg zijn doelpunt.',correct.body[2]]};
  assert.equal(guidance.paragraphChronologyIssues(match,bad).length,2);
  assert.deepEqual(guidance.paragraphChronologyIssues({articleKind:'score_update',verifiedFacts:facts.slice(0,2)},bad),[]);
 });

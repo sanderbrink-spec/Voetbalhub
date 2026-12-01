@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
   # Reuse the already running scouts as a heartbeat if GitHub drops cron events.
   workflow_run:
-    workflows: ['Veldio 10 AI news scouts']
+    workflows: ['Veldio 10 AI news scouts', 'Publish reviewed match images', 'Veldio checked stadium publication and feed mirror', 'Licensed football source health']
     types: [completed]
 permissions:
   actions: write
@@ -67,7 +67,7 @@ jobs:
               owner,repo,title:missingTitle,
               body:'Er is in de afgelopen drie uur geen geplande automatische redactieronde gestart. Controleer GitHub Actions schedules en repositoryinstellingen.'
             });
-            if (!stale && missing) await github.rest.issues.update({owner,repo,issue_number:missing.number,state:'closed'});
+            // Close the cadence incident only after sustained recovery has been verified.
             if (decision.allowed) {
               await github.rest.actions.createWorkflowDispatch({owner,repo,workflow_id,ref:'main',inputs:{sportmonks_only:'false',validation_only:'false'}});
               core.notice('Volledige redactieronde aangevraagd: '+decision.reason);
