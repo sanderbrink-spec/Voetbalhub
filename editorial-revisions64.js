@@ -64,6 +64,7 @@ function archiveAndReplace(client,key,history,previous,next) {
 
 async function apply(client, getFixtures, logger = console) {
  await correctMeilinkContract(client, logger);
+ await correctKlassiekerReport(client, logger);
  await correctHonoraryMembership(client, logger);
  const pending = [];
  for (const row of [...revisions, ...incidentRevisions, ...copyRevisions]) {
@@ -86,6 +87,37 @@ async function apply(client, getFixtures, logger = console) {
   const written = await archiveAndReplace(client,key,history,raw,next);
   if (written) logger.info('Editorial revision '+version+' applied:', row.matchId);
  }
+}
+
+async function correctKlassiekerReport(client, logger) {
+ const id = '2332f397-87cc-5449-a262-3e118a6736f6';
+ const key = 'article:' + id;
+ const history = 'article-revision:136-klassieker:' + id;
+ const [raw, prior] = await client.mGet([key,history]);
+ if (!raw || prior) return;
+ const article = JSON.parse(raw);
+ if (article.id !== id || article.status !== 'published' || article.articleKind !== 'match_report' ||
+     article.match?.homeTeam !== 'Feyenoord' || article.match?.awayTeam !== 'Ajax' ||
+     article.match?.playedAt !== '2026-11-29' || !article.body?.some(p=>p.includes('het enige noemenswaardige incident'))) return;
+ const draft = {
+  headline:'Paes stopt strafschop van Ferri en houdt Ajax naast Feyenoord',
+  standfirst:'Een redding van Maarten Paes voorkwam dat Feyenoord na rust op voorsprong kwam. De Klassieker eindigde in 1-1.',
+  body:[
+   'Julian Brandt had voor rust een aandeel in beide doelpunten. In de vierde minuut rondde hij een pass van Steven Berghuis af. In de achtste minuut leverde hij de bal in bij Luciano Valente, die vanaf de rand van het strafschopgebied gelijkmaakte.',
+   'Na de pauze kreeg Feyenoord de gelegenheid om voor het eerst op voorsprong te komen. Lucas Rosa maakte in het strafschopgebied een overtreding op Charles Vanhoutte. Nacho Ferri miste in de 67e minuut de strafschop toen Paes zijn inzet keerde.',
+   'Ook Ajax zocht in de slotfase nog de winst. Marcos Leonardo, Rayane Bounida en Dies Janse probeerden het van afstand. Geen van drieën kreeg de bal voorbij de doelman.'
+  ]
+ };
+ const verifiedFacts=[...article.verifiedFacts,
+  'De Klassieker eindigde in 1-1. Julian Brandt opende de score na een pass van Steven Berghuis. Hij speelde de bal vervolgens in bij Luciano Valente, die vanaf de rand van het strafschopgebied scoorde.',
+  'Lucas Rosa maakte een overtreding op Charles Vanhoutte in het strafschopgebied. Maarten Paes stopte de strafschop van Nacho Ferri.',
+  'Marcos Leonardo, Rayane Bounida en Dies Janse schoten in de slotfase van afstand zonder te scoren.'];
+ const issues = [...require('./editorial-facts').evidenceIssues(draft,verifiedFacts,article.match),
+  ...halfTimeNarrativeIssues({...article,verifiedFacts},draft),...verifiedIncidentCoverageIssues({...article,verifiedFacts},draft)];
+ if (issues.length) throw Error('Correctie Klassieker geblokkeerd: '+issues.join(' '));
+ const next={...article,...draft,verifiedFacts,sources:[...article.sources,{url:'https://english.ajax.nl/articles/no-winner-between-feyenoord-and-ajax'}],
+  updatedAt:new Date().toISOString(),correctionNote:'Het eerdere verslag noemde de strafschop zonder grond het enige noemenswaardige incident na rust. Het wedstrijdverloop is aangevuld.'};
+ if (await archiveAndReplace(client,key,history,raw,next)) logger.info('Correctie Klassieker gepubliceerd.');
 }
 
 async function correctMeilinkContract(client, logger) {
