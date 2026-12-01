@@ -2176,6 +2176,24 @@ function reopenObservedMatchCopyFailure(job,now){
  job.aiMatchCopyRecovery=true;job.status='pending';job.attempts=0;job.nextAttemptAt=now;
  return true;
 }
+// Bounded alternate writer trial for current, previously failed dossiers.
+// Revalidate the current evidence and keep all independent publication gates.
+function reopenWithAlternateWriter136(job,group,now,officialCoachVerified=false){
+ if(!job||job.status!=='review'||job.alternateWriterRecovery136)return false;
+ const record=group?.matchRecord;
+ const at=Date.parse(record?.publishedAt||group?.[0]?.publishedAt||'');
+ if(!Number.isFinite(at)||at>now||now-at>48*3600000)return false;
+ const richMatch=Boolean(record&&/^sm-\d+$/.test(record.matchId||'')&&job.matchId===record.matchId&&
+  ['match_report','score_update'].includes(record.articleKind)&&Array.isArray(record.verifiedFacts)&&
+  record.verifiedFacts.length>=7&&job.failureStage==='quality'&&job.failureCategory==='journalistic_rejection');
+ const officialCoach=Boolean(!record&&group?.length===1&&officialCoachVerified&&
+  job.urls?.length===1&&job.urls[0]===group[0].url&&job.failureStage==='generation'&&
+  job.failureCategory==='generator_failure'&&job.reason==='generation_error');
+ if(!richMatch&&!officialCoach)return false;
+ job.alternateWriterRecovery136=true;job.status='pending';job.attempts=0;job.nextAttemptAt=now;
+ delete job.checkpoint;
+ return true;
+}
 function groupEvidenceHash(group) {
  const documents=group.map(d=>({url:d.url,text:d.text,publishedAt:d.publishedAt}));
  if(group.clubPreview)return production.queueKey(group);
@@ -2893,6 +2911,8 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
  let recoveredReviews=0;
  let recoveredPolicyReviews=0;
  let reopenedMatchDrafts106B=0;
+ let alternateWriterTrials136=0;
+ const alternateWriterAvailable136=['groq','openai'].every(p=>report.providers.some(x=>x.provider===p&&x.enabled));
  for(const group of scheduled){
   if(focusSourceUrl&&(group.matchRecord||group[0].url!==focusSourceUrl))continue;
   const key=group.matchRecord?.matchId||JSON.stringify([...new Set(group.map(doc=>doc.url))].sort());
@@ -3279,6 +3299,12 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
   }
   if(reopenAvailableArtwork117(job,group,now))
    report.signals.push({route:group.matchRecord?'match':'news',topic:group[0].title,outcome:'approved_artwork_available_117'});
+  if(alternateWriterAvailable136&&alternateWriterTrials136<2&&job.status==='review'&&
+     reopenWithAlternateWriter136(job,group,now,Boolean(group.officialCoachCandidate&&
+      !validateEvidence(group.officialCoachCandidate,group,now).length))){
+   alternateWriterTrials136++;
+   report.signals.push({route:group.matchRecord?'match':'news',topic:group[0].title,outcome:'alternate_writer_full_reassessment_136',preferredWriter:'openai',previousFailure:job.failureStage});
+  }
   if(durable.queue.due(job,now)&&!jobs.has(job.id))jobs.set(job.id,{group,job});
   else if(!durable.queue.due(job,now))report.signals.push({route:group.matchRecord?'match':'news',topic:group[0].title,outcome:'queue_'+job.status,reason:job.reason||'legacy_review_without_reason',failureCategory:job.failureCategory||null,stage:job.failureStage||null});
  }
@@ -3345,7 +3371,7 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
    const savedCheckpoint=openCheckpoint(job.checkpoint,secret,job.id);
    const checkpoint=savedCheckpoint?.evidenceHash===evidenceHash&&savedCheckpoint.expiresAt>now?savedCheckpoint:{evidenceHash,expiresAt:now+24*3600000,revisions:0};
    router.lastWriter=checkpoint.writer||null;router.articleId=job.id;
-   router.preferOpenAIWriter=Boolean(group.replacePreviewId);
+   router.preferOpenAIWriter=Boolean(group.replacePreviewId||job.alternateWriterRecovery136);
    let traceCursor=router.trace.length;
    const traceStart=traceCursor;
    async function checkpointStep(values){Object.assign(checkpoint,values,{writer:router.lastWriter,trace:[...(checkpoint.trace||[]),...router.trace.slice(traceCursor)]});traceCursor=router.trace.length;job.checkpoint=sealCheckpoint(checkpoint,secret,job.id);await durable.save();}
@@ -3741,4 +3767,4 @@ function publicationFocus(env=process.env){
  return env.FOCUS_SOURCE_URL||pushCommitMessage(env).match(/^Editorial-Source: (https:\/\/\S+)$/m)?.[1];
 }
 if(require.main===module)focusedProductionRun({secret:process.env.HUB_API_SECRET,groqKey:process.env.GROQ_API_KEY,githubToken:process.env.GITHUB_TOKEN,focusSourceUrl:publicationFocus(),singlePublication:pushCommitMessage(process.env).includes('[publish-one]'),discoveryOnly:process.env.EDITORIAL_DISCOVERY_ONLY==='true',validationOnly:process.env.EDITORIAL_VALIDATION_ONLY==='true'}).then(r=>{console.log(JSON.stringify({status:r.status,outcome:r.outcome,model:r.model,modelPolicy:r.modelPolicy,providers:r.providers,providerTrace:r.providerTrace,scoutResearch:r.scoutResearch?{mediaFeeds:r.scoutResearch.mediaFeeds,revision:r.scoutResearch.revision?.afterReview,assessment:r.scoutResearch.review?.assessment}:undefined,queue:r.queue,counts:r.counts,routes:r.routes,officialCoverage:{nationsLeague:r.sources?.nationsLeagueNews||null,oranje:r.sources?.officialOranjeNews||null},skipped:r.skipped,sourceErrors:r.sourceErrors,processingErrors:r.processingErrors,signals:r.signals,assessments:r.assessments,focusFacts:r.focusFacts,repeatedProcessing:r.repeatedProcessing,validated:r.validated.map(({topic,score,scores,article})=>({topic,score,scores,headline:article.headline})),published:r.published}));process.exitCode=runExitCode(r);}).catch(e=>{console.error(e.message);process.exitCode=1;});
-module.exports={europeanDeskPriority,reopenAvailableArtwork117,reopenFreshVerifiedMatchDraft106B,shouldDraftVerifiedMatchBeforeArtwork,shouldValidateMatchCopyWithoutArtwork,matchArtworkPreflight105A,reopenVerifiedDrawTitleholder105B,reopenVerifiedDrawDepth345,reopenVerifiedDrawName344,reopenVerifiedDrawContext343,reopenVerifiedDrawConditional342,reopenVerifiedDrawPlan341,reopenVerifiedDrawCopy339,reopenUefaCompetitionTitle99C5,independentReviewEvidenceLedger,reopenFreshPrimaryStoryAfterFormat99C4,promotionFromRoundup,reopenVerifiedOfficialFinalWriter,reopenTransientOfficialFinal98Y,reopenOfficialFinalQuality98Y,editorialMatchSnapshot,preflightArtwork,shouldDraftBeforeArtwork,reopenVerifiedPreviewArtwork104B,reopenReviewedClubPreview104C,reopenApprovedClubPreviewArtwork104D,reopenVerifiedClubPreviewStyle104E,reopenVerifiedCoachName104F,reopenVerifiedClubDemonym104G,reopenClubPreviewCopyAndRole104H,reopenPreviewStorageFixture104I,reopenVerifiedSourceSentences104J,repairVerifiedClubPreviewForm,deferArtwork,confirmedUefaQualification,retryUefaQualificationExtraction,reopenCompactOranjeReaction98V,reopenInterviewFeedback98V,confirmedFederationCoachReaction,reopenUefaStatusAttributionV98O,reopenUefaNarrativeV98P,scheduleEditorialGroups,retryFederationStorageFailure,reopenReviewedMatchArtworkV71,selectPublicationFixtures,finalizeCheckedRevision,reopenVerifiedHateboerDateV71,reopenUnsupportedDecisionTimeV71,repairUnsupportedDecisionTimestamp,reusableCheckpointPriority,independentReviewRejection,reconcileDeferredPublications,summarizeEditorialFunnel98V,matchGenerationIsCompact,confirmedTrainingCampDeparture,confirmedFederationCoachDeparture,reopenRichSportmonksV132,reopenObservedMatchCopyFailure,preservedOfficialPecEvidence,oneOffVerifiedEditorialDraft,reopenVerifiedManuscriptV109,reopenPolishedManuscriptV110,reopenDuplicateLeadForSpecialistV108,reopenPrematureSkipV107,reopenVerifiedJsonFailureV100,strictRevisionFormat,providerErrorDetails,complete,repairUniqueVerifiedNameTypo,editorialRewriteFeedback,recoverCompleteBodyV91,editorialSourceLinks,recoverCoachCoverageV89,recoverOfficialStatementsV88,recoverVerifiedPhraseRewriteV74,reframeVerifiedClubDecision,recoverIndependentOriginalityV73,recoverFullStoryOverlap,recoverCoachStoryline,verifiedOfficialCoachDecision,verifiedOfficialDisciplinaryDecision,recoverOfficialCoachDecision,recoverLiteralEvidenceRejection,alignPrimaryLiteralFacts,recoverRichVerifiedContext,recoverVerifiedNameRewrite,overlapPhrases,reframeVerifiedStaffPair:(draft,facts,docs)=>reframeVerifiedStaffPair(draft,facts,docs,overlapPhrases),publicationFocus,recoverGeneration,recoverEditorialBrief,recoverMisclassifiedOverlap,reviseDraft,verifyDraft,editorialPriority,nationallyRelevant,primaryAuthority,partnerDocuments,officialPage,sourceText,runExitCode,uploadCover,allowedUrl,plain,extractPage,discoverLinks,validateEvidence,duplicate,overlap,compactSource,pacedGroq,selectModel,evidenceFragments,hydrateEvidence,extractCandidate,run};
+module.exports={reopenWithAlternateWriter136,europeanDeskPriority,reopenAvailableArtwork117,reopenFreshVerifiedMatchDraft106B,shouldDraftVerifiedMatchBeforeArtwork,shouldValidateMatchCopyWithoutArtwork,matchArtworkPreflight105A,reopenVerifiedDrawTitleholder105B,reopenVerifiedDrawDepth345,reopenVerifiedDrawName344,reopenVerifiedDrawContext343,reopenVerifiedDrawConditional342,reopenVerifiedDrawPlan341,reopenVerifiedDrawCopy339,reopenUefaCompetitionTitle99C5,independentReviewEvidenceLedger,reopenFreshPrimaryStoryAfterFormat99C4,promotionFromRoundup,reopenVerifiedOfficialFinalWriter,reopenTransientOfficialFinal98Y,reopenOfficialFinalQuality98Y,editorialMatchSnapshot,preflightArtwork,shouldDraftBeforeArtwork,reopenVerifiedPreviewArtwork104B,reopenReviewedClubPreview104C,reopenApprovedClubPreviewArtwork104D,reopenVerifiedClubPreviewStyle104E,reopenVerifiedCoachName104F,reopenVerifiedClubDemonym104G,reopenClubPreviewCopyAndRole104H,reopenPreviewStorageFixture104I,reopenVerifiedSourceSentences104J,repairVerifiedClubPreviewForm,deferArtwork,confirmedUefaQualification,retryUefaQualificationExtraction,reopenCompactOranjeReaction98V,reopenInterviewFeedback98V,confirmedFederationCoachReaction,reopenUefaStatusAttributionV98O,reopenUefaNarrativeV98P,scheduleEditorialGroups,retryFederationStorageFailure,reopenReviewedMatchArtworkV71,selectPublicationFixtures,finalizeCheckedRevision,reopenVerifiedHateboerDateV71,reopenUnsupportedDecisionTimeV71,repairUnsupportedDecisionTimestamp,reusableCheckpointPriority,independentReviewRejection,reconcileDeferredPublications,summarizeEditorialFunnel98V,matchGenerationIsCompact,confirmedTrainingCampDeparture,confirmedFederationCoachDeparture,reopenRichSportmonksV132,reopenObservedMatchCopyFailure,preservedOfficialPecEvidence,oneOffVerifiedEditorialDraft,reopenVerifiedManuscriptV109,reopenPolishedManuscriptV110,reopenDuplicateLeadForSpecialistV108,reopenPrematureSkipV107,reopenVerifiedJsonFailureV100,strictRevisionFormat,providerErrorDetails,complete,repairUniqueVerifiedNameTypo,editorialRewriteFeedback,recoverCompleteBodyV91,editorialSourceLinks,recoverCoachCoverageV89,recoverOfficialStatementsV88,recoverVerifiedPhraseRewriteV74,reframeVerifiedClubDecision,recoverIndependentOriginalityV73,recoverFullStoryOverlap,recoverCoachStoryline,verifiedOfficialCoachDecision,verifiedOfficialDisciplinaryDecision,recoverOfficialCoachDecision,recoverLiteralEvidenceRejection,alignPrimaryLiteralFacts,recoverRichVerifiedContext,recoverVerifiedNameRewrite,overlapPhrases,reframeVerifiedStaffPair:(draft,facts,docs)=>reframeVerifiedStaffPair(draft,facts,docs,overlapPhrases),publicationFocus,recoverGeneration,recoverEditorialBrief,recoverMisclassifiedOverlap,reviseDraft,verifyDraft,editorialPriority,nationallyRelevant,primaryAuthority,partnerDocuments,officialPage,sourceText,runExitCode,uploadCover,allowedUrl,plain,extractPage,discoverLinks,validateEvidence,duplicate,overlap,compactSource,pacedGroq,selectModel,evidenceFragments,hydrateEvidence,extractCandidate,run};
