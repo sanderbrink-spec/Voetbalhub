@@ -442,13 +442,13 @@ async function handle(req, res) {
     let articles;
     try { articles = await getArticles(); } catch { return send(res, 503, {error:"Nieuwsoverzicht tijdelijk niet beschikbaar."}); }
     // Public pages must never mirror publisher headlines, RSS text or unlicensed copies.
-    const originals = articles.filter(item => item && item.status === "published" &&
+    const originals = require("./feed-policy").articleEnvelope(articles).articles.filter(item => item && item.status === "published" &&
       item.sourcePolicy?.status !== "link_only" && item.sourcePolicy?.status !== "unapproved" &&
       item.sourcePolicy?.status !== "unknown" && !item.publicationGate?.blocked &&
-      Array.isArray(item.body) && item.body.length >= 3 &&
+      Array.isArray(item.body) && (item.body.length >= 3 || item.compactVerified === true) &&
       String(item.headline || "").trim() && String(item.standfirst || "").trim());
     const escNews = v => String(v ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-    const cards = originals.slice(0,30).map(item => '<article>'+(['cleared','licensed'].includes(item.imageRights) && /^https:\/\//i.test(item.imageUrl || '') ? '<img style="width:100%;height:auto;display:block" src="'+escNews(item.imageUrl)+'" alt="'+escNews(item.imageCredit || 'Afbeelding bij artikel')+'">' : '')+'<div class="source">Veldio · Eigen redactie</div><h2>'+escNews(item.headline)+'</h2><p>'+escNews(item.standfirst)+'</p><details><summary>Lees het artikel</summary>' + item.body.map(p=>'<p>'+escNews(p)+'</p>').join("") + '</details></article>').join("");
+    const cards = originals.slice(0,30).map(item => '<article id="artikel-'+escNews(item.id)+'">'+(['cleared','licensed'].includes(item.imageRights) && /^https:\/\//i.test(item.imageUrl || '') ? '<img style="width:100%;height:auto;display:block" src="'+escNews(item.imageUrl)+'" alt="'+escNews(item.imageCredit || 'Afbeelding bij artikel')+'">' : '')+'<div class="source">Veldio · Eigen redactie</div><h2>'+escNews(item.headline)+'</h2><p>'+escNews(item.standfirst)+'</p><details><summary>Lees het artikel</summary>' + item.body.map(p=>'<p>'+escNews(p)+'</p>').join("") + '</details></article>').join("");
     res.writeHead(200, {"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"});
     return res.end('<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Veldio · Nieuws</title><style>:root{color-scheme:dark}body{background:#090c0e;color:#f3f6f7;font:16px system-ui;margin:auto;max-width:860px;padding:24px}h1{color:#a6ff00}article{background:#151b1e;border:1px solid #303a3f;border-radius:14px;padding:18px;margin:15px 0}.source,summary{color:#a6ff00;font-size:13px;font-weight:700}h2{font-size:22px}p{color:#c5ced2;line-height:1.6}details{margin-top:12px}</style><h1>Veldio · Nieuws</h1><p>Hier verschijnen uitsluitend eigen, goedgekeurde Veldio-artikelen. Geen gekopieerde uitgeversteksten of automatisch gepubliceerde RSS-berichten.</p>'+(cards||'<p>Er zijn nog geen eigen artikelen goedgekeurd voor publicatie.</p>')+'</html>');
   }

@@ -63,6 +63,7 @@ function archiveAndReplace(client,key,history,previous,next) {
 }
 
 async function apply(client, getFixtures, logger = console) {
+ await correctMeilinkContract(client, logger);
  await correctHonoraryMembership(client, logger);
  const pending = [];
  for (const row of [...revisions, ...incidentRevisions, ...copyRevisions]) {
@@ -85,6 +86,35 @@ async function apply(client, getFixtures, logger = console) {
   const written = await archiveAndReplace(client,key,history,raw,next);
   if (written) logger.info('Editorial revision '+version+' applied:', row.matchId);
  }
+}
+
+async function correctMeilinkContract(client, logger) {
+ const id = '4d772b20-db31-4641-999b-0bcf6e12d74b';
+ const key = 'article:' + id;
+ const history = 'article-revision:136-contract:' + id;
+ const [raw, prior] = await client.mGet([key, history]);
+ if (!raw || prior) return;
+ const article = JSON.parse(raw);
+ if (article.id !== id || article.status !== 'published' || article.articleKind !== 'announcement' ||
+     article.sources?.[0]?.url !== 'https://fctwente.nl/nieuws/jip-meilink-tekent-contract-bij-fc-twente' ||
+     !article.standfirst?.includes('aanvaller Jip Meilink')) return;
+ const draft = {
+  headline: 'FC Twente legt eigen jeugdspeler Jip Meilink vast na Europees debuut',
+  standfirst: 'De negentienjarige verdediger Jip Meilink heeft bij FC Twente getekend tot medio 2028. De club heeft een optie voor nog een seizoen.',
+  body: [
+   'Meilink begon bij Rigtersbleek in Enschede en doorliep daarna de jeugdopleiding van FC Twente. In oktober maakte hij zijn debuut voor het eerste elftal.',
+   'Dat debuut kwam in de Conference League tegen Lincoln Red Imps. In de slotfase nam hij de plaats van Robin Pröpper in.'
+  ]
+ };
+ const verifiedFacts = [...article.verifiedFacts,
+  'De negentienjarige verdediger Jip Meilink speelde bij Rigtersbleek in Enschede en doorliep de jeugdopleiding van FC Twente.',
+  'Jip Meilink maakte in oktober zijn Europees debuut voor het eerste elftal van FC Twente. Tegen Lincoln Red Imps verving hij in de slotfase Robin Pröpper in de Conference League.'];
+ const sources = [...article.sources, {url:'https://www.vi.nl/nieuws/na-europees-debuut-een-profcontract-fc-twente-legt-talentvolle-verdediger-vast'}];
+ const issues = require('./editorial-facts').evidenceIssues(draft,verifiedFacts);
+ if (issues.length) throw Error('Correctie Meilink geblokkeerd: '+issues.join(' '));
+ const next = {...article,...draft,verifiedFacts,sources,updatedAt:new Date().toISOString(),
+  correctionNote:'Meilink is verdediger en had voor de contractondertekening al zijn debuut gemaakt.'};
+ if (await archiveAndReplace(client,key,history,raw,next)) logger.info('Correctie spelerspositie Jip Meilink gepubliceerd.');
 }
 
 async function correctHonoraryMembership(client, logger) {

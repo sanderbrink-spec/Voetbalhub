@@ -57,13 +57,13 @@ test('113A: existing watchdog listens only to successful scheduled main scouts a
 test('117: fresh scout signal advances a full round while preserving cooldown and active-run protection',()=>{
  const at=minutes=>new Date(now-minutes*60000).toISOString();
  const state={lastScanAt:at(1),leads:[{seenAt:at(5),publishedAt:at(10),verified:false}]};
- const previous=run(1,'schedule','completed','success',35);
+ const previous=run(1,'schedule','completed','success',20);
  assert.deepEqual(publicationOpportunity117([previous],state,now),{allowed:true,reason:'new_scout_lead'});
- assert.equal(publicationOpportunity117([run(2,'schedule','completed','success',20)],state,now).allowed,false);
+ assert.equal(publicationOpportunity117([run(2,'schedule','completed','success',14)],state,now).allowed,false);
  assert.equal(publicationOpportunity117([previous,run(3,'workflow_dispatch','queued',null,1)],state,now).allowed,false);
  assert.equal(publicationOpportunity117([previous],{...state,leads:[{seenAt:at(40),publishedAt:at(50)}]},now).allowed,false);
  assert.equal(publicationOpportunity117([previous],{...state,lastScanAt:at(40)},now).allowed,false);
  assert.equal(publicationOpportunity117([previous],{...state,leads:[{seenAt:at(5),publishedAt:at(-5)}]},now).allowed,false);
- assert.deepEqual(publicationOpportunity117([run(4,'schedule','completed','failure',76)],null,now),{allowed:true,reason:'overdue'});
+ assert.deepEqual(publicationOpportunity117([run(4,'schedule','completed','failure',30)],null,now),{allowed:true,reason:'overdue'});
  assert.equal(publicationOpportunity117([run(5,'push','completed','skipped',1)],null,now).allowed,true);
 });
