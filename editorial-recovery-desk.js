@@ -2,6 +2,28 @@
 
 const rewriteBrief = 'Kies het belangrijkste aantoonbare nieuwsfeit als opening. Bouw de tekst opnieuw op uit afzonderlijke feiten. Geef elk detail één plek. Gebruik een andere volgorde en eigen formuleringen. Schrijf alleen oorzaken en gevolgen die de bronnen expliciet bevestigen.';
 
+const lessons = [
+ {id:'statistics', pattern:/statistiekenlijst|cijferzinnen|opsomming van statistieken/i, instruction:'Gebruik alleen de statistiek die het gekozen wedstrijdmoment verduidelijkt. Vervang een cijferlijst door een geverifieerde gebeurtenis.'},
+ {id:'originality', pattern:/bronoverlap|woordelijk|letterlijke overname/i, instruction:'Bouw de tekst vanuit de afzonderlijke feiten opnieuw op. Kies een eigen ordening en laat overbodige brondetails weg.'},
+ {id:'unsupported', pattern:/onbewezen|niet.geverifieerd|niet aangeleverd|onvoldoende bewijs/i, instruction:'Schrap iedere interpretatie zonder specifiek bronbewijs. Een tijdsvolgorde bewijst geen oorzaak.'},
+ {id:'language', pattern:/onnatuurlijk|taalfout|zinsbouw|vertaald Nederlands/i, instruction:'Gebruik gewone Nederlandse voetbalwerkwoorden. Lees elke zin op natuurlijk taalgebruik en herschrijf letterlijke vertalingen.'}
+];
+
+function remember(job, kind, rejection) {
+ const ids=lessons.filter(lesson=>lesson.pattern.test(rejection)).map(lesson=>lesson.id);
+ if (!ids.length) return;
+ job.editorLessons={kind, ids:[...new Set([...(job.editorLessons?.ids || []), ...ids])]};
+}
+
+function instructions(records, kind, job) {
+ const relevant=records.filter(record=>record.editorLessons?.kind===kind);
+ const score=id=>relevant.filter(record=>record.editorLessons.ids.includes(id)).length+
+  (job.editorLessons?.ids.includes(id)?records.length+1:0);
+ return lessons.map(lesson=>({lesson,count:score(lesson.id)}))
+  .filter(entry=>entry.count>0).sort((a,b)=>b.count-a.count).slice(0,2)
+  .map(entry=>entry.lesson.instruction).join(' ');
+}
+
 function decide(job, {ageHours, maxAgeHours, evidence, alternateWriter}) {
  if (job.status !== 'review') return null;
  const history = job.recoveryHistory || [];
@@ -41,4 +63,4 @@ function researchFragments(doc, normal) {
  return [...new Set([...normal, ...extra])];
 }
 
-module.exports = {decide, reopen, rewriteBrief, researchFragments};
+module.exports = {decide, reopen, rewriteBrief, researchFragments, remember, instructions};
