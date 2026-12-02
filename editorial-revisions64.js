@@ -64,6 +64,7 @@ function archiveAndReplace(client,key,history,previous,next) {
 
 async function apply(client, getFixtures, logger = console) {
  await correctMeilinkContract(client, logger);
+ await correctCoventryReport(client, logger);
  await correctKlassiekerReport(client, logger);
  await correctHonoraryMembership(client, logger);
  const pending = [];
@@ -87,6 +88,47 @@ async function apply(client, getFixtures, logger = console) {
   const written = await archiveAndReplace(client,key,history,raw,next);
   if (written) logger.info('Editorial revision '+version+' applied:', row.matchId);
  }
+}
+
+async function correctCoventryReport(client, logger) {
+ const id = 'a9dfcecb-5e0d-5913-aa17-b8939022331c';
+ const key = 'article:' + id;
+ const history = 'article-revision:136-coventry:' + id;
+ const [raw, prior] = await client.mGet([key, history]);
+ if (!raw || prior) return;
+ const article = JSON.parse(raw);
+ if (article.id !== id || article.status !== 'published' || article.articleKind !== 'match_report' ||
+     article.match?.homeTeam !== 'Coventry City' || article.match?.awayTeam !== 'Ipswich Town' ||
+     article.match?.playedAt !== '2026-12-01' ||
+     !article.body?.some(paragraph => paragraph.includes('21 schoten waarvan 8 op doel'))) return;
+ const draft = {
+  headline: 'Thomas-Asante bezorgt Coventry met dubbelslag zege op Ipswich',
+  standfirst: 'Brandon Thomas-Asante scoorde vlak voor rust en in de slotfase bij de 2-0-zege van Coventry City op Ipswich Town.',
+  body: [
+   'Coventry kreeg voor rust meerdere mogelijkheden via Thomas-Asante. De aanvaller kopte eerst naast en zag daarna een kopbal gestopt. In de 42e minuut viel de bal voor zijn voeten in het strafschopgebied en schoot hij de 1-0 binnen.',
+   'Na rust zocht Ipswich naar de gelijkmaker. Julio Enciso schoot na een terugspeelbal van Jack Clarke naast. Coventry hield stand en besliste het duel in de 88e minuut, toen Thomas-Asante een teruggekopte bal controleerde en de 2-0 maakte.',
+   'Voor Thomas-Asante waren het zijn eerste doelpunten in de Premier League. Coventry boekte daarmee zijn vierde overwinning in vijf thuiswedstrijden.'
+  ]
+ };
+ const verifiedFacts = [...article.verifiedFacts,
+  'Brandon Thomas-Asante kopte voor rust eenmaal naast en zag een andere kopbal gestopt.',
+  'In minuut 42 viel de bal voor Brandon Thomas-Asante in het strafschopgebied en schoot hij Coventry City naar 1-0.',
+  'Julio Enciso schoot na een terugspeelbal van Jack Clarke naast.',
+  'In minuut 88 controleerde Brandon Thomas-Asante een teruggekopte bal en maakte hij de 2-0.',
+  'Dit waren de eerste doelpunten van Brandon Thomas-Asante in de Premier League.',
+  'Coventry City boekte zijn vierde overwinning in vijf thuiswedstrijden.'
+ ];
+ const sources = [...article.sources,
+  {url:'https://www.premierleague.com/en/news/4778350/coventry-2-town-0'},
+  {url:'https://www.flashscore.info/match/football/coventry-GOvB22xg/ipswich-thqhB2MB/'}
+ ];
+ const nextArticle = {...article, ...draft, verifiedFacts, sources, factChecks, updatedAt:new Date().toISOString(),
+  correctionNote:'Het eerdere verslag somde hoofdzakelijk wedstrijdcijfers op. De geverifieerde kansen, doelpunten en sportieve betekenis zijn toegevoegd.'};
+ const issues = [...draftIssues(draft), ...audit({...nextArticle, draft, verifiedFacts}),
+  ...halfTimeNarrativeIssues(nextArticle,draft), ...verifiedIncidentCoverageIssues(nextArticle,draft)];
+ if (issues.length) throw Error('Correctie Coventry-Ipswich geblokkeerd: ' + issues.join(' '));
+ const written = await archiveAndReplace(client,key,history,raw,nextArticle);
+ if (written) logger.info('Correctie Coventry-Ipswich gepubliceerd.');
 }
 
 async function correctKlassiekerReport(client, logger) {
