@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
   # Reuse the already running scouts as a heartbeat if GitHub drops cron events.
   workflow_run:
-    workflows: ['Veldio 10 AI news scouts', 'Publish reviewed match images', 'Veldio checked stadium publication and feed mirror', 'Licensed football source health']
+    workflows: ['Veldio 10 AI news scouts', 'Publish reviewed match images', 'Veldio checked stadium publication and feed mirror', 'Licensed football source health', 'Veldio automatische redactie', 'Verify and recover Render main revision', 'Artwork queue evidence audit', 'Veldio daily production quality']
     types: [completed]
 permissions:
   actions: write
