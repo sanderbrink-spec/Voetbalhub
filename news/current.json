@@ -1,8 +1,385 @@
 {
   "rightsPolicyVersion": 26,
-  "rightsExpiresAt": 1796198629157,
-  "count": 23,
+  "rightsExpiresAt": 1796377179958,
+  "count": 26,
   "articles": [
+    {
+      "id": "03dc498f-3bab-54c5-a138-10e535bde334",
+      "matchId": "sm-19722076",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Manchester City wint met 2-0 van Leeds United dankzij doelpunten in eerste helft",
+      "standfirst": "In de Premier League-speelronde 13 versloeg Manchester City Leeds United met 2-0. Beide doelpunten vielen nog voor rust.",
+      "body": [
+        "Manchester City kwam op voorsprong in de 28e minuut door een doelpunt van Enzo Fernández. Daarna verdubbelde Erling Haaland de score in de 40e minuut, waardoor de ruststand op 2-0 kwam te staan.",
+        "Na de rust veranderde de score niet meer en bleef het 2-0 in het voordeel van Manchester City. Leeds United slaagde er niet in te scoren tegen de thuisploeg.",
+        "Manchester City had iets meer balbezit met 51% tegenover 49% voor Leeds United. Daarnaast schoot Manchester City drie keer op doel, terwijl Leeds United slechts één keer op doel schoot. Beide teams kregen vijf hoekschoppen."
+      ],
+      "why_it_matters": "",
+      "category": "Premier League",
+      "publishedAt": "2026-12-02T21:31:46.757Z",
+      "match": {
+        "homeTeam": "Manchester City",
+        "awayTeam": "Leeds United",
+        "homeScore": 2,
+        "awayScore": 0,
+        "playedAt": "2026-12-02"
+      },
+      "verifiedFacts": [
+        "Manchester City – Leeds United eindigde in 2-0.",
+        "Premier League, speelronde 13, gespeeld op 2026-12-02.",
+        "Ruststand 2-0.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 28 een doelpunt van Enzo Fernández, waarna de stand 1-0 was. De Sportmonks-participantregistratie koppelt Enzo Fernández als doelpuntenmaker aan Manchester City.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 40 een doelpunt van Erling Haaland, waarna de stand 2-0 was. De Sportmonks-participantregistratie koppelt Erling Haaland als doelpuntenmaker aan Manchester City.",
+        "Sportmonks registreerde voor Manchester City 11 en voor Leeds United 9 bij schoten.",
+        "Sportmonks registreerde voor Manchester City 3 en voor Leeds United 1 bij schoten op doel.",
+        "Sportmonks registreerde voor Manchester City 5 en voor Leeds United 5 bij hoekschoppen.",
+        "Sportmonks registreerde voor Manchester City 51% en voor Leeds United 49% bij balbezit."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "48215f3040785a7f9b8d2544b7e591fe3be5254787dee6a081c3652b716c1da3",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "48215f3040785a7f9b8d2544b7e591fe3be5254787dee6a081c3652b716c1da3",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Manchester City",
+            "Leeds United"
+          ],
+          "fixtureId": "sm-19722076",
+          "competition": "Premier League",
+          "lighting": "neutral",
+          "daypart": "neutral",
+          "venueName": "",
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "home:manchestercity",
+          "imageIdentity": "48215f3040785a7f9b8d2544b7e591fe3be5254787dee6a081c3652b716c1da3"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
+    {
+      "id": "a9dfcecb-5e0d-5913-aa17-b8939022331c",
+      "matchId": "sm-19722079",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Thomas-Asante bezorgt Coventry met dubbelslag zege op Ipswich",
+      "standfirst": "Brandon Thomas-Asante scoorde vlak voor rust en in de slotfase bij de 2-0-zege van Coventry City op Ipswich Town.",
+      "body": [
+        "Coventry kreeg voor rust meerdere mogelijkheden via Thomas-Asante. De aanvaller kopte eerst naast en zag daarna een kopbal gestopt. In de 42e minuut viel de bal voor zijn voeten in het strafschopgebied en schoot hij de 1-0 binnen.",
+        "Na rust zocht Ipswich naar de gelijkmaker. Julio Enciso schoot na een terugspeelbal van Jack Clarke naast. Coventry hield stand en besliste het duel in de 88e minuut, toen Thomas-Asante een teruggekopte bal controleerde en de 2-0 maakte.",
+        "Voor Thomas-Asante waren het zijn eerste doelpunten in de Premier League. Coventry boekte daarmee zijn vierde overwinning in vijf thuiswedstrijden."
+      ],
+      "why_it_matters": "",
+      "category": "Premier League",
+      "publishedAt": "2026-12-01T22:48:17.947Z",
+      "match": {
+        "homeTeam": "Coventry City",
+        "awayTeam": "Ipswich Town",
+        "homeScore": 2,
+        "awayScore": 0,
+        "playedAt": "2026-12-01"
+      },
+      "verifiedFacts": [
+        "Coventry City – Ipswich Town eindigde in 2-0.",
+        "Premier League, speelronde 13, gespeeld op 2026-12-01.",
+        "Ruststand 1-0.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 42 een doelpunt van Brandon Thomas-Asante, waarna de stand 1-0 was. De Sportmonks-participantregistratie koppelt Brandon Thomas-Asante als doelpuntenmaker aan Coventry City.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 88 een doelpunt van Brandon Thomas-Asante, waarna de stand 2-0 was. De Sportmonks-participantregistratie koppelt Brandon Thomas-Asante als doelpuntenmaker aan Coventry City.",
+        "Sportmonks registreerde voor Coventry City 21 en voor Ipswich Town 13 bij schoten.",
+        "Sportmonks registreerde voor Coventry City 8 en voor Ipswich Town 2 bij schoten op doel.",
+        "Sportmonks registreerde voor Coventry City 4 en voor Ipswich Town 7 bij hoekschoppen.",
+        "Sportmonks registreerde voor Coventry City 46% en voor Ipswich Town 54% bij balbezit.",
+        "Brandon Thomas-Asante kopte voor rust eenmaal naast en zag een andere kopbal gestopt.",
+        "In minuut 42 viel de bal voor Brandon Thomas-Asante in het strafschopgebied en schoot hij Coventry City naar 1-0.",
+        "Julio Enciso schoot na een terugspeelbal van Jack Clarke naast.",
+        "In minuut 88 controleerde Brandon Thomas-Asante een teruggekopte bal en maakte hij de 2-0.",
+        "Dit waren de eerste doelpunten van Brandon Thomas-Asante in de Premier League.",
+        "Coventry City boekte zijn vierde overwinning in vijf thuiswedstrijden."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        },
+        {
+          "url": "https://www.premierleague.com/en/news/4778350/coventry-2-town-0"
+        },
+        {
+          "url": "https://www.flashscore.info/match/football/coventry-GOvB22xg/ipswich-thqhB2MB/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "c5eafb3a7312fefb2ee6cf2c1f48c5908e29ccdd3855732c1fe0e50fe14ff5a2",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "factChecks": {
+        "resultVerified": true,
+        "namesVerified": true,
+        "dateVerified": true,
+        "timelineVerified": true
+      },
+      "updatedAt": "2026-12-02T08:00:41.520Z",
+      "correctionNote": "Het eerdere verslag somde hoofdzakelijk wedstrijdcijfers op. De geverifieerde kansen, doelpunten en sportieve betekenis zijn toegevoegd.",
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "c5eafb3a7312fefb2ee6cf2c1f48c5908e29ccdd3855732c1fe0e50fe14ff5a2",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Coventry City",
+            "Ipswich Town"
+          ],
+          "fixtureId": "sm-19722079",
+          "competition": "Premier League",
+          "lighting": "neutral",
+          "daypart": "neutral",
+          "venueName": "",
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "home:coventrycity",
+          "imageIdentity": "c5eafb3a7312fefb2ee6cf2c1f48c5908e29ccdd3855732c1fe0e50fe14ff5a2"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
+    {
+      "id": "2332f397-87cc-5449-a262-3e118a6736f6",
+      "matchId": "sm-19714580",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Paes stopt strafschop van Ferri en houdt Ajax naast Feyenoord",
+      "standfirst": "Een redding van Maarten Paes voorkwam dat Feyenoord na rust op voorsprong kwam. De Klassieker eindigde in 1-1.",
+      "body": [
+        "Julian Brandt had voor rust een aandeel in beide doelpunten. In de vierde minuut rondde hij een pass van Steven Berghuis af. In de achtste minuut leverde hij de bal in bij Luciano Valente, die vanaf de rand van het strafschopgebied gelijkmaakte.",
+        "Na de pauze kreeg Feyenoord de gelegenheid om voor het eerst op voorsprong te komen. Lucas Rosa maakte in het strafschopgebied een overtreding op Charles Vanhoutte. Nacho Ferri miste in de 67e minuut de strafschop toen Paes zijn inzet keerde.",
+        "Ook Ajax zocht in de slotfase nog de winst. Marcos Leonardo, Rayane Bounida en Dies Janse probeerden het van afstand. Geen van drieën kreeg de bal voorbij de doelman."
+      ],
+      "why_it_matters": "",
+      "category": "Eredivisie",
+      "publishedAt": "2026-12-01T06:58:40.545Z",
+      "match": {
+        "homeTeam": "Feyenoord",
+        "awayTeam": "Ajax",
+        "homeScore": 1,
+        "awayScore": 1,
+        "playedAt": "2026-11-29"
+      },
+      "verifiedFacts": [
+        "Feyenoord – Ajax eindigde in 1-1.",
+        "Eredivisie, speelronde 14, gespeeld op 2026-11-29.",
+        "Ruststand 1-1.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 4 een doelpunt van Julian Brandt, waarna de stand 0-1 was. De Sportmonks-participantregistratie koppelt Julian Brandt als doelpuntenmaker aan Ajax.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 8 een doelpunt van Luciano Valente, waarna de stand 1-1 was. De Sportmonks-participantregistratie koppelt Luciano Valente als doelpuntenmaker aan Feyenoord.",
+        "Volgens de Sportmonks-wedstrijdregistratie miste Nacho Ferri een strafschop in minuut 67.",
+        "Sportmonks registreerde voor Feyenoord 16 en voor Ajax 10 bij schoten.",
+        "Sportmonks registreerde voor Feyenoord 4 en voor Ajax 5 bij schoten op doel.",
+        "Sportmonks registreerde voor Feyenoord 8 en voor Ajax 2 bij hoekschoppen.",
+        "Sportmonks registreerde voor Feyenoord 59% en voor Ajax 41% bij balbezit.",
+        "De Klassieker eindigde in 1-1. Julian Brandt opende de score na een pass van Steven Berghuis. Hij speelde de bal vervolgens in bij Luciano Valente, die vanaf de rand van het strafschopgebied scoorde.",
+        "Lucas Rosa maakte een overtreding op Charles Vanhoutte in het strafschopgebied. Maarten Paes stopte de strafschop van Nacho Ferri.",
+        "Marcos Leonardo, Rayane Bounida en Dies Janse schoten in de slotfase van afstand zonder te scoren."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        },
+        {
+          "url": "https://english.ajax.nl/articles/no-winner-between-feyenoord-and-ajax"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "f75a990335fb9af43bdec70cddc64daa2a9bee2cfafe8a3f8c1c5fe532aa7e31",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "updatedAt": "2026-12-01T21:56:00.970Z",
+      "correctionNote": "Het eerdere verslag noemde de strafschop zonder grond het enige noemenswaardige incident na rust. Het wedstrijdverloop is aangevuld.",
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "f75a990335fb9af43bdec70cddc64daa2a9bee2cfafe8a3f8c1c5fe532aa7e31",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Feyenoord",
+            "Ajax"
+          ],
+          "fixtureId": "sm-19714580",
+          "competition": "Eredivisie",
+          "lighting": "neutral",
+          "daypart": "neutral",
+          "venueName": "",
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "home:feyenoord",
+          "imageIdentity": "f75a990335fb9af43bdec70cddc64daa2a9bee2cfafe8a3f8c1c5fe532aa7e31"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
     {
       "id": "e4b72daa-c8f1-5748-a431-39bb60ffe6ca",
       "matchId": "sm-19722093",
@@ -1558,7 +1935,7 @@
         "duplicateChecked": true,
         "languageChecked": true
       },
-      "imageUrl": "https://voetbalhub-redactie.onrender.com/article-art69/club-1.webp",
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/editorial/veldio-arena.webp",
       "imageSource": "Veldio · illustratie",
       "imageCredit": "Veldio",
       "imageRights": "cleared",
@@ -1566,7 +1943,7 @@
         "method": "approved-library49",
         "mode": "approved-library",
         "pipelineVersion": 49,
-        "assetSha256": "ea436ae1778a3c402bacb93c1249c39d135da9b09cd9c329ef23503d8c94a195",
+        "assetSha256": "9827c7dbb48ac6142389ba4c0edfb6084e876592ef97eb771e2559f7af5ccc4a",
         "kitVerified": true,
         "playerIdentityVerified": true,
         "aiDisclosureVerified": true,
@@ -1577,13 +1954,13 @@
       "autoPublish": false,
       "updatedAt": "2026-11-14T12:46:25.605Z",
       "correctionNote": "Datum van het afscheid verduidelijkt en de leiding over de sponsorbezoeken correct toegeschreven aan Dennis Schipper.",
-      "imageAssetId": "veldio69-club-1",
-      "imageCaption": "Veldio · AI-illustratie bij Maatschappelijke clubactiviteit. Geen foto van de wedstrijd of gebeurtenis.",
+      "imageAssetId": "neutral-arena49",
+      "imageCaption": "AI-sfeerillustratie; geen foto van een werkelijk stadion, wedstrijd of persoon.",
       "imageVariants": [
         {
-          "id": "veldio69-club-1",
-          "url": "https://voetbalhub-redactie.onrender.com/article-art69/club-1.webp",
-          "caption": "Veldio · AI-illustratie bij Maatschappelijke clubactiviteit. Geen foto van de wedstrijd of gebeurtenis.",
+          "id": "neutral-arena49",
+          "url": "https://voetbalhub-redactie.onrender.com/editorial/veldio-arena.webp",
+          "caption": "AI-sfeerillustratie; geen foto van een werkelijk stadion, wedstrijd of persoon.",
           "credit": "Veldio",
           "source": "Veldio · illustratie",
           "rights": "cleared",
@@ -1591,27 +1968,7 @@
             "method": "approved-library49",
             "mode": "approved-library",
             "pipelineVersion": 49,
-            "assetSha256": "ea436ae1778a3c402bacb93c1249c39d135da9b09cd9c329ef23503d8c94a195",
-            "kitVerified": true,
-            "playerIdentityVerified": true,
-            "aiDisclosureVerified": true,
-            "clubs": [],
-            "generated": true,
-            "qualityTier": "contextual-illustration"
-          }
-        },
-        {
-          "id": "veldio69-club-2",
-          "url": "https://voetbalhub-redactie.onrender.com/article-art69/club-2.webp",
-          "caption": "Veldio · AI-illustratie bij Maatschappelijke clubactiviteit. Geen foto van de wedstrijd of gebeurtenis.",
-          "credit": "Veldio",
-          "source": "Veldio · illustratie",
-          "rights": "cleared",
-          "review": {
-            "method": "approved-library49",
-            "mode": "approved-library",
-            "pipelineVersion": 49,
-            "assetSha256": "9b18d048d002b60a324b7f7bfefe4ad508ed5b13cdc94a565b1d9e4fd74c2362",
+            "assetSha256": "9827c7dbb48ac6142389ba4c0edfb6084e876592ef97eb771e2559f7af5ccc4a",
             "kitVerified": true,
             "playerIdentityVerified": true,
             "aiDisclosureVerified": true,
@@ -1623,9 +1980,9 @@
       ],
       "imageRotation": {
         "method": "approved-article-v69",
-        "count": 2,
+        "count": 1,
         "maximum": 6,
-        "selectedId": "veldio69-club-1",
+        "selectedId": "neutral-arena49",
         "context": {
           "category": "club",
           "clubs": [],
@@ -1672,7 +2029,7 @@
         "duplicateChecked": true,
         "languageChecked": true
       },
-      "imageUrl": "https://voetbalhub-redactie.onrender.com/article-art69/club-1.webp",
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/editorial/veldio-arena.webp",
       "imageSource": "Veldio · illustratie",
       "imageCredit": "Veldio",
       "imageRights": "cleared",
@@ -1680,7 +2037,7 @@
         "method": "approved-library49",
         "mode": "approved-library",
         "pipelineVersion": 49,
-        "assetSha256": "ea436ae1778a3c402bacb93c1249c39d135da9b09cd9c329ef23503d8c94a195",
+        "assetSha256": "9827c7dbb48ac6142389ba4c0edfb6084e876592ef97eb771e2559f7af5ccc4a",
         "kitVerified": true,
         "playerIdentityVerified": true,
         "aiDisclosureVerified": true,
@@ -1689,13 +2046,13 @@
         "qualityTier": "contextual-illustration"
       },
       "autoPublish": false,
-      "imageAssetId": "veldio69-club-1",
-      "imageCaption": "Veldio · AI-illustratie bij Maatschappelijke clubactiviteit. Geen foto van de wedstrijd of gebeurtenis.",
+      "imageAssetId": "neutral-arena49",
+      "imageCaption": "AI-sfeerillustratie; geen foto van een werkelijk stadion, wedstrijd of persoon.",
       "imageVariants": [
         {
-          "id": "veldio69-club-1",
-          "url": "https://voetbalhub-redactie.onrender.com/article-art69/club-1.webp",
-          "caption": "Veldio · AI-illustratie bij Maatschappelijke clubactiviteit. Geen foto van de wedstrijd of gebeurtenis.",
+          "id": "neutral-arena49",
+          "url": "https://voetbalhub-redactie.onrender.com/editorial/veldio-arena.webp",
+          "caption": "AI-sfeerillustratie; geen foto van een werkelijk stadion, wedstrijd of persoon.",
           "credit": "Veldio",
           "source": "Veldio · illustratie",
           "rights": "cleared",
@@ -1703,27 +2060,7 @@
             "method": "approved-library49",
             "mode": "approved-library",
             "pipelineVersion": 49,
-            "assetSha256": "ea436ae1778a3c402bacb93c1249c39d135da9b09cd9c329ef23503d8c94a195",
-            "kitVerified": true,
-            "playerIdentityVerified": true,
-            "aiDisclosureVerified": true,
-            "clubs": [],
-            "generated": true,
-            "qualityTier": "contextual-illustration"
-          }
-        },
-        {
-          "id": "veldio69-club-2",
-          "url": "https://voetbalhub-redactie.onrender.com/article-art69/club-2.webp",
-          "caption": "Veldio · AI-illustratie bij Maatschappelijke clubactiviteit. Geen foto van de wedstrijd of gebeurtenis.",
-          "credit": "Veldio",
-          "source": "Veldio · illustratie",
-          "rights": "cleared",
-          "review": {
-            "method": "approved-library49",
-            "mode": "approved-library",
-            "pipelineVersion": 49,
-            "assetSha256": "9b18d048d002b60a324b7f7bfefe4ad508ed5b13cdc94a565b1d9e4fd74c2362",
+            "assetSha256": "9827c7dbb48ac6142389ba4c0edfb6084e876592ef97eb771e2559f7af5ccc4a",
             "kitVerified": true,
             "playerIdentityVerified": true,
             "aiDisclosureVerified": true,
@@ -1735,9 +2072,9 @@
       ],
       "imageRotation": {
         "method": "approved-article-v69",
-        "count": 2,
+        "count": 1,
         "maximum": 6,
-        "selectedId": "veldio69-club-1",
+        "selectedId": "neutral-arena49",
         "context": {
           "category": "club",
           "clubs": [],
@@ -3101,6 +3438,6 @@
     }
   ],
   "imagePolicyVersion": 69,
-  "mirroredAt": "2026-11-30T20:03:48.948Z",
+  "mirroredAt": "2026-12-02T21:39:39.798Z",
   "source": "https://voetbalhub-redactie.onrender.com/articles"
 }
