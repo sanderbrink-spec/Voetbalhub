@@ -44,3 +44,10 @@ test('136: targeted search falls back to independent official links on empty res
   assert.deepEqual(found,[doc.url]);
  }
 });
+
+test('136: official evidence recovery uses the same 72-hour freshness policy as news selection',()=>{
+ const job={status:'review',failureStage:'verification',failureCategory:'journalistic_rejection',reason:'claim_evidence_mismatch',urls:[doc.url],attempts:2};
+ const at=hours=>({...doc,publishedAt:new Date(now-hours*3600000).toISOString()});
+ assert.equal(reopenPrimaryEvidence136({...job},[at(59)],now),true);
+ assert.equal(reopenPrimaryEvidence136({...job},[at(73)],now),false);
+});
