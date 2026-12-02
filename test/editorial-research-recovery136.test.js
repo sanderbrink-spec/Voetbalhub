@@ -33,3 +33,14 @@ test('136: contract signing is assigned contract artwork',()=>{
  const article={headline:'Jonge speler tekent contract bij AZ',standfirst:'De club heeft een overeenkomst gesloten.',articleKind:'announcement'};
  assert.equal(images.context(article).category,'contract');
 });
+
+test('136: targeted search falls back to independent official links on empty response or 429',async()=>{
+ const {discoverCorroboration}=require('../scripts/editorial-discovery53');
+ const indexes=[{url:'https://www.az.nl/inside-az/nieuws/',articlePath:'^/inside-az/nieuws/[0-9]{4}/[^/]+/[^/]+/?$'}];
+ const lead={title:'Simons verlengt bij AZ',url:'https://www.vi.nl/nieuws/simons',html:'<a href="https://www.az.nl/inside-az/nieuws/2026/december/simons-verlengt-bij-az">AZ</a><a href="https://example.com/fake">fake</a>'};
+ for(const ok of [true,false]){
+  const fetcher=async()=>({ok,status:ok?200:429,body:{cancel:async()=>{}}});
+  const found=await discoverCorroboration(lead,indexes,fetcher,async()=>JSON.stringify({articles:[]}));
+  assert.deepEqual(found,[doc.url]);
+ }
+});
