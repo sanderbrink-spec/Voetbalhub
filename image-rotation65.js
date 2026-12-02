@@ -35,8 +35,8 @@ function context(article) {
   if(!legacy&&!fixtureId&&article.type!=='column'){
     if(/\b(?:afgelast\w*|verplaatst\w*|opnieuw ingepland|speelschema)\b/i.test(headline)&&
        /\b(?:wedstrijd\w*|duel\w*|speelschema)\b/i.test(headline))category='competition';
-    else if(category==='club'&&/\b(?:contract\w*|overeenkomst)\b/i.test(headline)&&
-       !/\b(?:transfer|huurt|overgenomen|vertrekt)\b/i.test(headline))category='contract';
+    else if(['club','transfer'].includes(category)&&article.transferStatus!=='confirmed'&&/\b(?:contract\w*|overeenkomst)\b/i.test(headline)&&
+       !/\b(?:transfer|overstap|huurt|overgenomen|vertrekt|aangetrokken)\b/i.test(headline))category='contract';
   }
   const kickoff = legacy?.kickoff && (!legacy.matchId || legacy.matchId === fixtureId) ? legacy.kickoff : source;
   const venueId = source.venueId || source.venue?.id || legacy?.venueId;
