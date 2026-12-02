@@ -1,4 +1,5 @@
 'use strict';
+const recoveryDesk = require('../editorial-recovery-desk');
 const fs=require('node:fs');
 const crypto=require('node:crypto');
 const M=require('../editorial-desk-model');
@@ -1141,8 +1142,8 @@ function reopenPrimaryEvidence136(job,group,now){
  delete job.checkpoint;
  return true;
 }
-async function extractCandidate(docs,options,now){
- const fragments=docs.map(evidenceFragments);
+async function extractCandidate(docs,options,now,research=false){
+ const fragments=docs.map(doc=>research?recoveryDesk.researchFragments(doc,evidenceFragments(doc)):evidenceFragments(doc));
  const authority=docs.length===1?primaryAuthority(docs[0]):'';
  const scope=authority
   ? 'De enige bron is bevoegd voor haar eigen officiële besluit. Extraheer alleen een announcement als de club of bond dat besluit zelf bevestigt. Gebruik geen gerucht, betwiste claim of transfer tussen clubs. De bron moet elk feit expliciet ondersteunen. Gebruik bronattributie en selecteer alle inhoudelijk verschillende relevante feiten, maximaal acht. Een rijke bekendmaking mag niet tot alleen de benoeming worden teruggebracht. Probeer bij een rijk officieel besluit vier tot acht inhoudelijk verschillende letterlijk onderbouwde bronpassages te vinden. Neem afzonderlijke passages op voor de benoeming, ingangsdatum, contractduur, nieuwe stafverdeling, relevante carrièrestappen en de expliciet genoemde afweging van de clubleiding, voor zover de bron dit bevat. De schrijver moet voldoende inhoud krijgen om een zelfstandig achtergrondrijk bericht te maken. Leg geen onjuiste achtergrond of veronderstelde beweegredenen vast. Vermijd historische wedstrijdresultaten en promotieclaims die aanvullende wedstrijdverificatie vereisen. Eén expliciet bevestigd, belangrijk besluit volstaat voor een kort bericht. Kies eerst het concrete besluit en de ingangsdatum of looptijd. Kies daarna afzonderlijke feiten die de aanleiding, betrokken functie of directe gevolgen verduidelijken, uitsluitend als de bron die expliciet noemt. Vermijd meerdere parafrases van hetzelfde feit. Gebruik geen tweede bron of sharedEventEvidence.'
@@ -2633,14 +2634,21 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
  // find independent proof. Spend a bounded search on the freshest unpaired
  // leads, then run the original evidence and quality gates on the results.
  if(!focusSourceUrl&&!fixtureFocus){
+  const researchState=durable.capacity||{};
+  const recentMisses=Object.fromEntries(Object.entries(researchState.corroborationMisses||{})
+   .filter(([,at])=>Number.isFinite(at)&&now-at<3600000).sort((a,b)=>b[1]-a[1]).slice(0,100));
+  const researchKey=doc=>sha(JSON.stringify([doc.url,doc.text||doc.title,report.sources.gdelt.status]));
+  const rejectedUrls=new Set(durable.queue.records.filter(job=>job.status==='review'&&job.failureStage==='verification').flatMap(job=>job.urls||[]));
   const research=discovered.filter(doc=>{
    const at=Date.parse(doc.publishedAt||'');
    return Number.isFinite(at)&&at<=now&&now-at<=24*3600000&&
-    nationallyRelevant(doc)&&!primaryAuthority(doc)&&!partnerDocuments(doc,discovered).length;
+    !recentMisses[researchKey(doc)]&&(rejectedUrls.has(doc.url)||nationallyRelevant(doc)&&!primaryAuthority(doc))&&
+    !partnerDocuments(doc,discovered).length;
   }).sort((a,b)=>editorialPriority(b)-editorialPriority(a)||Date.parse(b.publishedAt)-Date.parse(a.publishedAt)).slice(0,3);
   // If the global search provider is unavailable, avoid repeating the same
   // rate-limited or stalled request three times in the same cycle.
-  const scoutSearch=require('./editorial-scout-search127').selectScoutSearch({leads,notes:researchNotes,now,existing:research});
+  const suggestedSearch=require('./editorial-scout-search127').selectScoutSearch({leads,notes:researchNotes,now,existing:research});
+  const scoutSearch=suggestedSearch&&!recentMisses[researchKey(suggestedSearch)]?suggestedSearch:null;
   // Replace at most one of three search slots; preserve all evidence checks.
   if(scoutSearch){if(research.length===3)research.pop();research.push(scoutSearch);}
   const hasSearch=report.sources.gdelt.status==='ok';
@@ -2650,10 +2658,12 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
   const extra=new Set();
   results.forEach((result,index)=>{
    if(result.status==='fulfilled'){
+    if(!result.value.length)recentMisses[researchKey(research[index])]=now;
     for(const url of result.value)if(!links.has(url))extra.add(url);
     report.signals.push({route:'news',topic:research[index].title,outcome:'targeted_corroboration_search',links:result.value.length});
    }else report.sourceErrors.push({source:'Gericht brononderzoek',error:result.reason.message});
   });
+  researchState.corroborationMisses=recentMisses;
   for(const url of extra)links.add(url);
   const recovered=await Promise.all([...extra].slice(0,12).map(load));
   for(const doc of recovered)if(doc&&!discovered.some(item=>item.url===doc.url))discovered.push(doc);
@@ -2941,6 +2951,7 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
  let reopenedMatchDrafts106B=0;
  let alternateWriterTrials136=0;
  let primaryEvidenceTrials136=0;
+ let recoveryStarts=0;
  const alternateWriterAvailable136=['groq','openai'].every(p=>report.providers.some(x=>x.provider===p&&x.enabled));
  for(const group of scheduled){
   if(focusSourceUrl&&(group.matchRecord||group[0].url!==focusSourceUrl))continue;
@@ -2948,6 +2959,21 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
   if(seenGroups.has(key))continue;
   seenGroups.add(key);
   const job=durable.queue.enqueue(group,now);
+  if(job.status==='review' && ['verification','generation','quality'].includes(job.failureStage)){
+   const record=group.matchRecord;
+   const publishedAt=Date.parse(record?.publishedAt||group[0].publishedAt);
+   const evidence=groupEvidenceHash(group);
+   const action=recoveryDesk.decide(job,{ageHours:(now-publishedAt)/3600000,
+    maxAgeHours:record?48:config.maxAgeHours,evidence,alternateWriter:alternateWriterAvailable136});
+   const started=recoveryStarts<2 && recoveryDesk.reopen(job,action,evidence,now);
+   report.signals.push({route:record?'match':'news',topic:group[0].title,
+    outcome:'editor_recovery_decision',action,started,previousReason:job.reason});
+   if(!started){
+    if(action==='expired')durable.queue.finish(job,'skipped',now,{reason:'expired_story'});
+    continue;
+   }
+   recoveryStarts++;
+  }
   if(group.clubPreview){
    job.clubPreviewId=group.clubPreview.fixture.id;
    job.previewKickoff=group.clubPreview.kickoff;
@@ -3404,7 +3430,8 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
    const savedCheckpoint=openCheckpoint(job.checkpoint,secret,job.id);
    const checkpoint=savedCheckpoint?.evidenceHash===evidenceHash&&savedCheckpoint.expiresAt>now?savedCheckpoint:{evidenceHash,expiresAt:now+24*3600000,revisions:0};
    router.lastWriter=checkpoint.writer||null;router.articleId=job.id;
-   router.preferOpenAIWriter=Boolean(group.replacePreviewId||job.alternateWriterRecovery136);
+   const recoveryAction=job.recoveryHistory?.at(-1)?.action;
+   router.preferOpenAIWriter=Boolean(group.replacePreviewId||job.alternateWriterRecovery136||recoveryAction==='alternate_writer');
    let traceCursor=router.trace.length;
    const traceStart=traceCursor;
    async function checkpointStep(values){Object.assign(checkpoint,values,{writer:router.lastWriter,trace:[...(checkpoint.trace||[]),...router.trace.slice(traceCursor)]});traceCursor=router.trace.length;job.checkpoint=sealCheckpoint(checkpoint,secret,job.id);await durable.save();}
@@ -3427,7 +3454,7 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
     }
    }
    const candidate=group.clubPreview||group.promotionCandidate||checkpoint.candidate||(matchRecord?{topic,kind:matchRecord.articleKind,category:matchRecord.category}:
-    group.drawCandidate||group.internationalPreview||group.officialFinalCandidate||group.bootstrap?.candidate||group.officialReactionCandidate||group.officialCoachCandidate||group.officialDisciplinaryCandidate||(group.length===1&&(confirmedUefaQualification(group[0])||confirmedFederationCoachDeparture(group[0])||confirmedClubHonoraryMembership(group[0])))||confirmedTrainingCampDeparture(group)||await extractCandidate(group,ai,now));
+    group.drawCandidate||group.internationalPreview||group.officialFinalCandidate||group.bootstrap?.candidate||group.officialReactionCandidate||group.officialCoachCandidate||group.officialDisciplinaryCandidate||(group.length===1&&(confirmedUefaQualification(group[0])||confirmedFederationCoachDeparture(group[0])||confirmedClubHonoraryMembership(group[0])))||confirmedTrainingCampDeparture(group)||await extractCandidate(group,ai,now,recoveryAction==='research'));
    if(group.length===1&&!matchRecord&&host(group[0].url)==='uefa.com'&&
       candidate?.primaryAuthority==='association_decision'&&Array.isArray(candidate.facts))
      report.signals.push({route:'news',topic:group[0].title,outcome:'uefa_status_literal_facts',facts:candidate.facts.length});
@@ -3490,7 +3517,7 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
    let draft=checkpoint.draft;
    if(!draft&&matchRecord){
     draft=await complete([
-      {role:'system',content:M.storyStyle+' '+matchGuidance.writingPrompt(matchRecord)},
+      {role:'system',content:M.storyStyle+' '+matchGuidance.writingPrompt(matchRecord)+(recoveryAction==='rewrite'?' '+recoveryDesk.rewriteBrief:'')},
       {role:'user',content:JSON.stringify({
        verifiedFacts:facts,match:matchRecord.match,articleKind:matchRecord.articleKind,
        allowedNumbers:matchGuidance.allowedNumbers(facts),
@@ -3505,7 +3532,7 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
     if(draft?.skip)throw Error('Onvoldoende bewezen feiten voor een origineel wedstrijdverslag.');
     report.generationOrigin='production_ai';
    }else if(!draft){
-    draft=await createEditorialDraft({topic,category:candidate.category,facts,sourceUrls:sources.map(s=>s.url),recentHeadlines:comparison.slice(0,20).map(a=>a.headline),articleKind:candidate.kind,primaryAuthority:candidate.primaryAuthority,match:candidate.match||null,compact,officialFinal:Boolean(group.officialFinalCandidate),officialReaction:Boolean(group.officialReactionCandidate),automaticPublication:true,clubPreview:Boolean(group.clubPreview),drawBrief},{apiKey:groqKey,model,fetcher:ai.fetcher,router,resume:checkpoint.generation,onProgress:generation=>checkpointStep({generation}),timeoutMs:180000});
+    draft=await createEditorialDraft({topic,category:candidate.category,facts,sourceUrls:sources.map(s=>s.url),recentHeadlines:comparison.slice(0,20).map(a=>a.headline),articleKind:candidate.kind,primaryAuthority:candidate.primaryAuthority,match:candidate.match||null,compact,officialFinal:Boolean(group.officialFinalCandidate),officialReaction:Boolean(group.officialReactionCandidate),automaticPublication:true,clubPreview:Boolean(group.clubPreview),drawBrief,rewrite:recoveryAction==='rewrite'},{apiKey:groqKey,model,fetcher:ai.fetcher,router,resume:checkpoint.generation,onProgress:generation=>checkpointStep({generation}),timeoutMs:180000});
     report.generationOrigin='production_ai';
    }
    await checkpointStep({draft,generation:null});

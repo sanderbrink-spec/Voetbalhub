@@ -13,6 +13,6 @@ for(const state of ['stale','active','recent','fresh-lead','no-fresh-lead'])test
  const calls=[];
  const github={rest:{repos:{getContent:async()=>({data:JSON.stringify(scoutState)})},actions:{listWorkflowRuns:async args=>({data:{workflow_runs:[args.event==='schedule'?old:latest]}}),createWorkflowDispatch:async args=>calls.push(args)},issues:{listForRepo:async()=>({data:[]}),create:async()=>{}}}};
  await execute(github,{repo:{owner:'owner',repo:'repo'}},{notice(){},info(){},warning(){},setFailed(message){throw Error(message);}},workflowRequire);
- assert.equal(calls.length,['stale','fresh-lead'].includes(state)?1:0);
+ assert.equal(calls.length,['stale','fresh-lead','no-fresh-lead'].includes(state)?1:0);
  if(calls.length)assert.equal(calls[0].ref,'main');
 });

@@ -19,21 +19,13 @@ function recoveryWindow(items,now=Date.now()){
 
 // 117: cheap scout heartbeat, bounded full editorial processing. A lead is
 // only a scheduling signal, not verified evidence or permission to publish.
-function publicationOpportunity117(items,scoutState,now=Date.now()){
+function publicationOpportunity117(items,now=Date.now()){
  const runs=Array.isArray(items)?items:[];
  if(runs.some(run=>run&&run.status!=='completed'))return {allowed:false,reason:'active'};
  const real=runs.filter(run=>run?.status==='completed'&&run.conclusion!=='skipped'&&!isSafeValidationOnly(run))
   .map(run=>Date.parse(run.created_at||'')).filter(at=>Number.isFinite(at)&&at<=now);
  const last=real.length?Math.max(...real):null;
- if(last===null||now-last>=30*60000)return {allowed:true,reason:'overdue'};
- if(now-last<15*60000)return {allowed:false,reason:'cooldown'};
- const scan=Date.parse(scoutState?.lastScanAt||'');
- const fresh=Number.isFinite(scan)&&scan<=now&&now-scan<=30*60000&&
-  Array.isArray(scoutState?.leads)&&scoutState.leads.some(lead=>{
-   const seen=Date.parse(lead?.seenAt||'');const published=Date.parse(lead?.publishedAt||'');
-   return Number.isFinite(seen)&&seen>last&&seen<=scan&&
-    Number.isFinite(published)&&published<=now&&now-published<=72*3600000;
-  });
- return {allowed:Boolean(fresh),reason:fresh?'new_scout_lead':'no_new_lead'};
+ if(last===null||now-last>=15*60000)return {allowed:true,reason:'overdue'};
+ return {allowed:false,reason:'cooldown'};
 }
 module.exports={WINDOW_MS,isSafeValidationOnly,recoveryWindow,publicationOpportunity117};

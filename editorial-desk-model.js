@@ -145,7 +145,10 @@
  if(!['match_report','score_update'].includes(payload.articleKind))return [];
  const blocks=[d.headline,d.standfirst,...(Array.isArray(d.body)?d.body:[])].filter(p=>typeof p==='string');
  const statPattern=/\b(?:schoten op doel|doelpogingen op doel|schoten|doelpogingen|balbezit|hoekschoppen|corners|passes|passnauwkeurigheid|expected goals|xg|reddingen|overtredingen)\b/gi;
- const statSentences=blocks.flatMap(p=>p.split(/(?<=[.!?])\s+/u)).filter(s=>/\d/.test(s)&&[...s.matchAll(statPattern)].length);
+ const number=/\d|\b(?:een|twee|drie|vier|vijf|zes|zeven|acht|negen|tien|elf|twaalf|dertien|veertien|vijftien|zestien|zeventien|achttien|negentien|twintig)\b/i;
+ const statSentences=blocks.flatMap(p=>p.split(/(?<=[.!?])\s+/u))
+  .map(sentence=>sentence.replace(/\b(?:schoot|schoten|schiet)\s+(\d+|[\p{L}]+)\s+(?:keer|maal)\s+op doel\b/giu,'$1 schoten op doel'))
+  .filter(sentence=>number.test(sentence)&&[...sentence.matchAll(statPattern)].length);
  const types=new Set(statSentences.flatMap(s=>[...s.matchAll(statPattern)].map(m=>m[0].toLowerCase().replace(/^corners$/,'hoekschoppen').replace(/^doelpogingen/,'schoten'))));
  const issues=[];
  if(types.size>2||statSentences.length>2)issues.push('Statistiekenlijst in plaats van voetbaljournalistiek: kies hoogstens twee betekenisvolle statistische categorieën en maximaal twee cijferzinnen; schrap de rest.');

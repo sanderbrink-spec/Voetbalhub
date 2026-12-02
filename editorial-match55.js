@@ -55,7 +55,7 @@ function candidate(fixture, now) {
  const half = fixture.halfTime;
  const hasHalf = [half?.home, half?.away].every(validScore) && half.home <= home && half.away <= away;
  const round = /^(?:Speelronde \d+|Competitiefase|Achtste finale|Kwartfinale|Halve finale|Finale)$/.test(fixture.round) ? fixture.round : '';
- if (!round) return null;
+ if (!round && !(sportmonks && fixture.regularTimeFinal === true)) return null;
  const category = championsLeague ? 'Champions League' : ({eredivisie:'Eredivisie',kkd:'Keuken Kampioen Divisie',premierleague:'Premier League',knvbbeker:'KNVB Beker',eredivisieplayoffs:'Eredivisie Play-offs',championsleague:'Champions League',europaleague:'Europa League',conferenceleague:'Conference League'}[fixture.competition]||'Voetbal');
  // With only a score, report exceptional margins or a meeting of leading clubs.
  const leading = /^(Ajax|Feyenoord|PSV|AZ|FC Twente|Arsenal|Manchester City|Manchester United|Liverpool|Chelsea|Tottenham Hotspur|Newcastle United)$/i;
@@ -65,7 +65,7 @@ function candidate(fixture, now) {
  const topic = match.homeTeam + ' – ' + match.awayTeam;
  const verifiedFacts = [
   topic + ' eindigde in ' + home + '-' + away + '.',
-  category + ', ' + round.toLowerCase() + ', gespeeld op ' + match.playedAt + '.'
+  category + (round ? ', ' + round.toLowerCase() : '') + ', gespeeld op ' + match.playedAt + '.'
  ];
  if (hasHalf) verifiedFacts.push('Ruststand ' + half.home + '-' + half.away + '.');
  const timeline=sportmonks&&Array.isArray(fixture.goalTimeline)&&fixture.goalTimeline.length===home+away&&home+away>=1?fixture.goalTimeline:[];
