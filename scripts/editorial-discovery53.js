@@ -72,6 +72,19 @@ function researchTerms(title){
  return [...new Set(String(title||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().match(/[a-z0-9]{3,24}/g)||[])].filter(w=>!stop.has(w)).slice(0,4);
 }
 async function discoverCorroboration(doc,indexes,fetcher,readBody){
+ let searchError;
+ try{
+  const found=await queryCorroboration(doc,indexes,fetcher,readBody);
+  if(found.length)return found;
+ }catch(error){searchError=error;}
+ // A successful general scan does not guarantee that targeted searches work.
+ // Fall back to the existing independently validated publisher links.
+ const links=await linkedOfficialArticles(doc,indexes,fetcher,readBody);
+ if(searchError&&!links.length)throw searchError;
+ return links;
+}
+
+async function queryCorroboration(doc,indexes,fetcher,readBody){
  const terms=researchTerms(doc?.title);
  if(terms.length<2)return [];
  const origin=new URL(doc.url).hostname.replace(/^www\./,'');
