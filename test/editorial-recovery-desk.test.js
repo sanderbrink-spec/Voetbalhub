@@ -54,3 +54,29 @@ test('editors learn categorical lessons across dossiers without sharing source t
  const draft={body:['De thuisploeg had 27 schoten, waarvan zeven op doel. De ploeg had 69% balbezit.']};
  assert.ok(require('../editorial-desk-model').matchNarrativeIssues({articleKind:'match_report',draft}).some(x=>x.includes('Statistiekenlijst')));
 });
+
+test('phase 138 trains both recovery writers with a concrete evidence-bound match brief',()=>{
+ for(const action of ['rewrite','alternate_writer']){
+  const job={recoveryHistory:[{action,evidence:'a'}]};
+  const brief=desk.instructions([],'match_report',job);
+  assert.match(brief,/90\/100.*95\/100/);
+  assert.match(brief,/twee statistische categorieën en twee cijferzinnen/);
+  assert.match(brief,/kaarten en namen/);
+  assert.match(brief,/geen blessuretijd over de rust/);
+  assert.match(brief,/geef skip/);
+ }
+ assert.equal(desk.instructions([],'match_report',{}),'');
+});
+test('phase 138 learns multiple distinct failures without copying previous source text',()=>{
+ const job={recoveryHistory:[{action:'alternate_writer'}]};
+ desk.remember(job,'match_report','Statistiekenlijst; Controleer namen; journalistieke kwaliteit lager dan 85; woordelijke bronoverlap. Secret source wording.');
+ const brief=desk.instructions([job],'match_report',job);
+ assert.match(brief,/schoten op doel/);
+ assert.match(brief,/tussenstand/);
+ assert.match(brief,/generiek slot/);
+ assert.match(brief,/eigen ordening/);
+ assert.doesNotMatch(brief,/Secret source wording/);
+ const news=desk.instructions([],'announcement',{recoveryHistory:[{action:'rewrite'}]});
+ assert.match(news,/expliciete bronattributie/);
+ assert.doesNotMatch(news,/statistische categorieën/);
+});
