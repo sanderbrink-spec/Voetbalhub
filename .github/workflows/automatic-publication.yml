@@ -1,3 +1,4 @@
+# 2026-12-02: owner-requested production proof after PR #488; normal gates remain unchanged.
 name: Automatic verified news and images
 on:
   push:
