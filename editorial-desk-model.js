@@ -148,6 +148,7 @@
  const number=/\d|\b(?:een|twee|drie|vier|vijf|zes|zeven|acht|negen|tien|elf|twaalf|dertien|veertien|vijftien|zestien|zeventien|achttien|negentien|twintig)\b/i;
  const statSentences=blocks.flatMap(p=>p.split(/(?<=[.!?])\s+/u))
   .map(sentence=>sentence.replace(/\b(?:schoot|schoten|schiet)\s+(\d+|[\p{L}]+)\s+(?:keer|maal)\s+op doel\b/giu,'$1 schoten op doel'))
+  .map(sentence=>sentence.replace(/(\b(?:schoten|doelpogingen)\b[^.!?]{0,90}?)(\b(?:waarvan|met)\s+(?:\d+|[\p{L}]+)\s+)op doel\b/giu,'$1$2schoten op doel'))
   .filter(sentence=>number.test(sentence)&&[...sentence.matchAll(statPattern)].length);
  const types=new Set(statSentences.flatMap(s=>[...s.matchAll(statPattern)].map(m=>m[0].toLowerCase().replace(/^corners$/,'hoekschoppen').replace(/^doelpogingen/,'schoten'))));
  const issues=[];

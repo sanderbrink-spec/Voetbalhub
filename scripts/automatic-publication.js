@@ -3514,10 +3514,11 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
     report.signals.push({route:matchRecord?'match':'news',topic,outcome:'awaiting_reviewer_capacity'});
     throw new ProviderUnavailable([{provider:'independent_review',reason:'capacity'}],3600);
    }
+   const writingLessons=recoveryDesk.instructions(durable.queue.records,candidate.kind,job);
    let draft=checkpoint.draft;
    if(!draft&&matchRecord){
     draft=await complete([
-      {role:'system',content:M.storyStyle+' '+matchGuidance.writingPrompt(matchRecord)+(recoveryAction==='rewrite'?' '+recoveryDesk.rewriteBrief:'')},
+      {role:'system',content:M.storyStyle+' '+matchGuidance.writingPrompt(matchRecord)+' '+writingLessons+(recoveryAction==='rewrite'?' '+recoveryDesk.rewriteBrief:'')},
       {role:'user',content:JSON.stringify({
        verifiedFacts:facts,match:matchRecord.match,articleKind:matchRecord.articleKind,
        allowedNumbers:matchGuidance.allowedNumbers(facts),
@@ -3532,7 +3533,7 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
     if(draft?.skip)throw Error('Onvoldoende bewezen feiten voor een origineel wedstrijdverslag.');
     report.generationOrigin='production_ai';
    }else if(!draft){
-    draft=await createEditorialDraft({topic,category:candidate.category,facts,sourceUrls:sources.map(s=>s.url),recentHeadlines:comparison.slice(0,20).map(a=>a.headline),articleKind:candidate.kind,primaryAuthority:candidate.primaryAuthority,match:candidate.match||null,compact,officialFinal:Boolean(group.officialFinalCandidate),officialReaction:Boolean(group.officialReactionCandidate),automaticPublication:true,clubPreview:Boolean(group.clubPreview),drawBrief,rewrite:recoveryAction==='rewrite'},{apiKey:groqKey,model,fetcher:ai.fetcher,router,resume:checkpoint.generation,onProgress:generation=>checkpointStep({generation}),timeoutMs:180000});
+    draft=await createEditorialDraft({topic,category:candidate.category,facts,sourceUrls:sources.map(s=>s.url),recentHeadlines:comparison.slice(0,20).map(a=>a.headline),articleKind:candidate.kind,primaryAuthority:candidate.primaryAuthority,match:candidate.match||null,compact,officialFinal:Boolean(group.officialFinalCandidate),officialReaction:Boolean(group.officialReactionCandidate),automaticPublication:true,clubPreview:Boolean(group.clubPreview),drawBrief,writingLessons,rewrite:recoveryAction==='rewrite'},{apiKey:groqKey,model,fetcher:ai.fetcher,router,resume:checkpoint.generation,onProgress:generation=>checkpointStep({generation}),timeoutMs:180000});
     report.generationOrigin='production_ai';
    }
    await checkpointStep({draft,generation:null});
@@ -3609,6 +3610,7 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
      if(!/^Tweede feitencontrole: /.test(error.message))throw error;
      rejection=error.message;
     }
+    recoveryDesk.remember(job,candidate.kind,rejection);
     if(!assessment){
      report.assessments.push({topic,revision,approved:false,score:null,reasons:[rejection],...(focusSourceUrl?{draft:{headline:draft.headline,standfirst:draft.standfirst,body:draft.body}}:{})});
     }

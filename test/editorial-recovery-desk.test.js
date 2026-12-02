@@ -44,3 +44,13 @@ test('numeric and written statistics share the same journalistic limit',()=>{
  const draft={body:['City had 51% balbezit. City schoot drie keer op doel. Beide teams kregen vijf hoekschoppen.']};
  assert.ok(matchNarrativeIssues({articleKind:'match_report',draft}).some(issue=>issue.includes('Statistiekenlijst')));
 });
+test('editors learn categorical lessons across dossiers without sharing source text',()=>{
+ const first={}, next={};
+ desk.remember(first,'match_report','Statistiekenlijst: tekst van een externe bron.');
+ assert.deepEqual(first.editorLessons,{kind:'match_report',ids:['statistics']});
+ assert.match(desk.instructions([first,next],'match_report',next),/wedstrijdmoment/);
+ assert.equal(desk.instructions([first,next],'announcement',next),'');
+ assert.doesNotMatch(desk.instructions([first],'match_report',next),/externe bron/);
+ const draft={body:['De thuisploeg had 27 schoten, waarvan zeven op doel. De ploeg had 69% balbezit.']};
+ assert.ok(require('../editorial-desk-model').matchNarrativeIssues({articleKind:'match_report',draft}).some(x=>x.includes('Statistiekenlijst')));
+});
