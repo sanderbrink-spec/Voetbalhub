@@ -39,3 +39,8 @@ test('verified score can be rechecked without a round, never infer progression',
  assert.equal(matches.candidate({...row,regularTimeFinal:false},now),null);
  assert.equal(matches.candidate({...row,resultExpiresAt:now-1},now),null);
 });
+test('numeric and written statistics share the same journalistic limit',()=>{
+ const {matchNarrativeIssues}=require('../editorial-desk-model');
+ const draft={body:['City had 51% balbezit. City schoot drie keer op doel. Beide teams kregen vijf hoekschoppen.']};
+ assert.ok(matchNarrativeIssues({articleKind:'match_report',draft}).some(issue=>issue.includes('Statistiekenlijst')));
+});
