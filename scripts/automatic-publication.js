@@ -1133,7 +1133,7 @@ function repairPrimarySentenceBoundaries(candidate,docs,now){
 function reopenPrimaryEvidence136(job,group,now){
  const doc=group?.[0],at=Date.parse(doc?.publishedAt||'');
  if(!job||group.length!==1||group.matchRecord||!primaryAuthority(doc)||
-  !Number.isFinite(at)||at>now||now-at>48*3600000||
+  !Number.isFinite(at)||at>now||now-at>config.maxAgeHours*3600000||
   job.status!=='review'||job.failureStage!=='verification'||job.failureCategory!=='journalistic_rejection'||
   job.reason!=='claim_evidence_mismatch'||job.primaryEvidenceRecovery136||
   job.urls?.length!==1||job.urls[0]!==doc.url)return false;
@@ -2566,7 +2566,7 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
   report.sources[competition]={status:'ok'};
   for(const fixture of fixtures){
    const record=matches.candidate(fixture,now);
-   if(!record){report.routes.match.rejected++;report.signals.push({route:'match',matchId:fixture.id,outcome:'insufficient_or_low_impact_result'});continue;}
+   if(!record){report.routes.match.rejected++;report.signals.push({route:'match',matchId:fixture.id,outcome:'insufficient_or_low_impact_result',competition:fixture.competition,round:fixture.round||null,status:fixture.status,score:fixture.goals,halfTimeAvailable:Boolean(fixture.halfTime),goalEvents:fixture.goalTimeline?.length||0,registeredStatistics:Object.keys(fixture.verifiedStats||{}).length});continue;}
    // Quantify the coverage of live verified match facts without exposing
    // the source body or any provider credentials in the public run report.
    report.signals.push({route:'match',matchId:record.matchId,outcome:'match_evidence_inventory',
