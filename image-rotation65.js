@@ -25,10 +25,19 @@ function context(article) {
   const requested = article.imageCategory || article.articleKind || article.feedLifecycle?.kind;
   const explicit = requested === 'analysis' && clubs.length === 2 ? 'match_analysis' : requested;
   const fixtureAnnouncement = /\b(?:bekerduel|competitieduel|wedstrijd|duel)\b.*\b(?:datum|verplaatst|aftrap|speelschema)\b/i.test(article.headline || '');
-  const category = legacy?.category || (article.type === 'column' ? 'column' :
+  let category = legacy?.category || (article.type === 'column' ? 'column' :
     ({match_report:'report', score_update:'report', match_preview:'preview', match_analysis:'match-analysis', recap:'recap'})[explicit] ||
     (library.categories.includes(explicit) ? explicit : clubs.length === 2 ? 'report' : fixtureAnnouncement ? 'preview' : library.context(article).category));
   const fixtureId = article.matchId || source.id || '';
+  // Scheduling announcements are not fixture previews; contract news is not
+  // a generic club/community activity. Preserve explicit reviewed mappings.
+  const headline=String(article.headline||article.draft?.headline||'');
+  if(!legacy&&!fixtureId&&article.type!=='column'){
+    if(/\b(?:afgelast\w*|verplaatst\w*|opnieuw ingepland|speelschema)\b/i.test(headline)&&
+       /\b(?:wedstrijd\w*|duel\w*|speelschema)\b/i.test(headline))category='competition';
+    else if(category==='club'&&/\b(?:contract\w*|overeenkomst)\b/i.test(headline)&&
+       !/\b(?:transfer|huurt|overgenomen|vertrekt)\b/i.test(headline))category='contract';
+  }
   const kickoff = legacy?.kickoff && (!legacy.matchId || legacy.matchId === fixtureId) ? legacy.kickoff : source;
   const venueId = source.venueId || source.venue?.id || legacy?.venueId;
   return {category, clubs:MATCH_CATEGORIES.includes(category) ? clubs : [], fixtureId, competition:article.category || '',
@@ -45,10 +54,12 @@ function eligible(article, rows = library.catalog(), ctx = context(article)) {
   const legacyArchive = article.status === 'published' && Object.hasOwn(archived, article.id);
   if (legacy?.exclude || (matches && ctx.clubs.length !== 2)) return [];
   if (!selection116.compatibleStatus(ctx.category,ctx.fixtureStatus)) return [];
+  const headline=String(article.headline||article.draft?.headline||'');
+  const genericClubNews=!legacy&&ctx.category==='club'&&!/\b(?:maatschappelijk\w*|buurt\w*|vrijwilliger\w*|stichting|goede doel|activiteit\w*|beweeg\w*)\b/i.test(headline);
   const options = rows.filter(asset => premium.accepted(asset) && asset.sha256 &&
     (['original-ai','original-vector'].includes(asset.rights) ||
       (asset.rights === 'licensed' && asset.credit && asset.source && /^https:\/\//.test(asset.licenseUrl))) &&
-    (asset.categories.includes(ctx.category) || legacy?.approvedAsset === asset.id) &&
+    ((genericClubNews ? asset.categories.includes('neutral') : asset.categories.includes(ctx.category)) || legacy?.approvedAsset === asset.id) &&
     (!asset.fixtureId || asset.fixtureId === ctx.fixtureId) &&
     (!ctx.imageKind || legacyArchive ||
       stadium74.allowedForMatch(asset,{...ctx,category:ctx.imageKind})) &&
