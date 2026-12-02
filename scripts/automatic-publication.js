@@ -2644,19 +2644,9 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
   // Replace at most one of three search slots; preserve all evidence checks.
   if(scoutSearch){if(research.length===3)research.pop();research.push(scoutSearch);}
   const hasSearch=report.sources.gdelt.status==='ok';
-  const results=await Promise.allSettled(research.map(async doc=>{
-   if(!hasSearch)return linkedOfficialArticles(doc,config.newsIndexes,fetcher,sourceText);
-   let searchError;
-   try{
-    const found=await discoverCorroboration(doc,config.newsIndexes,fetcher,sourceText);
-    if(found.length)return found;
-   }catch(error){searchError=error;report.sourceErrors.push({source:'Gericht GDELT-onderzoek',error:error.message});}
-   // A global success does not imply individual searches work. Follow
-   // independent publisher links when the targeted provider fails or is empty.
-   const links=await linkedOfficialArticles(doc,config.newsIndexes,fetcher,sourceText);
-   if(searchError&&!links.length)throw searchError;
-   return links;
-  }));
+  const results=await Promise.allSettled(hasSearch
+   ?research.map(doc=>discoverCorroboration(doc,config.newsIndexes,fetcher,sourceText))
+   :research.map(doc=>linkedOfficialArticles(doc,config.newsIndexes,fetcher,sourceText)));
   const extra=new Set();
   results.forEach((result,index)=>{
    if(result.status==='fulfilled'){
