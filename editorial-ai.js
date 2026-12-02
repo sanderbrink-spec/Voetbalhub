@@ -300,7 +300,7 @@ const officialFinalWritingGuide=[
  'Geef alleen JSON met headline (5-14 woorden), standfirst (8-35 woorden) en body met precies drie onderscheiden alinea’s van elk 18-120 woorden en minstens 70 tekens. Geef {"skip":true} als zelfs met andere bewezen details geen drie informatieve alinea’s mogelijk zijn.'
 ].join(' ');
 
-async function createEditorialDraft({topic,category,facts,sourceUrls,recentHeadlines=[],articleKind,primaryAuthority=null,match=null,compact=false,officialFinal=false,officialReaction=false,automaticPublication=false,clubPreview=false,drawBrief=null}, {apiKey,model,fetcher=fetch,timeoutMs=25000,router,resume,onProgress=async()=>{}}) {
+async function createEditorialDraft({topic,category,facts,sourceUrls,recentHeadlines=[],articleKind,primaryAuthority=null,match=null,compact=false,officialFinal=false,officialReaction=false,automaticPublication=false,clubPreview=false,drawBrief=null,rewrite=false}, {apiKey,model,fetcher=fetch,timeoutMs=25000,router,resume,onProgress=async()=>{}}) {
   // Normal server calls and production share the same provider interface.
   if(!router&&fetcher===fetch)router=require('./editorial-provider-router').createRouter({groqKey:apiKey,timeoutMs});
   const writerFacts=articleKind==='preview'?previewWritingFacts(facts):facts;
@@ -439,6 +439,7 @@ async function createEditorialDraft({topic,category,facts,sourceUrls,recentHeadl
     'Als de gecontroleerde uitspraken onvoldoende stof bieden: antwoord uitsluitend met JSON {"skip":true}. Publiceer nooit zelf.'
    ].join(' ');
   }
+  if(rewrite)prompt+=" "+require("./editorial-recovery-desk").rewriteBrief;
   const messages=resume?.messages||[{role:'system',content:isOfficialFinal?prompt:storyStyle+' '+prompt+' Gebruik editorialAssignment als suggestie; de labels voegen geen feiten toe. Noem alleen namen, datums, cijfers en claims die facts ondersteunen. De publicatiedatum is geen bewijs. Geef skip als de feiten onvoldoende stof bieden.'+(investigation?' '+investigation.newsroomInstruction:'')},{role:'user',content:JSON.stringify({topic,category,...(drawBrief?{drawBrief}:{facts:writerFacts}),allowedNumbers,sourceUrls,recentHeadlines:recentHeadlines.slice(0,20),primaryAuthority,match,compact,automaticPublication,officialPublisher,editorialAssignment:drawBrief||isOfficialFinal?null:assignment,...(investigation?{editorialInvestigationPlan:investigation}:{})})}];
   // Both writing and its single targeted repair share one 25-second deadline.
   const signal=AbortSignal.timeout(timeoutMs);

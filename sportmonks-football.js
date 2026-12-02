@@ -89,7 +89,7 @@ function parseFixture(row,competition,now,verifiedLeagueId=EDITORIAL_LEAGUES[com
   checkedAt:new Date(now).toISOString(),resultSource:CREDIT,
   ...(venue?{venue,venueId:venue.id,venueName:venue.name}:{}),
   ...(Object.keys(verifiedStats).length?{verifiedStats}:{}),
-  ...(status==='FT'?{resultExpiresAt:now+36*3600000,goalTimeline:confirmedGoals(row,goals),incidents:confirmedIncidents(row,home.id,away.id),eventCoverage:Array.isArray(row.events)&&row.events.length<=150?'sportmonks':'unavailable',matchEvents:verifiedMatchEvents(row,home.id,away.id,goals)}:{})};
+  ...(status==='FT'?{regularTimeFinal:state===5,resultExpiresAt:now+36*3600000,goalTimeline:confirmedGoals(row,goals),incidents:confirmedIncidents(row,home.id,away.id),eventCoverage:Array.isArray(row.events)&&row.events.length<=150?'sportmonks':'unavailable',matchEvents:verifiedMatchEvents(row,home.id,away.id,goals)}:{})};
 }
 // Sportmonks v3 event types: missed penalty, direct red and second yellow.
 const decisiveEventTypes = {17:'missed_penalty',20:'red_card',21:'second_yellow'};

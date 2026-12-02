@@ -44,16 +44,7 @@ jobs:
               .sort((a,b) => new Date(b.created_at)-new Date(a.created_at));
             // A new dispatch uses current main, never reruns an obsolete deployment.
             const {data:all} = await github.rest.actions.listWorkflowRuns({owner,repo,workflow_id,per_page:20});
-            let scoutState;
-            try {
-              const {data:raw} = await github.rest.repos.getContent({
-                owner,repo,path:'editorial-agent-leads101.json',ref:'editorial-media',mediaType:{format:'raw'}
-              });
-              scoutState=JSON.parse(typeof raw==='string'?raw:Buffer.from(raw.content||'','base64').toString('utf8'));
-            } catch {
-              core.warning('Scoutcheckpoint niet leesbaar; tijdgebonden herstel blijft beschikbaar.');
-            }
-            const decision=publicationOpportunity117(all.workflow_runs,scoutState);
+            const decision=publicationOpportunity117(all.workflow_runs);
             // Alert on the missing scheduled heartbeat, separately from actual recovery.
             const latestScheduled = runs[0];
             const lastStart = latestScheduled ? new Date(latestScheduled.created_at).getTime() : 0;

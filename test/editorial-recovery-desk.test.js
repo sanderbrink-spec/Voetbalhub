@@ -1,0 +1,41 @@
+'use strict';
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const desk=require('../editorial-recovery-desk');
+const matches=require('../editorial-match55');
+const input={ageHours:1,maxAgeHours:48,evidence:'a',alternateWriter:true};
+test('editor chooses a new strategy after rejection and enforces a durable budget',()=>{
+ const job={status:'review',failureStage:'quality',failureCategory:'journalistic_rejection',checkpoint:'old'};
+ for(const action of ['rewrite','alternate_writer']){
+  assert.equal(desk.decide(job,input),action);
+  desk.reopen(job,action,input.evidence,1);
+  assert.equal(job.checkpoint,undefined);
+  assert.equal(desk.decide(job,input),null);
+  job.status='review';
+ }
+ assert.equal(desk.decide(job,{...input,evidence:'new'}),'exhausted');
+});
+test('research waits for changed evidence and preserves original passages',()=>{
+ const job={status:'review',failureStage:'verification'};
+ desk.reopen(job,desk.decide(job,input),'a',1);
+ job.status='review';
+ assert.equal(desk.decide(job,input),'await_new_evidence');
+ assert.equal(desk.decide(job,{...input,evidence:'b'}),'research');
+ assert.equal(desk.decide(job,{...input,ageHours:49}),'expired');
+ const doc={text:Array.from({length:500},(_,i)=>'word'+i).join(' ')};
+ const extra=desk.researchFragments(doc,[]);
+ assert.equal(extra.length,3);
+ assert.ok(extra.every(p=>doc.text.includes(p)));
+});
+test('verified score can be rechecked without a round, never infer progression',()=>{
+ const now=Date.now();
+ const row={competition:'knvbbeker',id:'sm-77',date:new Date(now-3600000).toISOString(),
+  status:'FT',regularTimeFinal:true,round:'',home:{name:'A'},away:{name:'B'},goals:{home:2,away:1},
+  halfTime:{home:1,away:0},resultSource:'Sportmonks Football API',resultExpiresAt:now+3600000};
+ const record=matches.candidate(row,now);
+ assert.ok(matches.matchesRegistration(record,[row],now));
+ assert.doesNotMatch(record.verifiedFacts.join(' '),/ronde|finale|door naar/i);
+ assert.equal(matches.candidate({...row,status:'NS'},now),null);
+ assert.equal(matches.candidate({...row,regularTimeFinal:false},now),null);
+ assert.equal(matches.candidate({...row,resultExpiresAt:now-1},now),null);
+});
