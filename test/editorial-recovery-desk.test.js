@@ -82,11 +82,28 @@ test('phase 138 learns multiple distinct failures without copying previous sourc
 });
 
 test('positive examples use only structure from published high scoring same-kind articles',()=>{
- const good={articleKind:'match_report',journalismScore:91,reliabilityScore:98,publishedAt:'2026-12-01',body:['Private old claim here.','More old words.']};
+ const article={status:'published',articleKind:'match_report',publishedAt:'2026-12-01',headline:'Oude kop',standfirst:'Oude intro',body:['Private old claim here.','More old words.']};
+ const reviewed={journalismScore:91,reliabilityScore:98,editorialChecks:{claimsIndependentlyChecked:true}};
+ const good={...article,...desk.publicationExampleMetadata(article,reviewed)};
  const brief=desk.exemplarInstructions([good,{...good,journalismScore:89},{...good,reliabilityScore:94},{...good,articleKind:'announcement'},{...good,publishedAt:null}],'match_report');
  assert.match(brief,/1 gepubliceerde kwaliteitsvoorbeelden/);
  assert.match(brief,/2 inhoudelijke bodyalinea/);
  assert.doesNotMatch(brief,/Private old claim|More old words/);
  assert.equal(desk.exemplarInstructions([{...good,journalismScore:89}],'match_report'),'');
  assert.equal(desk.exemplarInstructions([good],'announcement'),'');
+});
+
+test('publication retains only reviewed scores bound to the exact public copy',()=>{
+ const article={status:'published',articleKind:'announcement',headline:'VoetbalHub',standfirst:'Intro',body:['Eerste alinea.','Tweede alinea.'],publishedAt:'2026-12-01'};
+ const reviewed={journalismScore:94,reliabilityScore:99,editorialChecks:{claimsIndependentlyChecked:true}};
+ assert.deepEqual(desk.publicationExampleMetadata(article,null),{});
+ assert.deepEqual(desk.publicationExampleMetadata(article,{...reviewed,reliabilityScore:101}),{});
+ assert.deepEqual(desk.publicationExampleMetadata(article,{...reviewed,editorialChecks:{}}),{});
+ const stored={...article,...desk.publicationExampleMetadata(article,reviewed)};
+ assert.equal(stored.journalismScore,94);
+ assert.equal(stored.reliabilityScore,99);
+ assert.match(desk.exemplarInstructions([{...stored,headline:'Veldio'}],'announcement'),/1 gepubliceerde kwaliteitsvoorbeelden/);
+ assert.equal(desk.exemplarInstructions([{...stored,body:['Gewijzigde tekst.']}],'announcement'),'');
+ assert.equal(desk.exemplarInstructions([{...stored,journalismScore:99}],'announcement'),'');
+ assert.equal(desk.exemplarInstructions([{...article,journalismScore:94,reliabilityScore:99}],'announcement'),'');
 });
