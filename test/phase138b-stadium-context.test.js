@@ -71,3 +71,23 @@ test('138B: a scheduled verified club preview retains venue and light through co
  assert.equal(bad.fixture.venue,undefined);
  assert.equal(images.context({...bad,...draft}).lighting,'neutral');
 });
+
+test('138B: existing neutral report regains exact approved stadium from current matching registration',async()=>{
+ const record=candidate(fixture,now);
+ const old={...record,...draft,id:'older-ajax-report',status:'published',match:{homeTeam:record.match.homeTeam,awayTeam:record.match.awayTeam,homeScore:record.match.homeScore,awayScore:record.match.awayScore,playedAt:record.match.playedAt}};
+ const before=images.resolve(old);
+ assert.equal(before.assignment.reason,'approved-neutral-football');
+ const repaired=images.recoverReportContext(old,[fixture],now);
+ assert.equal(images.resolve(repaired).article.imageAssetId,reportAsset.id);
+ assert.equal(repaired.headline,old.headline);
+ for(const invalid of [{...fixture,goals:{home:3,away:0}},{...fixture,resultExpiresAt:now-1},{...fixture,neutralVenue:true},{...fixture,competition:'premierleague'},{...fixture,date:'2026-12-01T19:00:00Z'}])
+  assert.equal(images.recoverReportContext(old,[invalid],now),old);
+ let saved;
+ const client={hGetAll:async()=>({}),hSet:async()=>{},get:async()=>JSON.stringify(old),eval:async(_script,options)=>{saved=JSON.parse(options.arguments[1]);return 1;}};
+ const visible=await images.migrate(client,[old],{fixtures:[fixture],now});
+ assert.equal(saved.match.venueId,fixture.venueId);
+ assert.deepEqual(saved.body,old.body);
+ assert.equal(visible[0].imageAssetId,reportAsset.id);
+ const concurrent={...client,get:async()=>JSON.stringify({...old,headline:'Nieuwe redactionele kop'}),eval:async()=>{throw Error('must not write');}};
+ assert.equal((await images.migrate(concurrent,[old],{fixtures:[fixture],now}))[0].imageAssetId,'stadium116-neutral-football');
+});
