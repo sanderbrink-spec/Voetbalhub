@@ -89,6 +89,7 @@ function parseFixture(row,competition,now,verifiedLeagueId=EDITORIAL_LEAGUES[com
   checkedAt:new Date(now).toISOString(),resultSource:CREDIT,
   ...(Number.isSafeInteger(row.season_id)&&row.season_id>0&&Number.isSafeInteger(row.stage_id)&&row.stage_id>0&&Number.isSafeInteger(row.round_id)&&row.round_id>0?{standingIdentity:{seasonId:row.season_id,stageId:row.stage_id,roundId:row.round_id}}:{}),
   ...(status==='FT'?require('./sportmonks-context139').lineupContext(row,home.id,away.id):{}),
+  ...(status==='FT'?require('./sportmonks-scout139').absenceContext(row,home.id,away.id,kickoff):{}),
   ...(venue?{venue,venueId:venue.id,venueName:venue.name}:{}),
   ...(Object.keys(verifiedStats).length?{verifiedStats}:{}),
   ...(status==='FT'&&state===5&&decisiveSubstitution(row,home.id,away.id,goals)?{decisiveSubstitution:decisiveSubstitution(row,home.id,away.id,goals)}:{}),
@@ -275,7 +276,7 @@ async function loadRecent({fetcher=fetch,token,now=Date.now(),sourceBody,competi
  for(let page=1;page<=3;page++){
   const url=new URL(prefix);
   url.searchParams.set('api_token',token);
-  url.searchParams.set('include','participants;scores;round;events;statistics;venue'+(extendedContext?';lineups;formations':''));
+  url.searchParams.set('include','participants;scores;round;events;statistics;venue'+(extendedContext?';lineups;formations;sidelined.sideline;sidelined.player':''));
   url.searchParams.set('filters','fixtureLeagues:'+leagueId);
   url.searchParams.set('per_page','50');
   url.searchParams.set('page',String(page));

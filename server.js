@@ -703,6 +703,13 @@ $('draft').onclick=async()=>{ $('draft').disabled=true;try{const r=await fetch('
         coverage:'verified_recent_finals_only',fixtures:[],standings:[]});
     }
   }
+  // Protected, read-only transfer scouting. Never automatically publish a transfer.
+  if(req.method==='GET'&&url.pathname==='/editorial-sportmonks-transfer-signals'){
+    if(!authorizeRequest(req,res))return;
+    return send(res,200,await require('./sportmonks-scout139').cachedTransfers({
+      token:process.env.SPORTMONKS_API_TOKEN?.trim(),sourceBody:require('./football-data47').sourceBody
+    }));
+  }
   // Internal subscription inventory. No raw provider records or tokens leave this route.
   if (req.method === 'GET' && url.pathname === '/editorial-sportmonks-entitlements') {
     if (!authorizeRequest(req,res)) return;
