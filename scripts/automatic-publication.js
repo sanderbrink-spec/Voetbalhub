@@ -3514,7 +3514,7 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
     report.signals.push({route:matchRecord?'match':'news',topic,outcome:'awaiting_reviewer_capacity'});
     throw new ProviderUnavailable([{provider:'independent_review',reason:'capacity'}],3600);
    }
-   const writingLessons=recoveryDesk.instructions(durable.queue.records,candidate.kind,job);
+   const writingLessons=[recoveryDesk.instructions(durable.queue.records,candidate.kind,job),recoveryDesk.exemplarInstructions(comparison,candidate.kind)].filter(Boolean).join(' ');
    let draft=checkpoint.draft;
    if(!draft&&matchRecord){
     draft=await complete([
