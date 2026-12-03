@@ -80,3 +80,13 @@ test('phase 138 learns multiple distinct failures without copying previous sourc
  assert.match(news,/expliciete bronattributie/);
  assert.doesNotMatch(news,/statistische categorieën/);
 });
+
+test('positive examples use only structure from published high scoring same-kind articles',()=>{
+ const good={articleKind:'match_report',journalismScore:91,reliabilityScore:98,publishedAt:'2026-12-01',body:['Private old claim here.','More old words.']};
+ const brief=desk.exemplarInstructions([good,{...good,journalismScore:89},{...good,reliabilityScore:94},{...good,articleKind:'announcement'},{...good,publishedAt:null}],'match_report');
+ assert.match(brief,/1 gepubliceerde kwaliteitsvoorbeelden/);
+ assert.match(brief,/2 inhoudelijke bodyalinea/);
+ assert.doesNotMatch(brief,/Private old claim|More old words/);
+ assert.equal(desk.exemplarInstructions([{...good,journalismScore:89}],'match_report'),'');
+ assert.equal(desk.exemplarInstructions([good],'announcement'),'');
+});
