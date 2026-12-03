@@ -198,3 +198,11 @@ test('138B: fact allocation excludes surplus statistics but retains verified inc
  const compact=guidance.paragraphPlan({...packet,articleKind:'score_update',matchEvidence:null});
  assert.equal(compact.body.flatMap(p=>p.factIds).map(id=>packet.verifiedFacts[Number(id.slice(1))-1]).filter(f=>f.startsWith('Sportmonks registreerde voor ')).length,2);
 });
+
+test('138B proven sporting stakes take priority over ordinary goals, but never imply relegation',()=>{
+ const record={articleKind:'match_report',match:{homeScore:2,awayScore:1},verifiedFacts:['Club A – Club B eindigde in 2-1.','Volgens de Sportmonks-wedstrijdregistratie viel in minuut 4 een doelpunt van Speler Een, waarna de stand 1-0 was.','Volgens de Sportmonks-wedstrijdregistratie viel in minuut 70 een doelpunt van Speler Twee, waarna de stand 2-1 was.','Volgens het officiële wedstrijdverslag heeft Club B 11 wedstrijden op rij niet gewonnen.','Volgens het officiële wedstrijdverslag staat Club B op de 17e plaats.']};
+ const angle=guidance.editorialAngleTraining(record).selected;
+ assert.equal(angle.angle,'geverifieerd_sportief_belang');assert.deepEqual(angle.ids,['F1','F4','F5']);
+ assert.ok(guidance.paragraphPlan(record).lead.includes('F4'));
+ assert.match(angle.question,/degradatiegevaar alleen wanneer dat afzonderlijk bewezen is/);
+});

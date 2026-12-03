@@ -53,7 +53,7 @@ function paragraphPlan(record = {}) {
  // repeat the final result or fabricate the missing body paragraphs.
  if(event.length<2) return {format:'insufficient',lead:['F1'],body:[],events:event.length};
  return {
-  format:'rich',lead:['F1'],
+  format:'rich',lead:[...new Set(['F1',...(editorialAngleTraining(record).selected?.ids||[])])],
   body:[
    {section:1,factIds:event.slice(0,middle).map(x=>x.id),angle:'Open with concrete earlier goals and incidents; chronological order'},
    {section:2,factIds:event.slice(middle).map(x=>x.id),angle:'Later verified goals and decisive incidents; chronological order'},
@@ -155,14 +155,14 @@ function editorialAngleTraining(record={}){
  const missed=find(/\bmiste .+? een strafschop\b/i);
  const cards=find(/\b(?:rode kaart|tweede gele kaart)\b/i);
  const varDecisions=find(/\b(?:VAR|videoscheidsrechter)\b/i);
- const table=find(/\b(?:ranglijst|klassement|groepsstand|kwalificatie|koppositie|kampioenschap)\b/i);
+ const table=find(/\b(?:ranglijst|klassement|groepsstand|kwalificatie|koppositie|kampioenschap|degradatie|degradatiezone|promotie|wedstrijden op rij niet gewonnen|op de \d{1,2}(?:e|de|ste) plaats)\b/i);
  const score=facts.length?['F1']:[];
  const match=record.match;
  const draw=Number.isInteger(match?.homeScore)&&match.homeScore===match.awayScore;
  const candidates=[
  {angle:'gemiste_strafschop_bij_gelijkspel',ids:[...score,...missed],priority:draw&&missed.length?100:0,question:'Welke bewezen gebeurtenis had de gelijke stand kunnen veranderen? Schrijf geen zekere overwinning toe aan een gemiste strafschop.'},
  {angle:'geverifieerde_bepalende_incidenten',ids:[...score,...cards,...varDecisions,...missed],priority:cards.length||varDecisions.length||missed.length?80:0,question:'Welk concreet incident geeft het resultaat betekenis? Geen causale koppeling zonder bewijs.'},
- {angle:'geverifieerd_sportief_belang',ids:[...score,...table],priority:table.length?70:0,question:'Welke expliciet bewezen sportieve consequentie maakt deze wedstrijd nieuwswaardig?'},
+ {angle:'geverifieerd_sportief_belang',ids:[...score,...table],priority:table.length?90:0,question:'Welke expliciet bewezen sportieve consequentie of vormreeks maakt deze wedstrijd nieuwswaardig? Schrijf degradatiegevaar alleen wanneer dat afzonderlijk bewezen is; rangnummer of reeks alleen bewijst dit niet.'},
  {angle:'scoreverloop',ids:[...score,...goals],priority:goals.length?60:0,question:'Wie opende de score, hoe veranderde die en wat was de uitkomst? Gebruik alleen de geregistreerde reeks.'},
  {angle:'uitslag_zonder_extra_duiding',ids:score,priority:score.length?10:0,question:'Wat staat vast en welke informatie ontbreekt? Kies een kort bericht in plaats van geforceerde analyse.'}
  ].filter(x=>x.priority>0).sort((a,b)=>b.priority-a.priority);

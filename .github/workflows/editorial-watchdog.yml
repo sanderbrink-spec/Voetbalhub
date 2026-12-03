@@ -34,7 +34,7 @@ jobs:
             const owner = context.repo.owner;
             const repo = context.repo.repo;
             const workflow_id = 'automatic-publication.yml';
-            const {publicationOpportunity117} = require('./scripts/editorial-watchdog113');
+            const {publicationOpportunity117,actualCadence} = require('./scripts/editorial-watchdog113');
             const title = '[Veldio] Automatische redactie: herhaalde uitvoeringsfouten';
             const {data} = await github.rest.actions.listWorkflowRuns({
               owner, repo, workflow_id, event: 'schedule', per_page: 20
@@ -45,6 +45,8 @@ jobs:
             // A new dispatch uses current main, never reruns an obsolete deployment.
             const {data:all} = await github.rest.actions.listWorkflowRuns({owner,repo,workflow_id,per_page:20});
             const decision=publicationOpportunity117(all.workflow_runs);
+            const cadence=actualCadence(all.workflow_runs);
+            core.info('Werkelijke productiestarts: '+JSON.stringify(cadence));
             // Alert on the missing scheduled heartbeat, separately from actual recovery.
             const latestScheduled = runs[0];
             const lastStart = latestScheduled ? new Date(latestScheduled.created_at).getTime() : 0;
@@ -58,6 +60,14 @@ jobs:
               owner,repo,title:missingTitle,
               body:'Er is in de afgelopen drie uur geen geplande automatische redactieronde gestart. Controleer GitHub Actions schedules en repositoryinstellingen.'
             });
+            if(cadence.overdue){
+              const cadenceTitle='[Veldio] Productierondes overschrijden 45 minuten';
+              const issue=openIssues.find(i=>i.title===cadenceTitle);
+              const body='Werkelijke productiestarts: '+JSON.stringify(cadence)+'\\n'+
+                'Kwartierdoel niet gehaald. Controleer ontbrekende externe triggers; geen dubbele dispatch of extra provider.';
+              if(!issue)await github.rest.issues.create({owner,repo,title:cadenceTitle,body});
+              else if(issue.body!==body)await github.rest.issues.update({owner,repo,issue_number:issue.number,body});
+            }
             // Close the cadence incident only after sustained recovery has been verified.
             if (decision.allowed) {
               await github.rest.actions.createWorkflowDispatch({owner,repo,workflow_id,ref:'main',inputs:{sportmonks_only:'false',validation_only:'false'}});
