@@ -339,10 +339,7 @@ async function automaticEvidenceIssue(payload) {
     const fixtures = await registration.registrationFixtures(payload, {
       european: europeanEditorial,
       domestic: competition => football47.get(competition),
-      recent: competition => require('./sportmonks-football').loadRecent({
-        competition, token:process.env.SPORTMONKS_API_TOKEN?.trim(),
-        sourceBody:require('./football-data47').sourceBody
-      })
+      recent: competition => football47.editorialRecent(competition)
     });
     if (!registration.matchesRegistration(payload, fixtures, Date.now()))
       return 'De primaire wedstrijdregistratie bevestigt de aangeleverde feiten niet.';
@@ -695,10 +692,7 @@ $('draft').onclick=async()=>{ $('draft').disabled=true;try{const r=await fetch('
     if(!Object.hasOwn(require('./sportmonks-football').EDITORIAL_LEAGUES,competition))
       return send(res,400,{error:'Onbekende redactiecompetitie.'});
     try{
-      const fixtures=await require('./sportmonks-football').loadRecent({
-        competition,token:process.env.SPORTMONKS_API_TOKEN?.trim(),
-        sourceBody:require('./football-data47').sourceBody
-      });
+      const fixtures=await football47.editorialRecent(competition);
       return send(res,200,{status:fixtures.length?'available':'empty_recent_window',
         competition,coverage:'verified_recent_finals_only',fixtures,
         source:'Sportmonks Football API',standings:[]});
@@ -708,6 +702,13 @@ $('draft').onclick=async()=>{ $('draft').disabled=true;try{const r=await fetch('
       return send(res,200,{status:'source_unavailable',competition,
         coverage:'verified_recent_finals_only',fixtures:[],standings:[]});
     }
+  }
+  // Protected, read-only transfer scouting. Never automatically publish a transfer.
+  if(req.method==='GET'&&url.pathname==='/editorial-sportmonks-transfer-signals'){
+    if(!authorizeRequest(req,res))return;
+    return send(res,200,await require('./sportmonks-scout139').cachedTransfers({
+      token:process.env.SPORTMONKS_API_TOKEN?.trim(),sourceBody:require('./football-data47').sourceBody
+    }));
   }
   // Internal subscription inventory. No raw provider records or tokens leave this route.
   if (req.method === 'GET' && url.pathname === '/editorial-sportmonks-entitlements') {
