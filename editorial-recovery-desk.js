@@ -69,4 +69,23 @@ function researchFragments(doc, normal) {
  return [...new Set([...normal, ...extra])];
 }
 
-module.exports = {decide, reopen, rewriteBrief, researchFragments, remember, instructions};
+
+ // Derive only structural guidance from published, independently scored examples.
+ // No old article text, names, claims or scores are sent to the writer as facts.
+function exemplarInstructions(articles, kind) {
+ const examples=articles.filter(a=>a.articleKind===kind&&
+  Number.isFinite(a.journalismScore)&&a.journalismScore>=90&&
+  Number.isFinite(a.reliabilityScore)&&a.reliabilityScore>=95&&a.publishedAt)
+  .sort((a,b)=>b.journalismScore-a.journalismScore||b.reliabilityScore-a.reliabilityScore).slice(0,3)
+  .map(a=>{const body=a.body??a.draft?.body;return Array.isArray(body)?body.filter(p=>typeof p==='string'&&p.trim()):
+   typeof body==='string'?body.split(/\n\s*\n/).filter(p=>p.trim()):[];})
+  .filter(body=>body.length);
+ if(!examples.length)return '';
+ const counts=examples.map(body=>body.length).sort((a,b)=>a-b);
+ const typical=counts[Math.floor(counts.length/2)];
+ const lengths=examples.flatMap(body=>body.map(p=>p.trim().split(/\s+/).length)).sort((a,b)=>a-b);
+ const words=lengths[Math.floor(lengths.length/2)];
+ return 'Leer van '+examples.length+' gepubliceerde kwaliteitsvoorbeelden van dezelfde artikelsoort (journalistiek minimaal 90 en betrouwbaarheid minimaal 95). Hun gebruikelijke structuur: '+typical+' inhoudelijke bodyalinea’s, circa '+words+' woorden per alinea. Dit is een stijlreferentie, geen lengte-eis; de beschikbare feiten en verplichte artikelstructuur blijven leidend. Open met de bewezen nieuwswaarde, verdiep die per alinea met een nieuw feit en gebruik natuurlijk actief voetbal-Nederlands. Neem geen namen, feiten, formuleringen of conclusies uit oude artikelen over.';
+}
+
+module.exports = {exemplarInstructions, decide, reopen, rewriteBrief, researchFragments, remember, instructions};
