@@ -54,3 +54,20 @@ test('gewijzigde stadioncoordinaten worden niet geaccepteerd door primaire wedst
  const forged=cleanPayload({...record,draft,match:{...record.match,venue:{...record.match.venue,latitude:10}}});
  assert.equal(matchesRegistration(forged,[fixture],now),false);
 });
+
+test('138B: a scheduled verified club preview retains venue and light through concept storage',()=>{
+ const f={...fixture,status:'NS'};
+ const value={articleKind:'preview',fixture:f,draft};
+ const saved=cleanPayload(value);
+ assert.equal(saved.fixture.venueId,f.venueId);
+ assert.deepEqual(saved.fixture.venue,f.venue);
+ assert.equal(fingerprint(value),fingerprint(saved));
+ const ctx=images.context({...saved,...draft});
+ assert.equal(ctx.lighting,'night');
+ assert.equal(ctx.stadiumOccupancy,'empty');
+ const previewAsset=assets.find(a=>a.id==='stadium116-ajax-preview-night');
+ assert.equal(images.resolve({...saved,...draft},{rows:[previewAsset]}).article.imageAssetId,previewAsset.id);
+ const bad=cleanPayload({...value,fixture:{...f,venueId:456}});
+ assert.equal(bad.fixture.venue,undefined);
+ assert.equal(images.context({...bad,...draft}).lighting,'neutral');
+});

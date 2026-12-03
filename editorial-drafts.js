@@ -2,7 +2,7 @@
 const crypto=require('node:crypto');
 const {publicationIssues}=require('./editorial-desk-model');
 const {headlineContradictions}=require('./editorial-quality');
-const {registeredReportVenue}=require('./match-image-context');
+const {registeredReportVenue,registeredPreviewVenue}=require('./match-image-context');
 const PREFIX='editorial-draft:';
 const validId=id=>/^\d{13}-[0-9a-f-]{36}$/.test(String(id||''));
 const CAS=`local current = redis.call('GET', KEYS[1])
@@ -38,7 +38,8 @@ function cleanPayload(value={}){
    date:String(fixture.date).slice(0,35),
    home:{name:String(fixture.home.name).trim().slice(0,100)},
    away:{name:String(fixture.away.name).trim().slice(0,100)},
-   round:String(fixture.round||'').slice(0,60)
+   round:String(fixture.round||'').slice(0,60),
+   ...registeredPreviewVenue(fixture)
   }:{
    id:fixture.id,homeTeam:String(fixture.homeTeam||'').trim().slice(0,100),
    awayTeam:String(fixture.awayTeam||'').trim().slice(0,100),
