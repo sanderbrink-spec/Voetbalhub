@@ -119,6 +119,7 @@ function candidate(fixture, now) {
    verifiedFacts.push('Volgens de Sportmonks-wedstrijdregistratie kwam '+change.player+' in minuut '+change.minute+(change.extra?'+'+change.extra:'')+' voor '+change.relatedPlayer+' bij '+club+' in het veld. '+change.player+' maakte het winnende doelpunt.');
   }
   verifiedFacts.push(...require('./sportmonks-form139').factsFor(fixture,category));
+  verifiedFacts.push(...require('./sportmonks-context139').factsFor(fixture,category));
  }
  const sources = [{url:sportmonks?SM:supplemented?FD:OPEN}];
  // A half-time score alone does not establish an editorially rich match report.
@@ -134,7 +135,8 @@ function matchesRegistration(payload, fixtures, now) {
  // Older drafts without optional context may remain valid. A draft which
  // includes any season-context fact must match the reconstructed facts exactly.
  const hasForm=Array.isArray(payload.verifiedFacts)&&payload.verifiedFacts.some(require('./sportmonks-form139').isFormFact);
- const record = candidate(hasForm?fixture:{...fixture,verifiedForm139:undefined}, now);
+ const hasContext=Array.isArray(payload.verifiedFacts)&&payload.verifiedFacts.some(require('./sportmonks-context139').isContextFact);
+ const record = candidate({...fixture,...(!hasForm?{verifiedForm139:undefined}:{}),...(!hasContext?{verifiedRoundStanding139:undefined,verifiedLineups139:undefined}: {})}, now);
  if(!record)return false;
  const verified=payload.matchEvidence
   ? require('./editorial-match-evidence122').attach(record,{

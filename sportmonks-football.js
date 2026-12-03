@@ -87,6 +87,8 @@ function parseFixture(row,competition,now,verifiedLeagueId=EDITORIAL_LEAGUES[com
   home:{id:'sm-'+home.id,name:home.name},away:{id:'sm-'+away.id,name:away.name},goals,
   ...(status==='FT'&&halftime&&[halftime.home,halftime.away].every(Number.isInteger)&&halftime.home<=goals.home&&halftime.away<=goals.away?{halfTime:halftime}:{}),
   checkedAt:new Date(now).toISOString(),resultSource:CREDIT,
+  ...(Number.isSafeInteger(row.season_id)&&row.season_id>0&&Number.isSafeInteger(row.stage_id)&&row.stage_id>0&&Number.isSafeInteger(row.round_id)&&row.round_id>0?{standingIdentity:{seasonId:row.season_id,stageId:row.stage_id,roundId:row.round_id}}:{}),
+  ...(status==='FT'?require('./sportmonks-context139').lineupContext(row,home.id,away.id):{}),
   ...(venue?{venue,venueId:venue.id,venueName:venue.name}:{}),
   ...(Object.keys(verifiedStats).length?{verifiedStats}:{}),
   ...(status==='FT'&&state===5&&decisiveSubstitution(row,home.id,away.id,goals)?{decisiveSubstitution:decisiveSubstitution(row,home.id,away.id,goals)}:{}),
@@ -262,7 +264,7 @@ async function load({fetcher,token,now,sourceBody,competition='eredivisie'}){
 // Editorial-only recent matches. The public league table still requires a
 // complete, independently validated season via load(). Never use this small
 // window to construct standings or imply full-season coverage.
-async function loadRecent({fetcher=fetch,token,now=Date.now(),sourceBody,competition='eredivisie'}={}){
+async function loadRecent({fetcher=fetch,token,now=Date.now(),sourceBody,competition='eredivisie',extendedContext=false}={}){
  if(!token||!Object.hasOwn(EDITORIAL_LEAGUES,competition))throw Error('Sportmonks recente wedstrijden niet geconfigureerd');
  if(!Number.isFinite(now)||typeof sourceBody!=='function')throw Error('Ongeldige Sportmonks redactieverzoek');
  const leagueId=EDITORIAL_LEAGUES[competition];
@@ -273,7 +275,7 @@ async function loadRecent({fetcher=fetch,token,now=Date.now(),sourceBody,competi
  for(let page=1;page<=3;page++){
   const url=new URL(prefix);
   url.searchParams.set('api_token',token);
-  url.searchParams.set('include','participants;scores;round;events;statistics;venue');
+  url.searchParams.set('include','participants;scores;round;events;statistics;venue'+(extendedContext?';lineups;formations':''));
   url.searchParams.set('filters','fixtureLeagues:'+leagueId);
   url.searchParams.set('per_page','50');
   url.searchParams.set('page',String(page));
@@ -282,6 +284,8 @@ async function loadRecent({fetcher=fetch,token,now=Date.now(),sourceBody,competi
   catch{throw Error('Sportmonks recente wedstrijden onbereikbaar');}
   if(!response.ok){
    await response.body?.cancel();
+   if(extendedContext&&page===1&&[400,403,422].includes(response.status))
+    return loadRecent({fetcher,token,now,sourceBody,competition,extendedContext:false});
    throw Error('Sportmonks recente wedstrijden HTTP '+response.status);
   }
   let data;

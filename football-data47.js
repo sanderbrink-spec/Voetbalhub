@@ -229,11 +229,13 @@ function create({fetcher=fetch,redis,clock=Date.now,resultsToken=process.env.FOO
   return {...eredivisie,europeanFixtures:europe.map(fixture=>displayFixture(fixture,fixture.competition,options))};
  }
 
- // Phase 139A: reuse existing season cache only, without an extra provider call.
+ const standingReader=require('./sportmonks-context139').createStandingReader({fetcher,token:sportmonksToken,sourceBody,clock});
+ // Phase 139A/B: existing recent request, with bounded round-table enrichment.
  async function editorialRecent(competition){
-  const fixtures=await sportmonks.loadRecent({fetcher,token:sportmonksToken,now:clock(),sourceBody,competition});
+  const fixtures=await sportmonks.loadRecent({fetcher,token:sportmonksToken,now:clock(),sourceBody,competition,extendedContext:true});
   const snapshot=cache.get(competition)?.value;
-  return require('./sportmonks-form139').enrichRecent(fixtures,snapshot,clock(),sportmonks.EVENT_PARSER_REVISION);
+  const enriched=require('./sportmonks-form139').enrichRecent(fixtures,snapshot,clock(),sportmonks.EVENT_PARSER_REVISION);
+  return standingReader.enrich(enriched,competition);
  }
  return {get,getSelected,overview,publish,editorialRecent,catalog:()=>Object.entries(CATALOG).map(([key,v])=>({key,...v}))};}
 module.exports={CATALOG,SOURCE,table,envelope,fromOpenLiga,verifiedUefaClubIdentity,displayClubName,manual,currentManual,sourceBody,create};
