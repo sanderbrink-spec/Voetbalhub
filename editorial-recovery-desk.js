@@ -3,9 +3,10 @@
 const rewriteBrief = 'Kies het belangrijkste aantoonbare nieuwsfeit als opening. Bouw de tekst opnieuw op uit afzonderlijke feiten. Geef elk detail één plek. Gebruik een andere volgorde en eigen formuleringen. Schrijf alleen oorzaken en gevolgen die de bronnen expliciet bevestigen.';
 
 const lessons = [
- {id:'statistics', pattern:/statistiekenlijst|cijferzinnen|opsomming van statistieken/i, instruction:'Gebruik alleen de statistiek die het gekozen wedstrijdmoment verduidelijkt. Vervang een cijferlijst door een geverifieerde gebeurtenis.'},
+ {id:'statistics', pattern:/statistiekenlijst|cijferzinnen|opsomming van statistieken/i, instruction:'Kies eerst het beslissende bewezen wedstrijdmoment. Gebruik hoogstens twee statistische categorieën en twee cijferzinnen in de hele tekst; schoten en schoten op doel zijn afzonderlijke categorieën. Laat alle niet-essentiële statistieken weg. Vervang cijferlijsten door concrete geverifieerde gebeurtenissen, niet door verzonnen spelbeelden.'},
  {id:'originality', pattern:/bronoverlap|woordelijk|letterlijke overname/i, instruction:'Bouw de tekst vanuit de afzonderlijke feiten opnieuw op. Kies een eigen ordening en laat overbodige brondetails weg.'},
- {id:'unsupported', pattern:/onbewezen|niet.geverifieerd|niet aangeleverd|onvoldoende bewijs/i, instruction:'Schrap iedere interpretatie zonder specifiek bronbewijs. Een tijdsvolgorde bewijst geen oorzaak.'},
+ {id:'unsupported', pattern:/onbewezen|niet.geverifieerd|niet aangeleverd|onvoldoende bewijs|controleer namen|ontbreekt in het wedstrijdverslag/i, instruction:'Controleer iedere naam, kaart, tussenstand en gebeurtenis tegen de feiten. Schrap onbewezen overwicht, dominantie, comeback en tijdsverschillen. Een tijdsvolgorde bewijst geen oorzaak; een kaart is alleen vermeldbaar wanneer geverifieerd.'},
+ {id:'structure', pattern:/journalistieke kwaliteit|verhaallijn|herhaling|opvulling|alinea|losse feiten/i, instruction:'Verdeel de bewezen feiten vooraf over intro en afzonderlijke alinea’s. Open met de nieuwswaarde, bouw een samenhangend verhaal met een ander feit per alinea en schrap herhaling. Vermijd een generiek slot.'},
  {id:'language', pattern:/onnatuurlijk|taalfout|zinsbouw|vertaald Nederlands/i, instruction:'Gebruik gewone Nederlandse voetbalwerkwoorden. Lees elke zin op natuurlijk taalgebruik en herschrijf letterlijke vertalingen.'}
 ];
 
@@ -17,11 +18,16 @@ function remember(job, kind, rejection) {
 
 function instructions(records, kind, job) {
  const relevant=records.filter(record=>record.editorLessons?.kind===kind);
+ const recovery=Boolean(job.recoveryHistory?.length);
+ const training=recovery ? (kind==='match_report' ?
+  'Herstelredactie: streef naar journalistiek 90/100 en betrouwbaarheid 95/100. Maak intern een feitenplan: uitslag en nieuwswaarde in de intro, bewezen keerpunt en wedstrijdverloop in de body, afzonderlijke geverifieerde context indien beschikbaar. Gebruik hoogstens twee statistische categorieën en twee cijferzinnen. Vermijd een opsomming van doelpunten, onbewezen dominantie en verzonnen tactiek. Controleer verplichte geverifieerde kaarten en namen. Reken geen blessuretijd over de rust heen. Als een volwaardig verhaal niet verantwoord mogelijk is, geef skip.' :
+  'Herstelredactie: streef naar journalistiek 90/100 en betrouwbaarheid 95/100. Maak intern een feitenplan met een concrete nieuwsaanleiding, afzonderlijke geverifieerde gevolgen of achtergrond en expliciete bronattributie. Herschrijf vanuit feiten in eigen woorden, niet vanuit de afgekeurde tekst. Geen herhaling, speculatie of opvulling. Geef skip bij onvoldoende bewijs.') : '';
  const score=id=>relevant.filter(record=>record.editorLessons.ids.includes(id)).length+
   (job.editorLessons?.ids.includes(id)?records.length+1:0);
- return lessons.map(lesson=>({lesson,count:score(lesson.id)}))
-  .filter(entry=>entry.count>0).sort((a,b)=>b.count-a.count).slice(0,2)
+ const selected=lessons.map(lesson=>({lesson,count:score(lesson.id)}))
+  .filter(entry=>entry.count>0).sort((a,b)=>b.count-a.count).slice(0,recovery?4:2)
   .map(entry=>entry.lesson.instruction).join(' ');
+ return [training,selected].filter(Boolean).join(' ');
 }
 
 function decide(job, {ageHours, maxAgeHours, evidence, alternateWriter}) {
