@@ -89,6 +89,7 @@ function parseFixture(row,competition,now,verifiedLeagueId=EDITORIAL_LEAGUES[com
   checkedAt:new Date(now).toISOString(),resultSource:CREDIT,
   ...(venue?{venue,venueId:venue.id,venueName:venue.name}:{}),
   ...(Object.keys(verifiedStats).length?{verifiedStats}:{}),
+  ...(status==='FT'&&state===5&&decisiveSubstitution(row,home.id,away.id,goals)?{decisiveSubstitution:decisiveSubstitution(row,home.id,away.id,goals)}:{}),
   ...(status==='FT'?{regularTimeFinal:state===5,resultExpiresAt:now+36*3600000,goalTimeline:confirmedGoals(row,goals),incidents:confirmedIncidents(row,home.id,away.id),eventCoverage:Array.isArray(row.events)&&row.events.length<=150?'sportmonks':'unavailable',matchEvents:verifiedMatchEvents(row,home.id,away.id,goals)}:{})};
 }
 // Sportmonks v3 event types: missed penalty, direct red and second yellow.
@@ -189,6 +190,33 @@ function verifiedMatchEvents(row,homeId,awayId,final){
    player:e.player_name.trim(),...(kind==='substitution'?{relatedPlayer:e.related_player_name.trim()}:{})});
  }
  return result.sort((a,b)=>a.sortOrder-b.sortOrder||a.minute-b.minute||a.extra-b.extra).slice(0,100);
+}
+
+// Sportmonks v3 event type 18: player_id enters, related_player_id leaves.
+// Only a substitution of the eventual winning scorer is editorial evidence.
+// Require exact fixture/player IDs, verified score sequence and event order.
+function decisiveSubstitution(row,homeId,awayId,final){
+ if(!final||final.home===final.away||!Array.isArray(row.events)||row.events.length>150)return null;
+ const timeline=confirmedGoals(row,final);
+ if(timeline.length!==final.home+final.away)return null;
+ const side=final.home>final.away?'home':'away',team=side==='home'?homeId:awayId;
+ const winning=timeline.findIndex(g=>g.scorerSide===side&&(side==='home'?g.home===final.away+1:g.away===final.home+1));
+ if(winning<0)return null;
+ const goal=row.events.filter(e=>[14,15,16].includes(e?.type_id)).sort((a,b)=>a.sort_order-b.sort_order)[winning];
+ if(!goal||goal.fixture_id!==row.id||!Number.isSafeInteger(goal.player_id)||goal.player_id<=0||goal.rescinded===true)return null;
+ const named=n=>typeof n==='string'&&/^[\p{L}\p{M} .’'-]{2,90}$/u.test(n.trim());
+ const relevant=row.events.filter(e=>e?.type_id===18&&e.player_id===goal.player_id);
+ if(relevant.length!==1)return null;
+ const e=relevant[0];
+ if(e.fixture_id!==row.id||e.rescinded===true||e.injured===true||
+    (e.participant_id!=null&&e.team_id!=null&&e.participant_id!==e.team_id)||
+    (e.participant_id??e.team_id)!==team||!Number.isSafeInteger(e.related_player_id)||e.related_player_id<=0||
+    e.related_player_id===e.player_id||!Number.isInteger(e.sort_order)||e.sort_order>=goal.sort_order||
+    !Number.isInteger(e.minute)||e.minute<1||e.minute>90||!Number.isInteger(e.extra_minute??0)||(e.extra_minute??0)<0||(e.extra_minute??0)>30||
+    e.minute>goal.minute||(e.minute===goal.minute&&(e.extra_minute??0)>(goal.extra_minute??0))||
+    !named(e.player_name)||!named(e.related_player_name)||e.player_name.trim()!==goal.player_name.trim()||
+    e.player_name.trim()===e.related_player_name.trim())return null;
+ return {side,minute:e.minute,extra:e.extra_minute??0,player:e.player_name.trim(),relatedPlayer:e.related_player_name.trim()};
 }
 
 async function load({fetcher,token,now,sourceBody,competition='eredivisie'}){

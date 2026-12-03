@@ -109,6 +109,17 @@ function candidate(fixture, now) {
      ' en voor '+match.awayTeam+' '+values.away+suffix+' bij '+label+'.');
   }
  }
+ if(sportmonks){
+  const change=fixture.decisiveSubstitution;
+  if(change&&['home','away'].includes(change.side)&&Number.isInteger(change.minute)&&
+     change.minute>=1&&change.minute<=90&&Number.isInteger(change.extra)&&change.extra>=0&&change.extra<=30&&
+     [change.player,change.relatedPlayer].every(n=>typeof n==='string'&&/^[\p{L}\p{M} .’'-]{2,90}$/u.test(n))&&
+     change.player!==change.relatedPlayer){
+   const club=change.side==='home'?match.homeTeam:match.awayTeam;
+   verifiedFacts.push('Volgens de Sportmonks-wedstrijdregistratie kwam '+change.player+' in minuut '+change.minute+(change.extra?'+'+change.extra:'')+' voor '+change.relatedPlayer+' bij '+club+' in het veld. '+change.player+' maakte het winnende doelpunt.');
+  }
+  verifiedFacts.push(...require('./sportmonks-form139').factsFor(fixture,category));
+ }
  const sources = [{url:sportmonks?SM:supplemented?FD:OPEN}];
  // A half-time score alone does not establish an editorially rich match report.
  // Only a complete, checked goal sequence or independently verified event
@@ -119,7 +130,11 @@ function candidate(fixture, now) {
 }
 
 function matchesRegistration(payload, fixtures, now) {
- const record = candidate(fixtures.find(f => f.id === payload.matchId) || {}, now);
+ const fixture=fixtures.find(f => f.id === payload.matchId) || {};
+ // Older drafts without optional context may remain valid. A draft which
+ // includes any season-context fact must match the reconstructed facts exactly.
+ const hasForm=Array.isArray(payload.verifiedFacts)&&payload.verifiedFacts.some(require('./sportmonks-form139').isFormFact);
+ const record = candidate(hasForm?fixture:{...fixture,verifiedForm139:undefined}, now);
  if(!record)return false;
  const verified=payload.matchEvidence
   ? require('./editorial-match-evidence122').attach(record,{

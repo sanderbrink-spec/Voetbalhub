@@ -229,5 +229,11 @@ function create({fetcher=fetch,redis,clock=Date.now,resultsToken=process.env.FOO
   return {...eredivisie,europeanFixtures:europe.map(fixture=>displayFixture(fixture,fixture.competition,options))};
  }
 
- return {get,getSelected,overview,publish,catalog:()=>Object.entries(CATALOG).map(([key,v])=>({key,...v}))};}
+ // Phase 139A: reuse existing season cache only, without an extra provider call.
+ async function editorialRecent(competition){
+  const fixtures=await sportmonks.loadRecent({fetcher,token:sportmonksToken,now:clock(),sourceBody,competition});
+  const snapshot=cache.get(competition)?.value;
+  return require('./sportmonks-form139').enrichRecent(fixtures,snapshot,clock(),sportmonks.EVENT_PARSER_REVISION);
+ }
+ return {get,getSelected,overview,publish,editorialRecent,catalog:()=>Object.entries(CATALOG).map(([key,v])=>({key,...v}))};}
 module.exports={CATALOG,SOURCE,table,envelope,fromOpenLiga,verifiedUefaClubIdentity,displayClubName,manual,currentManual,sourceBody,create};
