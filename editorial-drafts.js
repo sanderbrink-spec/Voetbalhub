@@ -2,6 +2,7 @@
 const crypto=require('node:crypto');
 const {publicationIssues}=require('./editorial-desk-model');
 const {headlineContradictions}=require('./editorial-quality');
+const {registeredReportVenue}=require('./match-image-context');
 const PREFIX='editorial-draft:';
 const validId=id=>/^\d{13}-[0-9a-f-]{36}$/.test(String(id||''));
 const CAS=`local current = redis.call('GET', KEYS[1])
@@ -68,7 +69,7 @@ function cleanPayload(value={}){
    url:evidence.url.slice(0,1500),publishedAt:String(evidence.publishedAt||'').slice(0,100),
    text:evidence.text,title:String(evidence.title||'').slice(0,300)
   }} : {}),
-  match:value.match?{homeTeam:String(value.match.homeTeam||'').trim().slice(0,100),awayTeam:String(value.match.awayTeam||'').trim().slice(0,100),homeScore:Number.isInteger(value.match.homeScore)?value.match.homeScore:null,awayScore:Number.isInteger(value.match.awayScore)?value.match.awayScore:null,playedAt:String(value.match.playedAt||'').slice(0,10)}:null,
+  match:value.match?{homeTeam:String(value.match.homeTeam||'').trim().slice(0,100),awayTeam:String(value.match.awayTeam||'').trim().slice(0,100),homeScore:Number.isInteger(value.match.homeScore)?value.match.homeScore:null,awayScore:Number.isInteger(value.match.awayScore)?value.match.awayScore:null,playedAt:String(value.match.playedAt||'').slice(0,10), ...(/^sm-\d+$/.test(value.matchId||'') && ['match_report','score_update'].includes(value.articleKind) ? registeredReportVenue(value.match) : {})}:null,
   factChecks:Object.fromEntries(['resultVerified','namesVerified','dateVerified','timelineVerified'].map(k=>[k,value.factChecks?.[k]===true])),
   reviewNotes:String(value.reviewNotes||'').trim().slice(0,3000),
   category:String(value.category||'Voetbal').slice(0,80),

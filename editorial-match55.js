@@ -7,6 +7,7 @@ const SM = 'https://www.sportmonks.com/football-api/';
 const {CREDIT} = require('./football-results52');
 const {sourceBody} = require('./football-data47');
 const EURO = require('./match-selection50');
+const {registeredReportVenue} = require('./match-image-context');
 const MAX_AGE_MS = 48 * 3600000;
 const validScore = value => Number.isInteger(value) && value >= 0 && value <= 99;
 
@@ -61,7 +62,7 @@ function candidate(fixture, now) {
  const leading = /^(Ajax|Feyenoord|PSV|AZ|FC Twente|Arsenal|Manchester City|Manchester United|Liverpool|Chelsea|Tottenham Hotspur|Newcastle United)$/i;
  if (!hasHalf && !(sportmonks && fixture.goalTimeline?.length === home + away && home + away >= 2) && !championsLeague && Math.abs(home - away) < 3 &&
      !(leading.test(fixture.home.name) && leading.test(fixture.away.name))) return null;
- const match = {homeTeam:fixture.home.name, awayTeam:fixture.away.name, homeScore:home, awayScore:away, playedAt:DAY.format(new Date(kickoff))};
+ const match = {homeTeam:fixture.home.name, awayTeam:fixture.away.name, homeScore:home, awayScore:away, playedAt:DAY.format(new Date(kickoff)), ...(sportmonks ? registeredReportVenue(fixture) : {})};
  const topic = match.homeTeam + ' – ' + match.awayTeam;
  const verifiedFacts = [
   topic + ' eindigde in ' + home + '-' + away + '.',

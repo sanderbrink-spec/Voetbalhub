@@ -22,6 +22,24 @@ function stadiumFor(fixture, homeTeam) {
   return home ? 'home:' + (home === 'azalkmaar' ? 'az' : home) : '';
 }
 
+// Keep only the verified provider venue and absolute kickoff for report artwork.
+// The same canonical representation is used by discovery and draft persistence.
+function registeredReportVenue(fixture = {}) {
+  const {venue, venueId, date, status} = fixture || {};
+  if (status !== 'FT' || !Number.isSafeInteger(venueId) || venueId <= 0 ||
+      !venue || venue.id !== venueId || typeof venue.name !== 'string' ||
+      venue.name.trim().length < 2 || venue.name.trim().length > 120 ||
+      /[\x00-\x1f]/.test(venue.name) ||
+      !Number.isFinite(venue.latitude) || Math.abs(venue.latitude) > 90 ||
+      !Number.isFinite(venue.longitude) || Math.abs(venue.longitude) > 180 ||
+      (venue.latitude === 0 && venue.longitude === 0) ||
+      typeof date !== 'string' || !/(Z|[+-]\d\d:\d\d)$/.test(date) ||
+      !Number.isFinite(Date.parse(date))) return {};
+  return {date: new Date(date).toISOString(), status,
+    venue: {id: venueId, name: venue.name.trim(), latitude: venue.latitude, longitude: venue.longitude},
+    venueId, venueName: venue.name.trim()};
+}
+
 function matchImageContext(article, category, clubs, kickoff) {
   const imageKind = Object.hasOwn(kinds, category) ? kinds[category] : undefined;
   if (!imageKind) return {};
@@ -39,4 +57,4 @@ function matchImageContext(article, category, clubs, kickoff) {
   return {imageKind, stadiumOccupancy, stadiumIdentity, imageIdentity};
 }
 
-module.exports = {matchImageContext, stadiumFor, occupancyFor};
+module.exports = {matchImageContext, stadiumFor, occupancyFor, registeredReportVenue};
