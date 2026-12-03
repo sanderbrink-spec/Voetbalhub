@@ -1,5 +1,21 @@
 'use strict';
 
+const {isStakeFact}=require('./editorial-league-stakes');
+const stakeFacts=(record={})=>(Array.isArray(record.verifiedFacts)?record.verifiedFacts:[]).filter(isStakeFact);
+const relegation=/\b(?:degradatie(?:zone|gevaar|zorgen|strijd|stress|dreiging|plek)?|onder de streep|voorlaatst\w*|hekkensluiter)\b/i;
+function leagueStakesIssues(record,draft){
+ const stakes=stakeFacts(record);
+ if(stakes.length!==2)return [];
+ const count=Number(/heeft (\d+) competitieduels/.exec(stakes[0])?.[1]);
+ const words={6:'zes',7:'zeven',8:'acht',9:'negen',10:'tien',11:'elf',12:'twaalf',13:'dertien',14:'veertien',15:'vijftien',16:'zestien',17:'zeventien',18:'achttien',19:'negentien',20:'twintig'};
+ const length=new RegExp('\\b(?:'+[count,words[count]].filter(Boolean).join('|')+')\\s+(?:(?:Premier League|competitie)[ -]?)?(?:duels|wedstrijden)\\b','i');
+ const noWins=/\b(?:zonder (?:een )?(?:zege|overwinning|winst)|niet gewonnen|wacht[^.!?]{0,40}op (?:een )?(?:zege|overwinning))\b/i;
+ const lead=String(draft.standfirst||''), headline=String(draft.headline||'');
+ if((relegation.test(headline)||(length.test(headline)&&noWins.test(headline)))&&
+    relegation.test(lead)&&length.test(lead)&&noWins.test(lead))return [];
+ return ['De geverifieerde winloze reeks en het degradatiegevaar ontbreken als hoofdinvalshoek. Kies die voor de kop en noem in de intro het geverifieerde aantal competitieduels zonder zege én de degradatiezone.'];
+}
+
 // Instructions are grounded only in the already validated match evidence.
 // A prompt never replaces fact auditing or the independent publication review.
 function isRichMatch(record = {}) {
@@ -46,7 +62,7 @@ function paragraphPlan(record = {}) {
  // repeat the final result or fabricate the missing body paragraphs.
  if(event.length<2) return {format:'insufficient',lead:['F1'],body:[],events:event.length};
  return {
-  format:'rich',lead:['F1'],
+  format:'rich',lead:['F1',...context.filter(x=>isStakeFact(x.text)).map(x=>x.id)],
   body:[
    {section:1,factIds:event.slice(0,middle).map(x=>x.id),angle:'Open with concrete earlier goals and incidents; chronological order'},
    {section:2,factIds:event.slice(middle).map(x=>x.id),angle:'Later verified goals and decisive incidents; chronological order'},
@@ -100,7 +116,7 @@ function verifiedIncidentCoverageIssues(record={},draft={}){
 function paragraphChronologyIssues(record = {},draft = {}) {
  const halfTimeIssues=require('./editorial-chronology139').halfTimeNarrativeIssues(record,draft);
  const plan=paragraphPlan(record);
- if(plan.format!=='rich'||!Array.isArray(draft.body)||draft.body.length!==plan.body.length)return [...new Set([...halfTimeIssues,...verifiedIncidentCoverageIssues(record,draft)])];
+ if(plan.format!=='rich'||!Array.isArray(draft.body)||draft.body.length!==plan.body.length)return [...new Set([...halfTimeIssues,...verifiedIncidentCoverageIssues(record,draft),...leagueStakesIssues(record,draft)])];
  const facts=Array.isArray(record.verifiedFacts)?record.verifiedFacts:[];
  const minutes=text=>[...String(text||'').matchAll(/\bminuut\s+(\d{1,2})(?:\+(\d{1,2}))?\b/gi)]
   .map(m=>m[1]+(m[2]?'+'+m[2]:''));
@@ -113,7 +129,7 @@ function paragraphChronologyIssues(record = {},draft = {}) {
    if(known.has(minute)&&!allowed.has(minute))
     issues.push('Geverifieerde minuut '+minute+' staat in de verkeerde bodyalinea. Houd de toegewezen wedstrijdchronologie aan.');
  });
- return [...new Set([...issues,...halfTimeIssues,...verifiedIncidentCoverageIssues(record,draft)])];
+ return [...new Set([...issues,...halfTimeIssues,...verifiedIncidentCoverageIssues(record,draft),...leagueStakesIssues(record,draft)])];
 }
 // Choose one news angle BEFORE asking the writer for prose. Use fact IDs,
 // not inferred match dynamics. Only a checked stat line can support a contrast.
@@ -144,6 +160,7 @@ function compactNewsAssignment(record={}){
 function editorialAngleTraining(record={}){
  const facts=(Array.isArray(record.verifiedFacts)?record.verifiedFacts:[]).map((text,i)=>({id:'F'+(i+1),text:String(text)}));
  const find=regex=>facts.filter(f=>regex.test(f.text)).map(f=>f.id);
+ const stakes=facts.filter(f=>isStakeFact(f.text)).map(f=>f.id);
  const goals=find(/\b(?:doelpunt van|benutte strafschop van|door .+ naar \d+-\d+)\b/i);
  const missed=find(/\bmiste .+? een strafschop\b/i);
  const cards=find(/\b(?:rode kaart|tweede gele kaart)\b/i);
@@ -153,6 +170,7 @@ function editorialAngleTraining(record={}){
  const match=record.match;
  const draw=Number.isInteger(match?.homeScore)&&match.homeScore===match.awayScore;
  const candidates=[
+ {angle:'geverifieerd_degradatiegevaar_bij_winloze_reeks',ids:[...score,...stakes],priority:stakes.length===2?120:0,question:'Wat betekent de nederlaag voor de ploeg die al meerdere competitieduels niet won en onder de degradatiestreep staat?'},
  {angle:'gemiste_strafschop_bij_gelijkspel',ids:[...score,...missed],priority:draw&&missed.length?100:0,question:'Welke bewezen gebeurtenis had de gelijke stand kunnen veranderen? Schrijf geen zekere overwinning toe aan een gemiste strafschop.'},
  {angle:'geverifieerde_bepalende_incidenten',ids:[...score,...cards,...varDecisions,...missed],priority:cards.length||varDecisions.length||missed.length?80:0,question:'Welk concreet incident geeft het resultaat betekenis? Geen causale koppeling zonder bewijs.'},
  {angle:'geverifieerd_sportief_belang',ids:[...score,...table],priority:table.length?70:0,question:'Welke expliciet bewezen sportieve consequentie maakt deze wedstrijd nieuwswaardig?'},
@@ -209,7 +227,10 @@ function writingPrompt(record = {}) {
   'Schrijf een compact uitslagbericht: body bevat EXACT ÉÉN inhoudelijke alinea van 10-65 woorden, of TWEE indien paragraphPlan afzonderlijke statistische context bevat. Iedere alinea maximaal 65 woorden. Kies alleen betekenisvolle feiten, geen verplichte opsomming. Dit is GEEN langwedstrijdverslag.',
   'Gebruik de body alleen voor geverifieerde datum, competitie, speelronde, een expliciet bevestigde ruststand, het enige geverifieerde doelpunt met maker en minuut indien beschikbaar, en bepalende geverifieerde wedstrijdincidenten. Een tweede alinea mag alleen een relevante vergelijking uit expliciet geverifieerde statistieken bevatten. Benoem een geregistreerde benutte strafschop als strafschop, niet alleen als goal. Zonder zulke aanvullende feiten: {"skip":true}.'
  ];
- return [...common,...form].join(' ');
+ const stakes=stakeFacts(record).length===2?[
+  'VERPLICHT HOOFDVERHAAL: laat de geverifieerde winloze reeks en het degradatiegevaar de kop en intro bepalen. Begin niet met de maker van de goals. Noem in de intro het expliciet geverifieerde aantal competitieduels zonder zege (in cijfers of uitgeschreven), de degradatiezone en de uitslag. Geef in de derde alinea alleen aanvullende competitiestand of puntenafstand die de intro nog niet noemde. Gebruik de eerste twee bodyalinea’s om met bewezen wedstrijdmomenten te laten zien waar de ploeg punten liet liggen. Laat losse schotcijfers en balbezit weg. Verzin geen kans op degradatie, seizoensrecord of toekomstig gevolg. De stand is de gecontroleerde stand na de wedstrijd, geen voorspelling.'
+ ]:[];
+ return [...common,...form,...stakes].join(' ');
 }
 function revisionPrompt(record = {}) {
  if(record.articleKind==='score_update')return compactWritingPrompt()+' Dit is een nieuwe versie. Gebruik afwijzingen uitsluitend als waarschuwing. Repareer lage journalistieke kwaliteit door de gekozen invalshoek en feitentoewijzing te volgen, niet door de tekst langer te maken. Bij onvoldoende bewijs geef {"skip":true}.';

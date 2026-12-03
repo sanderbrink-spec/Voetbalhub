@@ -344,7 +344,14 @@ async function automaticEvidenceIssue(payload) {
         sourceBody:require('./football-data47').sourceBody
       })
     });
-    if (!registration.matchesRegistration(payload, fixtures, Date.now()))
+    const needsLeagueContext=payload.category==='Premier League'&&
+      (payload.verifiedFacts||[]).some(require('./editorial-league-stakes').isStakeFact);
+    let leagueSnapshot;
+    if(needsLeagueContext){
+      try{leagueSnapshot=await football47.get('premierleague');}
+      catch{return 'De competitiestand en vormreeks konden niet opnieuw worden gecontroleerd.';}
+    }
+    if (!registration.matchesRegistration(payload, fixtures, Date.now(), leagueSnapshot))
       return 'De primaire wedstrijdregistratie bevestigt de aangeleverde feiten niet.';
     if (payload.sources[0].url === require('./editorial-match55').FD &&
         !payload.draft?.body?.some(p => typeof p === 'string' && p.includes(require('./football-results52').CREDIT)))

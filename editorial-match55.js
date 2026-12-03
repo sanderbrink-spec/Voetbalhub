@@ -7,6 +7,7 @@ const SM = 'https://www.sportmonks.com/football-api/';
 const {CREDIT} = require('./football-results52');
 const {sourceBody} = require('./football-data47');
 const EURO = require('./match-selection50');
+const {attachLeagueStakes,isStakeFact} = require('./editorial-league-stakes');
 const {registeredReportVenue} = require('./match-image-context');
 const MAX_AGE_MS = 48 * 3600000;
 const validScore = value => Number.isInteger(value) && value >= 0 && value <= 99;
@@ -118,9 +119,12 @@ function candidate(fixture, now) {
   publishedAt:fixture.date, factChecks:{resultVerified:true,namesVerified:true,dateVerified:true,timelineVerified:true}};
 }
 
-function matchesRegistration(payload, fixtures, now) {
- const record = candidate(fixtures.find(f => f.id === payload.matchId) || {}, now);
- if(!record)return false;
+function matchesRegistration(payload, fixtures, now, leagueSnapshot) {
+ const fixture=fixtures.find(f=>f.id===payload.matchId)||{};
+ const base=candidate(fixture,now);
+ if(!base)return false;
+ const record=(payload.verifiedFacts||[]).some(isStakeFact)
+  ?attachLeagueStakes(base,fixture,leagueSnapshot,now):base;
  const verified=payload.matchEvidence
   ? require('./editorial-match-evidence122').attach(record,{
      url:payload.matchEvidence.url,publishedAt:payload.matchEvidence.publishedAt,

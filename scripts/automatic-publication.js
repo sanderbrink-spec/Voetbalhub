@@ -63,6 +63,7 @@ const editorialRecovery136=require('../editorial-recovery136');
 const {verifiedOfficialDisciplinaryDecision}=require('../editorial-official-decisions71');
 const {reopenVerifiedOfficialBrief,reopenVerifiedOfficialPublisher}=require('../editorial-brief-recovery71');
 const matchEvidence122=require('../editorial-match-evidence122');
+const {attachLeagueStakes}=require('../editorial-league-stakes');
 const {CREDIT}=require('../football-results52');
 const {articleUrl,officialSourceAuthority,discoverGdelt,discoverCorroboration,linkedOfficialArticles,confirmedClubSquad,scanOfficialIndexes}=require('./editorial-discovery53');
 const international=require('./editorial-international');
@@ -2565,8 +2566,18 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
   const fixtures=selectPublicationFixtures(snapshot.fixtures,now).filter(fixture=>fixture.competition===competition);
   report.routes.match.found+=fixtures.length;
   report.sources[competition]={status:'ok'};
+  let leagueContext;
+  if(competition==='premierleague'&&fixtures.length){
+   // The recent route verifies the focal result; only the full league feed
+   // has the standings and previous finals needed to verify the stakes.
+   try{leagueContext=Array.isArray(snapshot.standings)&&snapshot.standings.length
+    ?snapshot:await api(endpoint);}
+   catch(error){report.sourceErrors.push({source:'Premier League-context',error:error.message});}
+  }
   for(const fixture of fixtures){
-   const record=matches.candidate(fixture,now);
+   const base=matches.candidate(fixture,now);
+   const record=base&&attachLeagueStakes(base,fixture,leagueContext,now);
+   if(record!==base)report.signals.push({route:'match',matchId:fixture.id,outcome:'verified_relegation_stakes'});
    if(!record){report.routes.match.rejected++;report.signals.push({route:'match',matchId:fixture.id,outcome:'insufficient_or_low_impact_result',competition:fixture.competition,round:fixture.round||null,status:fixture.status,score:fixture.goals,halfTimeAvailable:Boolean(fixture.halfTime),goalEvents:fixture.goalTimeline?.length||0,registeredStatistics:Object.keys(fixture.verifiedStats||{}).length});continue;}
    // Quantify the coverage of live verified match facts without exposing
    // the source body or any provider credentials in the public run report.
