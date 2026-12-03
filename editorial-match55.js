@@ -62,6 +62,22 @@ function candidate(fixture, now) {
  if (!hasHalf && !(sportmonks && fixture.goalTimeline?.length === home + away && home + away >= 2) && !championsLeague && Math.abs(home - away) < 3 &&
      !(leading.test(fixture.home.name) && leading.test(fixture.away.name))) return null;
  const match = {homeTeam:fixture.home.name, awayTeam:fixture.away.name, homeScore:home, awayScore:away, playedAt:DAY.format(new Date(kickoff))};
+ // The public report's date stays calendar-only; image matching also needs
+ // the verified venue and the absolute kickoff. Never invent these from
+ // the home club, or promote an unverified venue to an image match.
+ const venue = sportmonks ? fixture.venue : null;
+ if(venue && /^[1-9]\d{0,14}$/.test(String(venue.id)) &&
+    venue.id === fixture.venueId && typeof venue.name === 'string' &&
+    venue.name.trim().length >= 2 && venue.name.length <= 120 &&
+    Number.isFinite(venue.latitude) && Math.abs(venue.latitude) <= 90 &&
+    Number.isFinite(venue.longitude) && Math.abs(venue.longitude) <= 180 &&
+    (venue.latitude !== 0 || venue.longitude !== 0)){
+  Object.assign(match,{
+   date:new Date(kickoff).toISOString(),
+   status:fixture.status,
+   venue:{id:venue.id,name:venue.name.trim(),latitude:venue.latitude,longitude:venue.longitude}
+  });
+ }
  const topic = match.homeTeam + ' – ' + match.awayTeam;
  const verifiedFacts = [
   topic + ' eindigde in ' + home + '-' + away + '.',
