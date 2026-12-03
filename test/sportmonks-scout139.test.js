@@ -4,7 +4,7 @@ const S=require('../sportmonks-scout139');
 const now=Date.parse('2026-12-03T20:00:00Z');
 const transfer={id:1,sport_id:1,completed:true,career_ended:false,player_id:3,from_team_id:4,to_team_id:5,type_id:219,date:'2026-12-03',player:{id:3,name:'Speler Een'},fromTeam:{id:4,name:'Ajax'},toTeam:{id:5,name:'PSV'},amount:1000000};
 test('139C transfer signal only, exact IDs, no fee, no unconfirmed or stale transfer',async()=>{
- const result=await S.fetchTransfers({token:'test',now,fetcher:async(url,opt)=>{assert.ok(!url.includes('test'));assert.equal(opt.headers.Authorization,'test');return Response.json({data:[transfer,{...transfer,id:2,completed:false},{...transfer,id:3,date:'2026-11-01'},{...transfer,id:4,toTeam:{id:99,name:'PSV'}}],pagination:{has_more:true}});}});
+ const result=await S.fetchTransfers({token:'test',now,fetcher:async(url,opt)=>{assert.equal(new URL(url).searchParams.has('api_token'),false);assert.equal(opt.headers.Authorization,'test');return Response.json({data:[transfer,{...transfer,id:2,completed:false},{...transfer,id:3,date:'2026-11-01'},{...transfer,id:4,toTeam:{id:99,name:'PSV'}}],pagination:{has_more:true}});}});
  assert.equal(result.signals.length,1);assert.equal(result.complete,false);
  assert.equal(result.signals[0].publicationAllowed,false);assert.equal(result.signals[0].verified,false);
  assert.equal(Object.hasOwn(result.signals[0],'amount'),false);

@@ -131,10 +131,11 @@ function compactNewsAssignment(record={}){
  const verifiedPair=values&&match&&values[1]===match.homeTeam&&values[3]===match.awayTeam;
  const home=Number(values?.[2]),away=Number(values?.[4]);
  const contrast=verifiedPair&&((match.homeScore<match.awayScore&&home>=2*away&&home>=12)||(match.awayScore<match.homeScore&&away>=2*home&&away>=12));
- const lead=['F1',...(contrast?[shots.id]:[])];
- const first=[goal,...incident,context,half].filter(Boolean).map(c=>c.id);
+ const stakes=cards.filter(c=>/^Volgens de (?:volledige Sportmonks-seizoensregistratie|Sportmonks-contextregistratie|Sportmonks-analysegegevens):/.test(c.text)&&/wedstrijden op rij|ranglijst van speelronde|topscorerslijst/.test(c.text)).slice(0,2);
+ const lead=['F1',...(stakes.length?[stakes[0].id]:contrast?[shots.id]:[])];
+ const first=[goal,...incident,...stakes,context,half].filter(Boolean).map(c=>c.id);
  const second=contrast?[]:[shots,target].filter(Boolean).map(c=>c.id);
- return {angle:contrast?'uitslag_tegen_schotverhouding':goal?'beslissend_doelpunt':'uitslag_met_gecontroleerde_context',
+ return {angle:stakes.length?'geverifieerd_sportief_belang':contrast?'uitslag_tegen_schotverhouding':goal?'beslissend_doelpunt':'uitslag_met_gecontroleerde_context',
   leadFactIds:lead,bodySections:[{factIds:first,role:'beslissend moment en eventuele kaart; datum of ruststand alleen als aanvullend nieuws'},
     ...(second.length?[{factIds:second,role:'selectieve vergelijking van schoten en schoten op doel; geen duiding van overwicht'}]:[])],
   mandatoryIncidentIds:incident.map(c=>c.id),goalFactId:goal?.id||null,

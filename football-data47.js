@@ -230,12 +230,13 @@ function create({fetcher=fetch,redis,clock=Date.now,resultsToken=process.env.FOO
  }
 
  const standingReader=require('./sportmonks-context139').createStandingReader({fetcher,token:sportmonksToken,sourceBody,clock});
+ const analysisReader=require('./sportmonks-analysis139').createReader({fetcher,token:sportmonksToken,sourceBody,clock});
  // Phase 139A/B: existing recent request, with bounded round-table enrichment.
  async function editorialRecent(competition){
   const fixtures=await sportmonks.loadRecent({fetcher,token:sportmonksToken,now:clock(),sourceBody,competition,extendedContext:true});
   const snapshot=cache.get(competition)?.value;
   const enriched=require('./sportmonks-form139').enrichRecent(fixtures,snapshot,clock(),sportmonks.EVENT_PARSER_REVISION);
-  return standingReader.enrich(enriched,competition);
+  return analysisReader.enrich(await standingReader.enrich(enriched,competition),competition);
  }
  return {get,getSelected,overview,publish,editorialRecent,catalog:()=>Object.entries(CATALOG).map(([key,v])=>({key,...v}))};}
 module.exports={CATALOG,SOURCE,table,envelope,fromOpenLiga,verifiedUefaClubIdentity,displayClubName,manual,currentManual,sourceBody,create};

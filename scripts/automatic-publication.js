@@ -2581,7 +2581,7 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
  report.sources.match={status:['eredivisie','premierleague','knvbbeker','eredivisieplayoffs','kkd','championsleague','europaleague','conferenceleague'].some(key=>report.sources[key].status==='ok')?'ok':'unavailable'};
 
  // Separate research-only signal stream; do not treat database entries as club announcements.
- if(!sportmonksOnly&&!focusSourceUrl){
+ if(process.env.EDITORIAL_SPORTMONKS_ONLY!=='true'&&!focusSourceUrl&&!validationOnly){
   try{
    const transfers=await api('/editorial-sportmonks-transfer-signals');
    const signals=require('../sportmonks-scout139').safeSignals(transfers,now);
