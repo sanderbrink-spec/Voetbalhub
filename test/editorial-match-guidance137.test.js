@@ -185,3 +185,16 @@ test('senior desk: choose a meaningful missed penalty angle over a statistic inv
  assert.equal(guidance.editorialAngleTraining({match:{homeScore:1,awayScore:0},verifiedFacts:['Uitslag 1-0.']}).selected.angle,'uitslag_zonder_extra_duiding');
  assert.match(guidance.writingPrompt(record),/Redactieopleiding/);
 });
+
+test('138B: fact allocation excludes surplus statistics but retains verified incidents',()=>{
+ const record=matches.candidate({...base(),goalTimeline:timeline},now);
+ const extra=['Sportmonks registreerde voor FC Twente 55 en voor Ajax 45 bij balbezit.','Sportmonks registreerde voor FC Twente 12 en voor Ajax 8 bij schoten.','Sportmonks registreerde voor FC Twente 5 en voor Ajax 3 bij schoten op doel.','Sportmonks registreerde voor FC Twente 7 en voor Ajax 2 bij hoekschoppen.'];
+ const packet={...record,verifiedFacts:[...record.verifiedFacts,...extra]};
+ const plan=guidance.paragraphPlan(packet);
+ const assigned=plan.body.flatMap(p=>p.factIds).map(id=>packet.verifiedFacts[Number(id.slice(1))-1]);
+ assert.deepEqual(assigned.filter(f=>f.startsWith('Sportmonks registreerde voor ')),[extra[1],extra[2]]);
+ assert.ok(assigned.includes(record.verifiedFacts[3]));
+ assert.equal(packet.verifiedFacts.length,record.verifiedFacts.length+4);
+ const compact=guidance.paragraphPlan({...packet,articleKind:'score_update',matchEvidence:null});
+ assert.equal(compact.body.flatMap(p=>p.factIds).map(id=>packet.verifiedFacts[Number(id.slice(1))-1]).filter(f=>f.startsWith('Sportmonks registreerde voor ')).length,2);
+});
