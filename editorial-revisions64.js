@@ -63,6 +63,7 @@ function archiveAndReplace(client,key,history,previous,next) {
 }
 
 async function apply(client, getFixtures, logger = console) {
+ await correctPhase137Audit(client, logger);
  await correctMeilinkContract(client, logger);
  await correctCoventryReport(client, logger);
  await correctKlassiekerReport(client, logger);
@@ -87,6 +88,78 @@ async function apply(client, getFixtures, logger = console) {
   }
   const written = await archiveAndReplace(client,key,history,raw,next);
   if (written) logger.info('Editorial revision '+version+' applied:', row.matchId);
+ }
+}
+
+const phase137AuditCorrections = [
+ {
+  id:'03dc498f-3bab-54c5-a138-10e535bde334', marker:'Manchester City kwam op voorsprong in de 28e minuut', image:true,
+  draft:{
+   headline:'Fernández en Haaland bezorgen Manchester City broodnodige zege',
+   standfirst:'Manchester City maakte tegen Leeds United voor rust het verschil en beëindigde met een 2-0-zege een competitieloze reeks die sinds half oktober duurde.',
+   body:[
+    'Leeds zette Manchester City in het eerste kwartier onder druk, maar de thuisploeg bleef overeind. Daarna nam City het initiatief over. Enzo Fernández opende in de 28e minuut de score en maakte daarmee zijn tweede doelpunt in twee wedstrijden.',
+    'Erling Haaland verdubbelde de voorsprong in de 40e minuut. Voor de spits had die treffer extra betekenis: hij klom naar de tweede plaats op de eeuwige topscorerslijst van Manchester City en bereikte ook de top twintig van de Premier League.',
+    'Na rust hoefde City niet meer te forceren. Leeds zocht naar aansluiting, maar de thuisploeg hield stand en pakte voor het eerst sinds half oktober weer drie punten in de competitie. De 2-0 was daardoor meer dan een zakelijke zege: City doorbrak een lange competitiedip met een gecontroleerde wedstrijd en een clean sheet.'
+   ]
+  },
+  facts:['Manchester City behaalde zijn eerste Premier League-zege sinds half oktober.','Enzo Fernández maakte zijn tweede doelpunt in twee wedstrijden.','Manchester City bleef in het eerste kwartier tegen de druk van Leeds United overeind.','Erling Haaland klom met zijn doelpunt naar de tweede plaats op de topscorerslijst aller tijden van Manchester City en naar de top twintig van de Premier League.'],
+  sources:[{url:'https://www.mancity.com/matchday/fixtures/mens/2026/premier-league/man-city-v-leeds-2-dec-2026'},{url:'https://www.skysports.com/football/man-city-vs-leeds/report/559571'}],
+  correctionNote:'Wedstrijdsamenhang en sportieve betekenis toegevoegd op basis van de officiële clubregistratie en een onafhankelijk wedstrijdverslag.'
+ },
+ {
+  id:'cb5dc5d6-f213-5f49-a681-77a2eecb1b2a', marker:'brak Bradley Barcola in blessuretijd', image:true,
+  draft:{
+   headline:'Barcola bezorgt Liverpool in slotseconden zege op Sunderland',
+   standfirst:'Bradley Barcola besliste een moeizaam duel op Anfield in de 95e minuut, nadat Sunderland de vroege voorsprong van Liverpool voor rust had weggepoetst.',
+   body:[
+    'Liverpool leek na negen minuten op weg naar een rustige avond. Victor Muñoz vond Florian Wirtz in het strafschopgebied en de Duitser wipte de bal over doelman Robin Roefs. De treffer bleef staan na een VAR-controle op de voorafgaande actie.',
+    'Sunderland liet zich niet wegdrukken. Trai Hume brak door het centrum en legde af op Wilson Isidor, wiens lage schot in de 33e minuut via de handen van Alisson binnenviel. Daardoor ging Liverpool ondanks de sterke start met een gelijke stand de rust in.',
+    'Na een vlak begin van de tweede helft greep trainer Andoni Iraola in. Hij bracht Barcola, Milos Kerkez en Alexis Mac Allister tegelijk. Liverpool voerde de druk daarna op via standaardsituaties en afstandsschoten, maar Sunderland hield tot diep in blessuretijd stand.',
+    'De beslissing kwam alsnog in de 95e minuut. Een schot van Mac Allister werd van richting veranderd en belandde bij de vrijstaande Barcola, die van dichtbij de 2-1 binnenschoof. Daarmee werd juist een invaller de beslissende schakel in een wedstrijd waarin Liverpool lang naar een opening moest zoeken.'
+   ]
+  },
+  facts:['Victor Muñoz gaf de pass op Florian Wirtz bij de 1-0 in minuut 9. Florian Wirtz wipte de bal over doelman Robin Roefs.','De 1-0 van Florian Wirtz bleef staan na een VAR-controle.','Trai Hume gaf de pass op Wilson Isidor bij de 1-1 in minuut 33.','Andoni Iraola bracht Bradley Barcola, Milos Kerkez en Alexis Mac Allister tegelijk in minuut 62.','In de 95e minuut werd een schot van Alexis Mac Allister van richting veranderd, waarna Bradley Barcola van dichtbij de 2-1 maakte.'],
+  sources:[{url:'https://www.liverpoolfc.com/news/match-report-sunderland-anfield-premier-league-barcola'},{url:'https://www.liverpoolfc.com/matches/mens-team/liverpool-v-sunderland-english-premier-league-20261202'}],
+  correctionNote:'Afwijkende schotstatistieken verwijderd en het geverifieerde wedstrijdverloop herbouwd met de officiële wedstrijdbronnen.'
+ },
+ {
+  id:'11021c8b-8f84-4c2e-92b1-84e94fb48a51', marker:'OH Leuven bevestigt dat Kuyt het stokje overneemt',
+  draft:{
+   headline:'OH Leuven kiest met Kuijt voor ervaring én herstel tot 2028',
+   standfirst:'Dirk Kuijt volgt Timmy Simons op bij OH Leuven. De nummer veertien van België bindt de Nederlandse trainer tot juni 2028.',
+   body:[
+    'OH Leuven heeft Dirk Kuijt aangesteld als nieuwe hoofdtrainer. De 46-jarige Nederlander tekent tot juni 2028 en volgt Timmy Simons op, die eerder naar KRC Genk vertrok.',
+    'Kuijt stapt in bij de nummer veertien van de Jupiler Pro League. Onder tijdelijk eindverantwoordelijke Jamath Shoffner verloor OH Leuven van Anderlecht en speelde de club gelijk tegen Kortrijk. De opdracht is duidelijk: de stabielere reeks van vóór die twee wedstrijden herstellen en afstand nemen van de onderste plaatsen.',
+    'Voor Kuijt is het zijn tweede trainersfunctie in België. Met Beerschot werd hij kampioen in de Challenger Pro League. Daarna werkte hij bij FC Dordrecht en dit seizoen als assistent bij Fenerbahçe, waar hij na het vertrek van Ismail Kartal ook twee duels als interim-hoofdtrainer leidde.',
+    'Leuven kiest dus niet alleen voor zijn naam als voormalig international, maar voor een trainer die promotie, degradatiedruk en verschillende rollen inmiddels van dichtbij kent. Het contract tot 2028 geeft hem tijd, terwijl de positie op de ranglijst direct resultaat vraagt.'
+   ]
+  },
+  facts:['De 46-jarige Dirk Kuijt werd door OH Leuven aangesteld als opvolger van Timmy Simons, die naar KRC Genk vertrok.','OH Leuven stond bij de aanstelling van Dirk Kuijt veertiende in de Jupiler Pro League.','Jamath Shoffner nam tijdelijk de taken van Timmy Simons over; OH Leuven verloor onder hem van Anderlecht en speelde gelijk tegen Kortrijk.','Dirk Kuijt werd met Beerschot kampioen in de Challenger Pro League. Daarna werkte hij bij FC Dordrecht.','Dirk Kuijt was dit seizoen assistent bij Fenerbahçe en leidde de ploeg na het vertrek van Ismail Kartal twee wedstrijden als interim-hoofdtrainer.'],
+  sources:[{url:'https://www.vi.nl/nieuws/kuijt-keert-terug-in-belgie-en-gaat-aan-de-slag-bij-oh-leuven'},{url:'https://nos.nl/artikel/2641645-kuijt-vervolgt-trainersloopbaan-bij-oh-leuven-kort-na-vertrek-bij-fenerbahce'}],
+  correctionNote:'Herhaling verwijderd en de opdracht, clubpositie en recente trainerservaring met twee onafhankelijke bronnen toegevoegd.'
+ }
+];
+
+function auditMatchImage(article) {
+ return {...article,imageUrl:'https://voetbalhub-redactie.onrender.com/editorial/veldio-arena.webp',imageSource:'Veldio · illustratie',imageCredit:'Veldio',imageRights:'cleared',imageAssetId:'neutral-arena49',imageCaption:'AI-sfeerillustratie van een gevuld fictief stadion; geen opname van de beschreven wedstrijd.',imageReview:{method:'manual-audit137',mode:'approved-library',pipelineVersion:137,generated:true,qualityTier:'contextual-illustration',imageKind:'report',stadiumOccupancy:'full',assetSha256:'9827c7dbb48ac6142389ba4c0edfb6084e876592ef97eb771e2559f7af5ccc4a',kitVerified:true,playerIdentityVerified:true,aiDisclosureVerified:true,clubs:[]}};
+}
+
+async function correctPhase137Audit(client, logger) {
+ for (const row of phase137AuditCorrections) {
+  const key='article:'+row.id, history='article-revision:137-audit:'+row.id;
+  const [raw,prior]=await client.mGet([key,history]);
+  if (!raw || prior) continue;
+  const article=JSON.parse(raw);
+  if (article.id!==row.id || article.status!=='published' || !article.body?.some(p=>p.includes(row.marker))) continue;
+  const verifiedFacts=[...new Set([...(article.verifiedFacts||[]),...row.facts])];
+  const sources=[...new Map([...(article.sources||[]),...row.sources].map(source=>[source.url,source])).values()];
+  let corrected={...article,...row.draft,verifiedFacts,sources,factChecks,updatedAt:new Date().toISOString(),correctionNote:row.correctionNote};
+  if (row.image) corrected=auditMatchImage(corrected);
+  const issues=[...draftIssues(row.draft),...audit({...corrected,draft:row.draft,verifiedFacts})];
+  if (article.articleKind==='match_report') issues.push(...halfTimeNarrativeIssues(corrected,row.draft),...verifiedIncidentCoverageIssues(corrected,row.draft));
+  if (issues.length) throw Error('Fase 137-auditcorrectie geblokkeerd voor '+row.id+': '+issues.join(' '));
+  if (await archiveAndReplace(client,key,history,raw,corrected)) logger.info('Fase 137-auditcorrectie gepubliceerd:',row.id);
  }
 }
 
