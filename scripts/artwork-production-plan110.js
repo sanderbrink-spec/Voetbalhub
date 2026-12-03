@@ -40,7 +40,7 @@ function brief(item){
    item.homeTeam+' tegen '+item.awayTeam+'. Het is een fictieve redactionele impressie, geen documentair beeld van de echte wedstrijd of het echte stadion. '+
    (item.daypart==='day'?'Duidelijk daglicht.':item.daypart==='night'?'Volledige avondduisternis, stadionverlichting aan.':'Duidelijke schemersfeer, stadionlichten aan.')+
    ' Volle, drukbezochte tribunes en geloofwaardig veld. Geen echte clubemblemen, sponsorlogo’s, bedrijfsnamen, portretten van echte spelers of nagebootste officiële clubuitingen. '+
-   'Gebruik alleen Veldio-reclame op de boarding. Geen andere tekst in het raster; het AI-onderschrift staat uitsluitend buiten de afbeelding. '+
+   'Gebruik alleen Veldio-reclame op de boarding. Geen andere tekst in het raster; het AI-onderschrift "AI-illustratie, geen echte wedstrijdfoto" staat uitsluitend buiten de afbeelding. '+
    'Controleer vooraf afzonderlijk de echte stadionarchitectuur en clubkleuren; verzin geen identiteitsbewijzen. Geen bestaande foto of invoerbeeld overnemen.',
   verifyBeforeApproval:[
    'Exacte bron en gegenereerd basisbestand met SHA256 bewaren',
