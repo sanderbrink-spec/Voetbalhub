@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-04T08:30:00.000Z",
+  "count": 1,
+  "sha256": "0ec1440a1eea601df7bee42560e93ffa2a421c5bb7985c294036814eb0d64044",
+  "articles": [
+    {
+      "id": "8310f6db-a8c7-5eb2-ac21-4391ae4b4a7b",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "articleKind": "match_report",
+      "headline": "Harvey Barnes bezorgt Newcastle zege op Manchester United",
+      "standfirst": "In de Premier League versloeg Newcastle United Manchester United met 2-1 dankzij twee doelpunten van Harvey Barnes.",
+      "body": [
+        "Harvey Barnes opende de score voor Newcastle United in de 30e minuut, waarmee hij zijn ploeg een voorsprong gaf die ze mee de rust in namen.",
+        "In de tweede helft verdubbelde Barnes de voorsprong van Newcastle met een doelpunt in de 85e minuut. Manchester United deed nog iets terug via Luke Shaw in de 88e minuut, maar dat was niet genoeg voor een gelijkspel.",
+        "Manchester United had met 60% meer balbezit, terwijl Newcastle United met 5 schoten op doel iets effectiever was dan de bezoekers, die er 3 noteerden. Newcastle won zo hun thuiswedstrijd met 2-1."
+      ],
+      "why_it_matters": "",
+      "category": "Premier League",
+      "publishedAt": "2026-12-03T10:47:07.686Z",
+      "match": {
+        "homeTeam": "Newcastle United",
+        "awayTeam": "Manchester United",
+        "homeScore": 2,
+        "awayScore": 1,
+        "playedAt": "2026-12-02"
+      },
+      "verifiedFacts": [
+        "Newcastle United – Manchester United eindigde in 2-1.",
+        "Premier League, speelronde 13, gespeeld op 2026-12-02.",
+        "Ruststand 1-0.",
+        "Harvey Barnes scoorde in minuut 30 en minuut 85 voor Newcastle United.",
+        "Luke Shaw scoorde in minuut 88 voor Manchester United.",
+        "Sportmonks registreerde 12 tegen 13 schoten en 5 tegen 3 schoten op doel."
+      ],
+      "sources": [
+        {
+          "url": "https://www.manutd.com/en/matches/mens-team/newcastle-united-fc-v-manchester-united-premier-league-20261202"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio / ChatGPT ImageGen",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "stadium-catalog116",
+        "mode": "approved-library",
+        "pipelineVersion": 116,
+        "generated": true,
+        "qualityTier": "match-fallback",
+        "imageKind": "report",
+        "stadiumOccupancy": "unspecified",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": []
+      },
+      "autoPublish": false,
+      "recoveryEvidence": {
+        "workflowRun": 47088639090,
+        "artifactId": 15710875764,
+        "restoredAfterVolatileStoreRestart": true
+      }
+    }
+  ]
+}
