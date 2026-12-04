@@ -51,8 +51,24 @@ async function restore(client, {fetchImpl = fetch, archiveUrl = DEFAULT_ARCHIVE_
   const articles = validateArchive(await response.json());
   let restored = 0;
   for (const article of articles) {
-    const result = await client.set('article:'+article.id, JSON.stringify(article), {NX:true});
-    if (result !== null) restored++;
+    const key = 'article:'+article.id;
+    const encoded = JSON.stringify(article);
+    const result = await client.set(key, encoded, {NX:true});
+    if (result !== null) { restored++; continue; }
+    const previousRaw = await client.get(key);
+    let previous;
+    try { previous = JSON.parse(previousRaw); } catch { continue; }
+    const sameEvidence = article.recoveryEvidence?.artifactId &&
+      article.recoveryEvidence.artifactId === previous?.recoveryEvidence?.artifactId;
+    const newerRecovery = Number(article.recoveryEvidence?.recoveryRevision) >
+      Number(previous?.recoveryEvidence?.recoveryRevision || 0);
+    if (sameEvidence && newerRecovery) {
+      const updated = await client.eval(`
+        if redis.call('GET', KEYS[1]) ~= ARGV[1] then return 0 end
+        redis.call('SET', KEYS[1], ARGV[2])
+        return 1`, {keys:[key], arguments:[previousRaw,encoded]});
+      if (Number(updated) === 1) restored++;
+    }
   }
   logger.info('Durable article backup checked:', articles.length, 'restored:', restored);
   return {checked:articles.length, restored};
