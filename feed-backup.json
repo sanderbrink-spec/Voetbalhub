@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T08:34:54.700Z",
+  "generatedAt": "2026-12-04T08:39:59.034Z",
   "count": 1,
-  "sha256": "16ba0bb6da66216a7d7164f59f99e62d491c1ff963d9995b8a4d27322856f2ab",
+  "sha256": "27a1c7157f7dc72f8f7c54e93718e7d819299fe8694e807246f12bc5556df474",
   "articles": [
     {
       "id": "8310f6db-a8c7-5eb2-ac21-4391ae4b4a7b",
@@ -69,8 +69,9 @@
         "workflowRun": 47088639090,
         "artifactId": 15710875764,
         "restoredAfterVolatileStoreRestart": true,
-        "recoveryRevision": 2
-      }
+        "recoveryRevision": 3
+      },
+      "matchId": "recovery-47088639090"
     }
   ]
 }
