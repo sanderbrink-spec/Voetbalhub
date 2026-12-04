@@ -1,9 +1,142 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T10:46:39.289Z",
-  "count": 2,
-  "sha256": "623f71d313d5060d9525813b20e3f9799b489315bd8ba6504db93895a992ebf1",
+  "generatedAt": "2026-12-04T22:10:29.911Z",
+  "count": 3,
+  "sha256": "0a53ea9938bd7ddb6dc46108247d237492437123dc8f363a85c79360376fd454",
   "articles": [
+    {
+      "id": "0772c467-6979-5929-a258-44c4ec370e9a",
+      "matchId": "sm-19715846",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Labinot Bajrami bepaalt met hattrick Helmond Sport tegen Jong FC Utrecht",
+      "standfirst": "In de Keuken Kampioen Divisie versloeg Helmond Sport Jong FC Utrecht met 3-1 dankzij drie doelpunten van Labinot Bajrami.",
+      "body": [
+        "Labinot Bajrami opende de score voor Helmond Sport in de 32e minuut, waarmee hij de ruststand op 1-0 bracht.",
+        "Na de pauze breidde Bajrami zijn voorsprong uit met doelpunten in de 53e en 68e minuut, waardoor Helmond Sport op 3-0 kwam. Jong FC Utrecht scoorde kort daarna in de 71e minuut via Wessel Kooy, wat de eindstand op 3-1 bracht.",
+        "Helmond Sport en Jong FC Utrecht hadden respectievelijk 21 en 22 schoten, waarvan 8 tegen 7 op doel. Jong FC Utrecht had met 59% meer balbezit dan Helmond Sport, dat 41% bezat."
+      ],
+      "why_it_matters": "",
+      "category": "Keuken Kampioen Divisie",
+      "publishedAt": "2026-12-04T22:03:25.476Z",
+      "match": {
+        "homeTeam": "Helmond Sport",
+        "awayTeam": "Jong FC Utrecht",
+        "homeScore": 3,
+        "awayScore": 1,
+        "playedAt": "2026-12-04",
+        "date": "2026-12-04T19:00:00.000Z",
+        "status": "FT",
+        "venue": {
+          "id": 284699,
+          "name": "SolarUnie Stadion",
+          "latitude": 51.4790956,
+          "longitude": 5.6557686
+        },
+        "venueId": 284699,
+        "venueName": "SolarUnie Stadion"
+      },
+      "verifiedFacts": [
+        "Helmond Sport – Jong FC Utrecht eindigde in 3-1.",
+        "Keuken Kampioen Divisie, speelronde 18, gespeeld op 2026-12-04.",
+        "Ruststand 1-0.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 32 een doelpunt van Labinot Bajrami, waarna de stand 1-0 was. De Sportmonks-participantregistratie koppelt Labinot Bajrami als doelpuntenmaker aan Helmond Sport.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 53 een doelpunt van Labinot Bajrami, waarna de stand 2-0 was. De Sportmonks-participantregistratie koppelt Labinot Bajrami als doelpuntenmaker aan Helmond Sport.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 68 een doelpunt van Labinot Bajrami, waarna de stand 3-0 was. De Sportmonks-participantregistratie koppelt Labinot Bajrami als doelpuntenmaker aan Helmond Sport.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 71 een doelpunt van Wessel Kooy, waarna de stand 3-1 was. De Sportmonks-participantregistratie koppelt Wessel Kooy als doelpuntenmaker aan Jong FC Utrecht.",
+        "Sportmonks registreerde voor Helmond Sport 21 en voor Jong FC Utrecht 22 bij schoten.",
+        "Sportmonks registreerde voor Helmond Sport 8 en voor Jong FC Utrecht 7 bij schoten op doel.",
+        "Sportmonks registreerde voor Helmond Sport 8 en voor Jong FC Utrecht 11 bij hoekschoppen.",
+        "Sportmonks registreerde voor Helmond Sport 41% en voor Jong FC Utrecht 59% bij balbezit."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "e6b5d5cc4c254d4d2a29099fb931b825c253ccd60026260bbe418e001dcc6b6e",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "2d0168f78283cc947dc2361dc6db8e7b1738784d80103d1af1a13846f05bbc70",
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "e6b5d5cc4c254d4d2a29099fb931b825c253ccd60026260bbe418e001dcc6b6e",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Helmond Sport",
+            "Jong FC Utrecht"
+          ],
+          "fixtureId": "sm-19715846",
+          "competition": "Keuken Kampioen Divisie",
+          "fixtureStatus": "FT",
+          "lighting": "night",
+          "daypart": "night",
+          "venueName": "SolarUnie Stadion",
+          "venueId": 284699,
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "venue:284699",
+          "imageIdentity": "e6b5d5cc4c254d4d2a29099fb931b825c253ccd60026260bbe418e001dcc6b6e"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
     {
       "compactVerified": true,
       "id": "117e7781-e20f-5d11-a4cb-41100937a833",
