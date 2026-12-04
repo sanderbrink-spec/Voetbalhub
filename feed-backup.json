@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T08:39:59.034Z",
+  "generatedAt": "2026-12-04T09:41:01.073Z",
   "count": 1,
-  "sha256": "27a1c7157f7dc72f8f7c54e93718e7d819299fe8694e807246f12bc5556df474",
+  "sha256": "576de7eae771c672386e5aeb4da682c8bcc84e376959843f3b7768abed1ea7d8",
   "articles": [
     {
       "id": "8310f6db-a8c7-5eb2-ac21-4391ae4b4a7b",
@@ -47,22 +47,22 @@
         "languageChecked": true
       },
       "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
-      "imageSource": "Veldio / ChatGPT ImageGen",
+      "imageSource": "Veldio · illustratie",
       "imageCredit": "Veldio",
       "imageRights": "cleared",
       "imageReview": {
-        "method": "stadium-catalog116",
+        "method": "approved-library49",
         "mode": "approved-library",
-        "pipelineVersion": 116,
-        "generated": true,
-        "qualityTier": "match-fallback",
-        "imageKind": "report",
-        "stadiumOccupancy": "unspecified",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "74281e3268fd6583e14c8afc330add6e5bf7d2ab7c3d3cad372fff767654a503",
         "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
         "kitVerified": true,
         "playerIdentityVerified": true,
         "aiDisclosureVerified": true,
-        "clubs": []
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
       },
       "autoPublish": false,
       "recoveryEvidence": {
@@ -71,7 +71,58 @@
         "restoredAfterVolatileStoreRestart": true,
         "recoveryRevision": 3
       },
-      "matchId": "recovery-47088639090"
+      "matchId": "recovery-47088639090",
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "74281e3268fd6583e14c8afc330add6e5bf7d2ab7c3d3cad372fff767654a503",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Newcastle United",
+            "Manchester United"
+          ],
+          "fixtureId": "recovery-47088639090",
+          "competition": "Premier League",
+          "fixtureStatus": "FT",
+          "lighting": "neutral",
+          "daypart": "neutral",
+          "venueName": "",
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "home:newcastleunited",
+          "imageIdentity": "74281e3268fd6583e14c8afc330add6e5bf7d2ab7c3d3cad372fff767654a503"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
     }
   ]
 }
