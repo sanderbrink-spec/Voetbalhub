@@ -17,7 +17,7 @@ test('restore only adds missing articles and never overwrites', async () => {
   const second = article('11021c8b-8f84-4c2e-92b1-84e94fb48a51','Tweede kop');
   const archive = recovery.buildArchive([first,second]);
   const stored = new Map([['article:'+first.id,'bestaand']]);
-  const client = {set:async (key,value,options) => {
+  const client = {get:async key=>stored.get(key),eval:async()=>0,set:async (key,value,options) => {
     assert.deepEqual(options,{NX:true});
     if (stored.has(key)) return null;
     stored.set(key,value); return 'OK';
@@ -26,6 +26,18 @@ test('restore only adds missing articles and never overwrites', async () => {
   assert.deepEqual(result,{checked:2,restored:1});
   assert.equal(stored.get('article:'+first.id),'bestaand');
   assert.equal(JSON.parse(stored.get('article:'+second.id)).headline,'Tweede kop');
+});
+test('a newer revision can replace only the same controlled recovery artifact', async () => {
+  const next=article('8310f6db-a8c7-5eb2-ac21-4391ae4b4a7b');
+  next.recoveryEvidence={artifactId:123,recoveryRevision:2};
+  const prior={...next,headline:'Oude gecontroleerde versie',recoveryEvidence:{artifactId:123,recoveryRevision:1}};
+  const key='article:'+next.id, stored=new Map([[key,JSON.stringify(prior)]]);
+  const client={set:async()=>null,get:async k=>stored.get(k),eval:async(script,{keys,arguments:args})=>{
+    assert.equal(stored.get(keys[0]),args[0]); stored.set(keys[0],args[1]); return 1;
+  }};
+  const result=await recovery.restore(client,{fetchImpl:async()=>({ok:true,json:async()=>recovery.buildArchive([next])}),logger:{info(){}}});
+  assert.deepEqual(result,{checked:1,restored:1});
+  assert.equal(JSON.parse(stored.get(key)).headline,next.headline);
 });
 test('duplicate headlines and matches are rejected before restore', () => {
   const a=article('8310f6db-a8c7-5eb2-ac21-4391ae4b4a7b');
