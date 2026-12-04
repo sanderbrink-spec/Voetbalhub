@@ -1,9 +1,141 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T09:41:01.073Z",
-  "count": 1,
-  "sha256": "576de7eae771c672386e5aeb4da682c8bcc84e376959843f3b7768abed1ea7d8",
+  "generatedAt": "2026-12-04T10:46:39.289Z",
+  "count": 2,
+  "sha256": "623f71d313d5060d9525813b20e3f9799b489315bd8ba6504db93895a992ebf1",
   "articles": [
+    {
+      "compactVerified": true,
+      "id": "117e7781-e20f-5d11-a4cb-41100937a833",
+      "matchId": "sm-19903368",
+      "articleKind": "score_update",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Descotte beslist duel Fortuna Sittard tegen FC Twente",
+      "standfirst": "Fortuna Sittard won met 1-0 van FC Twente dankzij een doelpunt van Anthony Descotte. Twee spelers kregen een tweede gele kaart in de slotfase.",
+      "body": [
+        "Anthony Descotte scoorde in de 68e minuut het enige doelpunt van de wedstrijd tussen Fortuna Sittard en FC Twente. In de slotfase kregen Ruud Nijstad en Nick de Groot beiden een tweede gele kaart, respectievelijk in de 89e en 90+6e minuut.",
+        "FC Twente schoot 12 keer, waarvan 3 op doel, tegen 7 schoten en 2 op doel van Fortuna Sittard. Het balbezit was 64% voor FC Twente en 36% voor Fortuna Sittard."
+      ],
+      "why_it_matters": "",
+      "category": "KNVB Beker",
+      "publishedAt": "2026-12-04T10:45:01.390Z",
+      "match": {
+        "homeTeam": "Fortuna Sittard",
+        "awayTeam": "FC Twente",
+        "homeScore": 1,
+        "awayScore": 0,
+        "playedAt": "2026-12-02",
+        "date": "2026-12-02T20:00:00.000Z",
+        "status": "FT",
+        "venue": {
+          "id": 685,
+          "name": "Fortuna Sittard Stadion",
+          "latitude": 50.99219,
+          "longitude": 5.843622
+        },
+        "venueId": 685,
+        "venueName": "Fortuna Sittard Stadion"
+      },
+      "verifiedFacts": [
+        "Fortuna Sittard – FC Twente eindigde in 1-0.",
+        "KNVB Beker, gespeeld op 2026-12-02.",
+        "Ruststand 0-0.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 68 een doelpunt van Anthony Descotte, waarna de stand 1-0 was. De Sportmonks-participantregistratie koppelt Anthony Descotte als doelpuntenmaker aan Fortuna Sittard.",
+        "Volgens de Sportmonks-wedstrijdregistratie kreeg Ruud Nijstad een tweede gele kaart in minuut 89.",
+        "Volgens de Sportmonks-wedstrijdregistratie kreeg Nick de Groot een tweede gele kaart in minuut 90+6.",
+        "Sportmonks registreerde voor Fortuna Sittard 7 en voor FC Twente 12 bij schoten.",
+        "Sportmonks registreerde voor Fortuna Sittard 2 en voor FC Twente 3 bij schoten op doel.",
+        "Sportmonks registreerde voor Fortuna Sittard 3 en voor FC Twente 8 bij hoekschoppen.",
+        "Sportmonks registreerde voor Fortuna Sittard 36% en voor FC Twente 64% bij balbezit."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "1e44e655fe86ca09832e42930b53001db8763c5a6ebc1fae81640583d2505838",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 90,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "7a3d97a25a33a320bb82d3ec98ca92351b8279b81f577e422310511bda937cd4",
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "1e44e655fe86ca09832e42930b53001db8763c5a6ebc1fae81640583d2505838",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Fortuna Sittard",
+            "FC Twente"
+          ],
+          "fixtureId": "sm-19903368",
+          "competition": "KNVB Beker",
+          "fixtureStatus": "FT",
+          "lighting": "night",
+          "daypart": "night",
+          "venueName": "Fortuna Sittard Stadion",
+          "venueId": 685,
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "venue:685",
+          "imageIdentity": "1e44e655fe86ca09832e42930b53001db8763c5a6ebc1fae81640583d2505838"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
     {
       "id": "8310f6db-a8c7-5eb2-ac21-4391ae4b4a7b",
       "status": "published",
