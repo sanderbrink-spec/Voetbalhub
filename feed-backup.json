@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T08:30:00.000Z",
+  "generatedAt": "2026-12-04T08:34:54.700Z",
   "count": 1,
-  "sha256": "0ec1440a1eea601df7bee42560e93ffa2a421c5bb7985c294036814eb0d64044",
+  "sha256": "16ba0bb6da66216a7d7164f59f99e62d491c1ff963d9995b8a4d27322856f2ab",
   "articles": [
     {
       "id": "8310f6db-a8c7-5eb2-ac21-4391ae4b4a7b",
@@ -24,7 +24,8 @@
         "awayTeam": "Manchester United",
         "homeScore": 2,
         "awayScore": 1,
-        "playedAt": "2026-12-02"
+        "playedAt": "2026-12-02",
+        "status": "FT"
       },
       "verifiedFacts": [
         "Newcastle United – Manchester United eindigde in 2-1.",
@@ -67,7 +68,8 @@
       "recoveryEvidence": {
         "workflowRun": 47088639090,
         "artifactId": 15710875764,
-        "restoredAfterVolatileStoreRestart": true
+        "restoredAfterVolatileStoreRestart": true,
+        "recoveryRevision": 2
       }
     }
   ]
