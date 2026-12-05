@@ -27,6 +27,24 @@ test('restore only adds missing articles and never overwrites', async () => {
   assert.equal(stored.get('article:'+first.id),'bestaand');
   assert.equal(JSON.parse(stored.get('article:'+second.id)).headline,'Tweede kop');
 });
+test('restore bypasses cached snapshots when checking the durable feed', async () => {
+  const saved = article('8310f6db-a8c7-5eb2-ac21-4391ae4b4a7b');
+  const archive = recovery.buildArchive([saved]);
+  let requestedUrl;
+  let requestedOptions;
+  const client = {set:async()=> 'OK'};
+  await recovery.restore(client,{
+    archiveUrl:'https://example.test/feed-backup.json?ref=editorial-media',
+    fetchImpl:async (url,options) => {
+      requestedUrl=url;
+      requestedOptions=options;
+      return {ok:true,json:async()=>archive};
+    },
+    logger:{info(){}}
+  });
+  assert.match(requestedUrl,/\?ref=editorial-media&checkedAt=\d+$/);
+  assert.equal(requestedOptions.headers['cache-control'],'no-cache');
+});
 test('a newer revision can replace only the same controlled recovery artifact', async () => {
   const next=article('8310f6db-a8c7-5eb2-ac21-4391ae4b4a7b');
   next.recoveryEvidence={artifactId:123,recoveryRevision:2};

@@ -46,7 +46,8 @@ function validateArchive(value) {
   return articles;
 }
 async function restore(client, {fetchImpl = fetch, archiveUrl = DEFAULT_ARCHIVE_URL, logger = console} = {}) {
-  const response = await fetchImpl(archiveUrl, {headers:{accept:'application/json'}, signal:AbortSignal.timeout(10000)});
+  const freshUrl = archiveUrl + (archiveUrl.includes('?') ? '&' : '?') + 'checkedAt=' + Date.now();
+  const response = await fetchImpl(freshUrl, {headers:{accept:'application/json','cache-control':'no-cache'}, signal:AbortSignal.timeout(10000)});
   if (!response.ok) throw Error('FEED_BACKUP_UNAVAILABLE_'+response.status);
   const articles = validateArchive(await response.json());
   let restored = 0;
