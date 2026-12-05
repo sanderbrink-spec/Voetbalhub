@@ -139,3 +139,12 @@ test('342: voorwaardelijke winst in toekomstige kwartfinale is geen gespeelde ui
  assert.equal(F.needsMatch({...draft,body:[...draft.body,'De eindstand is 1-0.']}),true);
  assert.equal(F.needsMatch({headline:'Oranje verslaat Portugal in de kwartfinale'}),true);
 });
+
+ test('138B: verified KNVB Beker opening is grammatical, not an unknown person',()=>{
+ const draft={headline:'FC Emmen treft FC Utrecht',standfirst:'In de KNVB Beker speelt FC Emmen tegen FC Utrecht.',body:[]};
+ const facts=['FC Emmen speelt tegen FC Utrecht. KNVB Beker, gespeeld op 2026-12-03.'];
+ assert.ok(!F.evidenceIssues(draft,facts).some(x=>x.includes('In de KNVB')));
+ assert.ok(F.evidenceIssues(draft,['FC Emmen speelt tegen FC Utrecht. Eredivisie.']).some(x=>x.includes('In de KNVB')));
+ assert.ok(F.evidenceIssues({...draft,standfirst:'In de KNVB Beker scoort Piet Onbekend.'},facts).some(x=>x.includes('Piet Onbekend')));
+ assert.ok(F.evidenceIssues({...draft,standfirst:'In de KNVB Arena speelt FC Emmen.'},facts).some(x=>x.includes('In de KNVB')));
+ });

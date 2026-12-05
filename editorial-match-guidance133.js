@@ -16,6 +16,13 @@ function allowedScores(facts = []) {
 }
 // Give the language model a finite evidence allocation, not vague demands
 // for 'more detail'. Fact IDs refer only to original verifiedFacts.
+// Limit the writer's allocation, not the underlying verified evidence or audit.
+function selectContextCards(cards) {
+ const stats=cards.filter(x=>/^Sportmonks registreerde voor /.test(x.text));
+ const rank=x=>/\bbij schoten\.$/.test(x.text)?0:/\bbij schoten op doel\.$/.test(x.text)?1:2;
+ const selected=new Set([...stats].sort((a,b)=>rank(a)-rank(b)).slice(0,2).map(x=>x.id));
+ return cards.filter(x=>!/^Sportmonks registreerde voor /.test(x.text)||selected.has(x.id));
+}
 function paragraphPlan(record = {}) {
  const facts=Array.isArray(record.verifiedFacts)?record.verifiedFacts:[];
  const ids=facts.map((text,index)=>({id:'F'+(index+1),text:String(text)}));
@@ -25,9 +32,9 @@ function paragraphPlan(record = {}) {
   return registered && moment ? [{...fact, order:Number(moment[1])*100+Number(moment[2]||0)}] : [];
  }).sort((a,b)=>a.order-b.order);
  const eventIds=new Set(event.map(fact=>fact.id));
- const context=ids.filter(x=>!eventIds.has(x.id)&&x.id!=='F1');
+ const context=selectContextCards(ids.filter(x=>!eventIds.has(x.id)&&x.id!=='F1'));
  if(!isRichMatch(record)){
-  const additional=ids.filter(x=>x.id!=='F1');
+  const additional=selectContextCards(ids.filter(x=>x.id!=='F1'));
   const statistics=additional.filter(x=>/^Sportmonks registreerde voor /.test(x.text));
   const statIds=new Set(statistics.map(x=>x.id));
   const narrative=additional.filter(x=>!statIds.has(x.id));
@@ -46,7 +53,7 @@ function paragraphPlan(record = {}) {
  // repeat the final result or fabricate the missing body paragraphs.
  if(event.length<2) return {format:'insufficient',lead:['F1'],body:[],events:event.length};
  return {
-  format:'rich',lead:['F1'],
+  format:'rich',lead:[...new Set(['F1',...(editorialAngleTraining(record).selected?.ids||[])])],
   body:[
    {section:1,factIds:event.slice(0,middle).map(x=>x.id),angle:'Open with concrete earlier goals and incidents; chronological order'},
    {section:2,factIds:event.slice(middle).map(x=>x.id),angle:'Later verified goals and decisive incidents; chronological order'},
@@ -148,14 +155,14 @@ function editorialAngleTraining(record={}){
  const missed=find(/\bmiste .+? een strafschop\b/i);
  const cards=find(/\b(?:rode kaart|tweede gele kaart)\b/i);
  const varDecisions=find(/\b(?:VAR|videoscheidsrechter)\b/i);
- const table=find(/\b(?:ranglijst|klassement|groepsstand|kwalificatie|koppositie|kampioenschap)\b/i);
+ const table=find(/\b(?:ranglijst|klassement|groepsstand|kwalificatie|koppositie|kampioenschap|degradatie|degradatiezone|promotie|wedstrijden op rij niet gewonnen|op de \d{1,2}(?:e|de|ste) plaats)\b/i);
  const score=facts.length?['F1']:[];
  const match=record.match;
  const draw=Number.isInteger(match?.homeScore)&&match.homeScore===match.awayScore;
  const candidates=[
  {angle:'gemiste_strafschop_bij_gelijkspel',ids:[...score,...missed],priority:draw&&missed.length?100:0,question:'Welke bewezen gebeurtenis had de gelijke stand kunnen veranderen? Schrijf geen zekere overwinning toe aan een gemiste strafschop.'},
  {angle:'geverifieerde_bepalende_incidenten',ids:[...score,...cards,...varDecisions,...missed],priority:cards.length||varDecisions.length||missed.length?80:0,question:'Welk concreet incident geeft het resultaat betekenis? Geen causale koppeling zonder bewijs.'},
- {angle:'geverifieerd_sportief_belang',ids:[...score,...table],priority:table.length?70:0,question:'Welke expliciet bewezen sportieve consequentie maakt deze wedstrijd nieuwswaardig?'},
+ {angle:'geverifieerd_sportief_belang',ids:[...score,...table],priority:table.length?90:0,question:'Welke expliciet bewezen sportieve consequentie of vormreeks maakt deze wedstrijd nieuwswaardig? Schrijf degradatiegevaar alleen wanneer dat afzonderlijk bewezen is; rangnummer of reeks alleen bewijst dit niet.'},
  {angle:'scoreverloop',ids:[...score,...goals],priority:goals.length?60:0,question:'Wie opende de score, hoe veranderde die en wat was de uitkomst? Gebruik alleen de geregistreerde reeks.'},
  {angle:'uitslag_zonder_extra_duiding',ids:score,priority:score.length?10:0,question:'Wat staat vast en welke informatie ontbreekt? Kies een kort bericht in plaats van geforceerde analyse.'}
  ].filter(x=>x.priority>0).sort((a,b)=>b.priority-a.priority);
@@ -213,7 +220,7 @@ function writingPrompt(record = {}) {
 }
 function revisionPrompt(record = {}) {
  if(record.articleKind==='score_update')return compactWritingPrompt()+' Dit is een nieuwe versie. Gebruik afwijzingen uitsluitend als waarschuwing. Repareer lage journalistieke kwaliteit door de gekozen invalshoek en feitentoewijzing te volgen, niet door de tekst langer te maken. Bij onvoldoende bewijs geef {"skip":true}.';
- return writingPrompt(record) + ' Dit is een VOLLEDIGE NIEUWE VERSIE na een afkeuring. Het afgekeurde concept is bewust niet beschikbaar. Gebruik rejection uitsluitend als waarschuwing over eerdere fouten, nooit als bron voor nieuwe feiten. Repareer lage journalistieke kwaliteit met afzonderlijke bewezen feiten per alinea. Repareer lage originaliteit met een nieuwe eigen informatievolgorde en zinsbouw, nooit met verzonnen analyse, extra feit of bronkop. Controleer alle numerieke claims en tussenstanden vóór het antwoord opnieuw tegen verifiedFacts en allowedScores. Bij een eerdere namenafwijzing: schrijf uitsluitend exacte volledige, geverifieerde spelersnamen en bewezen clubrelaties. Vermijd verkorte achternaam-plus-clubformules en samengeplakte clubnaam-spelerwoorden. Gebruik een onbewezen identiteit nooit opnieuw. Behoud het juiste rijke of compacte formaat. Neem geen eerdere beoordeling of goedkeuringsscore over. Als de afwijzing niet zonder nieuwe feiten te herstellen is: {"skip":true}.';
+ return writingPrompt(record) + ' Dit is een VOLLEDIGE NIEUWE VERSIE na een afkeuring. Het afgekeurde concept is bewust niet beschikbaar. Bij een statistiekenafwijzing: gebruik geen cijfers uit statistiekkaarten die niet in paragraphPlan staan; kies desnoods nul statistische categorieën. Doelpunten en incidenten zijn de kern, geen lijst van metingen. Gebruik rejection uitsluitend als waarschuwing over eerdere fouten, nooit als bron voor nieuwe feiten. Repareer lage journalistieke kwaliteit met afzonderlijke bewezen feiten per alinea. Repareer lage originaliteit met een nieuwe eigen informatievolgorde en zinsbouw, nooit met verzonnen analyse, extra feit of bronkop. Controleer alle numerieke claims en tussenstanden vóór het antwoord opnieuw tegen verifiedFacts en allowedScores. Bij een eerdere namenafwijzing: schrijf uitsluitend exacte volledige, geverifieerde spelersnamen en bewezen clubrelaties. Vermijd verkorte achternaam-plus-clubformules en samengeplakte clubnaam-spelerwoorden. Gebruik een onbewezen identiteit nooit opnieuw. Behoud het juiste rijke of compacte formaat. Neem geen eerdere beoordeling of goedkeuringsscore over. Als de afwijzing niet zonder nieuwe feiten te herstellen is: {"skip":true}.';
 }
 // Repair only layout, never remove, invent or rewrite any sentence.
 // All factual and editorial gates still run on the returned manuscript.
