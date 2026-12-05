@@ -54,3 +54,40 @@ test('gewijzigde stadioncoordinaten worden niet geaccepteerd door primaire wedst
  const forged=cleanPayload({...record,draft,match:{...record.match,venue:{...record.match.venue,latitude:10}}});
  assert.equal(matchesRegistration(forged,[fixture],now),false);
 });
+
+test('138B: a scheduled verified club preview retains venue and light through concept storage',()=>{
+ const f={...fixture,status:'NS'};
+ const value={articleKind:'preview',fixture:f,draft};
+ const saved=cleanPayload(value);
+ assert.equal(saved.fixture.venueId,f.venueId);
+ assert.deepEqual(saved.fixture.venue,f.venue);
+ assert.equal(fingerprint(value),fingerprint(saved));
+ const ctx=images.context({...saved,...draft});
+ assert.equal(ctx.lighting,'night');
+ assert.equal(ctx.stadiumOccupancy,'empty');
+ const previewAsset=assets.find(a=>a.id==='stadium116-ajax-preview-night');
+ assert.equal(images.resolve({...saved,...draft},{rows:[previewAsset]}).article.imageAssetId,previewAsset.id);
+ const bad=cleanPayload({...value,fixture:{...f,venueId:456}});
+ assert.equal(bad.fixture.venue,undefined);
+ assert.equal(images.context({...bad,...draft}).lighting,'neutral');
+});
+
+test('138B: existing neutral report regains exact approved stadium from current matching registration',async()=>{
+ const record=candidate(fixture,now);
+ const old={...record,...draft,id:'older-ajax-report',status:'published',match:{homeTeam:record.match.homeTeam,awayTeam:record.match.awayTeam,homeScore:record.match.homeScore,awayScore:record.match.awayScore,playedAt:record.match.playedAt}};
+ const before=images.resolve(old);
+ assert.equal(before.assignment.reason,'approved-neutral-football');
+ const repaired=images.recoverReportContext(old,[fixture],now);
+ assert.equal(images.resolve(repaired).article.imageAssetId,reportAsset.id);
+ assert.equal(repaired.headline,old.headline);
+ for(const invalid of [{...fixture,goals:{home:3,away:0}},{...fixture,resultExpiresAt:now-1},{...fixture,neutralVenue:true},{...fixture,competition:'premierleague'},{...fixture,date:'2026-12-01T19:00:00Z'}])
+  assert.equal(images.recoverReportContext(old,[invalid],now),old);
+ let saved;
+ const client={hGetAll:async()=>({}),hSet:async()=>{},get:async()=>JSON.stringify(old),eval:async(_script,options)=>{saved=JSON.parse(options.arguments[1]);return 1;}};
+ const visible=await images.migrate(client,[old],{fixtures:[fixture],now});
+ assert.equal(saved.match.venueId,fixture.venueId);
+ assert.deepEqual(saved.body,old.body);
+ assert.equal(visible[0].imageAssetId,reportAsset.id);
+ const concurrent={...client,get:async()=>JSON.stringify({...old,headline:'Nieuwe redactionele kop'}),eval:async()=>{throw Error('must not write');}};
+ assert.equal((await images.migrate(concurrent,[old],{fixtures:[fixture],now}))[0].imageAssetId,'stadium116-neutral-football');
+});

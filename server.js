@@ -273,7 +273,7 @@ async function getArticles(view = "current") {
   if (!client?.isReady) throw new Error("REDIS_UNAVAILABLE");
   const keys = await client.keys("article:*");
   const candidates=await require("./article-storage").readPublished(client,keys);
-  const visible = await articleImages.migrate(client, candidates);
+  const visible = await articleImages.migrate(client, candidates,{fixtures:football47.cachedVerifiedFixtures()});
   const articles = visible.map(article => require("./brand").article(article));
   return require("./feed-policy").selectFeed(articles, {view});
 }

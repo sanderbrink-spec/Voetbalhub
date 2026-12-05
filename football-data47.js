@@ -229,5 +229,10 @@ function create({fetcher=fetch,redis,clock=Date.now,resultsToken=process.env.FOO
   return {...eredivisie,europeanFixtures:europe.map(fixture=>displayFixture(fixture,fixture.competition,options))};
  }
 
- return {get,getSelected,overview,publish,catalog:()=>Object.entries(CATALOG).map(([key,v])=>({key,...v}))};}
+ // Only already fetched, current licensed data; no new API request per news view.
+ function cachedVerifiedFixtures(){const now=clock();return [...cache.values()].flatMap(hit=>
+  hit.value.rightsExpiresAt>now&&hit.value.sourceDetails?.name===sportmonks.SOURCE.name&&
+  hit.value.sourceDetails?.eventParserRevision===sportmonks.EVENT_PARSER_REVISION?
+  (hit.value.fixtures||[]).filter(f=>f.resultExpiresAt>now):[]);}
+ return {get,getSelected,overview,publish,cachedVerifiedFixtures,catalog:()=>Object.entries(CATALOG).map(([key,v])=>({key,...v}))};}
 module.exports={CATALOG,SOURCE,table,envelope,fromOpenLiga,verifiedUefaClubIdentity,displayClubName,manual,currentManual,sourceBody,create};

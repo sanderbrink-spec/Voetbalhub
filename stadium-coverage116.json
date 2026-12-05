@@ -908,6 +908,18 @@
         "report-night": null
       },
       "meanReviewedScore": null
+    },
+    {
+      "club": "Newcastle United",
+      "id": "newcastleunited",
+      "group": "Europa, redactionele selectie",
+      "variants": {
+        "preview-day": null,
+        "preview-night": null,
+        "report-day": null,
+        "report-night": null
+      },
+      "meanReviewedScore": null
     }
   ],
   "replacements": {

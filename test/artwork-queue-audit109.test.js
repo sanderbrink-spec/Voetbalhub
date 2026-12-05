@@ -313,3 +313,11 @@ test('110E duplicates never suppress conflicting source fixture identities',()=>
  assert.equal(a.rows[0].classification,'requires_verified_fixture');
  assert.deepEqual(a.rows[0].approvedAssetIds,[]);
 });
+
+test('138B: an approved neutral football illustration never counts as a matching stadium',()=>{
+ const neutral=require('../stadium-catalog116.json').assets.find(a=>a.id==='stadium116-neutral-football');
+ const f=fact('sm-9999','Newcastle United','Manchester United',{competition:'Premier League'});
+ const result=audit.auditQueue([job(f.id)],[neutral],[f],now);
+ assert.deepEqual(result.rows[0].approvedAssetIds,[]);
+ assert.notEqual(result.rows[0].classification,'approved_match_available');
+});
