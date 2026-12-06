@@ -38,8 +38,7 @@ function paragraphPlan(record = {}, {rich=isRichMatch(record)}={}) {
   const statistics=additional.filter(x=>/^Sportmonks registreerde voor /.test(x.text));
   const statIds=new Set(statistics.map(x=>x.id));
   const narrative=additional.filter(x=>!statIds.has(x.id));
-  const body=[{section:1,factIds:narrative.map(x=>x.id)}];
-  if(statistics.length)body.push({section:2,factIds:statistics.map(x=>x.id)});
+  const body=[{section:1,factIds:[...narrative,...statistics.slice(0,1)].map(x=>x.id)}];
   return {format:'compact',lead:['F1'],body,events:event.length};
  }
  // A verified halftime boundary takes priority over a numerical split.
@@ -57,7 +56,7 @@ function paragraphPlan(record = {}, {rich=isRichMatch(record)}={}) {
   body:[
    {section:1,factIds:event.slice(0,middle).map(x=>x.id),angle:'Open with concrete earlier goals and incidents; chronological order'},
    {section:2,factIds:event.slice(middle).map(x=>x.id),angle:'Later verified goals and decisive incidents; chronological order'},
-   {section:3,factIds:context.map(x=>x.id),angle:'Select only meaningful verified sporting context, at most two statistical categories; no calendar opening or score repetition'}
+   {section:3,factIds:context.map(x=>x.id),angle:'Select verified sporting context; statistics may only support a concrete football moment or sporting context, never form a standalone paragraph'}
   ],
   events:event.length
  };
@@ -151,7 +150,6 @@ function compactNewsAssignment(record={}){
  const context=cards.find(c=>/, gespeeld op \d{4}-\d{2}-\d{2}\./.test(c.text));
  const half=cards.find(c=>/^Ruststand /.test(c.text));
  const shots=cards.find(c=>/^Sportmonks registreerde voor .* bij schoten\.$/.test(c.text));
- const target=cards.find(c=>/^Sportmonks registreerde voor .* bij schoten op doel\.$/.test(c.text));
  const values=shots?.text.match(/^Sportmonks registreerde voor (.+) (\d+) en voor (.+) (\d+) bij schoten\.$/);
  const match=record.match;
  const verifiedPair=values&&match&&values[1]===match.homeTeam&&values[3]===match.awayTeam;
@@ -159,11 +157,9 @@ function compactNewsAssignment(record={}){
  const contrast=verifiedPair&&((match.homeScore<match.awayScore&&home>=2*away&&home>=12)||(match.awayScore<match.homeScore&&away>=2*home&&away>=12));
  const stakes=cards.filter(c=>/^Volgens de (?:volledige Sportmonks-seizoensregistratie|Sportmonks-contextregistratie|Sportmonks-analysegegevens):/.test(c.text)&&/wedstrijden op rij|ranglijst van speelronde|topscorerslijst/.test(c.text)).slice(0,2);
  const lead=['F1',...(stakes.length?[stakes[0].id]:contrast?[shots.id]:[])];
- const first=[goal,...incident,...stakes,context,half].filter(Boolean).map(c=>c.id);
- const second=contrast?[]:[shots,target].filter(Boolean).map(c=>c.id);
+ const first=[goal,...incident,...stakes,context,half,...(!contrast&&(goal||incident.length||stakes.length)?[shots]:[])].filter(Boolean).map(c=>c.id);
  return {angle:stakes.length?'geverifieerd_sportief_belang':contrast?'uitslag_tegen_schotverhouding':goal?'beslissend_doelpunt':'uitslag_met_gecontroleerde_context',
-  leadFactIds:lead,bodySections:[{factIds:first,role:'beslissend moment en eventuele kaart; datum of ruststand alleen als aanvullend nieuws'},
-    ...(second.length?[{factIds:second,role:'selectieve vergelijking van schoten en schoten op doel; geen duiding van overwicht'}]:[])],
+  leadFactIds:lead,bodySections:[{factIds:first,role:'beslissend moment of sportieve inzet; hoogstens één cijferzin ter ondersteuning, nooit als aparte alinea'}],
   mandatoryIncidentIds:incident.map(c=>c.id),goalFactId:goal?.id||null,
   rules:['Geen club van een kaartontvanger zonder expliciete koppeling in het bewijs.','Herhaal de uitslag of de doelpuntenminuut niet in de body wanneer de intro die al geeft.','Schoten zijn geen bewezen kansen of dominantie.','De kop mag de invalshoek aankondigen; de intro en body voegen telkens nieuwe informatie toe.']};
 }
@@ -195,7 +191,7 @@ function compactWritingPrompt(){
  'Geef uitsluitend JSON met headline (5-14 woorden), standfirst (8-35 woorden) en body als array. EXACT ÉÉN inhoudelijke alinea van 10-65 woorden, of TWEE van elk 10-65 woorden wanneer het feitenplan een zelfstandige tweede sectie biedt. Geen extra velden.',
  'Kop: kies de concrete invalshoek, niet een kalenderopening. Intro: gebruik leadFactIds om de uitslag met de gekozen invalshoek te melden. Bij een opvallend verschil in schoten: benoem de bewezen getallen en uitslag, niet een verondersteld overwicht of oorzaak.',
  'Body: gebruik de afzonderlijke toegewezen facts. Beschrijf maker en minuut van het beslissende doelpunt als die zijn bewezen; noem een benutte strafschop expliciet. Neem de bewezen bepalende kaartincidenten op zonder zelf de club van de speler in te vullen. Vermijd herhaling van de opening, de uitslag en de doelpuntenminuut.',
- 'Een tweede alinea is optioneel en bevat uitsluitend een betekenisvolle, nog niet gebruikte statistische vergelijking. Geen inventaris van cijfers, geen herhaalde ruststand als vultekst. Schoten zijn geen kansen; balbezit bewijst geen dominantie. Vermijd woorden als verdiend, overwicht of kansen wanneer alleen cijfers bekend zijn.',
+ 'Nooit een losse cijferalinea. Hoogstens één cijferzin ter ondersteuning van een alinea met een concreet geverifieerd wedstrijdmoment of sportieve inzet. Geen herhaalde ruststand als vultekst. Schoten zijn geen kansen; balbezit bewijst geen dominantie. Vermijd woorden als verdiend, overwicht of kansen wanneer alleen cijfers bekend zijn.',
  'Gebruik uitsluitend exact bewezen namen, cijfers, gebeurtenissen en scorevolgorde. Geen verzonnen clubrelaties, tijdsverschillen, spelbeeld of oorzaken. Bronvermelding blijft in metadata. Schrijf natuurlijk voetbal-Nederlands, niet als databank of agenda.',
  'Controleer iedere zin tegen verifiedFacts en allowedScores. Gebruik geen afgekeurde tekst als bewijs. Bij onvoldoende nieuwe inhoud geef {"skip":true}. De onafhankelijke beoordeling en alle feitelijke, journalistieke en beeldrechtennormen blijven verplicht.'
  ].join(' ');
@@ -214,6 +210,7 @@ function writingPrompt(record = {}) {
   'Beschrijf uitsluitend aantoonbare gebeurtenissen. Geen ongedocumenteerde kansen, assists, kaarten, wissels, tactiek, dominantie, blessure, VAR, supporters, ranglijstgevolgen, gevoelens, comeback of kwalificaties als verdiend, overtuigend of spectaculair. Als verifiedFacts wél rode kaarten, strafschoppen, VAR-besluiten of arbitrale incidenten bewijzen, moeten deze bepalende gebeurtenissen juist herkenbaar in het verslag terugkomen. Scheid feiten van kritiek; schrijf nooit dat een aanval zeker een doelpunt was.',
   'Gebruik de geverifieerde wedstrijdregistratie uitsluitend als onderliggende feitenbasis. Vermeld Sportmonks, SportsMonks, databronnen, API, provider, wedstrijdregistratie of het verificatieproces niet in kop, intro of lopende artikeltekst. Bron- en verantwoordingsgegevens blijven in afzonderlijke metadata buiten het verhaal. Presenteer niet alsof Veldio ter plaatse was. Geen letterlijk overgenomen brontekst, nepquotes of bronkoppen.',
   'De kop heeft 5-14 woorden. De intro heeft 8-35 woorden, noemt de gecontroleerde wedstrijd en uitslag en voegt geen onbewezen duiding toe. Introduceer iedere alinea met een ander geverifieerd detail. Vermijd herhaling van het scorefeit uit de intro en generieke slotzinnen. Kies voor de intro naast de uitslag zo mogelijk een concreet bewezen bepalend moment; werk het later uit zonder dezelfde details te herhalen.',
+  'Geen losse cijferalinea. Gebruik cijfers alleen ter ondersteuning van een alinea met een concreet geverifieerd wedstrijdmoment of sportieve inzet. Geef skip als er te weinig inhoud is voor het vereiste formaat.',
   'De door Veldio berekende paragraphPlan verdeelt uitsluitend bewezen F1/F2-feiten over de body. Gebruik de toegewezen factIds als harde grens voor iedere alinea. De planlabels zijn instructies, GEEN bewijsmateriaal. Een feit uit een andere sectie mag niet herhaald worden om lengte te maken.',
   'Schrijf uitsluitend wat in de feiten staat, niet wat typisch tijdens een wedstrijd kan zijn gebeurd. Een gelijke eindstand bewijst een gelijkspel; niet dat beide ploegen dominant waren. Een laatste doelpunt bewijst niet dat er daarna niet meer is aangevallen. Omschrijf niet dat iets tot minuut 90 onveranderd bleef zonder bron.',
   'Redactionele ordening: iedere bodyalinea heeft een eigen nieuwsfeit en nieuwe bewijsplaats uit haar factIds. Laat een tweede alinea nooit in andere woorden dezelfde tussenstand of doelpunten noemen als de voorgaande. Verbind alleen expliciet geregistreerde doelpunten in tijdsvolgorde; beschrijf geen fictieve fases of omslagmomenten. Vermijd score-opvulling, standaardopeningen en een generieke slotzin. Maak de eerste zin van elke alinea onmiddellijk concreet en controleerbaar.',
