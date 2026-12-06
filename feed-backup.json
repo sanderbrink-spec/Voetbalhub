@@ -1,9 +1,132 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-06T01:08:03.499Z",
-  "count": 5,
-  "sha256": "404b92da31069bc5a13b4bad094af12707c1eb1e750dfd19faf007685e548db3",
+  "generatedAt": "2026-12-06T10:42:35.963Z",
+  "count": 6,
+  "sha256": "6928fb13e1ac90fb2510f91f27d8768bbc6173f56d2b45072f58e685e4704a79",
   "articles": [
+    {
+      "id": "9afd1067-7263-5f0a-adce-919f3bf4510c",
+      "matchId": "sm-19715841",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "VVV-Venlo wint met 2-3 van Vitesse na vroege strafschop",
+      "standfirst": "In de Keuken Kampioen Divisie versloeg VVV-Venlo op 4 december 2026 Vitesse met 2-3, mede dankzij een vroege strafschop van Lars de Blok.",
+      "body": [
+        "Lars de Blok opende de score voor VVV-Venlo al in de 8e minuut via een benutte strafschop, waarmee hij zijn ploeg vroeg op voorsprong zette tegen Vitesse.",
+        "Na de rust maakte Youssef Ouallil in de 61e minuut gelijk voor Vitesse. Kort daarna kwam Alex Schalk in de 62e minuut in het veld voor Gino Schmidt bij VVV-Venlo. Schalk scoorde vervolgens twee keer, in de 70e en 76e minuut, waarmee hij VVV-Venlo weer op voorsprong bracht. Jeredy Hilterman deed in de 86e minuut nog iets terug voor Vitesse, maar dat was niet genoeg om de overwinning te voorkomen.",
+        "De wedstrijd in speelronde 18 van de Keuken Kampioen Divisie kende een ruststand van 0-1 in het voordeel van VVV-Venlo. Vitesse had met 12 schoten meer pogingen dan VVV-Venlo, dat 6 keer op doel schoot, maar dat vertaalde zich niet in een overwinning."
+      ],
+      "why_it_matters": "",
+      "category": "Keuken Kampioen Divisie",
+      "publishedAt": "2026-12-06T10:42:33.247Z",
+      "match": {
+        "homeTeam": "Vitesse",
+        "awayTeam": "VVV-Venlo",
+        "homeScore": 2,
+        "awayScore": 3,
+        "playedAt": "2026-12-04"
+      },
+      "verifiedFacts": [
+        "Vitesse – VVV-Venlo eindigde in 2-3.",
+        "Keuken Kampioen Divisie, speelronde 18, gespeeld op 2026-12-04.",
+        "Ruststand 0-1.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 8 een benutte strafschop van Lars de Blok, waarna de stand 0-1 was. De Sportmonks-participantregistratie koppelt Lars de Blok als doelpuntenmaker aan VVV-Venlo.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 61 een doelpunt van Youssef Ouallil, waarna de stand 1-1 was. De Sportmonks-participantregistratie koppelt Youssef Ouallil als doelpuntenmaker aan Vitesse.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 70 een doelpunt van Alex Schalk, waarna de stand 1-2 was. De Sportmonks-participantregistratie koppelt Alex Schalk als doelpuntenmaker aan VVV-Venlo.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 76 een doelpunt van Alex Schalk, waarna de stand 1-3 was. De Sportmonks-participantregistratie koppelt Alex Schalk als doelpuntenmaker aan VVV-Venlo.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 86 een doelpunt van Jeredy Hilterman, waarna de stand 2-3 was. De Sportmonks-participantregistratie koppelt Jeredy Hilterman als doelpuntenmaker aan Vitesse.",
+        "Sportmonks registreerde voor Vitesse 12 en voor VVV-Venlo 6 bij schoten.",
+        "Sportmonks registreerde voor Vitesse 5 en voor VVV-Venlo 4 bij schoten op doel.",
+        "Sportmonks registreerde voor Vitesse 4 en voor VVV-Venlo 3 bij hoekschoppen.",
+        "Sportmonks registreerde voor Vitesse 59% en voor VVV-Venlo 41% bij balbezit.",
+        "Volgens de Sportmonks-wedstrijdregistratie kwam Alex Schalk in minuut 62 voor Gino Schmidt bij VVV-Venlo in het veld. Alex Schalk maakte het winnende doelpunt."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "49866393063a91342a196295c50f2e0a37cf084b18e1ee8e795bc95c3e86a024",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "143e9df21b1fca0a1db18141b01502f906d17d73409acf71fc7d9a3eecff7100",
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "49866393063a91342a196295c50f2e0a37cf084b18e1ee8e795bc95c3e86a024",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Vitesse",
+            "VVV-Venlo"
+          ],
+          "fixtureId": "sm-19715841",
+          "competition": "Keuken Kampioen Divisie",
+          "lighting": "neutral",
+          "daypart": "neutral",
+          "venueName": "",
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "home:vitesse",
+          "imageIdentity": "49866393063a91342a196295c50f2e0a37cf084b18e1ee8e795bc95c3e86a024"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
     {
       "id": "7f8f6928-facb-5850-ac6b-e15778ff00b5",
       "matchId": "sm-19722068",
