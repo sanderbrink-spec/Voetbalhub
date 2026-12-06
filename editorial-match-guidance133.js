@@ -23,7 +23,7 @@ function selectContextCards(cards) {
  const selected=new Set([...stats].sort((a,b)=>rank(a)-rank(b)).slice(0,2).map(x=>x.id));
  return cards.filter(x=>!/^Sportmonks registreerde voor /.test(x.text)||selected.has(x.id));
 }
-function paragraphPlan(record = {}) {
+function paragraphPlan(record = {}, {rich=isRichMatch(record)}={}) {
  const facts=Array.isArray(record.verifiedFacts)?record.verifiedFacts:[];
  const ids=facts.map((text,index)=>({id:'F'+(index+1),text:String(text)}));
  const event=ids.flatMap(fact=>{
@@ -33,7 +33,7 @@ function paragraphPlan(record = {}) {
  }).sort((a,b)=>a.order-b.order);
  const eventIds=new Set(event.map(fact=>fact.id));
  const context=selectContextCards(ids.filter(x=>!eventIds.has(x.id)&&x.id!=='F1'));
- if(!isRichMatch(record)){
+ if(!rich){
   const additional=selectContextCards(ids.filter(x=>x.id!=='F1'));
   const statistics=additional.filter(x=>/^Sportmonks registreerde voor /.test(x.text));
   const statIds=new Set(statistics.map(x=>x.id));
@@ -61,6 +61,25 @@ function paragraphPlan(record = {}) {
   ],
   events:event.length
  };
+}
+// The writer gets a bounded evidence packet; reviewers retain the original record.
+function writerPacket(record={},reason=''){
+ const facts=Array.isArray(record.verifiedFacts)?record.verifiedFacts:[];
+ const cards=facts.map((text,index)=>({id:index,text:String(text)}));
+ const isStat=c=>/^Sportmonks registreerde voor /.test(c.text);
+ const selected=selectContextCards(cards).filter(isStat).slice(0,1);
+ const noStats=/statistiekenlijst/i.test(String(reason));
+ const allowed=new Set(noStats?[]:selected.map(c=>c.id));
+ const verifiedFacts=cards.filter(c=>!isStat(c)||allowed.has(c.id)).map(c=>facts[c.id]);
+ const writerRecord={...record,verifiedFacts};
+ // Recompute all F-identifiers and numeric allowlists against the filtered packet.
+ const match=record.match?Object.fromEntries(['homeTeam','awayTeam','homeScore','awayScore','playedAt']
+  .filter(key=>Object.hasOwn(record.match,key)).map(key=>[key,record.match[key]])):null;
+ return {verifiedFacts,match,articleKind:record.articleKind,
+  allowedNumbers:allowedNumbers(verifiedFacts),allowedScores:allowedScores(verifiedFacts),
+  paragraphPlan:paragraphPlan(writerRecord,{rich:isRichMatch(record)}),
+  compactNewsAssignment:compactNewsAssignment(writerRecord),
+  editorialAngleTraining:editorialAngleTraining(writerRecord)};
 }
 // Significant incidents are checked only when they are present in verified
 // evidence. We never infer an incident from the final score or a headline.
@@ -94,7 +113,7 @@ function verifiedIncidentCoverageIssues(record={},draft={}){
   const penalty=/\bmiste\s+([\p{L}.'’-]+(?:\s+[\p{L}.'’-]+){0,4}?)\s+een strafschop\b/iu.exec(fact);
   return penalty?[{name:penalty[1],action:/\b(?:miste|misgeschoten|onbenut|gekeerd|keerde)\b/i,label:'gemiste strafschop'}]:[];
  });
- const normalized=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ const normalized=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\b([A-Z])\.(?=\s+[A-Z])/g,'$1').toLowerCase();
  const clauses=normalized(text).split(/[.!?;]|\ben\b(?=[^.!?;]{0,70}\b(?:kreeg|ontving|pakte|miste)\b)/i);
  for(const {name,action,label} of incidents){
   if(!clauses.some(clause=>clause.includes(normalized(name))&&action.test(clause)))
@@ -241,4 +260,4 @@ function repairCompactLayout(record,draft){
  }
  return draft;
 }
-module.exports = {editorialAngleTraining,compactNewsAssignment,repairCompactLayout,isRichMatch,allowedNumbers,allowedScores,paragraphPlan,paragraphChronologyIssues,verifiedIncidentCoverageIssues,writingPrompt,revisionPrompt};
+module.exports = {writerPacket,editorialAngleTraining,compactNewsAssignment,repairCompactLayout,isRichMatch,allowedNumbers,allowedScores,paragraphPlan,paragraphChronologyIssues,verifiedIncidentCoverageIssues,writingPrompt,revisionPrompt};
