@@ -206,3 +206,30 @@ test('138B proven sporting stakes take priority over ordinary goals, but never i
  assert.ok(guidance.paragraphPlan(record).lead.includes('F4'));
  assert.match(angle.question,/degradatiegevaar alleen wanneer dat afzonderlijk bewezen is/);
 });
+
+test('139: writing packet limits real inputs, reindexes fact IDs and preserves full independent evidence',()=>{
+ const record=matches.candidate({...base(),goalTimeline:timeline},now);
+ const stats=['Sportmonks registreerde voor FC Twente 55 en voor Ajax 45 bij balbezit.','Sportmonks registreerde voor FC Twente 12 en voor Ajax 8 bij schoten.','Sportmonks registreerde voor FC Twente 5 en voor Ajax 3 bij schoten op doel.','Sportmonks registreerde voor FC Twente 7 en voor Ajax 2 bij hoekschoppen.'];
+ const incident='Volgens de Sportmonks-wedstrijdregistratie kreeg L. Echteld een directe rode kaart in minuut 80.';
+ const full={...record,match:{...record.match,venueName:'Unverified venue'},verifiedFacts:[...record.verifiedFacts,stats[0],incident,...stats.slice(1)]};
+ const original=JSON.stringify(full);
+ const initial=guidance.writerPacket(full);
+ assert.equal(initial.verifiedFacts.filter(f=>f.startsWith('Sportmonks registreerde voor ')).length,1);
+ const revision=guidance.writerPacket(full,'Statistiekenlijst in plaats van voetbaljournalistiek');
+ assert.equal(revision.verifiedFacts.some(f=>f.startsWith('Sportmonks registreerde voor ')),false);
+ assert.equal(revision.allowedNumbers.includes('55'),false);
+ assert.equal(revision.match.venueName,undefined);
+ for(const packet of [initial,revision]){
+  assert.ok(packet.verifiedFacts.includes(incident));
+  assert.ok(packet.editorialAngleTraining.mustCover.map(id=>packet.verifiedFacts[Number(id.slice(1))-1]).includes(incident));
+  assert.equal(packet.paragraphPlan.format,'rich');
+  assert.ok(packet.paragraphPlan.body.flatMap(p=>p.factIds).every(id=>packet.verifiedFacts[Number(id.slice(1))-1]));
+ }
+ assert.equal(JSON.stringify(full),original);
+});
+test('139: an exact abbreviated name and card in the same clause is recognized, unrelated clauses are not',()=>{
+ const record={articleKind:'match_report',verifiedFacts:['Volgens de Sportmonks-wedstrijdregistratie kreeg L. Echteld een directe rode kaart in minuut 80.']};
+ assert.deepEqual(guidance.verifiedIncidentCoverageIssues(record,{body:['L. Echteld kreeg een rode kaart in minuut 80.']}),[]);
+ assert.ok(guidance.verifiedIncidentCoverageIssues(record,{body:['L. Echteld was aanwezig. Speler Twee kreeg een rode kaart.']}).some(x=>x.includes('L. Echteld')));
+ assert.ok(guidance.verifiedIncidentCoverageIssues(record,{body:['P. Echteld kreeg een rode kaart.']}).some(x=>x.includes('L. Echteld')));
+});
