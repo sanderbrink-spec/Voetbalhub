@@ -1,9 +1,158 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-06T10:42:35.963Z",
-  "count": 6,
-  "sha256": "6928fb13e1ac90fb2510f91f27d8768bbc6173f56d2b45072f58e685e4704a79",
+  "generatedAt": "2026-12-06T11:48:51.381Z",
+  "count": 7,
+  "sha256": "1ff0e8464a000f33efee2f8b00ae148871047d877cf2a55c34f5bc54f629bd10",
   "articles": [
+    {
+      "id": "b6aa40ff-f062-5e2d-aa36-c3620c73ff02",
+      "matchId": "sm-19714568",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "NEC Nijmegen wint overtuigend met 0-3 bij Sparta Rotterdam",
+      "standfirst": "In de Eredivisie speelde Sparta Rotterdam op 5 december 2026 tegen NEC Nijmegen, dat met 0-3 zegevierde.",
+      "body": [
+        "Clement Mutahi Bischoff opende de score voor NEC Nijmegen in de 15e minuut, waarna hij ook in de 29e minuut zijn tweede doelpunt maakte. Kort daarna, in de 32e minuut, verdubbelde Jamiro Monteiro de voorsprong van NEC naar 0-3.",
+        "De ruststand was daarmee ook 0-3, een voorsprong die NEC Nijmegen vast wist te houden tot het einde van de wedstrijd. Sparta Rotterdam slaagde er niet in te scoren en bleef op nul steken.",
+        "Sparta Rotterdam schoot vijf keer op doel, terwijl NEC Nijmegen vijftien schoten registreerde. Daarnaast heeft Sparta Rotterdam dit seizoen in de Eredivisie al vier wedstrijden op rij niet weten te winnen."
+      ],
+      "why_it_matters": "",
+      "category": "Eredivisie",
+      "publishedAt": "2026-12-06T11:48:12.364Z",
+      "match": {
+        "homeTeam": "Sparta Rotterdam",
+        "awayTeam": "NEC Nijmegen",
+        "homeScore": 0,
+        "awayScore": 3,
+        "playedAt": "2026-12-05",
+        "date": "2026-12-05T17:45:00.000Z",
+        "status": "FT",
+        "venue": {
+          "id": 332,
+          "name": "Sparta-Stadion Het Kasteel",
+          "latitude": 51.919294,
+          "longitude": 4.433712
+        },
+        "venueId": 332,
+        "venueName": "Sparta-Stadion Het Kasteel"
+      },
+      "verifiedFacts": [
+        "Sparta Rotterdam – NEC Nijmegen eindigde in 0-3.",
+        "Eredivisie, speelronde 15, gespeeld op 2026-12-05.",
+        "Ruststand 0-3.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 15 een doelpunt van Clement Mutahi Bischoff, waarna de stand 0-1 was. De Sportmonks-participantregistratie koppelt Clement Mutahi Bischoff als doelpuntenmaker aan NEC Nijmegen.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 29 een doelpunt van Clement Mutahi Bischoff, waarna de stand 0-2 was. De Sportmonks-participantregistratie koppelt Clement Mutahi Bischoff als doelpuntenmaker aan NEC Nijmegen.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 32 een doelpunt van Jamiro Monteiro, waarna de stand 0-3 was. De Sportmonks-participantregistratie koppelt Jamiro Monteiro als doelpuntenmaker aan NEC Nijmegen.",
+        "Sportmonks registreerde voor Sparta Rotterdam 5 en voor NEC Nijmegen 15 bij schoten.",
+        "Sportmonks registreerde voor Sparta Rotterdam 3 en voor NEC Nijmegen 7 bij schoten op doel.",
+        "Sportmonks registreerde voor Sparta Rotterdam 3 en voor NEC Nijmegen 5 bij hoekschoppen.",
+        "Sportmonks registreerde voor Sparta Rotterdam 33% en voor NEC Nijmegen 67% bij balbezit.",
+        "Volgens de volledige Sportmonks-seizoensregistratie: Sparta Rotterdam heeft 4 wedstrijden op rij niet gewonnen in de Eredivisie dit seizoen."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/stadium116-sparta-report-night.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "assetSha256": "6488de83e3395deeeabc84ac2baea67157e793bde4996dc247850d08cd38edd5",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [
+          "Sparta Rotterdam",
+          "*"
+        ],
+        "imageKind": "report",
+        "stadiumOccupancy": "full",
+        "stadiumIdentity": "home:spartarotterdam",
+        "homeClubReusable": true,
+        "imageIdentity": "c4f3623a8a17f72c39bed4a295341f35f3a5b6e77d2c59870d56824f5a1b563c",
+        "generated": true,
+        "qualityTier": "contextual-illustration",
+        "visualQualityScore": 9.13,
+        "visualQualityStatus": "premium-reviewed"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "dfdb71dfafcfab3791a3c142182475b0bc0db39778caf2a5e83c57d59e442110",
+      "imageAssetId": "stadium116-sparta-report-night",
+      "imageCaption": "AI-illustratie van Het Kasteel voor Veldio.",
+      "imageVariants": [
+        {
+          "id": "stadium116-sparta-report-night",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/stadium116-sparta-report-night.webp",
+          "caption": "AI-illustratie van Het Kasteel voor Veldio.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "assetSha256": "6488de83e3395deeeabc84ac2baea67157e793bde4996dc247850d08cd38edd5",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [
+              "Sparta Rotterdam",
+              "*"
+            ],
+            "imageKind": "report",
+            "stadiumOccupancy": "full",
+            "stadiumIdentity": "home:spartarotterdam",
+            "homeClubReusable": true,
+            "imageIdentity": "c4f3623a8a17f72c39bed4a295341f35f3a5b6e77d2c59870d56824f5a1b563c",
+            "generated": true,
+            "qualityTier": "contextual-illustration",
+            "visualQualityScore": 9.13,
+            "visualQualityStatus": "premium-reviewed"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-sparta-report-night",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Sparta Rotterdam",
+            "NEC Nijmegen"
+          ],
+          "fixtureId": "sm-19714568",
+          "competition": "Eredivisie",
+          "fixtureStatus": "FT",
+          "lighting": "night",
+          "daypart": "night",
+          "venueName": "Sparta-Stadion Het Kasteel",
+          "venueId": 332,
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "venue:332",
+          "imageIdentity": "c4f3623a8a17f72c39bed4a295341f35f3a5b6e77d2c59870d56824f5a1b563c"
+        },
+        "reason": "ordered-fixture"
+      },
+      "feedState": "current"
+    },
     {
       "id": "9afd1067-7263-5f0a-adce-919f3bf4510c",
       "matchId": "sm-19715841",
