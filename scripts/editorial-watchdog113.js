@@ -30,7 +30,7 @@ function publicationOpportunity117(items,now=Date.now()){
  const runs=Array.isArray(items)?items:[];
  if(runs.some(run=>run&&run.status!=='completed'))return {allowed:false,reason:'active'};
  const real=runs.filter(run=>run?.status==='completed'&&run.conclusion!=='skipped'&&!isSafeValidationOnly(run))
-  .map(run=>Date.parse(run.created_at||'')).filter(at=>Number.isFinite(at)&&at<=now);
+  .map(run=>Date.parse(run.run_started_at||run.created_at||'')).filter(at=>Number.isFinite(at)&&at<=now);
  const last=real.length?Math.max(...real):null;
  if(last===null||now-last>=15*60000)return {allowed:true,reason:'overdue'};
  return {allowed:false,reason:'cooldown'};
