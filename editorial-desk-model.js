@@ -153,6 +153,17 @@
  const types=new Set(statSentences.flatMap(s=>[...s.matchAll(statPattern)].map(m=>m[0].toLowerCase().replace(/^corners$/,'hoekschoppen').replace(/^doelpogingen/,'schoten'))));
  const issues=[];
  if(types.size>2||statSentences.length>2)issues.push('Statistiekenlijst in plaats van voetbaljournalistiek: kies hoogstens twee betekenisvolle statistische categorieën en maximaal twee cijferzinnen; schrap de rest.');
+ // A short list is still a list. A paragraph containing measurements
+ // needs a separate football moment or meaningful sporting context.
+ const footballNarrative=/\b(?:scoorde(?:n)?|doelpunt(?:en)?|treffer(?:s)?|gelijkmaker|op voorsprong|langszij|strafschop(?:stip)?|penalty|rode kaart|tweede gele kaart|VAR|invaller|viel in|viel uit|degradatie(?:zone|strijd|gevaar)?|promotie|eerste competitiezege|reeks|wedstrijden op rij)\b/iu;
+ const body=Array.isArray(d.body)?d.body.filter(p=>typeof p==='string'):[];
+ if(body.some(p=>{
+   const sentences=p.split(/(?<=[.!?])\s+/u);
+   const measurements=sentence=>[...sentence.matchAll(statPattern)].length>0||
+      /\b(?:schoot|schoten|schiet)\s+(?:\d+|[\p{L}]+)\s+(?:keer|maal)\b/iu.test(sentence);
+   return sentences.some(measurements)&&!sentences.some(sentence=>!measurements(sentence)&&footballNarrative.test(sentence));
+ })&&!issues.length)
+  issues.push('Statistiekenlijst: een cijferalinea mag niet op zichzelf staan. Beschrijf een concreet geverifieerd wedstrijdmoment of sportieve inzet; laat losse statistieken weg.');
  const opening=String(d.body?.[0]||'');
  if(payload.articleKind==='match_report'&&/\d/.test(opening)&&[...opening.matchAll(statPattern)].length&&!/\b(?:scoorde|scoorden|opende|treffer|gelijkmaker|langszij|doelpunt|doelpunten|strafschop|penalty|rode kaart|VAR|raak|benutte|miste|maakte gelijk|op voorsprong|gelijkgemaakt)\b/i.test(opening))
   issues.push('Begin het wedstrijdverhaal met een bewezen wedstrijdmoment, niet met statistieken.');
