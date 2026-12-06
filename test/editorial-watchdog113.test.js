@@ -33,13 +33,16 @@ test('113A: unknown push content is not mistakenly classified as a harmless vali
  assert.equal(recoveryWindow([unknown],now).allowed,false);
  assert.equal(recoveryWindow([real],now).allowed,false);
 });
-test('113A: existing watchdog listens only to successful scheduled main scouts and keeps one dispatch gate',()=>{
+test('139C: watchdog trusts successful scheduled main scouts and verified main deployment only',()=>{
  const yaml=fs.readFileSync('.github/workflows/editorial-watchdog.yml','utf8');
  assert.match(yaml,/push:\s*\n\s+branches: \[main\]\s*\n\s+paths: \['\.github\/workflows\/editorial-watchdog\.yml'\]/);
  assert.match(yaml,/workflow_run:\s*\n\s+workflows:\s*\['Veldio 10 AI news scouts', 'Publish reviewed match images', 'Veldio checked stadium publication and feed mirror', 'Licensed football source health', 'Veldio automatische redactie', 'Verify and recover Render main revision', 'Artwork queue evidence audit', 'Veldio daily production quality'\]/);
  assert.match(yaml,/github\.event\.workflow_run\.event == 'schedule'/);
  assert.match(yaml,/github\.event\.workflow_run\.conclusion == 'success'/);
  assert.match(yaml,/github\.event\.workflow_run\.head_branch == 'main'/);
+ assert.match(yaml,/github\.event\.workflow_run\.head_repository\.full_name == github\.repository/);
+ assert.match(yaml,/github\.event\.workflow_run\.event == 'schedule' \|\|\s*\(github\.event\.workflow_run\.event == 'push' &&\s*github\.event\.workflow_run\.name == 'Verify and recover Render main revision'\)\)/);
+ assert.match(yaml,/ref: main\s+persist-credentials: false/);
  assert.match(yaml,/group: veldio-editorial-watchdog/);
  // github-script loads a local module. The live 113A run failed because
  // the workflow omitted checkout; ensure checkout precedes github-script.
@@ -68,4 +71,10 @@ test('138B cadence distinguishes actual starts from queued times and detects mis
  const result=actualCadence([actual(50,90),actual(150,160),run(2,'schedule','completed','skipped',1)],now);
  assert.equal(result.minutesSinceStart,50);assert.deepEqual(result.intervalsMinutes,[100]);assert.equal(result.overdue,true);
  assert.equal(actualCadence([actual(14,100)],now).overdue,false);
+});
+
+test('139C: long queue delay does not allow premature duplicate recovery',()=>{
+ const delayed={...run(1,'schedule','completed','success',70),run_started_at:new Date(now-4*60000).toISOString()};
+ assert.deepEqual(publicationOpportunity117([delayed],now),{allowed:false,reason:'cooldown'});
+ assert.deepEqual(publicationOpportunity117([{...delayed,run_started_at:new Date(now-15*60000).toISOString()}],now),{allowed:true,reason:'overdue'});
 });
