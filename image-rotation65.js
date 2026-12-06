@@ -108,14 +108,51 @@ function resolve(article, {rows} = {}) {
     imageRotation:{method:METHOD, count:options.length, maximum:6, selectedId:selected.id, context:ctx, reason}}};
 }
 
-async function migrate(client, articles) {
+// Restore lost stadium context only from a still licensed, exact provider result.
+const matchDay=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Amsterdam'});
+function recoverReportContext(article,fixtures,now=Date.now()){
+  const m=article?.match;
+  if(article?.status!=='published'||!['match_report','score_update'].includes(article.articleKind)||
+     !/^sm-\d+$/.test(article.matchId||'')||!m||article.fixture||!Array.isArray(fixtures))return article;
+  if(m.venue||m.venueId||m.venueName||m.date)return article;
+  const f=fixtures.find(row=>row.id===article.matchId);
+  if(!f||f.resultSource!=='Sportmonks Football API'||!(f.resultExpiresAt>now)||
+     f.home?.name!==m.homeTeam||f.away?.name!==m.awayTeam||
+     f.goals?.home!==m.homeScore||f.goals?.away!==m.awayScore||
+     !Number.isInteger(m.homeScore)||!Number.isInteger(m.awayScore)||
+     require('./football-data47').CATALOG[f.competition]?.name!==article.category||
+     !Number.isFinite(Date.parse(f.date))||matchDay.format(new Date(f.date))!==m.playedAt||
+     f.neutralVenue===true||f.neutralGround===true||f.neutral===true||f.venue?.neutral===true)return article;
+  const venue=require('./match-image-context').registeredReportVenue(f);
+  return venue.venue?{...article,match:{...m,...venue}}:article;
+}
+async function migrate(client, articles,{fixtures=[],now=Date.now()}={}) {
   const key = 'editorial:article-image-assignments:v72';
   const retired = require('./image-library49.json').assets.filter(a=>a.approval==='rejected' && premium.isMatch(a));
   const previous = await client.hGetAll(key);
   const changes = Object.create(null);
   const visible = [];
-  for (const article of articles) {
-    const result = resolve(article);
+  for (const original of articles) {
+    let article=original;
+    let result=resolve(article);
+    if(result.assignment.reason!=='ordered-fixture'&&fixtures.length){
+      const repaired=recoverReportContext(article,fixtures,now);
+      if(repaired!==article){
+        const improved=resolve(repaired);
+        if(improved.assignment.reason==='ordered-fixture'){
+          // Save only metadata; never overwrite a concurrent editorial correction.
+          try{
+            const articleKey='article:'+article.id;
+            const raw=await client.get(articleKey);
+            if(raw&&JSON.stringify(JSON.parse(raw))===JSON.stringify(article)){
+              const saved=await require('./editorial-revisions64').archiveAndReplace(
+                client,articleKey,'article-revision:138b-image-context:'+article.id,raw,repaired);
+              if(Number(saved)===1){article=repaired;result=improved;}
+            }
+          }catch(error){console.warn('Stadioncontext herstel uitgesteld:',error.message);}
+        }
+      }
+    }
     const encoded = JSON.stringify(result.assignment);
     if (previous[article.id] !== encoded) changes[article.id] = encoded;
     if (result.article) visible.push(result.article);
@@ -131,4 +168,4 @@ async function migrate(client, articles) {
   return visible;
 }
 
-module.exports = {eligible, resolve, migrate, context, assetFields};
+module.exports = {eligible, resolve, migrate, context, assetFields, recoverReportContext};

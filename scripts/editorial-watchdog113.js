@@ -19,6 +19,13 @@ function recoveryWindow(items,now=Date.now()){
 
 // 117: cheap scout heartbeat, bounded full editorial processing. A lead is
 // only a scheduling signal, not verified evidence or permission to publish.
+function actualCadence(items,now=Date.now()){
+ const starts=(Array.isArray(items)?items:[]).filter(r=>r?.status==='completed'&&r.conclusion!=='skipped'&&!isSafeValidationOnly(r)&&r.run_started_at)
+  .map(r=>Date.parse(r.run_started_at)).filter(at=>Number.isFinite(at)&&at<=now).sort((a,b)=>b-a);
+ return {lastStart:starts[0]??null,minutesSinceStart:starts.length?Math.floor((now-starts[0])/60000):null,
+  intervalsMinutes:starts.slice(0,5).map((at,i)=>i===0?null:Math.round((starts[i-1]-at)/60000)).filter(x=>x!==null),
+  overdue:!starts.length||now-starts[0]>=45*60000};
+}
 function publicationOpportunity117(items,now=Date.now()){
  const runs=Array.isArray(items)?items:[];
  if(runs.some(run=>run&&run.status!=='completed'))return {allowed:false,reason:'active'};
@@ -28,4 +35,4 @@ function publicationOpportunity117(items,now=Date.now()){
  if(last===null||now-last>=15*60000)return {allowed:true,reason:'overdue'};
  return {allowed:false,reason:'cooldown'};
 }
-module.exports={WINDOW_MS,isSafeValidationOnly,recoveryWindow,publicationOpportunity117};
+module.exports={WINDOW_MS,isSafeValidationOnly,recoveryWindow,publicationOpportunity117,actualCadence};

@@ -106,7 +106,7 @@ function auditQueue(queue,assets,fixtureEvidence=[],now=Date.now()){
   const article={articleKind:'match_report',imageCategory:'report',
    category:match.competition,matchId:job.matchId,match};
   const context=rotation.context(article);
-  const approved=rotation.eligible(article,assets,context).map(x=>x.id);
+  const approved=rotation.eligible(article,assets,context).filter(x=>!require('../stadium-selection116').approvedNeutral(x)).map(x=>x.id);
   const pending=assets.filter(x=>x.approval==='pending'&&x.homeClubReusable===true&&
    x.imageKind==='report'&&x.stadiumOccupancy==='full'&&x.clubs?.length===2&&
    norm(x.clubs[0])===norm(match.homeTeam)&&x.clubs[1]==='*')

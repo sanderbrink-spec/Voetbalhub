@@ -80,3 +80,10 @@ test('110A refuse unsafe, duplicate or forged audit state and untrusted team str
  assert.equal(p.readyNow,0);
  assert.equal(p.tasks[0].action,'verify_fixture');
 });
+
+test('138B: new production briefs prohibit text in raster other than Veldio',()=>{
+ const p=P.plan(audit([item('sm-123','requires_new_original_artwork')]),NOW);
+ const prompt=p.tasks[0].imageBrief.visualPrompt;
+ assert.match(prompt,/Geen andere tekst in het raster/);
+ assert.match(prompt,/uitsluitend buiten de afbeelding/);
+});

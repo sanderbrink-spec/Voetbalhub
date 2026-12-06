@@ -7,6 +7,8 @@ on:
       - 'scripts/artwork-queue-audit109.js'
       - 'scripts/artwork-production-plan110.js'
       - 'scripts/artwork-intake110c.js'
+      - 'scripts/published-artwork-audit138b.js'
+      - 'stadium-catalog116.json'
       - 'artwork-intake110c.json'
       - '.github/workflows/artwork-queue-audit109.yml'
   schedule:
@@ -29,7 +31,7 @@ jobs:
       - name: Install pinned project dependencies
         run: npm install --ignore-scripts --no-audit --no-fund
       - name: Test queue audit safety invariants
-        run: node --test test/artwork-queue-audit109.test.js test/artwork-production-plan110.test.js test/artwork-intake110c.test.js
+        run: node --test test/artwork-queue-audit109.test.js test/artwork-production-plan110.test.js test/artwork-intake110c.test.js test/published-artwork-audit138b.test.js
       - name: Retrieve editorial queue without exposing encrypted drafts
         shell: bash
         run: |
@@ -135,6 +137,25 @@ jobs:
             '- Beeldstatussen: '+JSON.stringify(data.summary)+'\n'+
             '- Automatisch goedgekeurd/gepubliceerd: **0**\n');
           NODE
+      - name: Audit visible published match illustrations, including neutral fallback
+        shell: bash
+        run: |
+          set -euo pipefail
+          trap 'rm -f .automatic-output/private-feed.tmp' EXIT
+          curl --fail --silent --show-error --max-time 30 \
+            'https://voetbalhub-redactie.onrender.com/articles?view=current' \
+            -o .automatic-output/private-feed.tmp
+          node scripts/published-artwork-audit138b.js .automatic-output/private-feed.tmp .automatic-output/published-artwork-audit138b.json
+          node - <<'NODE'
+          const fs=require('node:fs');
+          const a=JSON.parse(fs.readFileSync('.automatic-output/published-artwork-audit138b.json','utf8'));
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,
+            '\n### Gepubliceerde wedstrijdbeelden (138B)\n\n'+
+            '- Wedstrijdartikelen: '+a.total+'\n'+
+            '- Exact passende catalogusbeelden: '+a.exact+'\n'+
+            '- Beeldherstel vereist: '+a.gaps+'\n'+
+            '- Prioriteiten: '+JSON.stringify(a.counts)+'\n');
+          NODE
       - name: Upload sanitized audit (never upload sealed draft checkpoints)
         uses: actions/upload-artifact@v4
         with:
@@ -143,5 +164,6 @@ jobs:
             .automatic-output/artwork-audit109.json
             .automatic-output/artwork-production-plan110.json
             .automatic-output/artwork-intake-status110c.json
+            .automatic-output/published-artwork-audit138b.json
           if-no-files-found: error
           retention-days: 14

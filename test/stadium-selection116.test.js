@@ -73,3 +73,15 @@ test('116: a rejected hash cannot re-enter under a different ID; assets support 
  assert.equal(library.serve({method:'GET',headers:{'if-none-match':'"'+asset.sha256+'"'}},res,'/'+asset.file.slice(7)),true);
  assert.equal(status,304);
 });
+
+test('138B: an old neutral cache cannot prevent a newly eligible approved stadium',async()=>{
+ const payload=probe(fixture);
+ const neutral=rows.find(a=>a.id==='stadium116-neutral-football');
+ const writes=[];
+ const client={isReady:true,get:async()=>neutral.id,hGetAll:async()=>({}),set:async(...args)=>writes.push(args),hSet:async()=>{}};
+ const selected=await library.select(payload,{client});
+ assert.equal(selected.id,'stadium116-ajax-preview-night');
+ assert.equal(writes[0][1],selected.id);
+ const other=probe({...fixture,venue:{...fixture.venue,name:'Ander stadion'}});
+ assert.equal((await library.select(other,{client})).id,neutral.id);
+});

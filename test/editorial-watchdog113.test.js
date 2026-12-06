@@ -61,3 +61,11 @@ test('quarter-hour recovery uses real run starts and never overlaps an active ru
  assert.equal(publicationOpportunity117([previous,run(3,'workflow_dispatch','queued',null,1)],now).allowed,false);
  assert.equal(publicationOpportunity117([run(5,'push','completed','skipped',1)],now).allowed,true);
 });
+
+test('138B cadence distinguishes actual starts from queued times and detects missed 45-minute threshold',()=>{
+ const {actualCadence}=require('../scripts/editorial-watchdog113');
+ const actual=(mins,queued)=>({...run(1,'schedule','completed','success',queued),run_started_at:new Date(now-mins*60000).toISOString()});
+ const result=actualCadence([actual(50,90),actual(150,160),run(2,'schedule','completed','skipped',1)],now);
+ assert.equal(result.minutesSinceStart,50);assert.deepEqual(result.intervalsMinutes,[100]);assert.equal(result.overdue,true);
+ assert.equal(actualCadence([actual(14,100)],now).overdue,false);
+});

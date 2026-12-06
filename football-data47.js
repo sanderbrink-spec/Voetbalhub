@@ -229,5 +229,20 @@ function create({fetcher=fetch,redis,clock=Date.now,resultsToken=process.env.FOO
   return {...eredivisie,europeanFixtures:europe.map(fixture=>displayFixture(fixture,fixture.competition,options))};
  }
 
- return {get,getSelected,overview,publish,catalog:()=>Object.entries(CATALOG).map(([key,v])=>({key,...v}))};}
+ const standingReader=require('./sportmonks-context139').createStandingReader({fetcher,token:sportmonksToken,sourceBody,clock});
+ const analysisReader=require('./sportmonks-analysis139').createReader({fetcher,token:sportmonksToken,sourceBody,clock});
+ // Phase 139A/B: existing recent request, with bounded round-table enrichment.
+ async function editorialRecent(competition){
+  const fixtures=await sportmonks.loadRecent({fetcher,token:sportmonksToken,now:clock(),sourceBody,competition,extendedContext:process.env.SPORTMONKS_EDITORIAL_EXTRA_REQUESTS==='true'});
+  const snapshot=cache.get(competition)?.value;
+  const enriched=require('./sportmonks-form139').enrichRecent(fixtures,snapshot,clock(),sportmonks.EVENT_PARSER_REVISION);
+  if(process.env.SPORTMONKS_EDITORIAL_EXTRA_REQUESTS!=='true')return enriched;
+  return analysisReader.enrich(await standingReader.enrich(enriched,competition),competition);
+ }
+ // Only already fetched, current licensed data; no new API request per news view.
+ function cachedVerifiedFixtures(){const now=clock();return [...cache.values()].flatMap(hit=>
+  hit.value.rightsExpiresAt>now&&hit.value.sourceDetails?.name===sportmonks.SOURCE.name&&
+  hit.value.sourceDetails?.eventParserRevision===sportmonks.EVENT_PARSER_REVISION?
+  (hit.value.fixtures||[]).filter(f=>f.resultExpiresAt>now):[]);}
+ return {get,getSelected,overview,publish,cachedVerifiedFixtures,editorialRecent,catalog:()=>Object.entries(CATALOG).map(([key,v])=>({key,...v}))};}
 module.exports={CATALOG,SOURCE,table,envelope,fromOpenLiga,verifiedUefaClubIdentity,displayClubName,manual,currentManual,sourceBody,create};

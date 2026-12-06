@@ -2580,6 +2580,17 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
  }
  report.sources.match={status:['eredivisie','premierleague','knvbbeker','eredivisieplayoffs','kkd','championsleague','europaleague','conferenceleague'].some(key=>report.sources[key].status==='ok')?'ok':'unavailable'};
 
+ // Separate research-only signal stream; do not treat database entries as club announcements.
+ if(process.env.EDITORIAL_SPORTMONKS_ONLY!=='true'&&!focusSourceUrl&&!validationOnly){
+  try{
+   const transfers=await api('/editorial-sportmonks-transfer-signals');
+   const signals=require('../sportmonks-scout139').safeSignals(transfers,now);
+   report.sources.sportmonksTransfers={status:transfers.status,signals:signals.length,complete:transfers.complete===true};
+   for(const signal of signals)report.signals.push({route:'news',outcome:'sportmonks_transfer_research_only',
+     transferId:signal.id,player:signal.player,from:signal.from,to:signal.to,transferDate:signal.date,
+     verified:false,publicationAllowed:false});
+  }catch{report.sources.sportmonksTransfers={status:'unavailable'};}
+ }
  for(const job of durable.queue.records.filter(j=>j.clubPreviewId&&j.previewKickoff<=now&&
   ['pending','retry'].includes(j.status)))durable.queue.finish(job,'skipped',now,{reason:'fixture_started',stage:'selection'});
  for(const job of durable.queue.records.filter(j=>!j.matchId&&!j.clubPreviewId&&durable.queue.due(j,now))){const group=(await Promise.all(job.urls.map(load))).filter(Boolean);if(group.length===job.urls.length){if(durable.queue.enqueue(group,now).id!==job.id)durable.queue.finish(job,'superseded',now);groups.push(group);}else{durable.queue.fail(job,Error('Primaire bron tijdelijk onbereikbaar'),now);}}
