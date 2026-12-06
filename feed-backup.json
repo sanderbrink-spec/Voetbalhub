@@ -1,9 +1,128 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-06T11:48:51.381Z",
-  "count": 7,
-  "sha256": "1ff0e8464a000f33efee2f8b00ae148871047d877cf2a55c34f5bc54f629bd10",
+  "generatedAt": "2026-12-06T21:57:05.257Z",
+  "count": 8,
+  "sha256": "b08132df9cc50ef11e485a536f9dd780e1202b2d21f45227cf58a123fa96532b",
   "articles": [
+    {
+      "compactVerified": true,
+      "id": "6ee8994d-b813-5357-a6ba-2750b20f8e0d",
+      "matchId": "sm-19722066",
+      "articleKind": "score_update",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Sunderland wint ondanks 20 schoten van Newcastle door strafschop",
+      "standfirst": "Sunderland behaalt een 0-1 zege op Newcastle dankzij een strafschop van Trai Hume vlak voor rust. Een tweede gele kaart volgt kort daarna.",
+      "body": [
+        "Vlak voor rust, in de vijfde minuut van de blessuretijd, benutte Trai Hume een strafschop die Sunderland op voorsprong bracht. Twee minuten later kreeg Amar Dedic een tweede gele kaart, wat een belangrijke wending in de wedstrijd markeerde.",
+        "Ondanks dat Newcastle United 20 schoten loste tegenover 5 van Sunderland, bleef de score 0-1. De overtreding en de daaropvolgende rode kaart waren bepalend voor het resultaat op 6 december 2026 in speelronde 14 van de Premier League."
+      ],
+      "why_it_matters": "",
+      "category": "Premier League",
+      "publishedAt": "2026-12-06T21:57:00.207Z",
+      "match": {
+        "homeTeam": "Newcastle United",
+        "awayTeam": "Sunderland",
+        "homeScore": 0,
+        "awayScore": 1,
+        "playedAt": "2026-12-06"
+      },
+      "verifiedFacts": [
+        "Newcastle United – Sunderland eindigde in 0-1.",
+        "Premier League, speelronde 14, gespeeld op 2026-12-06.",
+        "Ruststand 0-1.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 45+5 een benutte strafschop van Trai Hume, waarna de stand 0-1 was. De Sportmonks-participantregistratie koppelt Trai Hume als doelpuntenmaker aan Sunderland.",
+        "Volgens de Sportmonks-wedstrijdregistratie kreeg Amar Dedic een tweede gele kaart in minuut 45+7.",
+        "Sportmonks registreerde voor Newcastle United 20 en voor Sunderland 5 bij schoten.",
+        "Sportmonks registreerde voor Newcastle United 4 en voor Sunderland 3 bij schoten op doel.",
+        "Sportmonks registreerde voor Newcastle United 16 en voor Sunderland 0 bij hoekschoppen.",
+        "Sportmonks registreerde voor Newcastle United 69% en voor Sunderland 31% bij balbezit."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "12116bbe6a361985041d384926c2fc69de672d2c62b07451a1d99a0786383197",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "571744796ae829453589c75eb3788638d7674352a39f32c50ddaaa9a48392c9e",
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "12116bbe6a361985041d384926c2fc69de672d2c62b07451a1d99a0786383197",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Newcastle United",
+            "Sunderland"
+          ],
+          "fixtureId": "sm-19722066",
+          "competition": "Premier League",
+          "lighting": "neutral",
+          "daypart": "neutral",
+          "venueName": "",
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "home:newcastleunited",
+          "imageIdentity": "12116bbe6a361985041d384926c2fc69de672d2c62b07451a1d99a0786383197"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
     {
       "id": "b6aa40ff-f062-5e2d-aa36-c3620c73ff02",
       "matchId": "sm-19714568",
