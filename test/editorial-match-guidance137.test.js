@@ -185,3 +185,24 @@ test('senior desk: choose a meaningful missed penalty angle over a statistic inv
  assert.equal(guidance.editorialAngleTraining({match:{homeScore:1,awayScore:0},verifiedFacts:['Uitslag 1-0.']}).selected.angle,'uitslag_zonder_extra_duiding');
  assert.match(guidance.writingPrompt(record),/Redactieopleiding/);
 });
+
+test('138B: fact allocation excludes surplus statistics but retains verified incidents',()=>{
+ const record=matches.candidate({...base(),goalTimeline:timeline},now);
+ const extra=['Sportmonks registreerde voor FC Twente 55 en voor Ajax 45 bij balbezit.','Sportmonks registreerde voor FC Twente 12 en voor Ajax 8 bij schoten.','Sportmonks registreerde voor FC Twente 5 en voor Ajax 3 bij schoten op doel.','Sportmonks registreerde voor FC Twente 7 en voor Ajax 2 bij hoekschoppen.'];
+ const packet={...record,verifiedFacts:[...record.verifiedFacts,...extra]};
+ const plan=guidance.paragraphPlan(packet);
+ const assigned=plan.body.flatMap(p=>p.factIds).map(id=>packet.verifiedFacts[Number(id.slice(1))-1]);
+ assert.deepEqual(assigned.filter(f=>f.startsWith('Sportmonks registreerde voor ')),[extra[1],extra[2]]);
+ assert.ok(assigned.includes(record.verifiedFacts[3]));
+ assert.equal(packet.verifiedFacts.length,record.verifiedFacts.length+4);
+ const compact=guidance.paragraphPlan({...packet,articleKind:'score_update',matchEvidence:null});
+ assert.equal(compact.body.flatMap(p=>p.factIds).map(id=>packet.verifiedFacts[Number(id.slice(1))-1]).filter(f=>f.startsWith('Sportmonks registreerde voor ')).length,2);
+});
+
+test('138B proven sporting stakes take priority over ordinary goals, but never imply relegation',()=>{
+ const record={articleKind:'match_report',match:{homeScore:2,awayScore:1},verifiedFacts:['Club A – Club B eindigde in 2-1.','Volgens de Sportmonks-wedstrijdregistratie viel in minuut 4 een doelpunt van Speler Een, waarna de stand 1-0 was.','Volgens de Sportmonks-wedstrijdregistratie viel in minuut 70 een doelpunt van Speler Twee, waarna de stand 2-1 was.','Volgens het officiële wedstrijdverslag heeft Club B 11 wedstrijden op rij niet gewonnen.','Volgens het officiële wedstrijdverslag staat Club B op de 17e plaats.']};
+ const angle=guidance.editorialAngleTraining(record).selected;
+ assert.equal(angle.angle,'geverifieerd_sportief_belang');assert.deepEqual(angle.ids,['F1','F4','F5']);
+ assert.ok(guidance.paragraphPlan(record).lead.includes('F4'));
+ assert.match(angle.question,/degradatiegevaar alleen wanneer dat afzonderlijk bewezen is/);
+});
