@@ -1018,7 +1018,12 @@ $('draft').onclick=async()=>{ $('draft').disabled=true;try{const r=await fetch('
       const newWords = new Set(incomingBody.split(" ").filter(w => w.length > 4));
       const shared = [...oldWords].filter(w => newWords.has(w)).length;
       const overlap = Math.min(oldWords.size, newWords.size) ? shared / Math.min(oldWords.size, newWords.size) : 0;
-      if ((body.matchId && body.matchId === existing.matchId) || incomingHeadline === oldHeadline || (oldWords.size >= 18 && newWords.size >= 18 && overlap >= 0.88)) {
+      const sameRecoveredMatch = body.articleKind === 'match_report' && existing.articleKind === 'match_report' &&
+        body.match && existing.match &&
+        body.match.playedAt === existing.match.playedAt &&
+        canonical(body.match.homeTeam) === canonical(existing.match.homeTeam) &&
+        canonical(body.match.awayTeam) === canonical(existing.match.awayTeam);
+      if ((body.matchId && body.matchId === existing.matchId) || sameRecoveredMatch || incomingHeadline === oldHeadline || (oldWords.size >= 18 && newWords.size >= 18 && overlap >= 0.88)) {
         return send(res, 409, { error: "Dubbele publicatie geblokkeerd: een vrijwel identiek artikel bestaat al.", existingArticleId: existing.id });
       }
     }
@@ -1051,9 +1056,9 @@ async function start() {
       // Finish older fact-reviewed revisions first, then carefully copyedit
       // previously published supplier narration. Both operations archive the
       // original and are safe to repeat after Redis reconnects.
-      require("./editorial-revisions64").apply(client, async () =>
+      require("./article-feed-recovery").restore(client).then(() => require("./editorial-revisions64").apply(client, async () =>
         (await football47.get("eredivisie")).fixtures || []
-      ).then(() => require("./editorial-match-copyedit96").apply(client))
+      )).then(() => require("./editorial-match-copyedit96").apply(client))
        .catch(error => console.error("Published match revision/copyedit failed:", error.message));
       getArticles("all").catch(error => console.error("Article image migration:", error.message));
     });
