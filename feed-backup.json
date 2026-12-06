@@ -1,9 +1,259 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T22:10:29.911Z",
-  "count": 3,
-  "sha256": "0a53ea9938bd7ddb6dc46108247d237492437123dc8f363a85c79360376fd454",
+  "generatedAt": "2026-12-06T01:08:03.499Z",
+  "count": 5,
+  "sha256": "404b92da31069bc5a13b4bad094af12707c1eb1e750dfd19faf007685e548db3",
   "articles": [
+    {
+      "id": "7f8f6928-facb-5850-ac6b-e15778ff00b5",
+      "matchId": "sm-19722068",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Leeds United keert overwinning met late goal tegen Ipswich Town",
+      "standfirst": "Leeds United versloeg Ipswich Town 2-1 dankzij een winnende treffer van Dominic Calvert-Lewin in blessuretijd.",
+      "body": [
+        "In de eerste minuut van de wedstrijd brak Dominic Calvert-Lewin de doodstee in minuut 4, toen hij het net vond en Leeds United op 1-0 zette.",
+        "In minuut 68 bracht Florentino het gelijk voor Ipswich Town, waarna Dominic Calvert-Lewin in minuut 90+1 het verschil weer opende met een tweede doelpunt voor Leeds United.",
+        "De wedstrijd maakte deel uit van de Premier League, speelronde 14 op 5 december 2026. Na het eerste doelpunt stond de ruststand 1-0. Leeds United had 58 % balbezit tegenover 42 % voor Ipswich Town en schoot tien keer, terwijl Ipswich zes schoten nam."
+      ],
+      "why_it_matters": "",
+      "category": "Premier League",
+      "publishedAt": "2026-12-06T01:02:33.130Z",
+      "match": {
+        "homeTeam": "Leeds United",
+        "awayTeam": "Ipswich Town",
+        "homeScore": 2,
+        "awayScore": 1,
+        "playedAt": "2026-12-05",
+        "date": "2026-12-05T15:00:00.000Z",
+        "status": "FT",
+        "venue": {
+          "id": 488,
+          "name": "Elland Road",
+          "latitude": 53.777778,
+          "longitude": -1.572222
+        },
+        "venueId": 488,
+        "venueName": "Elland Road"
+      },
+      "verifiedFacts": [
+        "Leeds United – Ipswich Town eindigde in 2-1.",
+        "Premier League, speelronde 14, gespeeld op 2026-12-05.",
+        "Ruststand 1-0.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 4 een doelpunt van Dominic Calvert-Lewin, waarna de stand 1-0 was. De Sportmonks-participantregistratie koppelt Dominic Calvert-Lewin als doelpuntenmaker aan Leeds United.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 68 een doelpunt van Florentino, waarna de stand 1-1 was. De Sportmonks-participantregistratie koppelt Florentino als doelpuntenmaker aan Ipswich Town.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 90+1 een doelpunt van Dominic Calvert-Lewin, waarna de stand 2-1 was. De Sportmonks-participantregistratie koppelt Dominic Calvert-Lewin als doelpuntenmaker aan Leeds United.",
+        "Sportmonks registreerde voor Leeds United 10 en voor Ipswich Town 6 bij schoten.",
+        "Sportmonks registreerde voor Leeds United 3 en voor Ipswich Town 1 bij schoten op doel.",
+        "Sportmonks registreerde voor Leeds United 3 en voor Ipswich Town 2 bij hoekschoppen.",
+        "Sportmonks registreerde voor Leeds United 58% en voor Ipswich Town 42% bij balbezit."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "c7ad5e80866ab9a370ef645354813b2b5525edab42edc6fd346cf191ade2c4e2",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "7d21150a73acd8ef0de17bd75d120e816ea099d328663ae24f0561f4088fe9b5",
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "c7ad5e80866ab9a370ef645354813b2b5525edab42edc6fd346cf191ade2c4e2",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Leeds United",
+            "Ipswich Town"
+          ],
+          "fixtureId": "sm-19722068",
+          "competition": "Premier League",
+          "fixtureStatus": "FT",
+          "lighting": "day",
+          "daypart": "twilight",
+          "venueName": "Elland Road",
+          "venueId": 488,
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "venue:488",
+          "imageIdentity": "c7ad5e80866ab9a370ef645354813b2b5525edab42edc6fd346cf191ade2c4e2"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
+    {
+      "compactVerified": true,
+      "id": "0146ebe7-c032-59a8-ac7d-8636f976db4a",
+      "matchId": "sm-19714566",
+      "articleKind": "score_update",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Beslissend doelpunt geeft Willem II 1-0 tegen Feyenoord",
+      "standfirst": "Willem II behaalt een 1-0 zege op Feyenoord in speelronde 15 van de Eredivisie.",
+      "body": [
+        "In de 39e minuut scoorde Devin Haen voor Willem II, waarmee hij de wedstrijd op 5 december 2026 opende; de ruststand bleef 1-0.",
+        "Beide teams schoten even vaak, 18 per kant, maar Willem II had zes schoten op doel tegenover vijf van Feyenoord."
+      ],
+      "why_it_matters": "",
+      "category": "Eredivisie",
+      "publishedAt": "2026-12-06T00:59:01.565Z",
+      "match": {
+        "homeTeam": "Willem II",
+        "awayTeam": "Feyenoord",
+        "homeScore": 1,
+        "awayScore": 0,
+        "playedAt": "2026-12-05"
+      },
+      "verifiedFacts": [
+        "Willem II – Feyenoord eindigde in 1-0.",
+        "Eredivisie, speelronde 15, gespeeld op 2026-12-05.",
+        "Ruststand 1-0.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 39 een doelpunt van Devin Haen, waarna de stand 1-0 was. De Sportmonks-participantregistratie koppelt Devin Haen als doelpuntenmaker aan Willem II.",
+        "Sportmonks registreerde voor Willem II 18 en voor Feyenoord 18 bij schoten.",
+        "Sportmonks registreerde voor Willem II 6 en voor Feyenoord 5 bij schoten op doel.",
+        "Sportmonks registreerde voor Willem II 2 en voor Feyenoord 7 bij hoekschoppen.",
+        "Sportmonks registreerde voor Willem II 32% en voor Feyenoord 68% bij balbezit."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "38657661346e360a73623ec5204a108c6d7643176074b0788655eb0a2bb7a4c0",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "465e94ede43900874bd39cdb0caa9782d6e6327f54f122b899b762a85074b260",
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "38657661346e360a73623ec5204a108c6d7643176074b0788655eb0a2bb7a4c0",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Willem II",
+            "Feyenoord"
+          ],
+          "fixtureId": "sm-19714566",
+          "competition": "Eredivisie",
+          "lighting": "neutral",
+          "daypart": "neutral",
+          "venueName": "",
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "home:willemii",
+          "imageIdentity": "38657661346e360a73623ec5204a108c6d7643176074b0788655eb0a2bb7a4c0"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
     {
       "id": "0772c467-6979-5929-a258-44c4ec370e9a",
       "matchId": "sm-19715846",
