@@ -1,8 +1,948 @@
 {
   "rightsPolicyVersion": 26,
-  "rightsExpiresAt": 1796693807060,
-  "count": 5,
+  "rightsExpiresAt": 1796761474221,
+  "count": 12,
   "articles": [
+    {
+      "id": "a1f177b5-2aa6-5793-a793-6c78f4778d6c",
+      "matchId": "sm-19722071",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Brentford en Manchester City delen punten na late gelijkmaker",
+      "standfirst": "In de Premier League eindigde Brentford – Manchester City op 1-1, met een strafschopdoelpunt van Erling Haaland en een late gelijkmaker van Igor Thiago.",
+      "body": [
+        "Manchester City kwam vlak voor rust op voorsprong dankzij een benutte strafschop van Erling Haaland in de 45e minuut. Deze treffer bracht de stand op 0-1 en gaf de bezoekers een voorsprong bij de rust.",
+        "Brentford wist in de 88e minuut de gelijkmaker te scoren via Igor Thiago, die daarmee de eindstand op 1-1 bracht. Dit doelpunt zorgde ervoor dat Brentford een punt overhield aan de wedstrijd.",
+        "Beide ploegen zijn momenteel in goede vorm; Brentford is vier wedstrijden op rij ongeslagen in de Premier League, net als Manchester City. Deze reeks onderstreept het competitieve karakter van de ontmoeting tussen de twee teams."
+      ],
+      "why_it_matters": "",
+      "category": "Premier League",
+      "publishedAt": "2026-12-07T02:33:26.369Z",
+      "match": {
+        "homeTeam": "Brentford",
+        "awayTeam": "Manchester City",
+        "homeScore": 1,
+        "awayScore": 1,
+        "playedAt": "2026-12-05",
+        "date": "2026-12-05T20:00:00.000Z",
+        "status": "FT",
+        "venue": {
+          "id": 338817,
+          "name": "Gtech Community Stadium",
+          "latitude": 51.49081,
+          "longitude": -0.28883
+        },
+        "venueId": 338817,
+        "venueName": "Gtech Community Stadium"
+      },
+      "verifiedFacts": [
+        "Brentford – Manchester City eindigde in 1-1.",
+        "Premier League, speelronde 14, gespeeld op 2026-12-05.",
+        "Ruststand 0-1.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 45 een benutte strafschop van Erling Haaland, waarna de stand 0-1 was. De Sportmonks-participantregistratie koppelt Erling Haaland als doelpuntenmaker aan Manchester City.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 88 een doelpunt van Igor Thiago, waarna de stand 1-1 was. De Sportmonks-participantregistratie koppelt Igor Thiago als doelpuntenmaker aan Brentford.",
+        "Sportmonks registreerde voor Brentford 14 en voor Manchester City 17 bij schoten.",
+        "Sportmonks registreerde voor Brentford 4 en voor Manchester City 7 bij schoten op doel.",
+        "Sportmonks registreerde voor Brentford 7 en voor Manchester City 4 bij hoekschoppen.",
+        "Sportmonks registreerde voor Brentford 54% en voor Manchester City 46% bij balbezit.",
+        "Volgens de volledige Sportmonks-seizoensregistratie: Brentford is 4 wedstrijden op rij ongeslagen in de Premier League dit seizoen.",
+        "Volgens de volledige Sportmonks-seizoensregistratie: Manchester City is 4 wedstrijden op rij ongeslagen in de Premier League dit seizoen."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "13ef27372eaacfa403436450c7e00a4b1ac21e3231d98c28ef5e9007992b8165",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "1933d0e15f83bb99197a8fe3351497238c5c2fb6bec95a907c1b6107c520618a",
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "13ef27372eaacfa403436450c7e00a4b1ac21e3231d98c28ef5e9007992b8165",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Brentford",
+            "Manchester City"
+          ],
+          "fixtureId": "sm-19722071",
+          "competition": "Premier League",
+          "fixtureStatus": "FT",
+          "lighting": "night",
+          "daypart": "night",
+          "venueName": "Gtech Community Stadium",
+          "venueId": 338817,
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "venue:338817",
+          "imageIdentity": "13ef27372eaacfa403436450c7e00a4b1ac21e3231d98c28ef5e9007992b8165"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
+    {
+      "id": "e14e8201-76a7-5ebf-a8f4-af52a65fbc11",
+      "matchId": "sm-19722069",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Everton en Fulham delen punten na 2-2 gelijkspel",
+      "standfirst": "In de Premier League-speelronde 14 eindigde de wedstrijd tussen Everton en Fulham in een 2-2 gelijkspel, met doelpunten van Thierno Barry, Hugo Larsson, Kiernan Dewsbury-Hall en Kenny Tete.",
+      "body": [
+        "Everton kwam op voorsprong in de 19e minuut dankzij een doelpunt van Thierno Barry. Kort daarna maakte Hugo Larsson in de 22e minuut gelijk voor Fulham, waardoor de ruststand op 1-1 kwam te staan.",
+        "In de tweede helft nam Everton opnieuw de leiding via Kiernan Dewsbury-Hall in de 68e minuut. Fulham wist echter in de 82e minuut te reageren met een treffer van Kenny Tete, waardoor de eindstand op 2-2 kwam.",
+        "Everton bracht 20 schoten uit, terwijl Fulham 15 keer op doel schoot. Beide ploegen hebben moeite met winnen dit seizoen; Everton heeft nu vier wedstrijden op rij niet gewonnen en Fulham zelfs zes wedstrijden op rij niet."
+      ],
+      "why_it_matters": "",
+      "category": "Premier League",
+      "publishedAt": "2026-12-07T02:28:45.774Z",
+      "match": {
+        "homeTeam": "Everton",
+        "awayTeam": "Fulham",
+        "homeScore": 2,
+        "awayScore": 2,
+        "playedAt": "2026-12-06",
+        "date": "2026-12-06T14:00:00.000Z",
+        "status": "FT",
+        "venue": {
+          "id": 343762,
+          "name": "Hill Dickinson Stadium",
+          "latitude": 53.42499,
+          "longitude": -3.00275
+        },
+        "venueId": 343762,
+        "venueName": "Hill Dickinson Stadium"
+      },
+      "verifiedFacts": [
+        "Everton – Fulham eindigde in 2-2.",
+        "Premier League, speelronde 14, gespeeld op 2026-12-06.",
+        "Ruststand 1-1.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 19 een doelpunt van Thierno Barry, waarna de stand 1-0 was. De Sportmonks-participantregistratie koppelt Thierno Barry als doelpuntenmaker aan Everton.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 22 een doelpunt van Hugo Larsson, waarna de stand 1-1 was. De Sportmonks-participantregistratie koppelt Hugo Larsson als doelpuntenmaker aan Fulham.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 68 een doelpunt van Kiernan Dewsbury-Hall, waarna de stand 2-1 was. De Sportmonks-participantregistratie koppelt Kiernan Dewsbury-Hall als doelpuntenmaker aan Everton.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 82 een doelpunt van Kenny Tete, waarna de stand 2-2 was. De Sportmonks-participantregistratie koppelt Kenny Tete als doelpuntenmaker aan Fulham.",
+        "Sportmonks registreerde voor Everton 20 en voor Fulham 15 bij schoten.",
+        "Sportmonks registreerde voor Everton 6 en voor Fulham 6 bij schoten op doel.",
+        "Sportmonks registreerde voor Everton 11 en voor Fulham 5 bij hoekschoppen.",
+        "Sportmonks registreerde voor Everton 49% en voor Fulham 51% bij balbezit.",
+        "Volgens de volledige Sportmonks-seizoensregistratie: Everton heeft 4 wedstrijden op rij niet gewonnen in de Premier League dit seizoen.",
+        "Volgens de volledige Sportmonks-seizoensregistratie: Fulham heeft 6 wedstrijden op rij niet gewonnen in de Premier League dit seizoen."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "61c51238528294a6a153d64905c5c68a6cd070f45579b113439e38135f103635",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "9c0cb87f5390cee75eddc2b8e7d130cad00eddf9ac0cb061c1d33d08445b22d5",
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "61c51238528294a6a153d64905c5c68a6cd070f45579b113439e38135f103635",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Everton",
+            "Fulham"
+          ],
+          "fixtureId": "sm-19722069",
+          "competition": "Premier League",
+          "fixtureStatus": "FT",
+          "lighting": "day",
+          "daypart": "day",
+          "venueName": "Hill Dickinson Stadium",
+          "venueId": 343762,
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "venue:343762",
+          "imageIdentity": "61c51238528294a6a153d64905c5c68a6cd070f45579b113439e38135f103635"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
+    {
+      "id": "0ad8ac73-6582-5228-aa0a-b1fecc1dbd8b",
+      "matchId": "sm-19722064",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Mohammed Kudus opent score, Gabriel redt Arsenal in Londen",
+      "standfirst": "In de Premier League-wedstrijd tussen Tottenham Hotspur en Arsenal eindigde het duel in 1-1. Mohammed Kudus bracht Tottenham op voorsprong, maar Gabriel zorgde voor de gelijkmaker.",
+      "body": [
+        "Mohammed Kudus zette Tottenham Hotspur op voorsprong in de 37e minuut van de wedstrijd tegen Arsenal. Zijn doelpunt leverde de thuisploeg een 1-0 ruststand op in deze veertiende speelronde van de Premier League.",
+        "In de 74e minuut maakte Gabriel namens Arsenal gelijk, waardoor de eindstand op 1-1 kwam te staan. Dit doelpunt zorgde ervoor dat Arsenal een punt meenam uit Londen.",
+        "De wedstrijd kende een ruststand van 1-0 in het voordeel van Tottenham Hotspur. Beide teams wisten uiteindelijk één keer te scoren, wat resulteerde in een gelijkspel. Deze uitslag weerspiegelt de balans in het duel tussen de Londense rivalen."
+      ],
+      "why_it_matters": "",
+      "category": "Premier League",
+      "publishedAt": "2026-12-07T01:31:31.139Z",
+      "match": {
+        "homeTeam": "Tottenham Hotspur",
+        "awayTeam": "Arsenal",
+        "homeScore": 1,
+        "awayScore": 1,
+        "playedAt": "2026-12-06",
+        "date": "2026-12-06T16:30:00.000Z",
+        "status": "FT",
+        "venue": {
+          "id": 281313,
+          "name": "Tottenham Hotspur Stadium",
+          "latitude": 51.604444,
+          "longitude": -0.066389
+        },
+        "venueId": 281313,
+        "venueName": "Tottenham Hotspur Stadium"
+      },
+      "verifiedFacts": [
+        "Tottenham Hotspur – Arsenal eindigde in 1-1.",
+        "Premier League, speelronde 14, gespeeld op 2026-12-06.",
+        "Ruststand 1-0.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 37 een doelpunt van Mohammed Kudus, waarna de stand 1-0 was. De Sportmonks-participantregistratie koppelt Mohammed Kudus als doelpuntenmaker aan Tottenham Hotspur.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 74 een doelpunt van Gabriel, waarna de stand 1-1 was. De Sportmonks-participantregistratie koppelt Gabriel als doelpuntenmaker aan Arsenal.",
+        "Sportmonks registreerde voor Tottenham Hotspur 13 en voor Arsenal 10 bij schoten.",
+        "Sportmonks registreerde voor Tottenham Hotspur 4 en voor Arsenal 4 bij schoten op doel.",
+        "Sportmonks registreerde voor Tottenham Hotspur 3 en voor Arsenal 3 bij hoekschoppen.",
+        "Sportmonks registreerde voor Tottenham Hotspur 39% en voor Arsenal 61% bij balbezit."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "f10d60b45b00edd4e00d679bae8f18af131949d18ed65310d923e3fa9439ffa0",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "2100050971023d7db9366a41ad8cc11f99b690b1689c6cd4791f339e6db08ef0",
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "f10d60b45b00edd4e00d679bae8f18af131949d18ed65310d923e3fa9439ffa0",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Tottenham Hotspur",
+            "Arsenal"
+          ],
+          "fixtureId": "sm-19722064",
+          "competition": "Premier League",
+          "fixtureStatus": "FT",
+          "lighting": "night",
+          "daypart": "twilight",
+          "venueName": "Tottenham Hotspur Stadium",
+          "venueId": 281313,
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "venue:281313",
+          "imageIdentity": "f10d60b45b00edd4e00d679bae8f18af131949d18ed65310d923e3fa9439ffa0"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
+    {
+      "id": "c10c5445-ec76-5c83-a94d-e3a87fad8a82",
+      "matchId": "sm-19714573",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Tolu Arokodare scoort tweemaal in ruime zege Ajax op FC Utrecht",
+      "standfirst": "Ajax verslaat FC Utrecht met 4-0 in de Eredivisie dankzij twee doelpunten van Tolu Arokodare en treffers van Julian Brandt en Rayane Bounida.",
+      "body": [
+        "Tolu Arokodare opende de score voor Ajax in de 39e minuut, waarmee hij de 1-0 binnenkopte. Vlak voor rust verdubbelde hij de voorsprong door opnieuw te scoren, waardoor Ajax met een 2-0 voorsprong de kleedkamer opzocht.",
+        "In de tweede helft breidde Julian Brandt de marge uit naar 3-0 in de 66e minuut. Later maakte Rayane Bounida het vierde doelpunt voor Ajax in de 78e minuut, waarmee de eindstand op 4-0 kwam.",
+        "Ajax blijft ongeslagen in de Eredivisie dit seizoen met een reeks van 11 wedstrijden zonder nederlaag. De ruime overwinning op FC Utrecht bevestigt de sterke vorm van de ploeg in deze competitie."
+      ],
+      "why_it_matters": "",
+      "category": "Eredivisie",
+      "publishedAt": "2026-12-07T01:28:01.694Z",
+      "match": {
+        "homeTeam": "Ajax",
+        "awayTeam": "FC Utrecht",
+        "homeScore": 4,
+        "awayScore": 0,
+        "playedAt": "2026-12-06",
+        "date": "2026-12-06T13:30:00.000Z",
+        "status": "FT",
+        "venue": {
+          "id": 154,
+          "name": "Johan Cruijff Arena",
+          "latitude": 52.314167,
+          "longitude": 4.941944
+        },
+        "venueId": 154,
+        "venueName": "Johan Cruijff Arena"
+      },
+      "verifiedFacts": [
+        "Ajax – FC Utrecht eindigde in 4-0.",
+        "Eredivisie, speelronde 15, gespeeld op 2026-12-06.",
+        "Ruststand 2-0.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 39 een doelpunt van Tolu Arokodare, waarna de stand 1-0 was. De Sportmonks-participantregistratie koppelt Tolu Arokodare als doelpuntenmaker aan Ajax.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 45 een doelpunt van Tolu Arokodare, waarna de stand 2-0 was. De Sportmonks-participantregistratie koppelt Tolu Arokodare als doelpuntenmaker aan Ajax.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 66 een doelpunt van Julian Brandt, waarna de stand 3-0 was. De Sportmonks-participantregistratie koppelt Julian Brandt als doelpuntenmaker aan Ajax.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 78 een doelpunt van Rayane Bounida, waarna de stand 4-0 was. De Sportmonks-participantregistratie koppelt Rayane Bounida als doelpuntenmaker aan Ajax.",
+        "Sportmonks registreerde voor Ajax 26 en voor FC Utrecht 6 bij schoten.",
+        "Sportmonks registreerde voor Ajax 12 en voor FC Utrecht 3 bij schoten op doel.",
+        "Sportmonks registreerde voor Ajax 11 en voor FC Utrecht 3 bij hoekschoppen.",
+        "Sportmonks registreerde voor Ajax 62% en voor FC Utrecht 38% bij balbezit.",
+        "Volgens de volledige Sportmonks-seizoensregistratie: Ajax is 11 wedstrijden op rij ongeslagen in de Eredivisie dit seizoen."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/stadium116-ajax-report-day.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "assetSha256": "da0968a352086cf7657da277712f65b7567712c721e8cdf7dc6dbf74d7d057d5",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [
+          "Ajax",
+          "*"
+        ],
+        "imageKind": "report",
+        "stadiumOccupancy": "full",
+        "stadiumIdentity": "home:ajax",
+        "homeClubReusable": true,
+        "imageIdentity": "4880c5055479bdffdc1d1076a56f5c111f307d78b1a37c187968973871f1b243",
+        "generated": true,
+        "qualityTier": "contextual-illustration",
+        "visualQualityScore": 9.28,
+        "visualQualityStatus": "premium-reviewed"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "11944258281beed438edfed1c2cbabab281d3bcbed78abd452a40af008c65f3c",
+      "imageAssetId": "stadium116-ajax-report-day",
+      "imageCaption": "AI-illustratie van Johan Cruijff ArenA voor Veldio.",
+      "imageVariants": [
+        {
+          "id": "stadium116-ajax-report-day",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/stadium116-ajax-report-day.webp",
+          "caption": "AI-illustratie van Johan Cruijff ArenA voor Veldio.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "assetSha256": "da0968a352086cf7657da277712f65b7567712c721e8cdf7dc6dbf74d7d057d5",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [
+              "Ajax",
+              "*"
+            ],
+            "imageKind": "report",
+            "stadiumOccupancy": "full",
+            "stadiumIdentity": "home:ajax",
+            "homeClubReusable": true,
+            "imageIdentity": "4880c5055479bdffdc1d1076a56f5c111f307d78b1a37c187968973871f1b243",
+            "generated": true,
+            "qualityTier": "contextual-illustration",
+            "visualQualityScore": 9.28,
+            "visualQualityStatus": "premium-reviewed"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-ajax-report-day",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Ajax",
+            "FC Utrecht"
+          ],
+          "fixtureId": "sm-19714573",
+          "competition": "Eredivisie",
+          "fixtureStatus": "FT",
+          "lighting": "day",
+          "daypart": "day",
+          "venueName": "Johan Cruijff Arena",
+          "venueId": 154,
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "venue:154",
+          "imageIdentity": "4880c5055479bdffdc1d1076a56f5c111f307d78b1a37c187968973871f1b243"
+        },
+        "reason": "ordered-fixture"
+      },
+      "feedState": "current"
+    },
+    {
+      "id": "fb6634d2-307b-58de-a2f9-57230eff7273",
+      "matchId": "sm-19715845",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Heracles Almelo zet FC Emmen met 7-0 opzij",
+      "standfirst": "In de Keuken Kampioen Divisie versloeg Heracles Almelo FC Emmen met 7-0. De thuisploeg nam al vroeg afstand en bouwde de voorsprong gestaag uit.",
+      "body": [
+        "Jean-Paul N'Djoli opende de score voor Heracles Almelo in de 16e minuut, waarna Chafik Abbas in minuut 24 de marge vergrootte naar 2-0. Kort daarna maakte Max Hauswirth in de 27e minuut de 3-0 en vlak voor rust zorgde Manny Rodríguez in minuut 36 voor de 4-0 ruststand.",
+        "Na de pauze zette Maurice Wrusch in minuut 59 de score op 5-0. Thomas Bruns maakte in minuut 68 het zesde doelpunt voor Heracles Almelo, waarna Tristan van Gilst in minuut 71 de eindstand op 7-0 bepaalde.",
+        "De wedstrijd was onderdeel van speelronde 18 in de Keuken Kampioen Divisie en vond plaats op 6 december 2026. De ruime voorsprong bij rust gaf Heracles Almelo een comfortabele uitgangspositie om de wedstrijd zonder tegendoelpunten af te maken."
+      ],
+      "why_it_matters": "",
+      "category": "Keuken Kampioen Divisie",
+      "publishedAt": "2026-12-07T01:15:11.096Z",
+      "match": {
+        "homeTeam": "Heracles Almelo",
+        "awayTeam": "FC Emmen",
+        "homeScore": 7,
+        "awayScore": 0,
+        "playedAt": "2026-12-06"
+      },
+      "verifiedFacts": [
+        "Heracles Almelo – FC Emmen eindigde in 7-0.",
+        "Keuken Kampioen Divisie, speelronde 18, gespeeld op 2026-12-06.",
+        "Ruststand 4-0.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 16 een doelpunt van Jean-Paul N'Djoli, waarna de stand 1-0 was. De Sportmonks-participantregistratie koppelt Jean-Paul N'Djoli als doelpuntenmaker aan Heracles Almelo.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 24 een doelpunt van Chafik Abbas, waarna de stand 2-0 was. De Sportmonks-participantregistratie koppelt Chafik Abbas als doelpuntenmaker aan Heracles Almelo.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 27 een doelpunt van Max Hauswirth, waarna de stand 3-0 was. De Sportmonks-participantregistratie koppelt Max Hauswirth als doelpuntenmaker aan Heracles Almelo.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 36 een doelpunt van Manny Rodríguez, waarna de stand 4-0 was. De Sportmonks-participantregistratie koppelt Manny Rodríguez als doelpuntenmaker aan Heracles Almelo.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 59 een doelpunt van Maurice Wrusch, waarna de stand 5-0 was. De Sportmonks-participantregistratie koppelt Maurice Wrusch als doelpuntenmaker aan Heracles Almelo.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 68 een doelpunt van Thomas Bruns, waarna de stand 6-0 was. De Sportmonks-participantregistratie koppelt Thomas Bruns als doelpuntenmaker aan Heracles Almelo.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 71 een doelpunt van Tristan van Gilst, waarna de stand 7-0 was. De Sportmonks-participantregistratie koppelt Tristan van Gilst als doelpuntenmaker aan Heracles Almelo.",
+        "Sportmonks registreerde voor Heracles Almelo 23 en voor FC Emmen 8 bij schoten.",
+        "Sportmonks registreerde voor Heracles Almelo 9 en voor FC Emmen 1 bij schoten op doel.",
+        "Sportmonks registreerde voor Heracles Almelo 8 en voor FC Emmen 6 bij hoekschoppen.",
+        "Sportmonks registreerde voor Heracles Almelo 62% en voor FC Emmen 38% bij balbezit."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "4d69ef59eec4cc982d17680f3e5538c07098028669f2668fbbc9f5a881405f5e",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "6fd72ce4aa2d6d1d89ce400525530435018af178e4f73b260d4de16e56eaf62f",
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "4d69ef59eec4cc982d17680f3e5538c07098028669f2668fbbc9f5a881405f5e",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Heracles Almelo",
+            "FC Emmen"
+          ],
+          "fixtureId": "sm-19715845",
+          "competition": "Keuken Kampioen Divisie",
+          "lighting": "neutral",
+          "daypart": "neutral",
+          "venueName": "",
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "home:heraclesalmelo",
+          "imageIdentity": "4d69ef59eec4cc982d17680f3e5538c07098028669f2668fbbc9f5a881405f5e"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
+    {
+      "id": "4a4f4414-8f9f-5027-a083-d1dc068204db",
+      "matchId": "sm-19715847",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Jong Ajax en FC Den Bosch eindigen in 2-2 gelijkspel",
+      "standfirst": "FC Den Bosch en Jong Ajax speelden op 6 december 2026 een 2-2 gelijkspel, met een gelijkmaker in de 85e minuut.",
+      "body": [
+        "In de eerste helft brak Jong Ajax de stilte in de 21e minuut toen Emre Ünüvar de bal achter de verdediging van FC Den Bosch vond en de bal in het net plaatste, waarmee de stand 0‑1 werd. Het doelpunt gaf de bezoekers een vroeg voorsprong en zette de toon voor de rest van de eerste helft.",
+        "Jong Ajax vergrootte de voorsprong in de 60e minuut toen Jan Jakub Faberski de bal van afstand in het net schoot, waardoor de stand 0‑2 werd. FC Den Bosch reageerde later; Sebastian Karlsson Grach vond de terugweg en maakte het 1‑2. De gelijkmaker kwam in de 85e minuut, toen Rafi Wolters de bal binnen de zestien meter afwerkte en de eindstand op 2‑2 stelde.",
+        "De wedstrijd maakte deel uit van speelronde 18 van de Keuken Kampioen Divisie, gespeeld op 6 december 2026. Na de eerste helft stond de ruststand 0‑1 in het voordeel van Jong Ajax, maar beide teams vonden later nog twee keer de weg naar het net, waardoor het duel eindigde in een 2‑2 gelijkspel."
+      ],
+      "why_it_matters": "",
+      "category": "Keuken Kampioen Divisie",
+      "publishedAt": "2026-12-07T00:15:30.002Z",
+      "match": {
+        "homeTeam": "FC Den Bosch",
+        "awayTeam": "Jong Ajax",
+        "homeScore": 2,
+        "awayScore": 2,
+        "playedAt": "2026-12-06",
+        "date": "2026-12-06T15:45:00.000Z",
+        "status": "FT",
+        "venue": {
+          "id": 158946,
+          "name": "Stadion De Vliert",
+          "latitude": 51.701667,
+          "longitude": 5.329722
+        },
+        "venueId": 158946,
+        "venueName": "Stadion De Vliert"
+      },
+      "verifiedFacts": [
+        "FC Den Bosch – Jong Ajax eindigde in 2-2.",
+        "Keuken Kampioen Divisie, speelronde 18, gespeeld op 2026-12-06.",
+        "Ruststand 0-1.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 21 een doelpunt van Emre Ünüvar, waarna de stand 0-1 was. De Sportmonks-participantregistratie koppelt Emre Ünüvar als doelpuntenmaker aan Jong Ajax.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 60 een doelpunt van Jan Jakub Faberski, waarna de stand 0-2 was. De Sportmonks-participantregistratie koppelt Jan Jakub Faberski als doelpuntenmaker aan Jong Ajax.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 67 een doelpunt van Sebastian Karlsson Grach, waarna de stand 1-2 was. De Sportmonks-participantregistratie koppelt Sebastian Karlsson Grach als doelpuntenmaker aan FC Den Bosch.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 85 een doelpunt van Rafi Wolters, waarna de stand 2-2 was. De Sportmonks-participantregistratie koppelt Rafi Wolters als doelpuntenmaker aan FC Den Bosch.",
+        "Sportmonks registreerde voor FC Den Bosch 31 en voor Jong Ajax 12 bij schoten.",
+        "Sportmonks registreerde voor FC Den Bosch 6 en voor Jong Ajax 6 bij schoten op doel.",
+        "Sportmonks registreerde voor FC Den Bosch 9 en voor Jong Ajax 4 bij hoekschoppen.",
+        "Sportmonks registreerde voor FC Den Bosch 56% en voor Jong Ajax 44% bij balbezit."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "e103b5060797e801e167674621a4d7f8d7db3230fece080f56b91c61c4fd78c4",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "aad20f86bd9f4cbb7be350097ea011654ceee826ee45c90d26aff5ac9c025665",
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "e103b5060797e801e167674621a4d7f8d7db3230fece080f56b91c61c4fd78c4",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "FC Den Bosch",
+            "Jong Ajax"
+          ],
+          "fixtureId": "sm-19715847",
+          "competition": "Keuken Kampioen Divisie",
+          "fixtureStatus": "FT",
+          "lighting": "night",
+          "daypart": "twilight",
+          "venueName": "Stadion De Vliert",
+          "venueId": 158946,
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "venue:158946",
+          "imageIdentity": "e103b5060797e801e167674621a4d7f8d7db3230fece080f56b91c61c4fd78c4"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
+    {
+      "id": "e0fb894e-7a9b-5772-af2e-ada668644778",
+      "matchId": "sm-19714570",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Go Ahead Eagles wint thriller van FC Twente met 3-2",
+      "standfirst": "In de Eredivisie versloeg Go Ahead Eagles FC Twente met 3-2 na een spannende wedstrijd op 6 december 2026.",
+      "body": [
+        "Victor Edvardsen bracht Go Ahead Eagles in de 37e minuut op voorsprong, waarmee hij de ruststand op 1-0 bepaalde.",
+        "Na de pauze maakte Ramiz Zerrouki in de 62e minuut gelijk voor FC Twente, maar daarna herstelde Mathis Suray de voorsprong voor Go Ahead Eagles. Marko Pjaca zorgde in de 67e minuut opnieuw voor een gelijke stand, waarna Robbin Weijenberg in de 86e minuut het winnende doelpunt voor Go Ahead Eagles maakte.",
+        "De wedstrijd kende een wisselend scoreverloop met vijf doelpunten na de rust. Go Ahead Eagles en FC Twente wisselden snel van voorsprong, wat leidde tot een spannende slotfase waarin Go Ahead Eagles uiteindelijk de overwinning veiligstelde."
+      ],
+      "why_it_matters": "",
+      "category": "Eredivisie",
+      "publishedAt": "2026-12-07T00:11:31.904Z",
+      "match": {
+        "homeTeam": "Go Ahead Eagles",
+        "awayTeam": "FC Twente",
+        "homeScore": 3,
+        "awayScore": 2,
+        "playedAt": "2026-12-06",
+        "date": "2026-12-06T13:30:00.000Z",
+        "status": "FT",
+        "venue": {
+          "id": 171,
+          "name": "De Adelaarshorst",
+          "latitude": 52.260416,
+          "longitude": 6.172578
+        },
+        "venueId": 171,
+        "venueName": "De Adelaarshorst"
+      },
+      "verifiedFacts": [
+        "Go Ahead Eagles – FC Twente eindigde in 3-2.",
+        "Eredivisie, speelronde 15, gespeeld op 2026-12-06.",
+        "Ruststand 1-0.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 37 een doelpunt van Victor Edvardsen, waarna de stand 1-0 was. De Sportmonks-participantregistratie koppelt Victor Edvardsen als doelpuntenmaker aan Go Ahead Eagles.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 62 een doelpunt van Ramiz Zerrouki, waarna de stand 1-1 was. De Sportmonks-participantregistratie koppelt Ramiz Zerrouki als doelpuntenmaker aan FC Twente.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 64 een doelpunt van Mathis Suray, waarna de stand 2-1 was. De Sportmonks-participantregistratie koppelt Mathis Suray als doelpuntenmaker aan Go Ahead Eagles.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 67 een doelpunt van Marko Pjaca, waarna de stand 2-2 was. De Sportmonks-participantregistratie koppelt Marko Pjaca als doelpuntenmaker aan FC Twente.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 86 een doelpunt van Robbin Weijenberg, waarna de stand 3-2 was. De Sportmonks-participantregistratie koppelt Robbin Weijenberg als doelpuntenmaker aan Go Ahead Eagles.",
+        "Sportmonks registreerde voor Go Ahead Eagles 13 en voor FC Twente 18 bij schoten.",
+        "Sportmonks registreerde voor Go Ahead Eagles 5 en voor FC Twente 5 bij schoten op doel.",
+        "Sportmonks registreerde voor Go Ahead Eagles 7 en voor FC Twente 4 bij hoekschoppen.",
+        "Sportmonks registreerde voor Go Ahead Eagles 41% en voor FC Twente 59% bij balbezit."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "9b727db1165bca7d305c0bce53eda6539bc7717c25003436193d2499c35550a4",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "395fff4e53bece146d96270a0a97ae3c9d094bfb58894e1e1cfa66229ecaad43",
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "9b727db1165bca7d305c0bce53eda6539bc7717c25003436193d2499c35550a4",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Go Ahead Eagles",
+            "FC Twente"
+          ],
+          "fixtureId": "sm-19714570",
+          "competition": "Eredivisie",
+          "fixtureStatus": "FT",
+          "lighting": "day",
+          "daypart": "day",
+          "venueName": "De Adelaarshorst",
+          "venueId": 171,
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "venue:171",
+          "imageIdentity": "9b727db1165bca7d305c0bce53eda6539bc7717c25003436193d2499c35550a4"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
     {
       "id": "b6aa40ff-f062-5e2d-aa36-c3620c73ff02",
       "matchId": "sm-19714568",
@@ -662,6 +1602,6 @@
     }
   ],
   "imagePolicyVersion": 69,
-  "mirroredAt": "2026-12-06T13:36:46.885Z",
+  "mirroredAt": "2026-12-07T08:24:33.880Z",
   "source": "https://voetbalhub-redactie.onrender.com/articles"
 }
