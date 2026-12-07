@@ -77,7 +77,7 @@ public final class FeedRepository {
   pending=NETWORK.submit(()->{
    JSONObject result=null;
    try{
-    JSONObject raw=new JSONObject(DeadlineHttp.get(address,45000,3000000));
+    JSONObject raw=new JSONObject(DeadlineHttp.get(address,45000,3000000,45000));
     if(ArticleArtwork.feedApproved(raw))result=FeedVisibility.filter(PublicationPolicy.articleFeed(raw));
    }catch(Exception error){android.util.Log.w("VeldioFeed",error.getClass().getSimpleName());}
    final JSONObject data=result;
