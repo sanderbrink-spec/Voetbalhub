@@ -1,9 +1,277 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-07T01:36:13.494Z",
-  "count": 15,
-  "sha256": "85a40cdab4ee75958092f3af2a93bf2345731bf8dc939156824677c71b8f0477",
+  "generatedAt": "2026-12-07T02:35:50.635Z",
+  "count": 17,
+  "sha256": "e33ba940b20d8e8973498b7d124a92a3f05bd55aba34ab673b294f7f98a68da2",
   "articles": [
+    {
+      "id": "a1f177b5-2aa6-5793-a793-6c78f4778d6c",
+      "matchId": "sm-19722071",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Brentford en Manchester City delen punten na late gelijkmaker",
+      "standfirst": "In de Premier League eindigde Brentford – Manchester City op 1-1, met een strafschopdoelpunt van Erling Haaland en een late gelijkmaker van Igor Thiago.",
+      "body": [
+        "Manchester City kwam vlak voor rust op voorsprong dankzij een benutte strafschop van Erling Haaland in de 45e minuut. Deze treffer bracht de stand op 0-1 en gaf de bezoekers een voorsprong bij de rust.",
+        "Brentford wist in de 88e minuut de gelijkmaker te scoren via Igor Thiago, die daarmee de eindstand op 1-1 bracht. Dit doelpunt zorgde ervoor dat Brentford een punt overhield aan de wedstrijd.",
+        "Beide ploegen zijn momenteel in goede vorm; Brentford is vier wedstrijden op rij ongeslagen in de Premier League, net als Manchester City. Deze reeks onderstreept het competitieve karakter van de ontmoeting tussen de twee teams."
+      ],
+      "why_it_matters": "",
+      "category": "Premier League",
+      "publishedAt": "2026-12-07T02:33:26.369Z",
+      "match": {
+        "homeTeam": "Brentford",
+        "awayTeam": "Manchester City",
+        "homeScore": 1,
+        "awayScore": 1,
+        "playedAt": "2026-12-05",
+        "date": "2026-12-05T20:00:00.000Z",
+        "status": "FT",
+        "venue": {
+          "id": 338817,
+          "name": "Gtech Community Stadium",
+          "latitude": 51.49081,
+          "longitude": -0.28883
+        },
+        "venueId": 338817,
+        "venueName": "Gtech Community Stadium"
+      },
+      "verifiedFacts": [
+        "Brentford – Manchester City eindigde in 1-1.",
+        "Premier League, speelronde 14, gespeeld op 2026-12-05.",
+        "Ruststand 0-1.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 45 een benutte strafschop van Erling Haaland, waarna de stand 0-1 was. De Sportmonks-participantregistratie koppelt Erling Haaland als doelpuntenmaker aan Manchester City.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 88 een doelpunt van Igor Thiago, waarna de stand 1-1 was. De Sportmonks-participantregistratie koppelt Igor Thiago als doelpuntenmaker aan Brentford.",
+        "Sportmonks registreerde voor Brentford 14 en voor Manchester City 17 bij schoten.",
+        "Sportmonks registreerde voor Brentford 4 en voor Manchester City 7 bij schoten op doel.",
+        "Sportmonks registreerde voor Brentford 7 en voor Manchester City 4 bij hoekschoppen.",
+        "Sportmonks registreerde voor Brentford 54% en voor Manchester City 46% bij balbezit.",
+        "Volgens de volledige Sportmonks-seizoensregistratie: Brentford is 4 wedstrijden op rij ongeslagen in de Premier League dit seizoen.",
+        "Volgens de volledige Sportmonks-seizoensregistratie: Manchester City is 4 wedstrijden op rij ongeslagen in de Premier League dit seizoen."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "13ef27372eaacfa403436450c7e00a4b1ac21e3231d98c28ef5e9007992b8165",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "1933d0e15f83bb99197a8fe3351497238c5c2fb6bec95a907c1b6107c520618a",
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "13ef27372eaacfa403436450c7e00a4b1ac21e3231d98c28ef5e9007992b8165",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Brentford",
+            "Manchester City"
+          ],
+          "fixtureId": "sm-19722071",
+          "competition": "Premier League",
+          "fixtureStatus": "FT",
+          "lighting": "night",
+          "daypart": "night",
+          "venueName": "Gtech Community Stadium",
+          "venueId": 338817,
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "venue:338817",
+          "imageIdentity": "13ef27372eaacfa403436450c7e00a4b1ac21e3231d98c28ef5e9007992b8165"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
+    {
+      "id": "e14e8201-76a7-5ebf-a8f4-af52a65fbc11",
+      "matchId": "sm-19722069",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Everton en Fulham delen punten na 2-2 gelijkspel",
+      "standfirst": "In de Premier League-speelronde 14 eindigde de wedstrijd tussen Everton en Fulham in een 2-2 gelijkspel, met doelpunten van Thierno Barry, Hugo Larsson, Kiernan Dewsbury-Hall en Kenny Tete.",
+      "body": [
+        "Everton kwam op voorsprong in de 19e minuut dankzij een doelpunt van Thierno Barry. Kort daarna maakte Hugo Larsson in de 22e minuut gelijk voor Fulham, waardoor de ruststand op 1-1 kwam te staan.",
+        "In de tweede helft nam Everton opnieuw de leiding via Kiernan Dewsbury-Hall in de 68e minuut. Fulham wist echter in de 82e minuut te reageren met een treffer van Kenny Tete, waardoor de eindstand op 2-2 kwam.",
+        "Everton bracht 20 schoten uit, terwijl Fulham 15 keer op doel schoot. Beide ploegen hebben moeite met winnen dit seizoen; Everton heeft nu vier wedstrijden op rij niet gewonnen en Fulham zelfs zes wedstrijden op rij niet."
+      ],
+      "why_it_matters": "",
+      "category": "Premier League",
+      "publishedAt": "2026-12-07T02:28:45.774Z",
+      "match": {
+        "homeTeam": "Everton",
+        "awayTeam": "Fulham",
+        "homeScore": 2,
+        "awayScore": 2,
+        "playedAt": "2026-12-06",
+        "date": "2026-12-06T14:00:00.000Z",
+        "status": "FT",
+        "venue": {
+          "id": 343762,
+          "name": "Hill Dickinson Stadium",
+          "latitude": 53.42499,
+          "longitude": -3.00275
+        },
+        "venueId": 343762,
+        "venueName": "Hill Dickinson Stadium"
+      },
+      "verifiedFacts": [
+        "Everton – Fulham eindigde in 2-2.",
+        "Premier League, speelronde 14, gespeeld op 2026-12-06.",
+        "Ruststand 1-1.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 19 een doelpunt van Thierno Barry, waarna de stand 1-0 was. De Sportmonks-participantregistratie koppelt Thierno Barry als doelpuntenmaker aan Everton.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 22 een doelpunt van Hugo Larsson, waarna de stand 1-1 was. De Sportmonks-participantregistratie koppelt Hugo Larsson als doelpuntenmaker aan Fulham.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 68 een doelpunt van Kiernan Dewsbury-Hall, waarna de stand 2-1 was. De Sportmonks-participantregistratie koppelt Kiernan Dewsbury-Hall als doelpuntenmaker aan Everton.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 82 een doelpunt van Kenny Tete, waarna de stand 2-2 was. De Sportmonks-participantregistratie koppelt Kenny Tete als doelpuntenmaker aan Fulham.",
+        "Sportmonks registreerde voor Everton 20 en voor Fulham 15 bij schoten.",
+        "Sportmonks registreerde voor Everton 6 en voor Fulham 6 bij schoten op doel.",
+        "Sportmonks registreerde voor Everton 11 en voor Fulham 5 bij hoekschoppen.",
+        "Sportmonks registreerde voor Everton 49% en voor Fulham 51% bij balbezit.",
+        "Volgens de volledige Sportmonks-seizoensregistratie: Everton heeft 4 wedstrijden op rij niet gewonnen in de Premier League dit seizoen.",
+        "Volgens de volledige Sportmonks-seizoensregistratie: Fulham heeft 6 wedstrijden op rij niet gewonnen in de Premier League dit seizoen."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "61c51238528294a6a153d64905c5c68a6cd070f45579b113439e38135f103635",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "9c0cb87f5390cee75eddc2b8e7d130cad00eddf9ac0cb061c1d33d08445b22d5",
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "61c51238528294a6a153d64905c5c68a6cd070f45579b113439e38135f103635",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Everton",
+            "Fulham"
+          ],
+          "fixtureId": "sm-19722069",
+          "competition": "Premier League",
+          "fixtureStatus": "FT",
+          "lighting": "day",
+          "daypart": "day",
+          "venueName": "Hill Dickinson Stadium",
+          "venueId": 343762,
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "venue:343762",
+          "imageIdentity": "61c51238528294a6a153d64905c5c68a6cd070f45579b113439e38135f103635"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
     {
       "compactVerified": true,
       "id": "85c4c479-39a6-5e3f-a6ef-a360be95f100",
