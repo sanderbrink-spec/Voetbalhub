@@ -114,7 +114,10 @@ function recoverReportContext(article,fixtures,now=Date.now()){
   const m=article?.match;
   if(article?.status!=='published'||!['match_report','score_update'].includes(article.articleKind)||
      !/^sm-\d+$/.test(article.matchId||'')||!m||article.fixture||!Array.isArray(fixtures))return article;
-  if(m.venue||m.venueId||m.venueName||m.date)return article;
+  // A partial stored registration (e.g. kickoff but no coordinates) may
+  // be completed only when every existing venue field agrees with the provider.
+  if(m.neutralVenue===true||m.neutralGround===true||m.neutral===true||m.venue?.neutral===true)return article;
+  if(require('./match-image-context').registeredReportVenue(m).venue)return article;
   const f=fixtures.find(row=>row.id===article.matchId);
   if(!f||f.resultSource!=='Sportmonks Football API'||!(f.resultExpiresAt>now)||
      f.home?.name!==m.homeTeam||f.away?.name!==m.awayTeam||
@@ -124,7 +127,18 @@ function recoverReportContext(article,fixtures,now=Date.now()){
      !Number.isFinite(Date.parse(f.date))||matchDay.format(new Date(f.date))!==m.playedAt||
      f.neutralVenue===true||f.neutralGround===true||f.neutral===true||f.venue?.neutral===true)return article;
   const venue=require('./match-image-context').registeredReportVenue(f);
-  return venue.venue?{...article,match:{...m,...venue}}:article;
+  if(!venue.venue)return article;
+  if((m.date!=null&&(!Number.isFinite(Date.parse(m.date))||Date.parse(m.date)!==Date.parse(venue.date)))||
+     (m.status!=null&&m.status!==venue.status)||
+     (m.venueId!=null&&m.venueId!==venue.venueId)||
+     (m.venueName!=null&&stadium74.norm(m.venueName)!==stadium74.norm(venue.venueName)))return article;
+  if(m.venue!=null){
+    if(typeof m.venue!=='object'||Array.isArray(m.venue))return article;
+    for(const key of ['id','latitude','longitude'])
+      if(m.venue[key]!=null&&m.venue[key]!==venue.venue[key])return article;
+    if(m.venue.name!=null&&stadium74.norm(m.venue.name)!==stadium74.norm(venue.venue.name))return article;
+  }
+  return {...article,match:{...m,...venue}};
 }
 async function migrate(client, articles,{fixtures=[],now=Date.now()}={}) {
   const key = 'editorial:article-image-assignments:v72';
