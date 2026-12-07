@@ -25,7 +25,7 @@ public final class EditorialPhotos {
   String origin = "https://voetbalhub-redactie.onrender.com/";
   if (!url.startsWith(origin)) return null;
   String path = url.substring(origin.length());
-  if (!path.matches("(match-rotations65|article-art69|news43)/[a-z0-9-]+\\.webp")) return null;
+  if (!path.matches("(match-rotations65|article-art69|news43|stadium116)/[a-z0-9-]+\\.webp")) return null;
   try (InputStream in = activity.getAssets().open(path)) {
    byte[] bytes = BoundedInput.read(in, 2_000_000);
    byte[] digest = java.security.MessageDigest.getInstance("SHA-256").digest(bytes);
@@ -51,7 +51,8 @@ public final class EditorialPhotos {
   JSONObject review = article.optJSONObject("imageReview");
   String description = (review != null && review.optBoolean("generated") ? "AI-illustratie bij " :
    "Afbeelding bij ") + article.optString("headline", "het artikel");
-  view.setContentDescription(central ? null : description);
+  final ImageView.ScaleType originalScale = view.getScaleType();
+  view.setContentDescription(central ? "Afbeelding wordt geladen" : description);
   String sha = review == null ? "" : review.optString("assetSha256");
   String cacheKey = url + "|" + sha + "|" + width;
   Bitmap cached = CACHE.get(cacheKey);
@@ -68,6 +69,10 @@ public final class EditorialPhotos {
     view.setContentDescription(description);
     return;
    }
+   // A brand mark is a loading/unavailable state, never a substitute match photo.
+   // Do not display an old or unapproved image from a recycled view.
+   view.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
+   view.setImageResource(R.drawable.veldio_logo);
   } else {
    view.setImageDrawable(new TopicArtwork39(article));
    Bitmap local = bitmap(activity, article, width);
@@ -78,33 +83,50 @@ public final class EditorialPhotos {
   }
   if (!url.startsWith("https://") || !("cleared".equals(rights) || "licensed".equals(rights))) return;
   NETWORK.execute(() -> {
-   HttpURLConnection connection = null;
-   try {
-    connection = (HttpURLConnection) new URL(url).openConnection();
-    connection.setConnectTimeout(10000);
-    connection.setReadTimeout(12000);
-    connection.setInstanceFollowRedirects(false);
-    try (DeadlineHttp.Guard deadline = DeadlineHttp.watch(connection, 15000)) {
-     String type = connection.getContentType();
-     if (connection.getResponseCode() != 200 || connection.getContentLength() > 5000000 ||
-         type == null || !type.toLowerCase(Locale.ROOT).startsWith("image/")) return;
-     try (InputStream stream = connection.getInputStream()) {
-      Bitmap image = EditorialBitmap.read(stream, width);
-      if (image == null) return;
-      CACHE.put(cacheKey, image);
-      activity.runOnUiThread(() -> {
-       if (view.getTag() == request && view.isAttachedToWindow() && !activity.isFinishing()) {
-        view.setImageBitmap(image);
-        view.setContentDescription(description);
-       }
-      });
+   // Retry only transient network failures and temporary server responses. Each
+   // attempt is bounded, so one unavailable origin cannot block the image queue.
+   for (int attempt = 0; attempt < 2; attempt++) {
+    HttpURLConnection connection = null;
+    try {
+     connection = (HttpURLConnection) new URL(url).openConnection();
+     connection.setConnectTimeout(7000);
+     connection.setReadTimeout(20000);
+     connection.setInstanceFollowRedirects(false);
+     try (DeadlineHttp.Guard deadline = DeadlineHttp.watch(connection, 25000)) {
+      int status = connection.getResponseCode();
+      if (status == 408 || status == 429 || status == 502 || status == 503 || status == 504) continue;
+      String type = connection.getContentType();
+      if (status != 200 || connection.getContentLength() > 5000000 ||
+          type == null || !type.toLowerCase(Locale.ROOT).startsWith("image/")) break;
+      try (InputStream stream = connection.getInputStream()) {
+       Bitmap image = EditorialBitmap.read(stream, width);
+       deadline.check();
+       if (image == null) break;
+       CACHE.put(cacheKey, image);
+       activity.runOnUiThread(() -> {
+        // A fast download may finish before a newly created news card attaches.
+        // The request tag, not attachment timing, identifies the correct view.
+        if (view.getTag() == request && !activity.isFinishing()) {
+         view.setScaleType(originalScale);
+         view.setImageBitmap(image);
+         view.setContentDescription(description);
+        }
+       });
+       return;
+      }
      }
+    } catch (java.io.IOException error) {
+     android.util.Log.w("VeldioImage", "Article cover could not load: " + article.optString("id"));
+    } catch (Exception error) {
+     break;
+    } finally {
+     if (connection != null) connection.disconnect();
     }
-   } catch (Exception error) {
-    android.util.Log.w("VeldioImage", "Article cover could not load: " + article.optString("id"));
-   } finally {
-    if (connection != null) connection.disconnect();
    }
+   if (central) activity.runOnUiThread(() -> {
+    if (view.getTag() == request && !activity.isFinishing())
+     view.setContentDescription("Afbeelding tijdelijk niet beschikbaar");
+   });
   });
  }
 
