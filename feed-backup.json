@@ -1,9 +1,407 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-06T21:57:05.257Z",
-  "count": 8,
-  "sha256": "b08132df9cc50ef11e485a536f9dd780e1202b2d21f45227cf58a123fa96532b",
+  "generatedAt": "2026-12-07T00:25:10.619Z",
+  "count": 11,
+  "sha256": "3a109fb3db91e4250ce4ee0b3f53b1c9ec8d44288074f65102bc00dd3e2f8382",
   "articles": [
+    {
+      "compactVerified": true,
+      "id": "09456751-49f2-5e80-a2ac-942238f19afc",
+      "matchId": "sm-19715840",
+      "articleKind": "score_update",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Guus Beaumont beslist FC Eindhoven – Roda JC na rode kaart",
+      "standfirst": "FC Eindhoven wint met 1-0 van Roda JC dankzij een doelpunt van Guus Beaumont na een rode kaart voor Bram Marsman.",
+      "body": [
+        "In de Keuken Kampioen Divisie verloor Roda JC Kerkrade met 1-0 van FC Eindhoven. De wedstrijd kende een cruciaal moment toen Bram Marsman in de 42e minuut zijn tweede gele kaart kreeg en daardoor moest vertrekken.",
+        "Na rust maakte Guus Beaumont in de 68e minuut het enige doelpunt van de wedstrijd. FC Eindhoven schoot 18 keer, tegenover 7 schoten van Roda JC, wat het verschil in kansen illustreert. De uitslag verstevigt de positie van FC Eindhoven in de competitie."
+      ],
+      "why_it_matters": "",
+      "category": "Keuken Kampioen Divisie",
+      "publishedAt": "2026-12-07T00:25:08.689Z",
+      "match": {
+        "homeTeam": "FC Eindhoven",
+        "awayTeam": "Roda JC Kerkrade",
+        "homeScore": 1,
+        "awayScore": 0,
+        "playedAt": "2026-12-06",
+        "date": "2026-12-06T13:30:00.000Z",
+        "status": "FT",
+        "venue": {
+          "id": 1942,
+          "name": "Jan Louwers Stadion",
+          "latitude": 51.460833,
+          "longitude": 5.438889
+        },
+        "venueId": 1942,
+        "venueName": "Jan Louwers Stadion"
+      },
+      "verifiedFacts": [
+        "FC Eindhoven – Roda JC Kerkrade eindigde in 1-0.",
+        "Keuken Kampioen Divisie, speelronde 18, gespeeld op 2026-12-06.",
+        "Ruststand 0-0.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 68 een doelpunt van Guus Beaumont, waarna de stand 1-0 was. De Sportmonks-participantregistratie koppelt Guus Beaumont als doelpuntenmaker aan FC Eindhoven.",
+        "Volgens de Sportmonks-wedstrijdregistratie kreeg Bram Marsman een tweede gele kaart in minuut 42.",
+        "Sportmonks registreerde voor FC Eindhoven 18 en voor Roda JC Kerkrade 7 bij schoten.",
+        "Sportmonks registreerde voor FC Eindhoven 8 en voor Roda JC Kerkrade 0 bij schoten op doel.",
+        "Sportmonks registreerde voor FC Eindhoven 5 en voor Roda JC Kerkrade 3 bij hoekschoppen.",
+        "Sportmonks registreerde voor FC Eindhoven 60% en voor Roda JC Kerkrade 40% bij balbezit."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "34bd83f3277960ab64110cf57f6747c4f1386a729000155888ef85c1f5344a15",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "0e4d87d93c1913c9c3fba88574e6ac513355340b71f6f773e4ba2214b0b7d710",
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "34bd83f3277960ab64110cf57f6747c4f1386a729000155888ef85c1f5344a15",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "FC Eindhoven",
+            "Roda JC Kerkrade"
+          ],
+          "fixtureId": "sm-19715840",
+          "competition": "Keuken Kampioen Divisie",
+          "fixtureStatus": "FT",
+          "lighting": "day",
+          "daypart": "day",
+          "venueName": "Jan Louwers Stadion",
+          "venueId": 1942,
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "venue:1942",
+          "imageIdentity": "34bd83f3277960ab64110cf57f6747c4f1386a729000155888ef85c1f5344a15"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
+    {
+      "id": "4a4f4414-8f9f-5027-a083-d1dc068204db",
+      "matchId": "sm-19715847",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Jong Ajax en FC Den Bosch eindigen in 2-2 gelijkspel",
+      "standfirst": "FC Den Bosch en Jong Ajax speelden op 6 december 2026 een 2-2 gelijkspel, met een gelijkmaker in de 85e minuut.",
+      "body": [
+        "In de eerste helft brak Jong Ajax de stilte in de 21e minuut toen Emre Ünüvar de bal achter de verdediging van FC Den Bosch vond en de bal in het net plaatste, waarmee de stand 0‑1 werd. Het doelpunt gaf de bezoekers een vroeg voorsprong en zette de toon voor de rest van de eerste helft.",
+        "Jong Ajax vergrootte de voorsprong in de 60e minuut toen Jan Jakub Faberski de bal van afstand in het net schoot, waardoor de stand 0‑2 werd. FC Den Bosch reageerde later; Sebastian Karlsson Grach vond de terugweg en maakte het 1‑2. De gelijkmaker kwam in de 85e minuut, toen Rafi Wolters de bal binnen de zestien meter afwerkte en de eindstand op 2‑2 stelde.",
+        "De wedstrijd maakte deel uit van speelronde 18 van de Keuken Kampioen Divisie, gespeeld op 6 december 2026. Na de eerste helft stond de ruststand 0‑1 in het voordeel van Jong Ajax, maar beide teams vonden later nog twee keer de weg naar het net, waardoor het duel eindigde in een 2‑2 gelijkspel."
+      ],
+      "why_it_matters": "",
+      "category": "Keuken Kampioen Divisie",
+      "publishedAt": "2026-12-07T00:15:30.002Z",
+      "match": {
+        "homeTeam": "FC Den Bosch",
+        "awayTeam": "Jong Ajax",
+        "homeScore": 2,
+        "awayScore": 2,
+        "playedAt": "2026-12-06",
+        "date": "2026-12-06T15:45:00.000Z",
+        "status": "FT",
+        "venue": {
+          "id": 158946,
+          "name": "Stadion De Vliert",
+          "latitude": 51.701667,
+          "longitude": 5.329722
+        },
+        "venueId": 158946,
+        "venueName": "Stadion De Vliert"
+      },
+      "verifiedFacts": [
+        "FC Den Bosch – Jong Ajax eindigde in 2-2.",
+        "Keuken Kampioen Divisie, speelronde 18, gespeeld op 2026-12-06.",
+        "Ruststand 0-1.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 21 een doelpunt van Emre Ünüvar, waarna de stand 0-1 was. De Sportmonks-participantregistratie koppelt Emre Ünüvar als doelpuntenmaker aan Jong Ajax.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 60 een doelpunt van Jan Jakub Faberski, waarna de stand 0-2 was. De Sportmonks-participantregistratie koppelt Jan Jakub Faberski als doelpuntenmaker aan Jong Ajax.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 67 een doelpunt van Sebastian Karlsson Grach, waarna de stand 1-2 was. De Sportmonks-participantregistratie koppelt Sebastian Karlsson Grach als doelpuntenmaker aan FC Den Bosch.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 85 een doelpunt van Rafi Wolters, waarna de stand 2-2 was. De Sportmonks-participantregistratie koppelt Rafi Wolters als doelpuntenmaker aan FC Den Bosch.",
+        "Sportmonks registreerde voor FC Den Bosch 31 en voor Jong Ajax 12 bij schoten.",
+        "Sportmonks registreerde voor FC Den Bosch 6 en voor Jong Ajax 6 bij schoten op doel.",
+        "Sportmonks registreerde voor FC Den Bosch 9 en voor Jong Ajax 4 bij hoekschoppen.",
+        "Sportmonks registreerde voor FC Den Bosch 56% en voor Jong Ajax 44% bij balbezit."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "e103b5060797e801e167674621a4d7f8d7db3230fece080f56b91c61c4fd78c4",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "aad20f86bd9f4cbb7be350097ea011654ceee826ee45c90d26aff5ac9c025665",
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "e103b5060797e801e167674621a4d7f8d7db3230fece080f56b91c61c4fd78c4",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "FC Den Bosch",
+            "Jong Ajax"
+          ],
+          "fixtureId": "sm-19715847",
+          "competition": "Keuken Kampioen Divisie",
+          "fixtureStatus": "FT",
+          "lighting": "night",
+          "daypart": "twilight",
+          "venueName": "Stadion De Vliert",
+          "venueId": 158946,
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "venue:158946",
+          "imageIdentity": "e103b5060797e801e167674621a4d7f8d7db3230fece080f56b91c61c4fd78c4"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
+    {
+      "id": "e0fb894e-7a9b-5772-af2e-ada668644778",
+      "matchId": "sm-19714570",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Go Ahead Eagles wint thriller van FC Twente met 3-2",
+      "standfirst": "In de Eredivisie versloeg Go Ahead Eagles FC Twente met 3-2 na een spannende wedstrijd op 6 december 2026.",
+      "body": [
+        "Victor Edvardsen bracht Go Ahead Eagles in de 37e minuut op voorsprong, waarmee hij de ruststand op 1-0 bepaalde.",
+        "Na de pauze maakte Ramiz Zerrouki in de 62e minuut gelijk voor FC Twente, maar daarna herstelde Mathis Suray de voorsprong voor Go Ahead Eagles. Marko Pjaca zorgde in de 67e minuut opnieuw voor een gelijke stand, waarna Robbin Weijenberg in de 86e minuut het winnende doelpunt voor Go Ahead Eagles maakte.",
+        "De wedstrijd kende een wisselend scoreverloop met vijf doelpunten na de rust. Go Ahead Eagles en FC Twente wisselden snel van voorsprong, wat leidde tot een spannende slotfase waarin Go Ahead Eagles uiteindelijk de overwinning veiligstelde."
+      ],
+      "why_it_matters": "",
+      "category": "Eredivisie",
+      "publishedAt": "2026-12-07T00:11:31.904Z",
+      "match": {
+        "homeTeam": "Go Ahead Eagles",
+        "awayTeam": "FC Twente",
+        "homeScore": 3,
+        "awayScore": 2,
+        "playedAt": "2026-12-06",
+        "date": "2026-12-06T13:30:00.000Z",
+        "status": "FT",
+        "venue": {
+          "id": 171,
+          "name": "De Adelaarshorst",
+          "latitude": 52.260416,
+          "longitude": 6.172578
+        },
+        "venueId": 171,
+        "venueName": "De Adelaarshorst"
+      },
+      "verifiedFacts": [
+        "Go Ahead Eagles – FC Twente eindigde in 3-2.",
+        "Eredivisie, speelronde 15, gespeeld op 2026-12-06.",
+        "Ruststand 1-0.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 37 een doelpunt van Victor Edvardsen, waarna de stand 1-0 was. De Sportmonks-participantregistratie koppelt Victor Edvardsen als doelpuntenmaker aan Go Ahead Eagles.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 62 een doelpunt van Ramiz Zerrouki, waarna de stand 1-1 was. De Sportmonks-participantregistratie koppelt Ramiz Zerrouki als doelpuntenmaker aan FC Twente.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 64 een doelpunt van Mathis Suray, waarna de stand 2-1 was. De Sportmonks-participantregistratie koppelt Mathis Suray als doelpuntenmaker aan Go Ahead Eagles.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 67 een doelpunt van Marko Pjaca, waarna de stand 2-2 was. De Sportmonks-participantregistratie koppelt Marko Pjaca als doelpuntenmaker aan FC Twente.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 86 een doelpunt van Robbin Weijenberg, waarna de stand 3-2 was. De Sportmonks-participantregistratie koppelt Robbin Weijenberg als doelpuntenmaker aan Go Ahead Eagles.",
+        "Sportmonks registreerde voor Go Ahead Eagles 13 en voor FC Twente 18 bij schoten.",
+        "Sportmonks registreerde voor Go Ahead Eagles 5 en voor FC Twente 5 bij schoten op doel.",
+        "Sportmonks registreerde voor Go Ahead Eagles 7 en voor FC Twente 4 bij hoekschoppen.",
+        "Sportmonks registreerde voor Go Ahead Eagles 41% en voor FC Twente 59% bij balbezit."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "9b727db1165bca7d305c0bce53eda6539bc7717c25003436193d2499c35550a4",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "395fff4e53bece146d96270a0a97ae3c9d094bfb58894e1e1cfa66229ecaad43",
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "9b727db1165bca7d305c0bce53eda6539bc7717c25003436193d2499c35550a4",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Go Ahead Eagles",
+            "FC Twente"
+          ],
+          "fixtureId": "sm-19714570",
+          "competition": "Eredivisie",
+          "fixtureStatus": "FT",
+          "lighting": "day",
+          "daypart": "day",
+          "venueName": "De Adelaarshorst",
+          "venueId": 171,
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "venue:171",
+          "imageIdentity": "9b727db1165bca7d305c0bce53eda6539bc7717c25003436193d2499c35550a4"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
     {
       "compactVerified": true,
       "id": "6ee8994d-b813-5357-a6ba-2750b20f8e0d",
