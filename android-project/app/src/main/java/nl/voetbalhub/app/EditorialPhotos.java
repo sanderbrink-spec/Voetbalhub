@@ -81,7 +81,10 @@ public final class EditorialPhotos {
     return;
    }
   }
-  if (!url.startsWith("https://") || !("cleared".equals(rights) || "licensed".equals(rights))) return;
+  if (!url.startsWith("https://") || !("cleared".equals(rights) || "licensed".equals(rights))) {
+   if (central) view.setContentDescription("Afbeelding tijdelijk niet beschikbaar");
+   return;
+  }
   NETWORK.execute(() -> {
    // Retry only transient network failures and temporary server responses. Each
    // attempt is bounded, so one unavailable origin cannot block the image queue.
@@ -94,7 +97,7 @@ public final class EditorialPhotos {
      connection.setInstanceFollowRedirects(false);
      try (DeadlineHttp.Guard deadline = DeadlineHttp.watch(connection, 25000)) {
       int status = connection.getResponseCode();
-      if (status == 408 || status == 429 || status == 502 || status == 503 || status == 504) continue;
+      if (status == 408 || status == 502 || status == 503 || status == 504) continue;
       String type = connection.getContentType();
       if (status != 200 || connection.getContentLength() > 5000000 ||
           type == null || !type.toLowerCase(Locale.ROOT).startsWith("image/")) break;
