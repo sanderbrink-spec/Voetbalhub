@@ -1043,5 +1043,12 @@
     "assets/destinations39.html",
     "assets/veldio-ui86.css"
   ],
-  "phase97G_note": "15 november 2026. Gerichte correctie UEFA-gecontroleerde clubidentiteit FC Barcelona in twee Champions League-wedstrijden, verwijdering merklogo van clubshirts en mobiele wedstrijdkaart zonder overlappende namen/aftraptijd. Alleen bestaande assets, geen rechten of broncontroles uitgeschakeld."
+  "phase97G_note": "15 november 2026. Gerichte correctie UEFA-gecontroleerde clubidentiteit FC Barcelona in twee Champions League-wedstrijden, verwijdering merklogo van clubshirts en mobiele wedstrijdkaart zonder overlappende namen/aftraptijd. Alleen bestaande assets, geen rechten of broncontroles uitgeschakeld.",
+  "phase140_changed_files": [
+    "app/build.gradle.kts",
+    "app/src/main/java/nl/voetbalhub/app/EditorialPhotos.java",
+    "app/src/main/java/nl/voetbalhub/app/DeadlineHttp.java",
+    "app/src/main/java/nl/voetbalhub/app/FeedRepository.java"
+  ],
+  "phase140_note": "7 december 2026: kandidaatversie 4.72 (112). Geselecteerde bestaande en goedgekeurde stadionbeelden uit stadium-catalog116 worden op SHA256 gecontroleerd en lokaal gebundeld; de serverautorisatie en client-hashcontrole blijven verplicht. Begrensde netwerkherstelpoging en cold-start feedtimeout; merklogo alleen als laadstatus. Eerdere goedgekeurde APK-provenance blijft historisch ongewijzigd. Nieuwe APK nog niet goedgekeurd."
 }
