@@ -14,6 +14,13 @@ for name,sha in p.get('phase45_assets',{}).items():
  if name not in p.get('phase46_changed_assets',[])+p.get('phase49_changed_assets',[])+p.get('phase50_changed_assets',[])+p.get('phase51_changed_assets',[])+p.get('phase52_changed_assets',[]):assert p['assets'].get(name)==sha, f'Unplanned premium asset change: {name}'
 for name,sha in p['assets'].items():
  assert digest((root/'app/src/main'/name).read_bytes())==sha, f'Phase43 asset mismatch: {name}'
+generated=p.get('phase140_generated_assets',{})
+assert len(generated)==13
+catalog=json.loads(Path('stadium-catalog116.json').read_text())['assets']
+reviewed={a['file'].replace('public/','assets/',1):a['sha256'] for a in catalog if a['approval']=='approved' and a.get('brandingAudit115',{}).get('status')=='passed' and a['brandingAudit115']['assetSha256']==a['sha256']}
+assert generated==reviewed, 'Generated covers must equal the exact reviewed catalogue'
+for name,sha in generated.items():
+ assert digest(Path(name.replace('assets/','public/',1)).read_bytes())==sha, f'Generated cover source mismatch: {name}'
 main=(root/'app/src/main/java/nl/voetbalhub/app/MainActivity.java').read_text()
 assert 'VeldioChrome.install(this)' in main
 assert 'PremiumDesign40.polish' in main
@@ -21,7 +28,7 @@ if len(sys.argv)>1:
  apk=Path(sys.argv[1])
  with zipfile.ZipFile(apk) as z:
   apk_assets=set(n for n in z.namelist() if n.startswith('assets/') and not n.endswith('/'))
-  expected_assets=set(p['assets'])
+  expected_assets=set(p['assets'])|set(generated)
   additional_assets=apk_assets-expected_assets
   missing_assets=expected_assets-apk_assets
   # AGP inserts dexopt baseline profiles in signed release APKs; they are generated
@@ -30,7 +37,7 @@ if len(sys.argv)>1:
   allowed_generated={'assets/dexopt/baseline.prof','assets/dexopt/baseline.profm'}
   if missing_assets or additional_assets-allowed_generated:
    raise AssertionError(f'APK asset set changed; missing={sorted(missing_assets)}, extra={sorted(additional_assets)}')
-  for name,sha in p['assets'].items():assert digest(z.read(name))==sha, f'APK asset mismatch: {name}'
+  for name,sha in {**p['assets'],**generated}.items():assert digest(z.read(name))==sha, f'APK asset mismatch: {name}'
  p.update(source_commit=os.environ.get('GITHUB_SHA','local'),apk_sha256=digest(apk.read_bytes()),legacy_archive_fallback=False)
  Path('Veldio-build-provenance.json').write_text(json.dumps(p,indent=2)+'\n')
 print('PASS: versioned premium Android source and all versioned premium assets' + ('; compiled APK verified' if len(sys.argv)>1 else ''))
