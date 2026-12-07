@@ -32,10 +32,10 @@ test('Signed Android build version and source checksums match current package',(
   const actual=crypto.createHash('sha256').update(fs.readFileSync(path.join(root,file))).digest('hex');
   assert.equal(source.files[name],actual, file+' provenance hash');
  }
- assert.match(gradle,/versionCode\s*=\s*111/);
- assert.match(gradle,/versionName\s*=\s*"4\.71"/);
- assert.match(workflow,/versionCode='111'\.\*versionName='4\.71'/);
- assert.match(workflow,/name: Veldio-71/);
+ assert.match(gradle,/versionCode\s*=\s*112/);
+ assert.match(gradle,/versionName\s*=\s*"4\.72"/);
+ assert.match(workflow,/versionCode='112'\.\*versionName='4\.72'/);
+ assert.match(workflow,/name: Veldio-72/);
 });
 
 test('Nieuws is de startpagina en behoudt alle redactionele artikelen',()=>{
@@ -73,7 +73,7 @@ test('Feed startup reuses only a bounded approved snapshot, keeping rows through
  assert.match(feed,/restoreApprovedSnapshot\(\)/);
  assert.match(feed,/ArticleArtwork\.feedApproved\(stored\)/);
  assert.match(feed,/\.putString\(CACHE_KEY,snapshot\.toString\(\)\)/);
- assert.match(feed,/DeadlineHttp\.get\(address,45000,3000000\)/);
+ assert.match(feed,/DeadlineHttp\.get\(address,45000,3000000,45000\)/);
  assert.doesNotMatch(feed,/snapshot=null;if\(pending!=null\)/);
  assert.doesNotMatch(feed,/snapshot=data==null\?new JSONObject\(\)/);
  assert.match(panel,/Verbinding tijdelijk onderbroken/);
