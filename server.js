@@ -510,6 +510,20 @@ $('draft').onclick=async()=>{ $('draft').disabled=true;try{const r=await fetch('
       return send(res, 200, {...require("./feed-policy").articleEnvelope(articles), imagePolicyVersion:69}); }
     catch { return send(res, 503, { error: "Artikelen tijdelijk niet beschikbaar. Probeer het later opnieuw." }); }
   }
+  // Coverage is editorial-only, read-only and uses existing verified fixture cache.
+  if (req.method === "GET" && url.pathname === "/editorial/stadium-coverage141") {
+    if (!authorizeRequest(req,res)) return;
+    if (!client?.isReady) return send(res,503,{error:"Opslag tijdelijk niet beschikbaar."});
+    try {
+      const report=await runtime.withDeadline(async()=>{
+        require("./image-library49").catalog(); // validate source hashes first
+        const keys=await client.keys("article:*");
+        const articles=await require("./article-storage").readPublished(client,keys);
+        return require("./stadium-coverage141").audit({articles,fixtures:football47.cachedVerifiedFixtures()});
+      },9000);
+      return send(res,200,report);
+    } catch { return send(res,503,{error:"Beelddekking tijdelijk niet beschikbaar."}); }
+  }
   if (req.method === "GET" && url.pathname === "/editorial-drafts") {
     if (!authorizeRequest(req,res)) return;
     if (!client?.isReady) return send(res,503,{error:"Conceptenopslag tijdelijk niet beschikbaar."});
