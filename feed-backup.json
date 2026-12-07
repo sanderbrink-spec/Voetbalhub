@@ -1,9 +1,133 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-07T00:25:10.619Z",
-  "count": 11,
-  "sha256": "3a109fb3db91e4250ce4ee0b3f53b1c9ec8d44288074f65102bc00dd3e2f8382",
+  "generatedAt": "2026-12-07T01:18:12.580Z",
+  "count": 12,
+  "sha256": "6a582b4b71b5524216e23cae8c7278e6a4e100420c54e0be5a1550e6fda37c7a",
   "articles": [
+    {
+      "id": "fb6634d2-307b-58de-a2f9-57230eff7273",
+      "matchId": "sm-19715845",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Heracles Almelo zet FC Emmen met 7-0 opzij",
+      "standfirst": "In de Keuken Kampioen Divisie versloeg Heracles Almelo FC Emmen met 7-0. De thuisploeg nam al vroeg afstand en bouwde de voorsprong gestaag uit.",
+      "body": [
+        "Jean-Paul N'Djoli opende de score voor Heracles Almelo in de 16e minuut, waarna Chafik Abbas in minuut 24 de marge vergrootte naar 2-0. Kort daarna maakte Max Hauswirth in de 27e minuut de 3-0 en vlak voor rust zorgde Manny Rodríguez in minuut 36 voor de 4-0 ruststand.",
+        "Na de pauze zette Maurice Wrusch in minuut 59 de score op 5-0. Thomas Bruns maakte in minuut 68 het zesde doelpunt voor Heracles Almelo, waarna Tristan van Gilst in minuut 71 de eindstand op 7-0 bepaalde.",
+        "De wedstrijd was onderdeel van speelronde 18 in de Keuken Kampioen Divisie en vond plaats op 6 december 2026. De ruime voorsprong bij rust gaf Heracles Almelo een comfortabele uitgangspositie om de wedstrijd zonder tegendoelpunten af te maken."
+      ],
+      "why_it_matters": "",
+      "category": "Keuken Kampioen Divisie",
+      "publishedAt": "2026-12-07T01:15:11.096Z",
+      "match": {
+        "homeTeam": "Heracles Almelo",
+        "awayTeam": "FC Emmen",
+        "homeScore": 7,
+        "awayScore": 0,
+        "playedAt": "2026-12-06"
+      },
+      "verifiedFacts": [
+        "Heracles Almelo – FC Emmen eindigde in 7-0.",
+        "Keuken Kampioen Divisie, speelronde 18, gespeeld op 2026-12-06.",
+        "Ruststand 4-0.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 16 een doelpunt van Jean-Paul N'Djoli, waarna de stand 1-0 was. De Sportmonks-participantregistratie koppelt Jean-Paul N'Djoli als doelpuntenmaker aan Heracles Almelo.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 24 een doelpunt van Chafik Abbas, waarna de stand 2-0 was. De Sportmonks-participantregistratie koppelt Chafik Abbas als doelpuntenmaker aan Heracles Almelo.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 27 een doelpunt van Max Hauswirth, waarna de stand 3-0 was. De Sportmonks-participantregistratie koppelt Max Hauswirth als doelpuntenmaker aan Heracles Almelo.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 36 een doelpunt van Manny Rodríguez, waarna de stand 4-0 was. De Sportmonks-participantregistratie koppelt Manny Rodríguez als doelpuntenmaker aan Heracles Almelo.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 59 een doelpunt van Maurice Wrusch, waarna de stand 5-0 was. De Sportmonks-participantregistratie koppelt Maurice Wrusch als doelpuntenmaker aan Heracles Almelo.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 68 een doelpunt van Thomas Bruns, waarna de stand 6-0 was. De Sportmonks-participantregistratie koppelt Thomas Bruns als doelpuntenmaker aan Heracles Almelo.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 71 een doelpunt van Tristan van Gilst, waarna de stand 7-0 was. De Sportmonks-participantregistratie koppelt Tristan van Gilst als doelpuntenmaker aan Heracles Almelo.",
+        "Sportmonks registreerde voor Heracles Almelo 23 en voor FC Emmen 8 bij schoten.",
+        "Sportmonks registreerde voor Heracles Almelo 9 en voor FC Emmen 1 bij schoten op doel.",
+        "Sportmonks registreerde voor Heracles Almelo 8 en voor FC Emmen 6 bij hoekschoppen.",
+        "Sportmonks registreerde voor Heracles Almelo 62% en voor FC Emmen 38% bij balbezit."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "4d69ef59eec4cc982d17680f3e5538c07098028669f2668fbbc9f5a881405f5e",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "6fd72ce4aa2d6d1d89ce400525530435018af178e4f73b260d4de16e56eaf62f",
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "4d69ef59eec4cc982d17680f3e5538c07098028669f2668fbbc9f5a881405f5e",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Heracles Almelo",
+            "FC Emmen"
+          ],
+          "fixtureId": "sm-19715845",
+          "competition": "Keuken Kampioen Divisie",
+          "lighting": "neutral",
+          "daypart": "neutral",
+          "venueName": "",
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "home:heraclesalmelo",
+          "imageIdentity": "4d69ef59eec4cc982d17680f3e5538c07098028669f2668fbbc9f5a881405f5e"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
     {
       "compactVerified": true,
       "id": "09456751-49f2-5e80-a2ac-942238f19afc",
