@@ -1,4 +1,5 @@
 import java.util.Properties
+import java.security.MessageDigest
 plugins {
     id("com.android.application")
 }
@@ -82,7 +83,7 @@ val bundleApprovedStadiumCovers = tasks.register("bundleApprovedStadiumCovers") 
         approvedStadiumCovers.forEach { (name, expectedSha) ->
             val source = stadiumCoverSource.resolve(name)
             val bytes = source.readBytes()
-            val actualSha = java.security.MessageDigest.getInstance("SHA-256")
+            val actualSha = MessageDigest.getInstance("SHA-256")
                 .digest(bytes).joinToString("") { "%02x".format(it.toInt() and 0xff) }
             check(actualSha == expectedSha) { "Reviewed stadium cover changed: " + name }
             source.copyTo(stadium.resolve(name), overwrite = true)
