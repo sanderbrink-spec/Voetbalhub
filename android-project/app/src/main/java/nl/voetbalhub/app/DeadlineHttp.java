@@ -19,8 +19,15 @@ public final class DeadlineHttp {
  public static Guard watch(HttpURLConnection c,int timeoutMs) throws SocketTimeoutException {if(timeoutMs<=0)throw new SocketTimeoutException("Total deadline");return new Guard(c,timeoutMs);}
 
  public static String get(String address,int timeoutMs,int limit) throws IOException {
+  return get(address,timeoutMs,limit,7000);
+ }
+
+ // The feed may need to wait for a free Render instance to start. Other
+ // callers retain the original short read timeout and the total guard remains.
+ public static String get(String address,int timeoutMs,int limit,int readTimeoutMs) throws IOException {
+  if(timeoutMs<=0||readTimeoutMs<=0)throw new IllegalArgumentException("Invalid timeout");
   HttpURLConnection c=(HttpURLConnection)new URL(address).openConnection();
-  c.setInstanceFollowRedirects(false);c.setUseCaches(false);c.setConnectTimeout(Math.min(timeoutMs,7000));c.setReadTimeout(Math.min(timeoutMs,7000));
+  c.setInstanceFollowRedirects(false);c.setUseCaches(false);c.setConnectTimeout(Math.min(timeoutMs,7000));c.setReadTimeout(Math.min(timeoutMs,readTimeoutMs));
   c.setRequestProperty("Accept","application/json");c.setRequestProperty("Cache-Control","no-cache");
   long deadline=System.nanoTime()+TimeUnit.MILLISECONDS.toNanos(timeoutMs);
   ScheduledFuture<?> alarm=CLOCK.schedule(c::disconnect,timeoutMs,TimeUnit.MILLISECONDS);
