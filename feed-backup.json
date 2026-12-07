@@ -1,9 +1,420 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-07T01:18:12.580Z",
-  "count": 12,
-  "sha256": "6a582b4b71b5524216e23cae8c7278e6a4e100420c54e0be5a1550e6fda37c7a",
+  "generatedAt": "2026-12-07T01:36:13.494Z",
+  "count": 15,
+  "sha256": "85a40cdab4ee75958092f3af2a93bf2345731bf8dc939156824677c71b8f0477",
   "articles": [
+    {
+      "compactVerified": true,
+      "id": "85c4c479-39a6-5e3f-a6ef-a360be95f100",
+      "matchId": "sm-19714571",
+      "articleKind": "score_update",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "PEC Zwolle blijft ongeslagen na doelpuntloos duel bij Fortuna Sittard",
+      "standfirst": "PEC Zwolle verlengt ongeslagen reeks tot zeven wedstrijden met 0-0 gelijkspel tegen Fortuna Sittard in de Eredivisie.",
+      "body": [
+        "In speelronde 15 van de Eredivisie hielden Fortuna Sittard en PEC Zwolle elkaar op 5 december 2026 in evenwicht met een 0-0 eindstand. De ruststand was eveneens 0-0, wat het gebrek aan doelpunten gedurende de wedstrijd onderstreepte.",
+        "PEC Zwolle blijft met dit resultaat zeven wedstrijden op rij ongeslagen in de Eredivisie dit seizoen. Fortuna Sittard schoot 15 keer, PEC Zwolle 13 keer, maar geen van beide ploegen wist het net te vinden."
+      ],
+      "why_it_matters": "",
+      "category": "Eredivisie",
+      "publishedAt": "2026-12-07T01:36:11.402Z",
+      "match": {
+        "homeTeam": "Fortuna Sittard",
+        "awayTeam": "PEC Zwolle",
+        "homeScore": 0,
+        "awayScore": 0,
+        "playedAt": "2026-12-05",
+        "date": "2026-12-05T20:00:00.000Z",
+        "status": "FT",
+        "venue": {
+          "id": 685,
+          "name": "Fortuna Sittard Stadion",
+          "latitude": 50.99219,
+          "longitude": 5.843622
+        },
+        "venueId": 685,
+        "venueName": "Fortuna Sittard Stadion"
+      },
+      "verifiedFacts": [
+        "Fortuna Sittard – PEC Zwolle eindigde in 0-0.",
+        "Eredivisie, speelronde 15, gespeeld op 2026-12-05.",
+        "Ruststand 0-0.",
+        "Sportmonks registreerde voor Fortuna Sittard 15 en voor PEC Zwolle 13 bij schoten.",
+        "Sportmonks registreerde voor Fortuna Sittard 3 en voor PEC Zwolle 5 bij schoten op doel.",
+        "Sportmonks registreerde voor Fortuna Sittard 6 en voor PEC Zwolle 8 bij hoekschoppen.",
+        "Sportmonks registreerde voor Fortuna Sittard 52% en voor PEC Zwolle 48% bij balbezit.",
+        "Volgens de volledige Sportmonks-seizoensregistratie: PEC Zwolle is 7 wedstrijden op rij ongeslagen in de Eredivisie dit seizoen."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "47098ebb47660f0cb7b2756264d136e2ed0ea284b6461d0c3d37bb745eab1ae0",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "e2bf56ba475c3c0a642c3c98ed047607b42cbb0f8ef73cb9c5684ddd97cc09f3",
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "47098ebb47660f0cb7b2756264d136e2ed0ea284b6461d0c3d37bb745eab1ae0",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Fortuna Sittard",
+            "PEC Zwolle"
+          ],
+          "fixtureId": "sm-19714571",
+          "competition": "Eredivisie",
+          "fixtureStatus": "FT",
+          "lighting": "night",
+          "daypart": "night",
+          "venueName": "Fortuna Sittard Stadion",
+          "venueId": 685,
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "venue:685",
+          "imageIdentity": "47098ebb47660f0cb7b2756264d136e2ed0ea284b6461d0c3d37bb745eab1ae0"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
+    {
+      "id": "0ad8ac73-6582-5228-aa0a-b1fecc1dbd8b",
+      "matchId": "sm-19722064",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Mohammed Kudus opent score, Gabriel redt Arsenal in Londen",
+      "standfirst": "In de Premier League-wedstrijd tussen Tottenham Hotspur en Arsenal eindigde het duel in 1-1. Mohammed Kudus bracht Tottenham op voorsprong, maar Gabriel zorgde voor de gelijkmaker.",
+      "body": [
+        "Mohammed Kudus zette Tottenham Hotspur op voorsprong in de 37e minuut van de wedstrijd tegen Arsenal. Zijn doelpunt leverde de thuisploeg een 1-0 ruststand op in deze veertiende speelronde van de Premier League.",
+        "In de 74e minuut maakte Gabriel namens Arsenal gelijk, waardoor de eindstand op 1-1 kwam te staan. Dit doelpunt zorgde ervoor dat Arsenal een punt meenam uit Londen.",
+        "De wedstrijd kende een ruststand van 1-0 in het voordeel van Tottenham Hotspur. Beide teams wisten uiteindelijk één keer te scoren, wat resulteerde in een gelijkspel. Deze uitslag weerspiegelt de balans in het duel tussen de Londense rivalen."
+      ],
+      "why_it_matters": "",
+      "category": "Premier League",
+      "publishedAt": "2026-12-07T01:31:31.139Z",
+      "match": {
+        "homeTeam": "Tottenham Hotspur",
+        "awayTeam": "Arsenal",
+        "homeScore": 1,
+        "awayScore": 1,
+        "playedAt": "2026-12-06",
+        "date": "2026-12-06T16:30:00.000Z",
+        "status": "FT",
+        "venue": {
+          "id": 281313,
+          "name": "Tottenham Hotspur Stadium",
+          "latitude": 51.604444,
+          "longitude": -0.066389
+        },
+        "venueId": 281313,
+        "venueName": "Tottenham Hotspur Stadium"
+      },
+      "verifiedFacts": [
+        "Tottenham Hotspur – Arsenal eindigde in 1-1.",
+        "Premier League, speelronde 14, gespeeld op 2026-12-06.",
+        "Ruststand 1-0.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 37 een doelpunt van Mohammed Kudus, waarna de stand 1-0 was. De Sportmonks-participantregistratie koppelt Mohammed Kudus als doelpuntenmaker aan Tottenham Hotspur.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 74 een doelpunt van Gabriel, waarna de stand 1-1 was. De Sportmonks-participantregistratie koppelt Gabriel als doelpuntenmaker aan Arsenal.",
+        "Sportmonks registreerde voor Tottenham Hotspur 13 en voor Arsenal 10 bij schoten.",
+        "Sportmonks registreerde voor Tottenham Hotspur 4 en voor Arsenal 4 bij schoten op doel.",
+        "Sportmonks registreerde voor Tottenham Hotspur 3 en voor Arsenal 3 bij hoekschoppen.",
+        "Sportmonks registreerde voor Tottenham Hotspur 39% en voor Arsenal 61% bij balbezit."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "f10d60b45b00edd4e00d679bae8f18af131949d18ed65310d923e3fa9439ffa0",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "2100050971023d7db9366a41ad8cc11f99b690b1689c6cd4791f339e6db08ef0",
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "f10d60b45b00edd4e00d679bae8f18af131949d18ed65310d923e3fa9439ffa0",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Tottenham Hotspur",
+            "Arsenal"
+          ],
+          "fixtureId": "sm-19722064",
+          "competition": "Premier League",
+          "fixtureStatus": "FT",
+          "lighting": "night",
+          "daypart": "twilight",
+          "venueName": "Tottenham Hotspur Stadium",
+          "venueId": 281313,
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "venue:281313",
+          "imageIdentity": "f10d60b45b00edd4e00d679bae8f18af131949d18ed65310d923e3fa9439ffa0"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
+    {
+      "id": "c10c5445-ec76-5c83-a94d-e3a87fad8a82",
+      "matchId": "sm-19714573",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Tolu Arokodare scoort tweemaal in ruime zege Ajax op FC Utrecht",
+      "standfirst": "Ajax verslaat FC Utrecht met 4-0 in de Eredivisie dankzij twee doelpunten van Tolu Arokodare en treffers van Julian Brandt en Rayane Bounida.",
+      "body": [
+        "Tolu Arokodare opende de score voor Ajax in de 39e minuut, waarmee hij de 1-0 binnenkopte. Vlak voor rust verdubbelde hij de voorsprong door opnieuw te scoren, waardoor Ajax met een 2-0 voorsprong de kleedkamer opzocht.",
+        "In de tweede helft breidde Julian Brandt de marge uit naar 3-0 in de 66e minuut. Later maakte Rayane Bounida het vierde doelpunt voor Ajax in de 78e minuut, waarmee de eindstand op 4-0 kwam.",
+        "Ajax blijft ongeslagen in de Eredivisie dit seizoen met een reeks van 11 wedstrijden zonder nederlaag. De ruime overwinning op FC Utrecht bevestigt de sterke vorm van de ploeg in deze competitie."
+      ],
+      "why_it_matters": "",
+      "category": "Eredivisie",
+      "publishedAt": "2026-12-07T01:28:01.694Z",
+      "match": {
+        "homeTeam": "Ajax",
+        "awayTeam": "FC Utrecht",
+        "homeScore": 4,
+        "awayScore": 0,
+        "playedAt": "2026-12-06",
+        "date": "2026-12-06T13:30:00.000Z",
+        "status": "FT",
+        "venue": {
+          "id": 154,
+          "name": "Johan Cruijff Arena",
+          "latitude": 52.314167,
+          "longitude": 4.941944
+        },
+        "venueId": 154,
+        "venueName": "Johan Cruijff Arena"
+      },
+      "verifiedFacts": [
+        "Ajax – FC Utrecht eindigde in 4-0.",
+        "Eredivisie, speelronde 15, gespeeld op 2026-12-06.",
+        "Ruststand 2-0.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 39 een doelpunt van Tolu Arokodare, waarna de stand 1-0 was. De Sportmonks-participantregistratie koppelt Tolu Arokodare als doelpuntenmaker aan Ajax.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 45 een doelpunt van Tolu Arokodare, waarna de stand 2-0 was. De Sportmonks-participantregistratie koppelt Tolu Arokodare als doelpuntenmaker aan Ajax.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 66 een doelpunt van Julian Brandt, waarna de stand 3-0 was. De Sportmonks-participantregistratie koppelt Julian Brandt als doelpuntenmaker aan Ajax.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 78 een doelpunt van Rayane Bounida, waarna de stand 4-0 was. De Sportmonks-participantregistratie koppelt Rayane Bounida als doelpuntenmaker aan Ajax.",
+        "Sportmonks registreerde voor Ajax 26 en voor FC Utrecht 6 bij schoten.",
+        "Sportmonks registreerde voor Ajax 12 en voor FC Utrecht 3 bij schoten op doel.",
+        "Sportmonks registreerde voor Ajax 11 en voor FC Utrecht 3 bij hoekschoppen.",
+        "Sportmonks registreerde voor Ajax 62% en voor FC Utrecht 38% bij balbezit.",
+        "Volgens de volledige Sportmonks-seizoensregistratie: Ajax is 11 wedstrijden op rij ongeslagen in de Eredivisie dit seizoen."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/stadium116-ajax-report-day.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "assetSha256": "da0968a352086cf7657da277712f65b7567712c721e8cdf7dc6dbf74d7d057d5",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [
+          "Ajax",
+          "*"
+        ],
+        "imageKind": "report",
+        "stadiumOccupancy": "full",
+        "stadiumIdentity": "home:ajax",
+        "homeClubReusable": true,
+        "imageIdentity": "4880c5055479bdffdc1d1076a56f5c111f307d78b1a37c187968973871f1b243",
+        "generated": true,
+        "qualityTier": "contextual-illustration",
+        "visualQualityScore": 9.28,
+        "visualQualityStatus": "premium-reviewed"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "11944258281beed438edfed1c2cbabab281d3bcbed78abd452a40af008c65f3c",
+      "imageAssetId": "stadium116-ajax-report-day",
+      "imageCaption": "AI-illustratie van Johan Cruijff ArenA voor Veldio.",
+      "imageVariants": [
+        {
+          "id": "stadium116-ajax-report-day",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/stadium116-ajax-report-day.webp",
+          "caption": "AI-illustratie van Johan Cruijff ArenA voor Veldio.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "assetSha256": "da0968a352086cf7657da277712f65b7567712c721e8cdf7dc6dbf74d7d057d5",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [
+              "Ajax",
+              "*"
+            ],
+            "imageKind": "report",
+            "stadiumOccupancy": "full",
+            "stadiumIdentity": "home:ajax",
+            "homeClubReusable": true,
+            "imageIdentity": "4880c5055479bdffdc1d1076a56f5c111f307d78b1a37c187968973871f1b243",
+            "generated": true,
+            "qualityTier": "contextual-illustration",
+            "visualQualityScore": 9.28,
+            "visualQualityStatus": "premium-reviewed"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-ajax-report-day",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Ajax",
+            "FC Utrecht"
+          ],
+          "fixtureId": "sm-19714573",
+          "competition": "Eredivisie",
+          "fixtureStatus": "FT",
+          "lighting": "day",
+          "daypart": "day",
+          "venueName": "Johan Cruijff Arena",
+          "venueId": 154,
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "venue:154",
+          "imageIdentity": "4880c5055479bdffdc1d1076a56f5c111f307d78b1a37c187968973871f1b243"
+        },
+        "reason": "ordered-fixture"
+      },
+      "feedState": "current"
+    },
     {
       "id": "fb6634d2-307b-58de-a2f9-57230eff7273",
       "matchId": "sm-19715845",
