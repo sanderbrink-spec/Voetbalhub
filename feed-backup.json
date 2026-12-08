@@ -1,9 +1,539 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-07T02:35:50.635Z",
-  "count": 17,
-  "sha256": "e33ba940b20d8e8973498b7d124a92a3f05bd55aba34ab673b294f7f98a68da2",
+  "generatedAt": "2026-12-08T01:03:57.065Z",
+  "count": 21,
+  "sha256": "192403894d564e54345ab8d398d17a37a862855949a2fd53dbfed1a6e16b071a",
   "articles": [
+    {
+      "compactVerified": true,
+      "id": "5e3a65be-125b-5bfb-a81e-a3accb64e424",
+      "matchId": "sm-19715839",
+      "articleKind": "score_update",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Henk Veerman beslist duel NAC Breda – FC Volendam met strafschop",
+      "standfirst": "FC Volendam wint met 0-1 van NAC Breda dankzij een strafschop van Henk Veerman in de 56e minuut tijdens de Keuken Kampioen Divisie.",
+      "body": [
+        "De enige treffer in het duel tussen NAC Breda en FC Volendam viel na rust. In de 56e minuut benutte Henk Veerman een strafschop, waarmee hij de score op 0-1 bracht. De wedstrijd stond bij rust nog op 0-0.",
+        "Deze strafschop bleek uiteindelijk het beslissende moment in de wedstrijd van speelronde 18 van de Keuken Kampioen Divisie op 6 december 2026. NAC Breda slaagde er niet in te scoren, waardoor FC Volendam de volle buit meenam."
+      ],
+      "why_it_matters": "",
+      "category": "Keuken Kampioen Divisie",
+      "publishedAt": "2026-12-08T01:03:54.981Z",
+      "match": {
+        "homeTeam": "NAC Breda",
+        "awayTeam": "FC Volendam",
+        "homeScore": 0,
+        "awayScore": 1,
+        "playedAt": "2026-12-06",
+        "date": "2026-12-06T15:45:00.000Z",
+        "status": "FT",
+        "venue": {
+          "id": 158,
+          "name": "Rat Verlegh Stadion",
+          "latitude": 51.595556,
+          "longitude": 4.750278
+        },
+        "venueId": 158,
+        "venueName": "Rat Verlegh Stadion"
+      },
+      "verifiedFacts": [
+        "NAC Breda – FC Volendam eindigde in 0-1.",
+        "Keuken Kampioen Divisie, speelronde 18, gespeeld op 2026-12-06.",
+        "Ruststand 0-0.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 56 een benutte strafschop van Henk Veerman, waarna de stand 0-1 was. De Sportmonks-participantregistratie koppelt Henk Veerman als doelpuntenmaker aan FC Volendam.",
+        "Sportmonks registreerde voor NAC Breda 34 en voor FC Volendam 5 bij schoten.",
+        "Sportmonks registreerde voor NAC Breda 6 en voor FC Volendam 3 bij schoten op doel.",
+        "Sportmonks registreerde voor NAC Breda 14 en voor FC Volendam 1 bij hoekschoppen.",
+        "Sportmonks registreerde voor NAC Breda 67% en voor FC Volendam 33% bij balbezit."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "647b48b91b0814fd47ca94e63a9380eae54ddd6ac37f8322b2877e4d52da302f",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "0472f660f41a26cc373e13bcc9264eb98d3eb1ee85023c69a77933d04d71842e",
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "647b48b91b0814fd47ca94e63a9380eae54ddd6ac37f8322b2877e4d52da302f",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "NAC Breda",
+            "FC Volendam"
+          ],
+          "fixtureId": "sm-19715839",
+          "competition": "Keuken Kampioen Divisie",
+          "fixtureStatus": "FT",
+          "lighting": "night",
+          "daypart": "twilight",
+          "venueName": "Rat Verlegh Stadion",
+          "venueId": 158,
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "venue:158",
+          "imageIdentity": "647b48b91b0814fd47ca94e63a9380eae54ddd6ac37f8322b2877e4d52da302f"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
+    {
+      "id": "459b3fd5-8a75-5f20-a865-d4874fea2cb8",
+      "matchId": "sm-19715857",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "FC Dordrecht wint met 2-1 van Vitesse dankzij late goal en rode kaart",
+      "standfirst": "In de Keuken Kampioen Divisie versloeg FC Dordrecht Vitesse met 2-1 na een doelpunt van Lorenzo Riccio en een rode kaart voor dezelfde speler.",
+      "body": [
+        "FC Dordrecht kwam op voorsprong tegen Vitesse dankzij een doelpunt van Ayoub Ouarghi in de 29e minuut. De ruststand was 1-0 in het voordeel van de thuisploeg.",
+        "Vitesse kwam op gelijke hoogte in de 59e minuut via Eduard Probst. FC Dordrecht nam weer de leiding in de 87e minuut door een doelpunt van Lorenzo Riccio, die een minuut later ook zijn tweede gele kaart kreeg en daardoor van het veld moest.",
+        "FC Dordrecht had met 21 schoten aanzienlijk meer pogingen dan Vitesse, dat er 9 registreerde. De late rode kaart voor Lorenzo Riccio was een bepalend incident in de slotfase van de wedstrijd."
+      ],
+      "why_it_matters": "",
+      "category": "Keuken Kampioen Divisie",
+      "publishedAt": "2026-12-08T00:59:50.373Z",
+      "match": {
+        "homeTeam": "FC Dordrecht",
+        "awayTeam": "Vitesse",
+        "homeScore": 2,
+        "awayScore": 1,
+        "playedAt": "2026-12-07",
+        "date": "2026-12-07T19:00:00.000Z",
+        "status": "FT",
+        "venue": {
+          "id": 279,
+          "name": "Riwal Hoogwerkers Stadion",
+          "latitude": 51.8025,
+          "longitude": 4.69
+        },
+        "venueId": 279,
+        "venueName": "Riwal Hoogwerkers Stadion"
+      },
+      "verifiedFacts": [
+        "FC Dordrecht – Vitesse eindigde in 2-1.",
+        "Keuken Kampioen Divisie, speelronde 17, gespeeld op 2026-12-07.",
+        "Ruststand 1-0.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 29 een doelpunt van Ayoub Ouarghi, waarna de stand 1-0 was. De Sportmonks-participantregistratie koppelt Ayoub Ouarghi als doelpuntenmaker aan FC Dordrecht.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 59 een doelpunt van Eduard Probst, waarna de stand 1-1 was. De Sportmonks-participantregistratie koppelt Eduard Probst als doelpuntenmaker aan Vitesse.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 87 een doelpunt van Lorenzo Riccio, waarna de stand 2-1 was. De Sportmonks-participantregistratie koppelt Lorenzo Riccio als doelpuntenmaker aan FC Dordrecht.",
+        "Volgens de Sportmonks-wedstrijdregistratie kreeg Lorenzo Riccio een tweede gele kaart in minuut 88.",
+        "Sportmonks registreerde voor FC Dordrecht 21 en voor Vitesse 9 bij schoten.",
+        "Sportmonks registreerde voor FC Dordrecht 6 en voor Vitesse 2 bij schoten op doel.",
+        "Sportmonks registreerde voor FC Dordrecht 6 en voor Vitesse 7 bij hoekschoppen.",
+        "Sportmonks registreerde voor FC Dordrecht 53% en voor Vitesse 47% bij balbezit."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "f3b198cbb452f84389723d624b0132a7436838cabcb753af9a53f461bf7e3401",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "4bf0dfae9a2f5c34fbacd3b1fff0890a9aec06298726da42e1727f8b60b9c7b3",
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "f3b198cbb452f84389723d624b0132a7436838cabcb753af9a53f461bf7e3401",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "FC Dordrecht",
+            "Vitesse"
+          ],
+          "fixtureId": "sm-19715857",
+          "competition": "Keuken Kampioen Divisie",
+          "fixtureStatus": "FT",
+          "lighting": "night",
+          "daypart": "night",
+          "venueName": "Riwal Hoogwerkers Stadion",
+          "venueId": 279,
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "venue:279",
+          "imageIdentity": "f3b198cbb452f84389723d624b0132a7436838cabcb753af9a53f461bf7e3401"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
+    {
+      "id": "8964c09c-0a2b-5f5d-a4c6-be4fefac3768",
+      "matchId": "sm-19715838",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Jong PSV wint met 3-1 van De Graafschap na vroege voorsprong",
+      "standfirst": "In de Keuken Kampioen Divisie versloeg Jong PSV De Graafschap met 3-1. De wedstrijd kende een vroege openingstreffer en een snelle reactie in de slotfase.",
+      "body": [
+        "Fabio Kluit opende de score voor Jong PSV in de 22e minuut, waarmee hij de ruststand op 1-0 bepaalde. Dit doelpunt gaf Jong PSV een voorsprong die ze mee konden nemen naar de pauze.",
+        "Na de rust verdubbelde Mikkel Bro Hansen de voorsprong van Jong PSV in de 76e minuut. Kort daarna bracht Julian Kania De Graafschap terug tot 2-1 met een doelpunt in de 80e minuut. Austyn Jones herstelde het verschil vrijwel direct met een treffer in de 81e minuut, waardoor de eindstand op 3-1 kwam.",
+        "De wedstrijd vond plaats in speelronde 18 van de Keuken Kampioen Divisie op 7 december 2026. De ruststand was 1-0 in het voordeel van Jong PSV, wat de basis legde voor hun uiteindelijke overwinning."
+      ],
+      "why_it_matters": "",
+      "category": "Keuken Kampioen Divisie",
+      "publishedAt": "2026-12-08T00:55:46.815Z",
+      "match": {
+        "homeTeam": "Jong PSV",
+        "awayTeam": "De Graafschap",
+        "homeScore": 3,
+        "awayScore": 1,
+        "playedAt": "2026-12-07",
+        "date": "2026-12-07T19:00:00.000Z",
+        "status": "FT",
+        "venue": {
+          "id": 1745,
+          "name": "Sportcomplex De Herdgang",
+          "latitude": 51.460833,
+          "longitude": 5.438889
+        },
+        "venueId": 1745,
+        "venueName": "Sportcomplex De Herdgang"
+      },
+      "verifiedFacts": [
+        "Jong PSV – De Graafschap eindigde in 3-1.",
+        "Keuken Kampioen Divisie, speelronde 18, gespeeld op 2026-12-07.",
+        "Ruststand 1-0.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 22 een doelpunt van Fabio Kluit, waarna de stand 1-0 was. De Sportmonks-participantregistratie koppelt Fabio Kluit als doelpuntenmaker aan Jong PSV.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 76 een doelpunt van Mikkel Bro Hansen, waarna de stand 2-0 was. De Sportmonks-participantregistratie koppelt Mikkel Bro Hansen als doelpuntenmaker aan Jong PSV.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 80 een doelpunt van Julian Kania, waarna de stand 2-1 was. De Sportmonks-participantregistratie koppelt Julian Kania als doelpuntenmaker aan De Graafschap.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 81 een doelpunt van Austyn Jones, waarna de stand 3-1 was. De Sportmonks-participantregistratie koppelt Austyn Jones als doelpuntenmaker aan Jong PSV.",
+        "Sportmonks registreerde voor Jong PSV 12 en voor De Graafschap 22 bij schoten.",
+        "Sportmonks registreerde voor Jong PSV 7 en voor De Graafschap 10 bij schoten op doel.",
+        "Sportmonks registreerde voor Jong PSV 4 en voor De Graafschap 5 bij hoekschoppen.",
+        "Sportmonks registreerde voor Jong PSV 37% en voor De Graafschap 63% bij balbezit."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "64bbaabbc9cc8914a4ebe456c17ba30b3fdde6e9802b7d1bf3df396621fc7aef",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "7172ac4f721f8c5a81e1fd893e9c7b1d7515b47ee40c2b7e45f05e1a95433935",
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "64bbaabbc9cc8914a4ebe456c17ba30b3fdde6e9802b7d1bf3df396621fc7aef",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Jong PSV",
+            "De Graafschap"
+          ],
+          "fixtureId": "sm-19715838",
+          "competition": "Keuken Kampioen Divisie",
+          "fixtureStatus": "FT",
+          "lighting": "night",
+          "daypart": "night",
+          "venueName": "Sportcomplex De Herdgang",
+          "venueId": 1745,
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "venue:1745",
+          "imageIdentity": "64bbaabbc9cc8914a4ebe456c17ba30b3fdde6e9802b7d1bf3df396621fc7aef"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
+    {
+      "id": "70f57647-12f8-5cb4-aa31-fc0e7c88f2ec",
+      "matchId": "sm-19715854",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Jong FC Utrecht wint na rode kaart en late strafschop van Almere City",
+      "standfirst": "In de Keuken Kampioen Divisie versloeg Jong FC Utrecht Almere City met 3-1 na een rode kaart en een strafschop in de slotfase.",
+      "body": [
+        "Almere City kwam op voorsprong in de 41e minuut dankzij een doelpunt van Ferdy Druijf. Kort voor rust maakte Noa Dundas namens Jong FC Utrecht gelijk, waardoor de ruststand 1-1 was.",
+        "Na rust nam Jong FC Utrecht het initiatief over met een doelpunt van Oualid Agougil in de 54e minuut. In de slotfase kreeg Almere City een zware klap toen James Lawrence in de 90+2e minuut een directe rode kaart kreeg. Een minuut later benutte Tijn den Boggende een strafschop, waarmee Jong FC Utrecht de eindstand op 3-1 bracht.",
+        "De wedstrijd vond plaats in speelronde 17 van de Keuken Kampioen Divisie op 7 december 2026. De ruststand van 1-1 weerspiegelde de gelijkwaardigheid tot aan de pauze, waarna de rode kaart en strafschop in de slotfase het verschil maakten."
+      ],
+      "why_it_matters": "",
+      "category": "Keuken Kampioen Divisie",
+      "publishedAt": "2026-12-08T00:53:50.878Z",
+      "match": {
+        "homeTeam": "Jong FC Utrecht",
+        "awayTeam": "Almere City",
+        "homeScore": 3,
+        "awayScore": 1,
+        "playedAt": "2026-12-07",
+        "date": "2026-12-07T19:00:00.000Z",
+        "status": "FT",
+        "venue": {
+          "id": 102852,
+          "name": "Sportcomplex Zoudenbalch",
+          "latitude": 52.078333,
+          "longitude": 5.145833
+        },
+        "venueId": 102852,
+        "venueName": "Sportcomplex Zoudenbalch"
+      },
+      "verifiedFacts": [
+        "Jong FC Utrecht – Almere City eindigde in 3-1.",
+        "Keuken Kampioen Divisie, speelronde 17, gespeeld op 2026-12-07.",
+        "Ruststand 1-1.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 41 een doelpunt van Ferdy Druijf, waarna de stand 0-1 was. De Sportmonks-participantregistratie koppelt Ferdy Druijf als doelpuntenmaker aan Almere City.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 44 een doelpunt van Noa Dundas, waarna de stand 1-1 was. De Sportmonks-participantregistratie koppelt Noa Dundas als doelpuntenmaker aan Jong FC Utrecht.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 54 een doelpunt van Oualid Agougil, waarna de stand 2-1 was. De Sportmonks-participantregistratie koppelt Oualid Agougil als doelpuntenmaker aan Jong FC Utrecht.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 90+3 een benutte strafschop van Tijn den Boggende, waarna de stand 3-1 was. De Sportmonks-participantregistratie koppelt Tijn den Boggende als doelpuntenmaker aan Jong FC Utrecht.",
+        "Volgens de Sportmonks-wedstrijdregistratie kreeg James Lawrence een directe rode kaart in minuut 90+2.",
+        "Sportmonks registreerde voor Jong FC Utrecht 13 en voor Almere City 23 bij schoten.",
+        "Sportmonks registreerde voor Jong FC Utrecht 6 en voor Almere City 11 bij schoten op doel.",
+        "Sportmonks registreerde voor Jong FC Utrecht 3 en voor Almere City 13 bij hoekschoppen.",
+        "Sportmonks registreerde voor Jong FC Utrecht 49% en voor Almere City 51% bij balbezit."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "f23472f0b20cb4643f8fd6d638e8fd206a9f025d841aecbc8632d0f250ef5140",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "22f51ec0a63be351f0b72ed1118856ab1fd34926ee20d8d3846712a05ee7a76f",
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "f23472f0b20cb4643f8fd6d638e8fd206a9f025d841aecbc8632d0f250ef5140",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Jong FC Utrecht",
+            "Almere City"
+          ],
+          "fixtureId": "sm-19715854",
+          "competition": "Keuken Kampioen Divisie",
+          "fixtureStatus": "FT",
+          "lighting": "night",
+          "daypart": "night",
+          "venueName": "Sportcomplex Zoudenbalch",
+          "venueId": 102852,
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "venue:102852",
+          "imageIdentity": "f23472f0b20cb4643f8fd6d638e8fd206a9f025d841aecbc8632d0f250ef5140"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
     {
       "id": "a1f177b5-2aa6-5793-a793-6c78f4778d6c",
       "matchId": "sm-19722071",
