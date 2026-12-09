@@ -85,6 +85,15 @@
   // the unhyphenated compound only when Eredivisie is in verified evidence.
   const competitionPhrasing=/^(?:(?:De|Het|Een) Eredivisie(?:-wedstrijd|-speelronde)?|In de Eredivisie(?:-wedstrijd|-speelronde)?)$/i;
   const verifiedCompetitionCompound=name=>/^De Eredivisiewedstrijd$/i.test(name)&&/\beredivisie\b/.test(known);
+  // Dutch compounds describe the competition, not a new person. Require the
+  // complete competition title in an individual verified fact, never just
+  // the source publisher, an unrelated league, or an arbitrary suffix.
+  const verifiedLeagueCompound=name=>{
+   const compound=/^(Champions League|Europa League|Conference League|Premier League)-(wedstrijd|duel|speelronde)$/i.exec(name);
+   if(!compound)return false;
+   const league=' '+normalize(compound[1])+' ';
+   return facts.some(f=>typeof f==='string'&&(' '+normalize(f)+' ').includes(league));
+  };
   // A sentence-opening preposition is not a player name when it immediately
   // continues as a fully spelled, independently evidenced competition title.
   // Check the suffix at this exact match: another league mention elsewhere
@@ -160,7 +169,7 @@
    // A club's Dutch demonym is not a new player or person. This narrowly
   // grounded alias is valid only when FC Groningen is explicitly in evidence.
   const verifiedClubDemonym=name=>name==='De Groningers'&&/\bfc groningen\b/.test(known);
-  const missingNames=[...new Set(nameOccurrences.filter(entry=>{const name=entry.name;return !verifiedCompetitionOpening(entry)&&!grammaticalStatusName(name)&&!verifiedUefaCompetitionLabel(name)&&!verifiedUefaLeagueOpening(name)&&!verifiedStadiumArticle(name)&&!verifiedLeagueAbbreviation(name)&&!competitionPhrasing.test(name)&&!verifiedCompetitionCompound(name)&&!verifiedGeographicArticle(name)&&!sentenceStarters.has(name.split(' ')[0])&&!verifiedUefaStatusGrammar(name)&&!verifiedClubDemonym(name)&&!known.includes(normalize(name));}).map(entry=>entry.name))];
+  const missingNames=[...new Set(nameOccurrences.filter(entry=>{const name=entry.name;return !verifiedCompetitionOpening(entry)&&!grammaticalStatusName(name)&&!verifiedUefaCompetitionLabel(name)&&!verifiedUefaLeagueOpening(name)&&!verifiedStadiumArticle(name)&&!verifiedLeagueAbbreviation(name)&&!competitionPhrasing.test(name)&&!verifiedCompetitionCompound(name)&&!verifiedLeagueCompound(name)&&!verifiedGeographicArticle(name)&&!sentenceStarters.has(name.split(' ')[0])&&!verifiedUefaStatusGrammar(name)&&!verifiedClubDemonym(name)&&!known.includes(normalize(name));}).map(entry=>entry.name))];
   if(missingNames.length)issues.push('Controleer namen die niet in de aangeleverde feiten staan: '+missingNames.join(', ')+'.');
   const quotations=[...article.matchAll(/[“"]([^”"\n]{10,})[”"]/g)].map(m=>m[1]);
   if(quotations.some(q=>!normalize(evidence).includes(normalize(q))))issues.push('Citaat ontbreekt letterlijk in de gecontroleerde feiten. Controleer de uitspraak en de spreker.');
