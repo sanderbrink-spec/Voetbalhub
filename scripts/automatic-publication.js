@@ -64,7 +64,7 @@ const {verifiedOfficialDisciplinaryDecision}=require('../editorial-official-deci
 const {reopenVerifiedOfficialBrief,reopenVerifiedOfficialPublisher}=require('../editorial-brief-recovery71');
 const matchEvidence122=require('../editorial-match-evidence122');
 const {CREDIT}=require('../football-results52');
-const {articleUrl,officialSourceAuthority,discoverGdelt,discoverCorroboration,linkedOfficialArticles,confirmedClubSquad,scanOfficialIndexes}=require('./editorial-discovery53');
+const {articleUrl,officialSourceAuthority,discoverGdelt,discoverCorroboration,linkedOfficialArticles,indexCorroborationCandidates,confirmedClubSquad,scanOfficialIndexes}=require('./editorial-discovery53');
 const international=require('./editorial-international');
 const {oranjeDrawGroup}=require('./editorial-oranje-draw');
 const {drawWritingBrief}=require('./editorial-draw-copy339');
@@ -254,7 +254,7 @@ async function officialPage(url,fetcher=fetch){
   return {...extractPage(html,url,r.headers.get('date')),html};
  }
 }
-function discoverLinks(html,index){
+function discoverLinks(html,index,reserve=false){
  const paths=new RegExp(index.articlePath);const urls=[];
  for(const m of html.matchAll(/<a\b[^>]*href=["']([^"']+)["']/gi)){
   try{const u=new URL(m[1].replace(/&amp;/g,'&'),index.url);u.hash='';if(allowedUrl(u.href)&&host(u.href)===host(index.url)&&paths.test(u.pathname)&&u.href!==index.url&&!urls.includes(u.href))urls.push(u.href);}catch{}
@@ -263,7 +263,7 @@ function discoverLinks(html,index){
  // stories. Expand only this official UEFA index, retaining strict host/path
  // allowlisting, source date, fact and image checks for every discovered link.
  const limit=/^https:\/\/www\.uefa\.com\/uefa(?:nationsleague|championsleague|europaleague|conferenceleague)\/(?:news\/)?$/.test(index.url)?12:6;
- return [...new Set(urls.map(url=>articleUrl(url,[index])).filter(Boolean))].slice(0,limit);
+ return [...new Set(urls.map(url=>articleUrl(url,[index])).filter(Boolean))].slice(0,reserve?24:limit);
 }
 // Identify reported goals by named internationals. The event keys only group
 // source signals. The independent evidence and publication gates still apply.
@@ -2603,8 +2603,10 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
  }
  const links=new Set();
  const indexStatus=report.sources.officialIndexes=[];
+ const indexReserve=new Set();
  const indexResults=await scanOfficialIndexes(config.newsIndexes,async index=>{
   const page=await officialPage(index.url,fetcher);
+  discoverLinks(page.html,index,true).forEach(url=>indexReserve.add(url));
   return discoverLinks(page.html,index).map(url=>articleUrl(url,[index])).filter(Boolean);
  });
  for(const [i,result] of indexResults.entries()){
@@ -2666,7 +2668,13 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
   const hasSearch=report.sources.gdelt.status==='ok';
   const results=await Promise.allSettled(hasSearch
    ?research.map(doc=>discoverCorroboration(doc,config.newsIndexes,fetcher,sourceText))
-   :research.map(doc=>linkedOfficialArticles(doc,config.newsIndexes,fetcher,sourceText)));
+   :research.map(async doc=>{
+    const candidates=indexCorroborationCandidates(doc,config.newsIndexes,indexReserve,links);
+    let linked=[];
+    try{linked=await linkedOfficialArticles(doc,config.newsIndexes,fetcher,sourceText);}
+    catch(error){if(!candidates.length)throw error;report.sourceErrors.push({source:'Gericht brononderzoek',error:error.message});}
+    return [...new Set([...linked.filter(url=>!links.has(url)),...candidates])].slice(0,4);
+   }));
   const extra=new Set();
   results.forEach((result,index)=>{
    if(result.status==='fulfilled'){
@@ -2679,7 +2687,7 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
   for(const url of extra)links.add(url);
   const recovered=await Promise.all([...extra].slice(0,12).map(load));
   for(const doc of recovered)if(doc&&!discovered.some(item=>item.url===doc.url))discovered.push(doc);
-  report.sources.targetedCorroboration={attempted:results.length,method:hasSearch?'gdelt_with_publisher_link_fallback':'publisher_links',skippedUnavailableProvider:0,additionalLinks:extra.size,readable:recovered.filter(Boolean).length,
+  report.sources.targetedCorroboration={attempted:results.length,method:hasSearch?'gdelt_with_publisher_link_fallback':'publisher_links_and_index_reserve',skippedUnavailableProvider:0,additionalLinks:extra.size,readable:recovered.filter(Boolean).length,
    scoutSearch:scoutSearch?{groupKey:scoutSearch.groupKey,agentId:scoutSearch.agentId,questionCount:scoutSearch.questionCount,
     attempted:true,publicationAllowed:false}:null};
  }
