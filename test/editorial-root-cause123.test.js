@@ -35,3 +35,17 @@ test('123 only the documented fresh false-positive failure gets one retry',()=>{
  assert.equal(job.checkpoint,undefined);
  assert.equal(reopenEuropeanCompetitionName123({...job,status:'review'},record,now),false);
 });
+
+test('140A exact competition compound rejection is retried once with fresh verified evidence',()=>{
+ const hash='8e9193d0fc788077d7b3122ceb870b9a6d7d49691d912816dd8ff70341cc7e1e';
+ const job={matchId:'fd-cl-42',status:'review',failureStage:'quality',failureCategory:'journalistic_rejection',errorHash:hash,checkpoint:'old',europeanCompetitionNameRecovery123:true};
+ const record={matchId:'fd-cl-42',category:'Champions League',publishedAt:'2026-11-24T20:00:00Z',verifiedFacts:['Champions League, competitiefase.']};
+ assert.equal(reopenEuropeanCompetitionName123({...job},{...record,verifiedFacts:['Europa League.']},now),false);
+ assert.equal(reopenEuropeanCompetitionName123({...job},{...record,matchId:'fd-cl-43'},now),false);
+ assert.equal(reopenEuropeanCompetitionName123({...job},record,now+3*86400000),false);
+ assert.equal(reopenEuropeanCompetitionName123({...job,failureCategory:'technical'},record,now),false);
+ assert.equal(reopenEuropeanCompetitionName123(job,record,now),true);
+ assert.equal(job.status,'pending');
+ assert.equal(job.checkpoint,undefined);
+ assert.equal(reopenEuropeanCompetitionName123({...job,status:'review'},record,now),false);
+});
