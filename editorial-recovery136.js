@@ -250,14 +250,16 @@ function publicationBlocker(report){
 // No old approvals, text, unknown errors or stale fixtures are carried over.
 function reopenEuropeanCompetitionName123(job,record,now=Date.now()){
  const at=Date.parse(record?.publishedAt||'');
+ const compoundRejection=job?.errorHash==='8e9193d0fc788077d7b3122ceb870b9a6d7d49691d912816dd8ff70341cc7e1e';
+ const retryFlag=compoundRejection?'europeanCompetitionCompoundRecovery140':'europeanCompetitionNameRecovery123';
  if(!job||!record||!/^fd-cl-\d+$/.test(record.matchId||'')||job.matchId!==record.matchId||
   record.category!=='Champions League'||!Array.isArray(record.verifiedFacts)||
   !record.verifiedFacts.some(f=>typeof f==='string'&&/\bChampions League\b/.test(f))||
   !Number.isFinite(at)||at>now||now-at>48*3600000||
   job.status!=='review'||job.failureStage!=='quality'||job.failureCategory!=='journalistic_rejection'||
-  job.errorHash!=='b61cdb9bed18626ae3b76de631a3fafe8ff1ba01a1c47cea64394f4a5172d172'||
-  job.europeanCompetitionNameRecovery123)return false;
- job.europeanCompetitionNameRecovery123=true;job.status='pending';job.attempts=0;job.nextAttemptAt=now;
+  (!compoundRejection&&job.errorHash!=='b61cdb9bed18626ae3b76de631a3fafe8ff1ba01a1c47cea64394f4a5172d172')||
+  job[retryFlag])return false;
+ job[retryFlag]=true;job.status='pending';job.attempts=0;job.nextAttemptAt=now;
  delete job.checkpoint;
  return true;
 }
