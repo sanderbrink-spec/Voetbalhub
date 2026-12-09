@@ -123,11 +123,11 @@ function confirmedClubSquad(doc){
 // bounded discovery reserve. Slug overlap is a lead, never evidence.
 function indexCorroborationCandidates(doc,indexes,reserve,alreadySeen=new Set()){
  const family=value=>{
-  const h=new URL(value).hostname.replace(/^www\\./,'');
-  return ['knvb.nl','eurojackpotknvbbeker.nl','onsoranje.nl'].includes(h)?'knvb.nl':h.replace(/^english\\.ajax\\.nl$/,'ajax.nl');
+  const h=new URL(value).hostname.replace(/^www\./,'');
+  return ['knvb.nl','eurojackpotknvbbeker.nl','onsoranje.nl'].includes(h)?'knvb.nl':h.replace(/^english\.ajax\.nl$/,'ajax.nl');
  };
  let origin;try{origin=family(doc.url);}catch{return [];}
- const terms=researchTerms(doc.title).filter(t=>!/^\\d+$/.test(t));
+ const terms=researchTerms(doc.title).filter(t=>!/^\d+$/.test(t));
  if(terms.length<2)return [];
  const ranked=new Map();
  for(const value of reserve||[]){
