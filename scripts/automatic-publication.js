@@ -2983,11 +2983,11 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
    const record=group.matchRecord;
    const publishedAt=Date.parse(record?.publishedAt||group[0].publishedAt);
    const evidence=groupEvidenceHash(group);
-   const action=recoveryDesk.decide(job,{ageHours:(now-publishedAt)/3600000,
-    maxAgeHours:record?48:config.maxAgeHours,evidence,alternateWriter:alternateWriterAvailable136});
-   const started=recoveryStarts<2 && recoveryDesk.reopen(job,action,evidence,now);
+   const {action,started,previousReason}=recoveryDesk.recoverForRound(job,{record,
+    ageHours:(now-publishedAt)/3600000,maxAgeHours:record?48:config.maxAgeHours,
+    evidence,alternateWriter:alternateWriterAvailable136,remaining:2-recoveryStarts,now});
    report.signals.push({route:record?'match':'news',topic:group[0].title,
-    outcome:'editor_recovery_decision',action,started,previousReason:job.reason});
+    outcome:'editor_recovery_decision',action,started,previousReason});
    if(!started){
     if(action==='expired')durable.queue.finish(job,'skipped',now,{reason:'expired_story'});
     continue;
@@ -3219,8 +3219,7 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
     report.signals.push({route:'match',matchId:job.matchId,outcome:'utrecht_nec_dual_scorer_narrative_retry_v71'});
    if(editorialRecovery136.reopenUtrechtNecVerifiedGoalClauseV71(job,group.matchRecord,now))
     report.signals.push({route:'match',matchId:job.matchId,outcome:'utrecht_nec_source_proven_final_clause_retry_v71'});
-   if(editorialRecovery136.reopenEuropeanCompetitionName123(job,group.matchRecord,now))
-    report.signals.push({route:'match',matchId:job.matchId,outcome:'verified_european_competition_name_retry_123'});
+   // Competition-name recovery is admitted once by recoverForRound above.
    if(editorialRecovery136.reopenVerifiedMatch(job,group.matchRecord,now)){
     report.signals.push({route:'match',matchId:job.matchId,outcome:'verified_match_writer_recovery_v136'});
    }
