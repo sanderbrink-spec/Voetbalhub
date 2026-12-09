@@ -133,3 +133,48 @@ test('V98 provider HTTP 400 is a permanent request failure even when legacy word
  assert.equal(job.failureCategory,'journalistic_rejection');
  assert.equal(job.reason,'editorial_review_required');
 });
+
+test('141A2 one fixture retains identity across evidence changes and process restarts',()=>{
+ const make=(matchId,text)=>Object.assign([{url:'https://www.sportmonks.com/football-api/',text}],{
+  matchRecord:{matchId,publishedAt:'2026-11-04T10:00:00Z',verifiedFacts:[text]}});
+ let q=new EditorialQueue();
+ const first=q.enqueue(make('sm-123','Geverifieerde uitslag'),now);
+ q.fail(first,Error('Onbewezen bewering'),now,{stage:'quality'});
+ const hash=first.observedEvidenceHash;
+ q=new EditorialQueue(JSON.parse(JSON.stringify(q.records)));
+ const next=q.enqueue(make('sm-123','Geverifieerde uitslag met doelpunten'),now+1000);
+ assert.equal(next.id,first.id);assert.equal(next.status,'review');assert.equal(next.attempts,1);
+ assert.notEqual(next.observedEvidenceHash,hash);
+ assert.equal(next.eventPublishedAt,Date.parse('2026-11-04T10:00:00Z'));
+ assert.equal(q.records.length,1);
+ assert.notEqual(q.enqueue(make('sm-124','Geverifieerde uitslag'),now).id,first.id);
+ assert.notEqual(q.enqueue(make('fd-cl-123','Geverifieerde uitslag'),now).id,first.id);
+});
+test('141A2 legacy duplicate fixtures are archived without reviving publication or losing recovery history',()=>{
+ const old={id:'old',matchId:'sm-123',status:'review',attempts:2,createdAt:now-1000,
+  recoveryHistory:[{action:'rewrite',evidence:'a',at:now-1000}],europeanCompetitionCompoundRecovery140:true,checkpoint:'old'};
+ const current={id:'current',matchId:'sm-123',status:'review',attempts:1,createdAt:now,
+  recoveryHistory:[{action:'alternate_writer',evidence:'b',at:now}]};
+ const q=new EditorialQueue([old,current]);
+ const docs=Object.assign([{url:'https://www.sportmonks.com/football-api/',text:'Uitslag'}],{
+  matchRecord:{matchId:'sm-123',publishedAt:'2026-11-04T10:00:00Z',verifiedFacts:['Uitslag']}});
+ assert.equal(q.enqueue(docs,now),current);
+ assert.equal(old.status,'superseded');assert.equal(old.supersededBy,'current');
+ assert.equal(old.checkpoint,undefined);assert.equal(current.attempts,2);
+ assert.equal(current.recoveryHistory.length,2);
+ assert.equal(current.europeanCompetitionCompoundRecovery140,true);
+ assert.equal(q.due(old,now),false);
+ q.finish(current,'published',now);
+ assert.equal(q.enqueue(docs,now+1000).status,'published');
+ assert.equal(q.records.length,2);
+});
+test('141A2 a provider cooldown is not bypassed by a new evidence packet',()=>{
+ const q=new EditorialQueue([
+  {id:'quota',matchId:'sm-123',status:'retry',failureCategory:'provider_quota',nextAttemptAt:now+3600000,attempts:0,createdAt:now},
+  {id:'pending',matchId:'sm-123',status:'pending',nextAttemptAt:now,attempts:0,createdAt:now+1000}
+ ]);
+ const docs=Object.assign([{url:'https://www.sportmonks.com/football-api/',text:'Uitslag'}],{matchRecord:{matchId:'sm-123',verifiedFacts:['Uitslag']}});
+ const selected=q.enqueue(docs,now);
+ assert.equal(selected.id,'quota');assert.equal(q.due(selected,now),false);
+ assert.equal(q.records[1].status,'superseded');
+});
