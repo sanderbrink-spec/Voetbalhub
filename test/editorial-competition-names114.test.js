@@ -49,7 +49,7 @@ test('140A: verified competition compounds are not invented proper names',()=>{
 });
 test('140A: no exemption for arbitrary suffixes or unsupported players',()=>{
  const evidence=['Champions League, competitiefase.'];
- assert.ok(missing(check('Een Champions League-trainer sprak.',evidence)).some(x=>x.includes('Champions League-trainer')));
+ assert.ok(missing(check('Deze trainer heet geen Champions League-trainer.',evidence)).some(x=>x.includes('Champions League-trainer')));
  assert.ok(missing(check('In deze Champions League-wedstrijd scoorde Fictus Verzon.',evidence)).some(x=>x.includes('Fictus Verzon')));
  assert.ok(missing(check('In deze Europa League-wedstrijd speelde de club.',evidence)).some(x=>x.includes('Europa League-wedstrijd')));
 });
