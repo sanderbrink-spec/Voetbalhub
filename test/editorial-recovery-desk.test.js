@@ -107,3 +107,40 @@ test('publication retains only reviewed scores bound to the exact public copy',(
  assert.equal(desk.exemplarInstructions([{...stored,journalismScore:99}],'announcement'),'');
  assert.equal(desk.exemplarInstructions([{...article,journalismScore:94,reliabilityScore:99}],'announcement'),'');
 });
+
+test('141A1 exhausted generic recovery cannot hide a documented competition repair',()=>{
+ const now=Date.parse('2026-12-09T22:00:00Z');
+ const record={matchId:'fd-cl-575415',category:'Champions League',publishedAt:'2026-12-08T22:00:00Z',verifiedFacts:['Champions League, competitiefase.']};
+ const job={matchId:record.matchId,status:'review',reason:'editorial_review_required',failureStage:'quality',
+  failureCategory:'journalistic_rejection',errorHash:'8e9193d0fc788077d7b3122ceb870b9a6d7d49691d912816dd8ff70341cc7e1e',
+  recoveryHistory:[{action:'rewrite',evidence:'a'},{action:'alternate_writer',evidence:'a'}],checkpoint:'old'};
+ const input={record,ageHours:24,maxAgeHours:48,evidence:'a',remaining:2,alternateWriter:true,now};
+ assert.equal(desk.decide(job,input),'exhausted');
+ assert.equal(desk.recoverForRound({...job},{...input,remaining:0}).action,'round_budget');
+ assert.equal(desk.recoverForRound({...job},{...input,ageHours:49}).action,'expired');
+ assert.equal(desk.recoverForRound({...job,errorHash:'unrelated'},input).action,'exhausted');
+ assert.equal(desk.recoverForRound({...job},{...input,record:{...record,verifiedFacts:['Europa League.']}}).started,false);
+ assert.equal(desk.recoverForRound({...job},{...input,record:{...record,matchId:'fd-cl-1'}}).started,false);
+ assert.equal(desk.recoverForRound({...job,status:'published'},input).started,false);
+ assert.equal(desk.recoverForRound({...job,status:'duplicate'},input).started,false);
+ assert.deepEqual(desk.recoverForRound(job,input),{action:'verified_competition_name_repair',started:true,previousReason:'editorial_review_required'});
+ assert.equal(job.status,'pending');
+ assert.equal(job.checkpoint,undefined);
+ assert.equal(job.recoveryHistory.length,3);
+ assert.equal(job.recoveryHistory[2].action,'rewrite');
+ job.status='review';
+ assert.equal(desk.recoverForRound(job,{...input,evidence:'b'}).action,'exhausted');
+});
+test('141A1 central gate preserves generic budget and verified repair routing',()=>{
+ const input={ageHours:1,maxAgeHours:48,evidence:'a',alternateWriter:true,remaining:2,now:1};
+ const job={status:'review',failureStage:'quality',failureCategory:'journalistic_rejection'};
+ assert.equal(desk.recoverForRound(job,input).action,'rewrite');
+ job.status='review';
+ assert.equal(desk.recoverForRound(job,input).action,'alternate_writer');
+ job.status='review';
+ assert.equal(desk.recoverForRound(job,input).action,'exhausted');
+ const source=require('node:fs').readFileSync(require.resolve('../scripts/automatic-publication'),'utf8');
+ const gate=source.indexOf('recoveryDesk.recoverForRound(job,');
+ assert.ok(gate>0&&gate<source.indexOf("if(!started){",gate));
+ assert.ok(!source.includes('editorialRecovery136.reopenEuropeanCompetitionName123(job,'));
+});
