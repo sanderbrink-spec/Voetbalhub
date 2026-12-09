@@ -36,3 +36,23 @@ test('114A: fabricated player stays blocked even with a verified league title',(
   ['Premier League: doelpunt in deze competitie.']);
  assert.ok(missing(result).some(x=>x.includes('Fictus Verzon')),result.join(' | '));
 });
+
+test('140A: verified competition compounds are not invented proper names',()=>{
+ for(const league of ['Champions League','Europa League','Conference League','Premier League']){
+  for(const suffix of ['wedstrijd','duel','speelronde']){
+   const phrase=league+'-'+suffix;
+   const result=check('In deze '+phrase+' speelde de club.',[league+', competitiefase.']);
+   assert.deepEqual(missing(result),[],result.join(' | '));
+   assert.ok(missing(check('In deze '+phrase+' speelde de club.',['Eredivisie, competitiefase.'])).some(x=>x.includes(phrase)),phrase);
+  }
+ }
+});
+test('140A: no exemption for arbitrary suffixes or unsupported players',()=>{
+ const evidence=['Champions League, competitiefase.'];
+ assert.ok(missing(check('Een Champions League-trainer sprak.',evidence)).some(x=>x.includes('Champions League-trainer')));
+ assert.ok(missing(check('In deze Champions League-wedstrijd scoorde Fictus Verzon.',evidence)).some(x=>x.includes('Fictus Verzon')));
+ assert.ok(missing(check('In deze Europa League-wedstrijd speelde de club.',evidence)).some(x=>x.includes('Europa League-wedstrijd')));
+});
+test('140A: separate facts do not manufacture a competition title',()=>{
+ assert.ok(missing(check('In deze Champions League-wedstrijd speelde de club.',['Champions','League'])).some(x=>x.includes('Champions League-wedstrijd')));
+});
