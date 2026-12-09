@@ -119,6 +119,28 @@ function confirmedClubSquad(doc){
  return confirmation.test(text);
 }
 
+// When GDELT is down, use previously fetched official index pages as a
+// bounded discovery reserve. Slug overlap is a lead, never evidence.
+function indexCorroborationCandidates(doc,indexes,reserve,alreadySeen=new Set()){
+ const family=value=>{
+  const h=new URL(value).hostname.replace(/^www\./,'');
+  return ['knvb.nl','eurojackpotknvbbeker.nl','onsoranje.nl'].includes(h)?'knvb.nl':h.replace(/^english\.ajax\.nl$/,'ajax.nl');
+ };
+ let origin;try{origin=family(doc.url);}catch{return [];}
+ const terms=researchTerms(doc.title).filter(t=>!/^\d+$/.test(t));
+ if(terms.length<2)return [];
+ const ranked=new Map();
+ for(const value of reserve||[]){
+  const url=articleUrl(value,indexes);
+  if(!url||alreadySeen.has(url)||family(url)===origin||ranked.has(url))continue;
+  const slug=new URL(url).pathname.split('/').filter(Boolean).at(-1)||'';
+  const words=new Set(slug.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean));
+  const score=terms.filter(t=>words.has(t)).length;
+  if(score>=2)ranked.set(url,score);
+ }
+ return [...ranked].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,4).map(([url])=>url);
+}
+
 // An outbound link is a lead only. The normal loader checks the publisher,
  // freshness and literal evidence after following it.
 async function linkedOfficialArticles(doc,indexes,fetcher,readBody){
@@ -165,4 +187,4 @@ async function scanOfficialIndexes(indexes, readIndex) {
  return results;
 }
 
-module.exports = { articleUrl, officialSourceAuthority, discoverGdelt, researchTerms, discoverCorroboration, linkedOfficialArticles, confirmedClubSquad, scanOfficialIndexes };
+module.exports = { articleUrl, officialSourceAuthority, discoverGdelt, researchTerms, discoverCorroboration, linkedOfficialArticles, indexCorroborationCandidates, confirmedClubSquad, scanOfficialIndexes };
