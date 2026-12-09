@@ -55,6 +55,28 @@ function reopen(job, action, evidence, now) {
  return true;
 }
 
+// The single admission gate runs before any legacy review recovery. A precisely
+// documented validator correction may have one additional trial; exhausted
+// generic retries must not hide that correction or reset the retry history.
+// Scope and freshness are independently checked by the registered repair.
+function recoverForRound(job,{record,ageHours,maxAgeHours,evidence,alternateWriter,remaining,now=Date.now()}){
+ const previousReason=job?.reason;
+ const result=(action,started=false)=>({action,started,previousReason});
+ if(job?.status!=='review')return result(null);
+ if(!Number.isFinite(ageHours)||ageHours<0||ageHours>maxAgeHours)return result('expired');
+ if(!Number.isInteger(remaining)||remaining<=0)return result('round_budget');
+ if(job.reason==='software_error')return result('hold');
+ if(record&&job.matchId===record.matchId&&
+    require('./editorial-recovery136').reopenEuropeanCompetitionName123(job,record,now)){
+  job.recoveryHistory=[...(job.recoveryHistory||[]),{
+   action:'rewrite',evidence,at:now,repair:'verified_competition_name_123_140'
+  }];
+  return result('verified_competition_name_repair',true);
+ }
+ const action=decide(job,{ageHours,maxAgeHours,evidence,alternateWriter});
+ return result(action,reopen(job,action,evidence,now));
+}
+
 // Keep passage references exact. On research include middle paragraphs previously
 // omitted by the normal excerpt selector, with a fixed input budget per source.
 function researchFragments(doc, normal) {
@@ -106,4 +128,4 @@ function exemplarInstructions(articles, kind) {
  return 'Leer van '+examples.length+' gepubliceerde kwaliteitsvoorbeelden van dezelfde artikelsoort (journalistiek minimaal 90 en betrouwbaarheid minimaal 95). Hun gebruikelijke structuur: '+typical+' inhoudelijke bodyalinea’s, circa '+words+' woorden per alinea. Dit is een stijlreferentie, geen lengte-eis; de beschikbare feiten en verplichte artikelstructuur blijven leidend. Open met de bewezen nieuwswaarde, verdiep die per alinea met een nieuw feit en gebruik natuurlijk actief voetbal-Nederlands. Neem geen namen, feiten, formuleringen of conclusies uit oude artikelen over.';
 }
 
-module.exports = {publicationExampleMetadata, exemplarInstructions, decide, reopen, rewriteBrief, researchFragments, remember, instructions};
+module.exports = {publicationExampleMetadata, exemplarInstructions, decide, reopen, recoverForRound, rewriteBrief, researchFragments, remember, instructions};
