@@ -64,7 +64,7 @@ const {verifiedOfficialDisciplinaryDecision}=require('../editorial-official-deci
 const {reopenVerifiedOfficialBrief,reopenVerifiedOfficialPublisher}=require('../editorial-brief-recovery71');
 const matchEvidence122=require('../editorial-match-evidence122');
 const {CREDIT}=require('../football-results52');
-const {articleUrl,officialSourceAuthority,discoverGdelt,discoverCorroboration,linkedOfficialArticles,indexCorroborationCandidates,confirmedClubSquad,scanOfficialIndexes}=require('./editorial-discovery53');
+const {articleUrl,officialSourceAuthority,discoverGdelt,discoverCorroboration,linkedOfficialArticles,indexCorroborationCandidates,confirmedClubSquad,scanOfficialIndexes,unsupportedNewsResult,corroborationPriority,mergeResearchLinks}=require('./editorial-discovery53');
 const international=require('./editorial-international');
 const {oranjeDrawGroup}=require('./editorial-oranje-draw');
 const {drawWritingBrief}=require('./editorial-draw-copy339');
@@ -2653,28 +2653,33 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
    .filter(([,at])=>Number.isFinite(at)&&now-at<3600000).sort((a,b)=>b[1]-a[1]).slice(0,100));
   const researchKey=doc=>sha(JSON.stringify([doc.url,doc.text||doc.title,report.sources.gdelt.status]));
   const rejectedUrls=new Set(durable.queue.records.filter(job=>job.status==='review'&&job.failureStage==='verification').flatMap(job=>job.urls||[]));
+  const researchRank=doc=>corroborationPriority(doc,{scoring:Boolean(internationalScoring(doc))});
   const research=discovered.filter(doc=>{
    const at=Date.parse(doc.publishedAt||'');
    return Number.isFinite(at)&&at<=now&&now-at<=24*3600000&&
-    !recentMisses[researchKey(doc)]&&(rejectedUrls.has(doc.url)||nationallyRelevant(doc)&&!primaryAuthority(doc))&&
+    !recentMisses[researchKey(doc)]&&researchRank(doc)>=0&&(rejectedUrls.has(doc.url)||nationallyRelevant(doc)&&!primaryAuthority(doc))&&
     !partnerDocuments(doc,discovered).length;
-  }).sort((a,b)=>editorialPriority(b)-editorialPriority(a)||Date.parse(b.publishedAt)-Date.parse(a.publishedAt)).slice(0,3);
+  }).sort((a,b)=>researchRank(b)-researchRank(a)||editorialPriority(b)-editorialPriority(a)||Date.parse(b.publishedAt)-Date.parse(a.publishedAt)).slice(0,3);
   // If the global search provider is unavailable, avoid repeating the same
   // rate-limited or stalled request three times in the same cycle.
   const suggestedSearch=require('./editorial-scout-search127').selectScoutSearch({leads,notes:researchNotes,now,existing:research});
   const scoutSearch=suggestedSearch&&!recentMisses[researchKey(suggestedSearch)]?suggestedSearch:null;
   // Replace at most one of three search slots; preserve all evidence checks.
-  if(scoutSearch){if(research.length===3)research.pop();research.push(scoutSearch);}
+  const scoutAdmitted=Boolean(scoutSearch&&(research.length<3||researchRank(research.at(-1))<2)&&corroborationPriority(scoutSearch)>=0);
+  if(scoutAdmitted){if(research.length===3)research.pop();research.push(scoutSearch);}
   const hasSearch=report.sources.gdelt.status==='ok';
-  const results=await Promise.allSettled(hasSearch
-   ?research.map(doc=>discoverCorroboration(doc,config.newsIndexes,fetcher,sourceText))
-   :research.map(async doc=>{
-    const candidates=indexCorroborationCandidates(doc,config.newsIndexes,indexReserve,links);
-    let linked=[];
-    try{linked=await linkedOfficialArticles(doc,config.newsIndexes,fetcher,sourceText);}
-    catch(error){if(!candidates.length)throw error;report.sourceErrors.push({source:'Gericht brononderzoek',error:error.message});}
-    return [...new Set([...linked.filter(url=>!links.has(url)),...candidates])].slice(0,4);
-   }));
+  const results=await Promise.allSettled(research.map(async doc=>{
+   const candidates=indexCorroborationCandidates(doc,config.newsIndexes,indexReserve,links);
+   let primary=[];
+   try{
+    primary=hasSearch?await discoverCorroboration(doc,config.newsIndexes,fetcher,sourceText):
+     await linkedOfficialArticles(doc,config.newsIndexes,fetcher,sourceText);
+   }catch(error){
+    if(!candidates.length)throw error;
+    report.sourceErrors.push({source:'Gericht brononderzoek',error:error.message});
+   }
+   return mergeResearchLinks(primary,candidates,config.newsIndexes,links);
+  }));
   const extra=new Set();
   results.forEach((result,index)=>{
    if(result.status==='fulfilled'){
@@ -2687,8 +2692,8 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
   for(const url of extra)links.add(url);
   const recovered=await Promise.all([...extra].slice(0,12).map(load));
   for(const doc of recovered)if(doc&&!discovered.some(item=>item.url===doc.url))discovered.push(doc);
-  report.sources.targetedCorroboration={attempted:results.length,method:hasSearch?'gdelt_with_publisher_link_fallback':'publisher_links_and_index_reserve',skippedUnavailableProvider:0,additionalLinks:extra.size,readable:recovered.filter(Boolean).length,
-   scoutSearch:scoutSearch?{groupKey:scoutSearch.groupKey,agentId:scoutSearch.agentId,questionCount:scoutSearch.questionCount,
+  report.sources.targetedCorroboration={attempted:results.length,method:hasSearch?'gdelt_with_publisher_link_and_index_reserve':'publisher_links_and_index_reserve',skippedUnavailableProvider:0,additionalLinks:extra.size,readable:recovered.filter(Boolean).length,
+   scoutSearch:scoutAdmitted?{groupKey:scoutSearch.groupKey,agentId:scoutSearch.agentId,questionCount:scoutSearch.questionCount,
     attempted:true,publicationAllowed:false}:null};
  }
  report.counts.found=focusSourceUrl||fixtureFocus?linksToRead.length:links.size;
@@ -2770,7 +2775,7 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
   const scoring=internationalScoring(doc);
   if(!draw&&!nationallyRelevant(doc,scoring)){signal.outcome='no_national_relevance';continue;}
   report.counts.relevant++;
-  if(!scoring&&/\b(?:uitgeschakeld|nederlaag|overwinning|zege|verslaat|wint|won|doelpunten|nabeschouwing|samenvatting|highlights|liveblog|in beeld|komt tekort)\b/i.test(doc.title)){signal.outcome='unsupported_result';continue;}
+  if(unsupportedNewsResult(doc.title,Boolean(scoring))){signal.outcome='unsupported_result';continue;}
   if(!validationOnly&&published.some(a=>articleUrl(a.sources?.[0]?.url,config.newsIndexes)===linkFor(doc))){signal.outcome='duplicate_primary_source';continue;}
   report.counts.eligible++;
   if(draw){
