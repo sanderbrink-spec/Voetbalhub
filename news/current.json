@@ -1,8 +1,121 @@
 {
   "rightsPolicyVersion": 26,
-  "rightsExpiresAt": 1796825453065,
-  "count": 15,
+  "rightsExpiresAt": 1797022359987,
+  "count": 16,
   "articles": [
+    {
+      "id": "7069b85c-e90c-5027-a52c-bef9ba1fb40f",
+      "matchId": "fd-cl-575414",
+      "articleKind": "score_update",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Viking FK en Feyenoord Rotterdam spelen gelijk in Champions League",
+      "standfirst": "De wedstrijd tussen Viking FK en Feyenoord Rotterdam eindigde in 3-3, met een ruststand van 2-1 in de competitiefase van de Champions League.",
+      "body": [
+        "De wedstrijd in de Champions League tussen Viking FK en Feyenoord Rotterdam kende een ruststand van 2-1, waarna beide teams in de tweede helft nog twee keer scoorden.",
+        "Uiteindelijk eindigde het duel in een 3-3 gelijkspel, waarmee geen van beide ploegen de volle winst pakte in deze competitiefase.",
+        "Football data provided by the Football-Data.org API"
+      ],
+      "why_it_matters": "",
+      "category": "Champions League",
+      "publishedAt": "2026-12-08T19:50:18.590Z",
+      "match": {
+        "homeTeam": "Viking FK",
+        "awayTeam": "Feyenoord Rotterdam",
+        "homeScore": 3,
+        "awayScore": 3,
+        "playedAt": "2026-12-08"
+      },
+      "verifiedFacts": [
+        "Viking FK – Feyenoord Rotterdam eindigde in 3-3.",
+        "Champions League, competitiefase, gespeeld op 2026-12-08.",
+        "Ruststand 2-1."
+      ],
+      "sources": [
+        {
+          "url": "https://www.football-data.org/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "0a48cd243dcd17fccecc23c9b94c9f445957e062f49ecadae0deac56b8935588",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "7ad368bdc0bfa42fe05c6ab03a349a434ff57906f68a56aa22ddc19f2773601e",
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "0a48cd243dcd17fccecc23c9b94c9f445957e062f49ecadae0deac56b8935588",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Viking FK",
+            "Feyenoord Rotterdam"
+          ],
+          "fixtureId": "fd-cl-575414",
+          "competition": "Champions League",
+          "lighting": "neutral",
+          "daypart": "neutral",
+          "venueName": "",
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "home:vikingfk",
+          "imageIdentity": "0a48cd243dcd17fccecc23c9b94c9f445957e062f49ecadae0deac56b8935588"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
     {
       "id": "459b3fd5-8a75-5f20-a865-d4874fea2cb8",
       "matchId": "sm-19715857",
@@ -2002,6 +2115,6 @@
     }
   ],
   "imagePolicyVersion": 69,
-  "mirroredAt": "2026-12-08T02:10:52.696Z",
+  "mirroredAt": "2026-12-10T08:52:39.491Z",
   "source": "https://voetbalhub-redactie.onrender.com/articles"
 }
