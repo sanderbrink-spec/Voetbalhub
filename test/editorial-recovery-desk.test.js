@@ -174,3 +174,20 @@ test('141B2 only reopens the three documented score writing failures with curren
  job.status='review';
  assert.equal(desk.recoverForRound(job,{...input,evidence:'b'}).action,'exhausted');
 });
+
+test('141B2 other two observed match identities are individually bound to their own rejection hash',()=>{
+ const now=Date.parse('2026-12-10T16:00:00Z');
+ for(const [matchId,errorHash] of [
+  ['fd-cl-575280','ac0e91652d76ead015364670d8541df6a23b2fd304ad4c68623cd1875ed0b3b4'],
+  ['fd-cl-575286','a0f1a509852c4dede2347a90886ac669ba51aa71f4381716fb993a3a617553d2']
+ ]){
+  const job={matchId,errorHash,status:'review',reason:'editorial_review_required',failureStage:'quality',
+   failureCategory:'journalistic_rejection',recoveryHistory:[{action:'rewrite'},{action:'alternate_writer'}]};
+  const record={matchId,publishedAt:'2026-12-09T22:00:00Z',articleKind:'score_update',
+   match:{homeTeam:'Club A',awayTeam:'Club B',homeScore:2,awayScore:1},
+   verifiedFacts:['Club A – Club B eindigde in 2-1.','Ruststand 0-1.']};
+  const input={record,ageHours:18,maxAgeHours:48,evidence:'a',remaining:2,alternateWriter:true,now};
+  assert.equal(desk.recoverForRound({...job,errorHash:'wrong'},input).started,false);
+  assert.equal(desk.recoverForRound(job,input).started,true);
+ }
+});
