@@ -58,6 +58,48 @@ class EditorialQueue {
   this.records=records;
  }
  enqueue(docs,now=Date.now()) {
+  const match=docs.matchRecord;
+  // A verified provider fixture is one result dossier even when the evidence
+  // packet changes from score_update to match_report. Do not equate different
+  // provider IDs or merge previews with results.
+  if(match&&typeof match.matchId==='string'&&match.matchId.trim()){
+   const identity='match:'+match.matchId;
+   const evidenceHash=crypto.createHash('sha256').update(JSON.stringify([queueKey(docs),match.verifiedFacts])).digest('hex');
+   const candidates=this.records.filter(j=>j.matchId===match.matchId&&j.status!=='superseded');
+   const rank=j=>j.status==='published'?5:j.status==='duplicate'?4:
+    j.status==='retry'&&j.failureCategory==='provider_quota'?3:j.status==='review'?2:
+    ['pending','retry'].includes(j.status)?1:0;
+   // Prefer terminal proof, then provider cooldown, then an existing review
+   // over fresh work. Never use a changed source to reset rejected attempts.
+   candidates.sort((a,b)=>rank(b)-rank(a)||
+    (rank(a)===3?(b.nextAttemptAt||0)-(a.nextAttemptAt||0):0)||
+    (b.recoveryHistory?.length||0)-(a.recoveryHistory?.length||0)||
+    (b.updatedAt||b.createdAt||0)-(a.updatedAt||a.createdAt||0));
+   let job=candidates[0];
+   if(!job){
+    const id=crypto.createHash('sha256').update(JSON.stringify([identity])).digest('hex');
+    job={id,matchId:match.matchId,urls:docs.map(d=>d.url),status:'pending',attempts:0,createdAt:now,nextAttemptAt:now};
+    this.records.push(job);
+   }
+   job.dossierIdentity=identity;
+   job.observedEvidenceHash=evidenceHash;
+   const at=Date.parse(match.publishedAt||'');
+   if(Number.isFinite(at)&&at<=now)job.eventPublishedAt=at;
+   // Preserve the most conservative recovery history. Other records retain
+   // their diagnostics and flags; superseded is not publication or approval.
+   for(const other of candidates.slice(1)){
+    if(!['pending','retry','review'].includes(other.status))continue;
+    job.attempts=Math.max(job.attempts||0,other.attempts||0);
+    const history=job.recoveryHistory||[];
+    const extra=(other.recoveryHistory||[]).filter(entry=>!history.some(h=>h.action===entry.action&&h.evidence===entry.evidence&&h.repair===entry.repair));
+    if(extra.length)job.recoveryHistory=[...history,...extra].sort((a,b)=>(a.at||0)-(b.at||0));
+    // Keep consumed one-off repairs across legacy copies.
+    for(const [key,value] of Object.entries(other))if(value===true&&/recover|retried|retry/i.test(key))job[key]=true;
+    other.supersededBy=job.id;
+    this.finish(other,'superseded',now,{reason:'same_verified_fixture'});
+   }
+   return job;
+  }
   const id=queueKey(docs);let job=this.records.find(j=>j.id===id);
   if(!job){job={id,urls:docs.map(d=>d.url),status:'pending',attempts:0,createdAt:now,nextAttemptAt:now};this.records.push(job);}
   return job;
