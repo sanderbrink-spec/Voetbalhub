@@ -144,3 +144,50 @@ test('141A1 central gate preserves generic budget and verified repair routing',(
  assert.ok(gate>0&&gate<source.indexOf("if(!started){",gate));
  assert.ok(!source.includes('editorialRecovery136.reopenEuropeanCompetitionName123(job,'));
 });
+
+test('141B2 only reopens the three documented score writing failures with current verified score context',()=>{
+ const now=Date.parse('2026-12-10T16:00:00Z');
+ const record={matchId:'fd-cl-575290',publishedAt:'2026-12-09T22:00:00Z',articleKind:'score_update',
+  match:{homeTeam:'Club A',awayTeam:'Club B',homeScore:1,awayScore:1},
+  verifiedFacts:['Club A – Club B eindigde in 1-1.','Ruststand 0-1.']};
+ const make=()=>({matchId:record.matchId,status:'review',reason:'editorial_review_required',
+  failureStage:'quality',failureCategory:'journalistic_rejection',
+  errorHash:'77b31026cdb8d7b48c4a0b6f8dc76d640fc543b3fc4933fcf4bac902390cc156',
+  recoveryHistory:[{action:'rewrite',evidence:'a'},{action:'alternate_writer',evidence:'a'}],checkpoint:'old'});
+ const input={record,ageHours:18,maxAgeHours:48,evidence:'a',remaining:2,alternateWriter:true,now};
+ assert.equal(desk.recoverForRound(make(),{...input,remaining:0}).action,'round_budget');
+ assert.equal(desk.recoverForRound(make(),{...input,ageHours:49}).action,'expired');
+ assert.equal(desk.recoverForRound({...make(),status:'published'},input).started,false);
+ assert.equal(desk.recoverForRound({...make(),status:'duplicate'},input).started,false);
+ assert.equal(desk.recoverForRound({...make(),errorHash:'unrelated'},input).started,false);
+ assert.equal(desk.recoverForRound({...make(),reason:'software_error'},input).started,false);
+ assert.equal(desk.recoverForRound(make(),{...input,record:{...record,matchId:'other'}}).started,false);
+ assert.equal(desk.recoverForRound(make(),{...input,record:{...record,publishedAt:'2026-12-07'}}).started,false);
+ assert.equal(desk.recoverForRound(make(),{...input,record:{...record,verifiedFacts:record.verifiedFacts.slice(0,1)}}).started,false);
+ assert.equal(desk.recoverForRound(make(),{...input,record:{...record,verifiedFacts:[record.verifiedFacts[0],'Ruststand 2-1.']}}).started,false);
+ const job=make();
+ assert.equal(desk.recoverForRound(job,input).action,'verified_score_writing_repair');
+ assert.equal(job.status,'pending');
+ assert.equal(job.checkpoint,undefined);
+ assert.equal(job.recoveryHistory.length,3);
+ assert.equal(job.recoveryHistory[2].repair,'verified_score_writing_141b1');
+ job.status='review';
+ assert.equal(desk.recoverForRound(job,{...input,evidence:'b'}).action,'exhausted');
+});
+
+test('141B2 other two observed match identities are individually bound to their own rejection hash',()=>{
+ const now=Date.parse('2026-12-10T16:00:00Z');
+ for(const [matchId,errorHash] of [
+  ['fd-cl-575280','ac0e91652d76ead015364670d8541df6a23b2fd304ad4c68623cd1875ed0b3b4'],
+  ['fd-cl-575286','a0f1a509852c4dede2347a90886ac669ba51aa71f4381716fb993a3a617553d2']
+ ]){
+  const job={matchId,errorHash,status:'review',reason:'editorial_review_required',failureStage:'quality',
+   failureCategory:'journalistic_rejection',recoveryHistory:[{action:'rewrite'},{action:'alternate_writer'}]};
+  const record={matchId,publishedAt:'2026-12-09T22:00:00Z',articleKind:'score_update',
+   match:{homeTeam:'Club A',awayTeam:'Club B',homeScore:2,awayScore:1},
+   verifiedFacts:['Club A – Club B eindigde in 2-1.','Ruststand 0-1.']};
+  const input={record,ageHours:18,maxAgeHours:48,evidence:'a',remaining:2,alternateWriter:true,now};
+  assert.equal(desk.recoverForRound({...job,errorHash:'wrong'},input).started,false);
+  assert.equal(desk.recoverForRound(job,input).started,true);
+ }
+});
