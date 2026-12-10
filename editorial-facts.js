@@ -169,7 +169,13 @@
    // A club's Dutch demonym is not a new player or person. This narrowly
   // grounded alias is valid only when FC Groningen is explicitly in evidence.
   const verifiedClubDemonym=name=>name==='De Groningers'&&/\bfc groningen\b/.test(known);
-  const missingNames=[...new Set(nameOccurrences.filter(entry=>{const name=entry.name;return !verifiedCompetitionOpening(entry)&&!grammaticalStatusName(name)&&!verifiedUefaCompetitionLabel(name)&&!verifiedUefaLeagueOpening(name)&&!verifiedStadiumArticle(name)&&!verifiedLeagueAbbreviation(name)&&!competitionPhrasing.test(name)&&!verifiedCompetitionCompound(name)&&!verifiedLeagueCompound(name)&&!verifiedGeographicArticle(name)&&!sentenceStarters.has(name.split(' ')[0])&&!verifiedUefaStatusGrammar(name)&&!verifiedClubDemonym(name)&&!known.includes(normalize(name));}).map(entry=>entry.name))];
+  // A finite, evidence-bound short club name, not a generic name exemption.
+  // Both the registered participant and its full official name in one fact
+  // are required. No inferred player identities or club affiliations.
+  const verifiedMatchClubAlias=name=>normalize(name)==='atletico madrid'&&anchored&&
+   [match.homeTeam,match.awayTeam].some(team=>normalize(team)==='club atletico de madrid')&&
+   facts.some(f=>typeof f==='string'&&(' '+normalize(f)+' ').includes(' club atletico de madrid '));
+  const missingNames=[...new Set(nameOccurrences.filter(entry=>{const name=entry.name;return !verifiedCompetitionOpening(entry)&&!grammaticalStatusName(name)&&!verifiedUefaCompetitionLabel(name)&&!verifiedUefaLeagueOpening(name)&&!verifiedStadiumArticle(name)&&!verifiedLeagueAbbreviation(name)&&!competitionPhrasing.test(name)&&!verifiedCompetitionCompound(name)&&!verifiedLeagueCompound(name)&&!verifiedGeographicArticle(name)&&!sentenceStarters.has(name.split(' ')[0])&&!verifiedUefaStatusGrammar(name)&&!verifiedClubDemonym(name)&&!verifiedMatchClubAlias(name)&&!known.includes(normalize(name));}).map(entry=>entry.name))];
   if(missingNames.length)issues.push('Controleer namen die niet in de aangeleverde feiten staan: '+missingNames.join(', ')+'.');
   const quotations=[...article.matchAll(/[“"]([^”"\n]{10,})[”"]/g)].map(m=>m[1]);
   if(quotations.some(q=>!normalize(evidence).includes(normalize(q))))issues.push('Citaat ontbreekt letterlijk in de gecontroleerde feiten. Controleer de uitspraak en de spreker.');
