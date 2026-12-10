@@ -59,6 +59,28 @@ function reopen(job, action, evidence, now) {
 // documented validator correction may have one additional trial; exhausted
 // generic retries must not hide that correction or reset the retry history.
 // Scope and freshness are independently checked by the registered repair.
+// One new full assessment for the exact documented 141B1 score-writing
+// failures. Do not spend a new generic retry budget or reuse the rejected draft.
+const scoreWritingFailures141B2=Object.freeze({
+ 'fd-cl-575290':'77b31026cdb8d7b48c4a0b6f8dc76d640fc543b3fc4933fcf4bac902390cc156',
+ 'fd-cl-575280':'ac0e91652d76ead015364670d8541df6a23b2fd304ad4c68623cd1875ed0b3b4',
+ 'fd-cl-575286':'a0f1a509852c4dede2347a90886ac669ba51aa71f4381716fb993a3a617553d2'
+});
+const scoreWritingRepair141B2='verified_score_writing_141b1';
+function scoreWritingRepairEligible(job,record,now){
+ const at=Date.parse(record?.publishedAt||'');
+ if(!job||!record||job.status!=='review'||job.matchId!==record.matchId||
+    job.reason!=='editorial_review_required'||job.failureStage!=='quality'||
+    job.failureCategory!=='journalistic_rejection'||record.articleKind!=='score_update'||
+    !Object.hasOwn(scoreWritingFailures141B2,record.matchId)||
+    job.errorHash!==scoreWritingFailures141B2[record.matchId]||
+    !Number.isFinite(at)||at>now||now-at>48*3600000||
+    !Array.isArray(job.recoveryHistory)||job.recoveryHistory.length<2||
+    job.recoveryHistory.some(entry=>entry.repair===scoreWritingRepair141B2))return false;
+ const score=require('./editorial-match-guidance133').verifiedScoreContext(record);
+ return Boolean(score?.halfTime&&score.homeTeam!==score.awayTeam);
+}
+
 function recoverForRound(job,{record,ageHours,maxAgeHours,evidence,alternateWriter,remaining,now=Date.now()}){
  const previousReason=job?.reason;
  const result=(action,started=false)=>({action,started,previousReason});
@@ -72,6 +94,12 @@ function recoverForRound(job,{record,ageHours,maxAgeHours,evidence,alternateWrit
    action:'rewrite',evidence,at:now,repair:'verified_competition_name_123_140'
   }];
   return result('verified_competition_name_repair',true);
+ }
+ if(scoreWritingRepairEligible(job,record,now)){
+  if(reopen(job,'rewrite',evidence,now)){
+   job.recoveryHistory[job.recoveryHistory.length-1].repair=scoreWritingRepair141B2;
+   return result('verified_score_writing_repair',true);
+  }
  }
  const action=decide(job,{ageHours,maxAgeHours,evidence,alternateWriter});
  return result(action,reopen(job,action,evidence,now));
