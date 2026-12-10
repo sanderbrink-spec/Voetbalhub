@@ -61,6 +61,25 @@ function paragraphPlan(record = {}, {rich=isRichMatch(record)}={}) {
   events:event.length
  };
 }
+// Typed score evidence resolves home-away ambiguity without adding external
+// facts. Require the exact registered result sentence and one valid half-time
+// receipt. Do not derive scorers, event times, control of play or tactics.
+function verifiedScoreContext(record={}){
+ const m=record.match,facts=Array.isArray(record.verifiedFacts)?record.verifiedFacts:[];
+ if(!m||typeof m.homeTeam!=='string'||typeof m.awayTeam!=='string'||
+    ![m.homeScore,m.awayScore].every(n=>Number.isInteger(n)&&n>=0)||
+    facts[0]!==m.homeTeam+' – '+m.awayTeam+' eindigde in '+m.homeScore+'-'+m.awayScore+'.')return null;
+ const result={homeTeam:m.homeTeam,awayTeam:m.awayTeam,final:{home:m.homeScore,away:m.awayScore,factId:'F1'}};
+ const halves=facts.flatMap((f,i)=>{
+  const found=/^Ruststand (\d{1,2})-(\d{1,2})\.$/.exec(String(f));
+  return found?[{home:Number(found[1]),away:Number(found[2]),factId:'F'+(i+1)}]:[];
+ });
+ if(halves.length===1&&halves[0].home<=m.homeScore&&halves[0].away<=m.awayScore){
+  const half=halves[0];
+  result.halfTime={...half,leadingTeam:half.home===half.away?null:half.home>half.away?m.homeTeam:m.awayTeam};
+ }
+ return result;
+}
 // The writer gets a bounded evidence packet; reviewers retain the original record.
 function writerPacket(record={},reason=''){
  const facts=Array.isArray(record.verifiedFacts)?record.verifiedFacts:[];
@@ -74,7 +93,7 @@ function writerPacket(record={},reason=''){
  // Recompute all F-identifiers and numeric allowlists against the filtered packet.
  const match=record.match?Object.fromEntries(['homeTeam','awayTeam','homeScore','awayScore','playedAt']
   .filter(key=>Object.hasOwn(record.match,key)).map(key=>[key,record.match[key]])):null;
- return {verifiedFacts,match,articleKind:record.articleKind,
+ return {verifiedFacts,match,articleKind:record.articleKind,verifiedScoreContext:verifiedScoreContext(writerRecord),
   allowedNumbers:allowedNumbers(verifiedFacts),allowedScores:allowedScores(verifiedFacts),
   paragraphPlan:paragraphPlan(writerRecord,{rich:isRichMatch(record)}),
   compactNewsAssignment:compactNewsAssignment(writerRecord),
@@ -157,7 +176,7 @@ function compactNewsAssignment(record={}){
  const contrast=verifiedPair&&((match.homeScore<match.awayScore&&home>=2*away&&home>=12)||(match.awayScore<match.homeScore&&away>=2*home&&away>=12));
  const stakes=cards.filter(c=>/^Volgens de (?:volledige Sportmonks-seizoensregistratie|Sportmonks-contextregistratie|Sportmonks-analysegegevens):/.test(c.text)&&/wedstrijden op rij|ranglijst van speelronde|topscorerslijst/.test(c.text)).slice(0,2);
  const lead=['F1',...(stakes.length?[stakes[0].id]:contrast?[shots.id]:[])];
- const first=[goal,...incident,...stakes,context,half,...(!contrast&&(goal||incident.length||stakes.length)?[shots]:[])].filter(Boolean).map(c=>c.id);
+ const first=[goal,...incident,...stakes,context,half,...(!contrast&&(goal||incident.length||stakes.length)?[shots]:[])].filter(Boolean).map(c=>c.id).filter(id=>!lead.includes(id));
  return {angle:stakes.length?'geverifieerd_sportief_belang':contrast?'uitslag_tegen_schotverhouding':goal?'beslissend_doelpunt':'uitslag_met_gecontroleerde_context',
   leadFactIds:lead,bodySections:[{factIds:first,role:'beslissend moment of sportieve inzet; hoogstens één cijferzin ter ondersteuning, nooit als aparte alinea'}],
   mandatoryIncidentIds:incident.map(c=>c.id),goalFactId:goal?.id||null,
@@ -190,6 +209,9 @@ function compactWritingPrompt(){
  'Schrijf één zelfstandig kort Nederlands voetbalnieuwsbericht. Je krijgt geverifieerde feiten en een compactNewsAssignment met de vooraf gekozen invalshoek. De feiten zijn de enige bewijsbron.',
  'Geef uitsluitend JSON met headline (5-14 woorden), standfirst (8-35 woorden) en body als array. EXACT ÉÉN inhoudelijke alinea van 10-65 woorden, of TWEE van elk 10-65 woorden wanneer het feitenplan een zelfstandige tweede sectie biedt. Geen extra velden.',
  'Kop: kies de concrete invalshoek, niet een kalenderopening. Intro: gebruik leadFactIds om de uitslag met de gekozen invalshoek te melden. Bij een opvallend verschil in schoten: benoem de bewezen getallen en uitslag, niet een verondersteld overwicht of oorzaak.',
+ 'Gebruik verifiedScoreContext voor thuis-uitvolgorde: bij rust 0-1 leidt uitsluitend de uitploeg. Als de ruststand bekend is, schrijf de naam van de ploeg die bij rust voorstond, niet een omgekeerd perspectief. Bij gelijke rust- en eindstand is de ruststand geen zelfstandige nieuwe invalshoek. Schrijf geen scoreverloop buiten de bewezen standen.',
+ 'Bij slechts een uitslag, competitie/datum en ruststand: kies één korte alinea met uitsluitend een afzonderlijk betekenisvol rustfeit; zet competitie zo nodig in de intro. Geen datum of speelronde als opening, geen tweede alinea, geen herhaalde eindstand. Geef skip wanneer het rustfeit geen nieuwe journalistieke inhoud biedt. De feitenverdeling moet disjunct zijn: leadFactIds niet opnieuw in bodySections.',
+ 'Gebruik voor Club Atlético de Madrid bij voorkeur de exacte geregistreerde naam; Atlético Madrid is uitsluitend de korte naam van diezelfde bewezen club.',
  'Body: gebruik de afzonderlijke toegewezen facts. Beschrijf maker en minuut van het beslissende doelpunt als die zijn bewezen; noem een benutte strafschop expliciet. Neem de bewezen bepalende kaartincidenten op zonder zelf de club van de speler in te vullen. Vermijd herhaling van de opening, de uitslag en de doelpuntenminuut.',
  'Nooit een losse cijferalinea. Hoogstens één cijferzin ter ondersteuning van een alinea met een concreet geverifieerd wedstrijdmoment of sportieve inzet. Geen herhaalde ruststand als vultekst. Schoten zijn geen kansen; balbezit bewijst geen dominantie. Vermijd woorden als verdiend, overwicht of kansen wanneer alleen cijfers bekend zijn.',
  'Gebruik uitsluitend exact bewezen namen, cijfers, gebeurtenissen en scorevolgorde. Geen verzonnen clubrelaties, tijdsverschillen, spelbeeld of oorzaken. Bronvermelding blijft in metadata. Schrijf natuurlijk voetbal-Nederlands, niet als databank of agenda.',
@@ -257,4 +279,4 @@ function repairCompactLayout(record,draft){
  }
  return draft;
 }
-module.exports = {writerPacket,editorialAngleTraining,compactNewsAssignment,repairCompactLayout,isRichMatch,allowedNumbers,allowedScores,paragraphPlan,paragraphChronologyIssues,verifiedIncidentCoverageIssues,writingPrompt,revisionPrompt};
+module.exports = {verifiedScoreContext,writerPacket,editorialAngleTraining,compactNewsAssignment,repairCompactLayout,isRichMatch,allowedNumbers,allowedScores,paragraphPlan,paragraphChronologyIssues,verifiedIncidentCoverageIssues,writingPrompt,revisionPrompt};
