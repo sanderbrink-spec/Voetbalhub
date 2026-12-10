@@ -187,4 +187,20 @@ async function scanOfficialIndexes(indexes, readIndex) {
  return results;
 }
 
-module.exports = { articleUrl, officialSourceAuthority, discoverGdelt, researchTerms, discoverCorroboration, linkedOfficialArticles, indexCorroborationCandidates, confirmedClubSquad, scanOfficialIndexes };
+// Research-slot triage only; never grant source authority or publication approval.
+// Keep the result exclusion identical to the normal discovery gate.
+function unsupportedNewsResult(title,scoring=false){
+ return !scoring&&/\b(?:uitgeschakeld|nederlaag|overwinning|zege|verslaat|wint|won|doelpunten|nabeschouwing|samenvatting|highlights|liveblog|in beeld|komt tekort)\b/i.test(String(title||''));
+}
+function corroborationPriority(doc,{scoring=false}={}){
+ const title=String(doc?.title||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ if(!title||unsupportedNewsResult(doc.title,scoring)||
+    /\b(?:luister naar|ajax radio|wedstrijd op de radio|top 10 goals|top 10 doelpunten|programma .*academie|toen .* bijna)\b/.test(title))return -1;
+ if(/\b(?:schikkingsvoorstel|tuchtvoorstel|schorsing|ontslag|hoofdtrainer|trainerswissel|contractverlenging|blessure|geblesseerd|selectie|opstelling|kwalificatie|loting|transfer|appointed|travelling squad|confirmed line.up)\b/.test(title))return 2;
+ return 0;
+}
+function mergeResearchLinks(primary,reserve,indexes,seen=new Set(),limit=4){
+ return [...new Set([...primary,...reserve].map(value=>articleUrl(value,indexes)).filter(url=>url&&!seen.has(url)))].slice(0,limit);
+}
+
+module.exports = { unsupportedNewsResult, corroborationPriority, mergeResearchLinks, articleUrl, officialSourceAuthority, discoverGdelt, researchTerms, discoverCorroboration, linkedOfficialArticles, indexCorroborationCandidates, confirmedClubSquad, scanOfficialIndexes };
