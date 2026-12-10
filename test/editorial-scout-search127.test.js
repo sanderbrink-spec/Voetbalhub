@@ -32,7 +32,11 @@ test('127B only one scout action, existing three-search limit and original evide
  const {lead,note}=fixture();
  assert.equal(selectScoutSearch({leads:[lead,lead],notes:[note,note],now}).groupKey,note.groupKey);
  const source=require('node:fs').readFileSync(require('node:path').join(__dirname,'../scripts/automatic-publication.js'),'utf8');
- assert.match(source,/if\(scoutSearch\)\{if\(research.length===3\)research.pop\(\);research.push\(scoutSearch\);\}/);
- assert.match(source,/research.map\(doc=>discoverCorroboration\(doc,config.newsIndexes,fetcher,sourceText\)\)/);
+ assert.match(source,/\.slice\(0,3\);/);
+ assert.match(source,/const scoutAdmitted=Boolean\(scoutSearch&&\(research.length<3\|\|researchRank\(research.at\(-1\)\)<2\)&&corroborationPriority\(scoutSearch\)>=0\);/);
+ assert.match(source,/if\(scoutAdmitted\)\{if\(research.length===3\)research.pop\(\);research.push\(scoutSearch\);\}/);
+ assert.match(source,/research.map\(async doc=>\{/);
+ assert.match(source,/hasSearch\?await discoverCorroboration\(doc,config.newsIndexes,fetcher,sourceText\)/);
+ assert.match(source,/return mergeResearchLinks\(primary,candidates,config.newsIndexes,links\);/);
  assert.equal((source.match(/\.readState\(\{token:githubToken,fetcher\}\)/g)||[]).length,1);
 });
