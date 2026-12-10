@@ -29,3 +29,23 @@ test('140B same KNVB source family is not independent; at most four candidates',
  assert.equal(selected.length,4);
  assert.ok(selected.every(url=>url.startsWith('https://www.psv.nl/')));
 });
+
+test('141C1 research slots favor actionable news and do not spend searches on unsupported results',()=>{
+ const {corroborationPriority,unsupportedNewsResult}=require('../scripts/editorial-discovery53');
+ for(const title of ['PSV - Nabeschouwing | PSV evenaart Nederlands record door late gelijkmaker','Luister naar STVV - Ajax via Ajax Radio','Toen Heerenveen met Afonso Alves bijna de topscorer van Europa leverde','Programma FC Twente/Heracles Academie','Top 10 Goals | Christian Eriksen']){
+  assert.equal(corroborationPriority({title}),-1,title);
+ }
+ for(const title of ['AZ akkoord met schikkingsvoorstel Echteld','Selectie voor Europees duel met Aarhus GF','Nieuwe hoofdtrainer bij club','Club bevestigt blessure']){
+  assert.equal(corroborationPriority({title}),2,title);
+ }
+ assert.equal(corroborationPriority({title:'Actuele ontwikkelingen in Utrecht'}),0);
+ assert.equal(unsupportedNewsResult('Speler wint duel'),true);
+ assert.equal(unsupportedNewsResult('Speler wint duel',true),false);
+});
+test('141C1 reserve fills unused search capacity without duplicates or unapproved origins',()=>{
+ const {mergeResearchLinks}=require('../scripts/editorial-discovery53');
+ const other='https://www.psv.nl/media/artikel/nieuws-ajax-dortmund';
+ assert.deepEqual(mergeResearchLinks([uefa,uefa+'?q=1',psv,'https://evil.example/x'],[other,uefa],indexes,new Set([psv])),[uefa,other]);
+ assert.deepEqual(mergeResearchLinks([], [other,uefa],indexes,new Set(),1),[other]);
+ assert.deepEqual(mergeResearchLinks([], [other],indexes,new Set([other])),[]);
+});
