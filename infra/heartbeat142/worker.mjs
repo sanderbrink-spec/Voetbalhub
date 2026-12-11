@@ -1,0 +1,46 @@
+import watchdog from '../../scripts/editorial-watchdog113.js';
+
+const API='https://api.github.com/repos/sanderbrink-spec/Voetbalhub/actions/workflows/';
+const PRODUCTION='automatic-publication.yml';
+const WATCHDOG='editorial-watchdog.yml';
+const AGE_MS=5*60*1000;
+
+async function request(fetcher,token,path,init={}){
+ const response=await fetcher(API+path,{
+  ...init,redirect:'error',
+  headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+token,'X-GitHub-Api-Version':'2022-11-28','User-Agent':'Veldio-external-heartbeat',...(init.headers||{})}
+ });
+ if(!response.ok)throw Error('GitHub API HTTP '+response.status);
+ return response;
+}
+async function runs(fetcher,token,workflow){
+ const data=await (await request(fetcher,token,workflow+'/runs?branch=main&per_page=20')).json();
+ if(!Array.isArray(data?.workflow_runs)||data.workflow_runs.some(r=>!r||typeof r.status!=='string'))throw Error('Invalid workflow history');
+ return data.workflow_runs;
+}
+export async function tick(env,{fetcher=fetch,now=Date.now()}={}){
+ const token=env.GITHUB_HEARTBEAT_TOKEN;
+ if(typeof token!=='string'||!token.trim())return {status:'missing_secret'};
+ const production=await runs(fetcher,token,PRODUCTION);
+ const decision=watchdog.publicationOpportunity117(production,now);
+ if(!decision.allowed)return {status:'skipped',reason:decision.reason};
+ const monitors=await runs(fetcher,token,WATCHDOG);
+ if(monitors.some(r=>r.status!=='completed'))return {status:'skipped',reason:'watchdog_active'};
+ if(monitors.some(r=>{
+  const age=now-Date.parse(r.created_at||'');
+  return Number.isFinite(age)&&age>=0&&age<AGE_MS;
+ }))return {status:'skipped',reason:'watchdog_recent'};
+ // Start only the existing guarded watchdog, never a writer or publisher.
+ // Default is observation only. No public HTTP endpoint accepts dispatches.
+ if(env.ENABLE_DISPATCH!=='true')return {status:'dry_run',reason:decision.reason};
+ await request(fetcher,token,WATCHDOG+'/dispatches',{
+  method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ref:'main'})
+ });
+ return {status:'watchdog_requested'};
+}
+export default {
+ async scheduled(_event,env,_ctx){
+  const result=await tick(env);
+  console.log(JSON.stringify(result));
+ }
+};
