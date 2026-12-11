@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
   # Reuse the already running scouts as a heartbeat if GitHub drops cron events.
   workflow_run:
-    workflows: ['Veldio 10 AI news scouts', 'Publish reviewed match images', 'Veldio checked stadium publication and feed mirror', 'Licensed football source health', 'Veldio automatische redactie', 'Verify and recover Render main revision', 'Artwork queue evidence audit', 'Veldio daily production quality']
+    workflows: ['Veldio 10 AI news scouts', 'Publish reviewed match images', 'Veldio checked stadium publication and feed mirror', 'Licensed football source health', 'Veldio automatische redactie', 'Verify and recover Render main revision', 'Artwork queue evidence audit', 'Veldio daily production quality', 'Automatic verified news and images']
     types: [completed]
 permissions:
   actions: write
@@ -45,7 +45,7 @@ jobs:
             const owner = context.repo.owner;
             const repo = context.repo.repo;
             const workflow_id = 'automatic-publication.yml';
-            const {publicationOpportunity117,actualCadence} = require('./scripts/editorial-watchdog113');
+            const {publicationOpportunity117,actualCadence,scheduledHeartbeat142} = require('./scripts/editorial-watchdog113');
             const title = '[Veldio] Automatische redactie: herhaalde uitvoeringsfouten';
             const {data} = await github.rest.actions.listWorkflowRuns({
               owner, repo, workflow_id, event: 'schedule', per_page: 20
@@ -57,11 +57,11 @@ jobs:
             const {data:all} = await github.rest.actions.listWorkflowRuns({owner,repo,workflow_id,per_page:20});
             const decision=publicationOpportunity117(all.workflow_runs);
             const cadence=actualCadence(all.workflow_runs);
-            core.info('Werkelijke productiestarts: '+JSON.stringify(cadence));
+            core.info('Werkelijke workflowstarts (geen publicatiebewijs): '+JSON.stringify(cadence));
             // Alert on the missing scheduled heartbeat, separately from actual recovery.
-            const latestScheduled = runs[0];
-            const lastStart = latestScheduled ? new Date(latestScheduled.created_at).getTime() : 0;
-            const stale = !lastStart || Date.now() - lastStart > 45 * 60 * 1000;
+            const scheduledCadence = scheduledHeartbeat142(all.workflow_runs);
+            const stale = scheduledCadence.overdue;
+            core.info('Geplande workflowstarts: '+JSON.stringify(scheduledCadence));
             const missingTitle = '[Veldio] Automatische redactie: geplande rondes ontbreken';
             const {data:openIssues} = await github.rest.issues.listForRepo({
               owner,repo,state:'open',per_page:100
@@ -74,7 +74,7 @@ jobs:
             if(cadence.overdue){
               const cadenceTitle='[Veldio] Productierondes overschrijden 45 minuten';
               const issue=openIssues.find(i=>i.title===cadenceTitle);
-              const body='Werkelijke productiestarts: '+JSON.stringify(cadence)+'\\n'+
+              const body='Werkelijke workflowstarts (geen publicatiebewijs): '+JSON.stringify(cadence)+'\\n'+
                 'Kwartierdoel niet gehaald. Controleer ontbrekende externe triggers; geen dubbele dispatch of extra provider.';
               if(!issue)await github.rest.issues.create({owner,repo,title:cadenceTitle,body});
               else if(issue.body!==body)await github.rest.issues.update({owner,repo,issue_number:issue.number,body});
