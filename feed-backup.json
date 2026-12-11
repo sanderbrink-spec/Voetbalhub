@@ -1,9 +1,144 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-11T23:23:41.611Z",
-  "count": 26,
-  "sha256": "44e55f52f958f9ddfb86c6188155228cd2a0ef3afb367319c73f18f28d198a27",
+  "generatedAt": "2026-12-11T23:43:32.179Z",
+  "count": 27,
+  "sha256": "e2f67a1f72b7fe194b5bea0727a66099c9f8a2f06bc8c1d04b4e54a26630d001",
   "articles": [
+    {
+      "id": "e0f5ebf9-60b4-567c-a7ff-e6613de7a41b",
+      "matchId": "sm-19715833",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Jong Ajax wint ruim van MVV Maastricht met 4-1",
+      "standfirst": "In de Keuken Kampioen Divisie versloeg Jong Ajax MVV Maastricht met 4-1. De wedstrijd kende een beslissend moment met een rode kaart voor Sil van der Wegen.",
+      "body": [
+        "Jong Ajax kwam op voorsprong dankzij een doelpunt van Marvyn Muzungu in de 29e minuut. Daarna verdubbelde Levi Acheampong de score, waardoor de ruststand op 2-0 kwam te staan.",
+        "Na de pauze breidde Jong Ajax de voorsprong uit met treffers van Pharell Nash in de 55e minuut en Jano Monserrate in de 74e minuut. MVV Maastricht scoorde in de 83e minuut via Wout Coomans, maar kort daarna kreeg Sil van der Wegen een tweede gele kaart in de 84e minuut, waardoor zijn ploeg met tien man verder moest.",
+        "De wedstrijd maakte deel uit van speelronde 19 in de Keuken Kampioen Divisie en werd gespeeld op 11 december 2026. Jong Ajax stond bij rust al met 2-0 voor en wist die voorsprong overtuigend uit te bouwen tot een 4-1 overwinning. De rode kaart voor Sil van der Wegen was een belangrijk incident in de slotfase van de wedstrijd."
+      ],
+      "why_it_matters": "",
+      "category": "Keuken Kampioen Divisie",
+      "publishedAt": "2026-12-11T23:41:41.496Z",
+      "match": {
+        "homeTeam": "Jong Ajax",
+        "awayTeam": "MVV Maastricht",
+        "homeScore": 4,
+        "awayScore": 1,
+        "playedAt": "2026-12-11",
+        "date": "2026-12-11T19:00:00.000Z",
+        "status": "FT",
+        "venue": {
+          "id": 1470,
+          "name": "Sportpark De Toekomst",
+          "latitude": 52.313333,
+          "longitude": 4.928889
+        },
+        "venueId": 1470,
+        "venueName": "Sportpark De Toekomst"
+      },
+      "verifiedFacts": [
+        "Jong Ajax – MVV Maastricht eindigde in 4-1.",
+        "Keuken Kampioen Divisie, speelronde 19, gespeeld op 2026-12-11.",
+        "Ruststand 2-0.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 29 een doelpunt van Marvyn Muzungu, waarna de stand 1-0 was. De Sportmonks-participantregistratie koppelt Marvyn Muzungu als doelpuntenmaker aan Jong Ajax.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 39 een doelpunt van Levi Acheampong, waarna de stand 2-0 was. De Sportmonks-participantregistratie koppelt Levi Acheampong als doelpuntenmaker aan Jong Ajax.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 55 een doelpunt van Pharell Nash, waarna de stand 3-0 was. De Sportmonks-participantregistratie koppelt Pharell Nash als doelpuntenmaker aan Jong Ajax.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 74 een doelpunt van Jano Monserrate, waarna de stand 4-0 was. De Sportmonks-participantregistratie koppelt Jano Monserrate als doelpuntenmaker aan Jong Ajax.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 83 een doelpunt van Wout Coomans, waarna de stand 4-1 was. De Sportmonks-participantregistratie koppelt Wout Coomans als doelpuntenmaker aan MVV Maastricht.",
+        "Volgens de Sportmonks-wedstrijdregistratie kreeg Sil van der Wegen een tweede gele kaart in minuut 84.",
+        "Sportmonks registreerde voor Jong Ajax 14 en voor MVV Maastricht 8 bij schoten.",
+        "Sportmonks registreerde voor Jong Ajax 8 en voor MVV Maastricht 3 bij schoten op doel.",
+        "Sportmonks registreerde voor Jong Ajax 5 en voor MVV Maastricht 7 bij hoekschoppen.",
+        "Sportmonks registreerde voor Jong Ajax 64% en voor MVV Maastricht 36% bij balbezit."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "1f56044ade340e0ae19526d3e8ada1836331f9aea8e74d8a4a5bba57d51cce33",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "51a3595838e16574e75d2b214a1665af73e2628f409ea1b37d3f7a9ae59e92f0",
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "1f56044ade340e0ae19526d3e8ada1836331f9aea8e74d8a4a5bba57d51cce33",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Jong Ajax",
+            "MVV Maastricht"
+          ],
+          "fixtureId": "sm-19715833",
+          "competition": "Keuken Kampioen Divisie",
+          "fixtureStatus": "FT",
+          "lighting": "night",
+          "daypart": "night",
+          "venueName": "Sportpark De Toekomst",
+          "venueId": 1470,
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "venue:1470",
+          "imageIdentity": "1f56044ade340e0ae19526d3e8ada1836331f9aea8e74d8a4a5bba57d51cce33"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
     {
       "id": "2e3b1c8c-96d3-5e4b-a40a-e7dd818b236c",
       "matchId": "sm-19715835",
