@@ -1,9 +1,264 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-08T19:52:43.512Z",
-  "count": 22,
-  "sha256": "ea8a846c794f94f90d0341871cbe65addd759de99e50623d8ce95dde2b30ba26",
+  "generatedAt": "2026-12-11T21:37:05.708Z",
+  "count": 24,
+  "sha256": "b63d8f8a0e3a38f860a55f476c0eeeb04f978d4e5bc2a553cdf6f69aacfa0987",
   "articles": [
+    {
+      "id": "b9a0e748-7f88-5c73-a1dc-914988ec5381",
+      "matchId": "sm-19715834",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Heracles Almelo bouwt voorsprong uit tegen FC Volendam",
+      "standfirst": "Heracles Almelo won met 4-0 van FC Volendam in de Keuken Kampioen Divisie op 11 december 2026. De thuisploeg stond bij rust al met 3-0 voor.",
+      "body": [
+        "Maurice Wrusch opende de score voor Heracles Almelo in de 17e minuut, gevolgd door een doelpunt van Damon Mirani in de 26e minuut. Chafik Abbas maakte het eerste helft af met een treffer in de 33e minuut, waardoor de ruststand op 3-0 kwam.",
+        "In de tweede helft maakte David Tomic het vierde doelpunt voor Heracles Almelo in de 80e minuut, waarmee de eindstand op 4-0 werd bepaald.",
+        "De wedstrijd vond plaats in speelronde 19 van de Keuken Kampioen Divisie. Bij rust stond Heracles Almelo met 3-0 voor, wat de basis legde voor de ruime overwinning op FC Volendam."
+      ],
+      "why_it_matters": "",
+      "category": "Keuken Kampioen Divisie",
+      "publishedAt": "2026-12-11T21:35:17.202Z",
+      "match": {
+        "homeTeam": "Heracles Almelo",
+        "awayTeam": "FC Volendam",
+        "homeScore": 4,
+        "awayScore": 0,
+        "playedAt": "2026-12-11"
+      },
+      "verifiedFacts": [
+        "Heracles Almelo – FC Volendam eindigde in 4-0.",
+        "Keuken Kampioen Divisie, speelronde 19, gespeeld op 2026-12-11.",
+        "Ruststand 3-0.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 17 een doelpunt van Maurice Wrusch, waarna de stand 1-0 was. De Sportmonks-participantregistratie koppelt Maurice Wrusch als doelpuntenmaker aan Heracles Almelo.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 26 een doelpunt van Damon Mirani, waarna de stand 2-0 was. De Sportmonks-participantregistratie koppelt Damon Mirani als doelpuntenmaker aan Heracles Almelo.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 33 een doelpunt van Chafik Abbas, waarna de stand 3-0 was. De Sportmonks-participantregistratie koppelt Chafik Abbas als doelpuntenmaker aan Heracles Almelo.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 80 een doelpunt van David Tomic, waarna de stand 4-0 was. De Sportmonks-participantregistratie koppelt David Tomic als doelpuntenmaker aan Heracles Almelo.",
+        "Sportmonks registreerde voor Heracles Almelo 15 en voor FC Volendam 16 bij schoten.",
+        "Sportmonks registreerde voor Heracles Almelo 8 en voor FC Volendam 3 bij schoten op doel.",
+        "Sportmonks registreerde voor Heracles Almelo 5 en voor FC Volendam 4 bij hoekschoppen.",
+        "Sportmonks registreerde voor Heracles Almelo 53% en voor FC Volendam 47% bij balbezit."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "4cf773826735c69039d2f6f57143130508856a65608a8087bb695e747353b9dc",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "aad511d462c557df18829beb9f4f0717af56cf9654b0bad64a222c2ca70d39c5",
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "4cf773826735c69039d2f6f57143130508856a65608a8087bb695e747353b9dc",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Heracles Almelo",
+            "FC Volendam"
+          ],
+          "fixtureId": "sm-19715834",
+          "competition": "Keuken Kampioen Divisie",
+          "lighting": "neutral",
+          "daypart": "neutral",
+          "venueName": "",
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "home:heraclesalmelo",
+          "imageIdentity": "4cf773826735c69039d2f6f57143130508856a65608a8087bb695e747353b9dc"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
+    {
+      "id": "50c030c1-3c8e-5841-abeb-44f38f9e6233",
+      "matchId": "sm-19715836",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "FC Emmen beslist duel tegen Jong PSV met vroege voorsprong",
+      "standfirst": "FC Emmen won op 11 december in de Keuken Kampioen Divisie met 4-1 van Jong PSV. De thuisploeg nam al vroeg afstand met drie doelpunten voor rust.",
+      "body": [
+        "FC Emmen kwam al in de 9e minuut op voorsprong dankzij een doelpunt van Freddy Quispel. Kort daarna verdubbelde Jack Cooper-Love de score in de 12e minuut. Michael Breij maakte vlak voor rust het derde doelpunt voor FC Emmen in de 38e minuut, waardoor de ruststand op 3-0 kwam.",
+        "Na de pauze zette Freddy Quispel zijn tweede treffer van de wedstrijd binnen in de 61e minuut, waarmee FC Emmen de marge vergrootte naar 4-0. Jong PSV wist in de 81e minuut via een benutte strafschop van Austyn Jones nog iets terug te doen, maar het was niet genoeg om het tij te keren.",
+        "De wedstrijd vond plaats in speelronde 19 van de Keuken Kampioen Divisie. FC Emmen bouwde met vier doelpunten een ruime voorsprong op, terwijl Jong PSV slechts eenmaal scoorde vanaf de strafschopstip. De ruststand van 3-0 gaf al een duidelijk beeld van de wedstrijdverhouding."
+      ],
+      "why_it_matters": "",
+      "category": "Keuken Kampioen Divisie",
+      "publishedAt": "2026-12-11T21:25:46.099Z",
+      "match": {
+        "homeTeam": "FC Emmen",
+        "awayTeam": "Jong PSV",
+        "homeScore": 4,
+        "awayScore": 1,
+        "playedAt": "2026-12-11",
+        "date": "2026-12-11T19:00:00.000Z",
+        "status": "FT",
+        "venue": {
+          "id": 223598,
+          "name": "De Oude Meerdijk",
+          "latitude": 52.7746518,
+          "longitude": 6.94572981
+        },
+        "venueId": 223598,
+        "venueName": "De Oude Meerdijk"
+      },
+      "verifiedFacts": [
+        "FC Emmen – Jong PSV eindigde in 4-1.",
+        "Keuken Kampioen Divisie, speelronde 19, gespeeld op 2026-12-11.",
+        "Ruststand 3-0.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 9 een doelpunt van Freddy Quispel, waarna de stand 1-0 was. De Sportmonks-participantregistratie koppelt Freddy Quispel als doelpuntenmaker aan FC Emmen.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 12 een doelpunt van Jack Cooper-Love, waarna de stand 2-0 was. De Sportmonks-participantregistratie koppelt Jack Cooper-Love als doelpuntenmaker aan FC Emmen.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 38 een doelpunt van Michael Breij, waarna de stand 3-0 was. De Sportmonks-participantregistratie koppelt Michael Breij als doelpuntenmaker aan FC Emmen.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 61 een doelpunt van Freddy Quispel, waarna de stand 4-0 was. De Sportmonks-participantregistratie koppelt Freddy Quispel als doelpuntenmaker aan FC Emmen.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 81 een benutte strafschop van Austyn Jones, waarna de stand 4-1 was. De Sportmonks-participantregistratie koppelt Austyn Jones als doelpuntenmaker aan Jong PSV.",
+        "Sportmonks registreerde voor FC Emmen 12 en voor Jong PSV 15 bij schoten.",
+        "Sportmonks registreerde voor FC Emmen 7 en voor Jong PSV 3 bij schoten op doel.",
+        "Sportmonks registreerde voor FC Emmen 7 en voor Jong PSV 10 bij hoekschoppen.",
+        "Sportmonks registreerde voor FC Emmen 44% en voor Jong PSV 56% bij balbezit."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "5c68887491af4202f88ec022cc0fddeb53866fc2f021dbec6f3ec29c3f070a00",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 88,
+      "reliabilityScore": 95,
+      "exemplarReviewHash": "7f145f75dd5baddde7af07017afeaa9c349aed61944b31b7fb17c4220bda8429",
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "5c68887491af4202f88ec022cc0fddeb53866fc2f021dbec6f3ec29c3f070a00",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "FC Emmen",
+            "Jong PSV"
+          ],
+          "fixtureId": "sm-19715836",
+          "competition": "Keuken Kampioen Divisie",
+          "fixtureStatus": "FT",
+          "lighting": "night",
+          "daypart": "night",
+          "venueName": "De Oude Meerdijk",
+          "venueId": 223598,
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "venue:223598",
+          "imageIdentity": "5c68887491af4202f88ec022cc0fddeb53866fc2f021dbec6f3ec29c3f070a00"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
     {
       "id": "7069b85c-e90c-5027-a52c-bef9ba1fb40f",
       "matchId": "fd-cl-575414",
