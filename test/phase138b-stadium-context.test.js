@@ -91,3 +91,33 @@ test('138B: existing neutral report regains exact approved stadium from current 
  const concurrent={...client,get:async()=>JSON.stringify({...old,headline:'Nieuwe redactionele kop'}),eval:async()=>{throw Error('must not write');}};
  assert.equal((await images.migrate(concurrent,[old],{fixtures:[fixture],now}))[0].imageAssetId,'stadium116-neutral-football');
 });
+
+
+test('141: exact partial registrations can be completed, contradictory metadata cannot',()=>{
+ const record=candidate(fixture,now);
+ const old={...record,...draft,id:'partial-ajax-report',status:'published'};
+ const {venue,venueName,venueId,...withoutVenue}=old.match;
+ for(const partial of [
+  {...withoutVenue},
+  {...withoutVenue,venueId:fixture.venueId},
+  {...withoutVenue,venue:{id:fixture.venueId,name:fixture.venue.name}},
+  {...withoutVenue,venueName:fixture.venue.name}
+ ]){
+  const row={...old,match:partial};
+  assert.equal(images.resolve(row).assignment.reason,'approved-neutral-football');
+  const recovered=images.recoverReportContext(row,[fixture],now);
+  assert.equal(images.resolve(recovered).article.imageAssetId,reportAsset.id);
+ }
+ for(const partial of [
+  {...withoutVenue,date:'2026-12-02T18:00:00Z'},
+  {...withoutVenue,venueId:999},
+  {...withoutVenue,venueName:'Ander stadion'},
+  {...withoutVenue,venue:{latitude:10}},
+  {...withoutVenue,neutralVenue:true},
+  {...withoutVenue,status:'NS'}
+ ]){
+  const row={...old,match:partial};
+  assert.equal(images.recoverReportContext(row,[fixture],now),row);
+ }
+ assert.equal(images.recoverReportContext(old,[fixture],now),old);
+});
