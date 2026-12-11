@@ -1,4 +1,5 @@
 'use strict';
+const factRegister=require('./editorial-fact-register142');
 
 // Instructions are grounded only in the already validated match evidence.
 // A prompt never replaces fact auditing or the independent publication review.
@@ -83,17 +84,18 @@ function verifiedScoreContext(record={}){
 // The writer gets a bounded evidence packet; reviewers retain the original record.
 function writerPacket(record={},reason=''){
  const facts=Array.isArray(record.verifiedFacts)?record.verifiedFacts:[];
- const cards=facts.map((text,index)=>({id:index,text:String(text)}));
+ const cards=factRegister.factCards(facts).map(card=>({...card,text:String(card.text)}));
  const isStat=c=>/^Sportmonks registreerde voor /.test(c.text);
  const selected=selectContextCards(cards).filter(isStat).slice(0,1);
  const noStats=/statistiekenlijst/i.test(String(reason));
  const allowed=new Set(noStats?[]:selected.map(c=>c.id));
- const verifiedFacts=cards.filter(c=>!isStat(c)||allowed.has(c.id)).map(c=>facts[c.id]);
+ const retained=cards.filter(c=>!isStat(c)||allowed.has(c.id));
+ const verifiedFacts=retained.map(c=>facts[c.index]);
  const writerRecord={...record,verifiedFacts};
  // Recompute all F-identifiers and numeric allowlists against the filtered packet.
  const match=record.match?Object.fromEntries(['homeTeam','awayTeam','homeScore','awayScore','playedAt']
   .filter(key=>Object.hasOwn(record.match,key)).map(key=>[key,record.match[key]])):null;
- return {verifiedFacts,match,articleKind:record.articleKind,verifiedScoreContext:verifiedScoreContext(writerRecord),
+ return {verifiedFacts,writerFactMap:factRegister.writerFactMap(retained),match,articleKind:record.articleKind,verifiedScoreContext:verifiedScoreContext(writerRecord),
   allowedNumbers:allowedNumbers(verifiedFacts),allowedScores:allowedScores(verifiedFacts),
   paragraphPlan:paragraphPlan(writerRecord,{rich:isRichMatch(record)}),
   compactNewsAssignment:compactNewsAssignment(writerRecord),
@@ -258,8 +260,10 @@ function writingPrompt(record = {}) {
  return [...common,...form].join(' ');
 }
 function revisionPrompt(record = {}) {
- if(record.articleKind==='score_update')return compactWritingPrompt()+' Dit is een nieuwe versie. Gebruik afwijzingen uitsluitend als waarschuwing. Repareer lage journalistieke kwaliteit door de gekozen invalshoek en feitentoewijzing te volgen, niet door de tekst langer te maken. Bij onvoldoende bewijs geef {"skip":true}.';
- return writingPrompt(record) + ' Dit is een VOLLEDIGE NIEUWE VERSIE na een afkeuring. Het afgekeurde concept is bewust niet beschikbaar. Bij een statistiekenafwijzing: gebruik geen cijfers uit statistiekkaarten die niet in paragraphPlan staan; kies desnoods nul statistische categorieën. Doelpunten en incidenten zijn de kern, geen lijst van metingen. Gebruik rejection uitsluitend als waarschuwing over eerdere fouten, nooit als bron voor nieuwe feiten. Repareer lage journalistieke kwaliteit met afzonderlijke bewezen feiten per alinea. Repareer lage originaliteit met een nieuwe eigen informatievolgorde en zinsbouw, nooit met verzonnen analyse, extra feit of bronkop. Controleer alle numerieke claims en tussenstanden vóór het antwoord opnieuw tegen verifiedFacts en allowedScores. Bij een eerdere namenafwijzing: schrijf uitsluitend exacte volledige, geverifieerde spelersnamen en bewezen clubrelaties. Vermijd verkorte achternaam-plus-clubformules en samengeplakte clubnaam-spelerwoorden. Gebruik een onbewezen identiteit nooit opnieuw. Behoud het juiste rijke of compacte formaat. Neem geen eerdere beoordeling of goedkeuringsscore over. Als de afwijzing niet zonder nieuwe feiten te herstellen is: {"skip":true}.';
+ const referenceGuide=' De onafhankelijke beoordelaar gebruikt F-nummers uit het volledige dossier; paragraphPlan en verifiedFacts gebruiken de lokale schrijfnummers. Gebruik writerFactMap (reviewFactId naar writerFactId) om een verwijzing uit reviewFeedback te koppelen. Een ontbrekend nummer is geen beschikbaar schrijfbewijs; voeg geen weggelaten feiten toe. ';
+
+ if(record.articleKind==='score_update')return compactWritingPrompt()+referenceGuide+' Dit is een nieuwe versie. Gebruik afwijzingen uitsluitend als waarschuwing. Repareer lage journalistieke kwaliteit door de gekozen invalshoek en feitentoewijzing te volgen, niet door de tekst langer te maken. Bij onvoldoende bewijs geef {"skip":true}.';
+ return writingPrompt(record) + referenceGuide + ' Dit is een VOLLEDIGE NIEUWE VERSIE na een afkeuring. Het afgekeurde concept is bewust niet beschikbaar. Bij een statistiekenafwijzing: gebruik geen cijfers uit statistiekkaarten die niet in paragraphPlan staan; kies desnoods nul statistische categorieën. Doelpunten en incidenten zijn de kern, geen lijst van metingen. Gebruik rejection uitsluitend als waarschuwing over eerdere fouten, nooit als bron voor nieuwe feiten. Repareer lage journalistieke kwaliteit met afzonderlijke bewezen feiten per alinea. Repareer lage originaliteit met een nieuwe eigen informatievolgorde en zinsbouw, nooit met verzonnen analyse, extra feit of bronkop. Controleer alle numerieke claims en tussenstanden vóór het antwoord opnieuw tegen verifiedFacts en allowedScores. Bij een eerdere namenafwijzing: schrijf uitsluitend exacte volledige, geverifieerde spelersnamen en bewezen clubrelaties. Vermijd verkorte achternaam-plus-clubformules en samengeplakte clubnaam-spelerwoorden. Gebruik een onbewezen identiteit nooit opnieuw. Behoud het juiste rijke of compacte formaat. Neem geen eerdere beoordeling of goedkeuringsscore over. Als de afwijzing niet zonder nieuwe feiten te herstellen is: {"skip":true}.';
 }
 // Repair only layout, never remove, invent or rewrite any sentence.
 // All factual and editorial gates still run on the returned manuscript.
