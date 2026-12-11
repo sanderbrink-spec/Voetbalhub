@@ -1,9 +1,259 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-11T21:37:05.708Z",
-  "count": 24,
-  "sha256": "b63d8f8a0e3a38f860a55f476c0eeeb04f978d4e5bc2a553cdf6f69aacfa0987",
+  "generatedAt": "2026-12-11T23:23:41.611Z",
+  "count": 26,
+  "sha256": "44e55f52f958f9ddfb86c6188155228cd2a0ef3afb367319c73f18f28d198a27",
   "articles": [
+    {
+      "id": "2e3b1c8c-96d3-5e4b-a40a-e7dd818b236c",
+      "matchId": "sm-19715835",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "De Graafschap wint met 2-0 van FC Dordrecht dankzij doelpunten Martens en Leemans",
+      "standfirst": "In de Keuken Kampioen Divisie versloeg De Graafschap FC Dordrecht met 2-0. De doelpunten vielen in de 43e en 63e minuut.",
+      "body": [
+        "Nolan Martens opende de score voor De Graafschap in de 43e minuut, vlak voor rust. Daarmee nam de thuisploeg een 1-0 voorsprong mee de kleedkamer in.",
+        "In de 63e minuut verdubbelde Clint Leemans de voorsprong van De Graafschap naar 2-0, waarmee de wedstrijd definitief werd beslist.",
+        "De Graafschap en FC Dordrecht speelden in speelronde 19 van de Keuken Kampioen Divisie op 11 december 2026. De ruststand was 1-0 in het voordeel van De Graafschap."
+      ],
+      "why_it_matters": "",
+      "category": "Keuken Kampioen Divisie",
+      "publishedAt": "2026-12-11T23:23:39.248Z",
+      "match": {
+        "homeTeam": "De Graafschap",
+        "awayTeam": "FC Dordrecht",
+        "homeScore": 2,
+        "awayScore": 0,
+        "playedAt": "2026-12-11",
+        "date": "2026-12-11T19:00:00.000Z",
+        "status": "FT",
+        "venue": {
+          "id": 416,
+          "name": "Stadion De Vijverberg",
+          "latitude": 51.955833,
+          "longitude": 6.309722
+        },
+        "venueId": 416,
+        "venueName": "Stadion De Vijverberg"
+      },
+      "verifiedFacts": [
+        "De Graafschap – FC Dordrecht eindigde in 2-0.",
+        "Keuken Kampioen Divisie, speelronde 19, gespeeld op 2026-12-11.",
+        "Ruststand 1-0.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 43 een doelpunt van Nolan Martens, waarna de stand 1-0 was. De Sportmonks-participantregistratie koppelt Nolan Martens als doelpuntenmaker aan De Graafschap.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 63 een doelpunt van Clint Leemans, waarna de stand 2-0 was. De Sportmonks-participantregistratie koppelt Clint Leemans als doelpuntenmaker aan De Graafschap.",
+        "Sportmonks registreerde voor De Graafschap 11 en voor FC Dordrecht 18 bij schoten.",
+        "Sportmonks registreerde voor De Graafschap 5 en voor FC Dordrecht 5 bij schoten op doel.",
+        "Sportmonks registreerde voor De Graafschap 3 en voor FC Dordrecht 1 bij hoekschoppen.",
+        "Sportmonks registreerde voor De Graafschap 56% en voor FC Dordrecht 44% bij balbezit."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "3908c8953d95278db8bc8ed4b674cc784f71881acf8d5d3810d53d9b0c0a7cff",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "7148dfc5d935ef2cc93df85cf9dda7ec3df906956273d9f2e1140d7049be0308",
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "3908c8953d95278db8bc8ed4b674cc784f71881acf8d5d3810d53d9b0c0a7cff",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "De Graafschap",
+            "FC Dordrecht"
+          ],
+          "fixtureId": "sm-19715835",
+          "competition": "Keuken Kampioen Divisie",
+          "fixtureStatus": "FT",
+          "lighting": "night",
+          "daypart": "night",
+          "venueName": "Stadion De Vijverberg",
+          "venueId": 416,
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "venue:416",
+          "imageIdentity": "3908c8953d95278db8bc8ed4b674cc784f71881acf8d5d3810d53d9b0c0a7cff"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
+    {
+      "id": "6656be64-b68e-59ee-aff9-30ef1d943eb0",
+      "matchId": "sm-19715829",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "TOP Oss wint met 2-0 van FC Eindhoven dankzij doelpunten Kuijpers en Nsingi",
+      "standfirst": "In de Keuken Kampioen Divisie versloeg TOP Oss FC Eindhoven met 2-0. De doelpunten vielen vlak voor en na rust.",
+      "body": [
+        "Julian Kuijpers opende de score voor TOP Oss in de 41e minuut, waardoor de thuisploeg met 1-0 de rust inging tegen FC Eindhoven.",
+        "Vlak na de pauze verdubbelde Franslyn Nsingi de voorsprong van TOP Oss met een doelpunt in de 49e minuut, wat de eindstand op 2-0 bracht.",
+        "De wedstrijd in speelronde 19 van de Keuken Kampioen Divisie vond plaats op 11 december 2026 en kende een ruststand van 1-0 in het voordeel van TOP Oss. De tweede helft begon met een snelle uitbreiding van de score door de thuisploeg."
+      ],
+      "why_it_matters": "",
+      "category": "Keuken Kampioen Divisie",
+      "publishedAt": "2026-12-11T23:21:54.245Z",
+      "match": {
+        "homeTeam": "TOP Oss",
+        "awayTeam": "FC Eindhoven",
+        "homeScore": 2,
+        "awayScore": 0,
+        "playedAt": "2026-12-11"
+      },
+      "verifiedFacts": [
+        "TOP Oss – FC Eindhoven eindigde in 2-0.",
+        "Keuken Kampioen Divisie, speelronde 19, gespeeld op 2026-12-11.",
+        "Ruststand 1-0.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 41 een doelpunt van Julian Kuijpers, waarna de stand 1-0 was. De Sportmonks-participantregistratie koppelt Julian Kuijpers als doelpuntenmaker aan TOP Oss.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 49 een doelpunt van Franslyn Nsingi, waarna de stand 2-0 was. De Sportmonks-participantregistratie koppelt Franslyn Nsingi als doelpuntenmaker aan TOP Oss.",
+        "Sportmonks registreerde voor TOP Oss 9 en voor FC Eindhoven 9 bij schoten.",
+        "Sportmonks registreerde voor TOP Oss 4 en voor FC Eindhoven 1 bij schoten op doel.",
+        "Sportmonks registreerde voor TOP Oss 3 en voor FC Eindhoven 5 bij hoekschoppen.",
+        "Sportmonks registreerde voor TOP Oss 40% en voor FC Eindhoven 60% bij balbezit."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "e2fbee080b8e4eef3d9ad6301fbeea0b35998614831a3f96c994e51280470370",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "1d02ca61b4b1daa97448bcdeefa74471c8ecc427db80dc533925a4cb5e00c92f",
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "e2fbee080b8e4eef3d9ad6301fbeea0b35998614831a3f96c994e51280470370",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "TOP Oss",
+            "FC Eindhoven"
+          ],
+          "fixtureId": "sm-19715829",
+          "competition": "Keuken Kampioen Divisie",
+          "lighting": "neutral",
+          "daypart": "neutral",
+          "venueName": "",
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "home:toposs",
+          "imageIdentity": "e2fbee080b8e4eef3d9ad6301fbeea0b35998614831a3f96c994e51280470370"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
     {
       "id": "b9a0e748-7f88-5c73-a1dc-914988ec5381",
       "matchId": "sm-19715834",
