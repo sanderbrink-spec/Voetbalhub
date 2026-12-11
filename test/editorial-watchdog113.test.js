@@ -36,7 +36,7 @@ test('113A: unknown push content is not mistakenly classified as a harmless vali
 test('139C: watchdog trusts successful scheduled main scouts and verified main deployment only',()=>{
  const yaml=fs.readFileSync('.github/workflows/editorial-watchdog.yml','utf8');
  assert.match(yaml,/push:\s*\n\s+branches: \[main\]\s*\n\s+paths: \['\.github\/workflows\/editorial-watchdog\.yml'\]/);
- assert.match(yaml,/workflow_run:\s*\n\s+workflows:\s*\['Veldio 10 AI news scouts', 'Publish reviewed match images', 'Veldio checked stadium publication and feed mirror', 'Licensed football source health', 'Veldio automatische redactie', 'Verify and recover Render main revision', 'Artwork queue evidence audit', 'Veldio daily production quality'\]/);
+ assert.match(yaml,/workflow_run:\s*\n\s+workflows:\s*\['Veldio 10 AI news scouts', 'Publish reviewed match images', 'Veldio checked stadium publication and feed mirror', 'Licensed football source health', 'Veldio automatische redactie', 'Verify and recover Render main revision', 'Artwork queue evidence audit', 'Veldio daily production quality', 'Automatic verified news and images'\]/);
  assert.match(yaml,/github\.event\.workflow_run\.event == 'schedule'/);
  assert.match(yaml,/github\.event\.workflow_run\.conclusion == 'success'/);
  assert.match(yaml,/github\.event\.workflow_run\.head_branch == 'main'/);
@@ -77,4 +77,29 @@ test('139C: long queue delay does not allow premature duplicate recovery',()=>{
  const delayed={...run(1,'schedule','completed','success',70),run_started_at:new Date(now-4*60000).toISOString()};
  assert.deepEqual(publicationOpportunity117([delayed],now),{allowed:false,reason:'cooldown'});
  assert.deepEqual(publicationOpportunity117([{...delayed,run_started_at:new Date(now-15*60000).toISOString()}],now),{allowed:true,reason:'overdue'});
+});
+
+test('142C: active scheduled start is counted, queued request is not',()=>{
+ const {actualCadence,scheduledHeartbeat142}=require('../scripts/editorial-watchdog113');
+ const active={...run(1,'schedule','in_progress',null,70),run_started_at:new Date(now-4*60000).toISOString()};
+ const queued={...run(2,'schedule','queued',null,1),run_started_at:new Date(now-60000).toISOString()};
+ const manual={...run(3,'workflow_dispatch','completed','success',2),run_started_at:new Date(now-2*60000).toISOString()};
+ assert.equal(scheduledHeartbeat142([active,queued,manual],now).minutesSinceStart,4);
+ assert.equal(actualCadence([active,queued,manual],now).minutesSinceStart,2);
+ assert.equal(scheduledHeartbeat142([queued,manual],now).overdue,true);
+ assert.equal(publicationOpportunity117([active,queued],now).allowed,false);
+});
+test('142C: discovery-only push is not a production heartbeat',()=>{
+ const {actualCadence,isNonProductionPush}=require('../scripts/editorial-watchdog113');
+ const discovery={...run(1,'push','completed','success',2,'[verify-editorial-sources]'),run_started_at:new Date(now-2*60000).toISOString()};
+ assert.equal(isNonProductionPush(discovery),true);
+ assert.equal(actualCadence([discovery],now).overdue,true);
+ assert.equal(publicationOpportunity117([discovery],now).allowed,true);
+ assert.equal(recoveryWindow([discovery],now).allowed,true);
+});
+test('142C: watchdog listens to the actual automatic publication workflow',()=>{
+ const yaml=fs.readFileSync('.github/workflows/editorial-watchdog.yml','utf8');
+ const name=fs.readFileSync('.github/workflows/automatic-publication.yml','utf8').match(/^name: (.+)$/m)[1];
+ assert.ok(yaml.includes("'"+name+"'"));
+ assert.match(yaml,/scheduledHeartbeat142\(all\.workflow_runs\)/);
 });
