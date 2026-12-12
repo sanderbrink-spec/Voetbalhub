@@ -1,9 +1,547 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-12T04:42:10.783Z",
-  "count": 29,
-  "sha256": "d55e0c778f6c4811da001f73d5343f43580a72f392a620f48629835a7623167b",
+  "generatedAt": "2026-12-12T19:58:10.187Z",
+  "count": 33,
+  "sha256": "dbc12e22ba4b0823cf0d2a0a6185f68ed602342bac444f6a2100e095ea6bc237",
   "articles": [
+    {
+      "compactVerified": true,
+      "id": "bab5def0-e95e-5358-af11-013ca97434d4",
+      "matchId": "sm-19722057",
+      "articleKind": "score_update",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Newcastle United wint overtuigend bij Ipswich Town met 0-3",
+      "standfirst": "In de 15e speelronde van de Premier League versloeg Newcastle United Ipswich Town met 0-3, waarbij de ruststand ook 0-3 was.",
+      "body": [
+        "Newcastle United nam al in de eerste helft een comfortabele voorsprong door drie doelpunten te maken, waardoor de wedstrijd vroeg werd beslist.",
+        "Ondanks het schotenverschil van 13 voor Ipswich Town en 12 voor Newcastle United, bleef Ipswich zonder doelpunt en kon Newcastle de voorsprong behouden tot het einde."
+      ],
+      "why_it_matters": "",
+      "category": "Premier League",
+      "publishedAt": "2026-12-12T19:58:08.053Z",
+      "match": {
+        "homeTeam": "Ipswich Town",
+        "awayTeam": "Newcastle United",
+        "homeScore": 0,
+        "awayScore": 3,
+        "playedAt": "2026-12-12",
+        "date": "2026-12-12T15:00:00.000Z",
+        "status": "FT",
+        "venue": {
+          "id": 504,
+          "name": "Portman Road Stadium",
+          "latitude": 52.05498,
+          "longitude": 1.14507
+        },
+        "venueId": 504,
+        "venueName": "Portman Road Stadium"
+      },
+      "verifiedFacts": [
+        "Ipswich Town – Newcastle United eindigde in 0-3.",
+        "Premier League, speelronde 15, gespeeld op 2026-12-12.",
+        "Ruststand 0-3.",
+        "Sportmonks registreerde voor Ipswich Town 13 en voor Newcastle United 12 bij schoten.",
+        "Sportmonks registreerde voor Ipswich Town 2 en voor Newcastle United 3 bij schoten op doel.",
+        "Sportmonks registreerde voor Ipswich Town 5 en voor Newcastle United 4 bij hoekschoppen.",
+        "Sportmonks registreerde voor Ipswich Town 49% en voor Newcastle United 51% bij balbezit."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "7574be6f757edb50b9f8f23c9f83c435707f5b64cba415be22d1fdcf5a1d6dfe",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "7fec74f4ac42ca003a7b325a68eebe5e37a90d544250fce371b2e907a9739a9a",
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "7574be6f757edb50b9f8f23c9f83c435707f5b64cba415be22d1fdcf5a1d6dfe",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Ipswich Town",
+            "Newcastle United"
+          ],
+          "fixtureId": "sm-19722057",
+          "competition": "Premier League",
+          "fixtureStatus": "FT",
+          "lighting": "day",
+          "daypart": "twilight",
+          "venueName": "Portman Road Stadium",
+          "venueId": 504,
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "venue:504",
+          "imageIdentity": "7574be6f757edb50b9f8f23c9f83c435707f5b64cba415be22d1fdcf5a1d6dfe"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
+    {
+      "id": "3e19e20f-23bc-5137-a4da-4ac164a08d91",
+      "matchId": "sm-19722059",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Brentford beslist duel bij Fulham met vroege goals",
+      "standfirst": "In de Premier League-wedstrijd tussen Fulham en Brentford won Brentford met 0-2 dankzij doelpunten in de eerste helft.",
+      "body": [
+        "Brentford nam al vroeg in de wedstrijd het initiatief met een doelpunt van Jaidon Anthony in de vijfde minuut. Dit bracht de bezoekers op voorsprong en zette Fulham onder druk.",
+        "In de twaalfde minuut verdubbelde Keane Lewis-Potter de score voor Brentford, waarmee de ploeg een comfortabele 0-2 voorsprong nam die ook de ruststand was.",
+        "De wedstrijd eindigde in 0-2, waarmee Brentford drie punten pakte in speelronde 15 van de Premier League. De vroege doelpunten bepaalden het verloop en de uitkomst van de ontmoeting."
+      ],
+      "why_it_matters": "",
+      "category": "Premier League",
+      "publishedAt": "2026-12-12T19:53:28.194Z",
+      "match": {
+        "homeTeam": "Fulham",
+        "awayTeam": "Brentford",
+        "homeScore": 0,
+        "awayScore": 2,
+        "playedAt": "2026-12-12",
+        "date": "2026-12-12T15:00:00.000Z",
+        "status": "FT",
+        "venue": {
+          "id": 485,
+          "name": "Craven Cottage",
+          "latitude": 51.475,
+          "longitude": -0.221667
+        },
+        "venueId": 485,
+        "venueName": "Craven Cottage"
+      },
+      "verifiedFacts": [
+        "Fulham – Brentford eindigde in 0-2.",
+        "Premier League, speelronde 15, gespeeld op 2026-12-12.",
+        "Ruststand 0-2.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 5 een doelpunt van Jaidon Anthony, waarna de stand 0-1 was. De Sportmonks-participantregistratie koppelt Jaidon Anthony als doelpuntenmaker aan Brentford.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 12 een doelpunt van Keane Lewis-Potter, waarna de stand 0-2 was. De Sportmonks-participantregistratie koppelt Keane Lewis-Potter als doelpuntenmaker aan Brentford.",
+        "Sportmonks registreerde voor Fulham 23 en voor Brentford 13 bij schoten.",
+        "Sportmonks registreerde voor Fulham 7 en voor Brentford 4 bij schoten op doel.",
+        "Sportmonks registreerde voor Fulham 8 en voor Brentford 2 bij hoekschoppen.",
+        "Sportmonks registreerde voor Fulham 53% en voor Brentford 47% bij balbezit."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "51bcf15a2b6adc6775799c38c550b75e909f0a5defe0d26cea2052fa7468799b",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "144836017b7c64598df720c5ad9ebd71f75676119b4950a451b8d45455b86a08",
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "51bcf15a2b6adc6775799c38c550b75e909f0a5defe0d26cea2052fa7468799b",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Fulham",
+            "Brentford"
+          ],
+          "fixtureId": "sm-19722059",
+          "competition": "Premier League",
+          "fixtureStatus": "FT",
+          "lighting": "day",
+          "daypart": "twilight",
+          "venueName": "Craven Cottage",
+          "venueId": 485,
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "venue:485",
+          "imageIdentity": "51bcf15a2b6adc6775799c38c550b75e909f0a5defe0d26cea2052fa7468799b"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
+    {
+      "compactVerified": true,
+      "id": "8af28e1b-b8dd-5f29-a6c5-70f92f6e0f4f",
+      "matchId": "sm-19714561",
+      "articleKind": "score_update",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Yoann Cathline beslist duel FC Utrecht tegen Fortuna Sittard",
+      "standfirst": "FC Utrecht won met 1-0 van Fortuna Sittard dankzij een vroege goal van Yoann Cathline in de zesde minuut.",
+      "body": [
+        "In de Eredivisie-wedstrijd tussen FC Utrecht en Fortuna Sittard op 12 december 2026 viel het enige doelpunt al vroeg. Yoann Cathline scoorde in de zesde minuut, wat meteen de winnende treffer bleek te zijn.",
+        "De ruststand was 1-0 in het voordeel van FC Utrecht, die deze voorsprong vasthield tot het einde van de wedstrijd in speelronde 16. Fortuna Sittard slaagde er niet in te scoren, waardoor FC Utrecht de drie punten pakte."
+      ],
+      "why_it_matters": "",
+      "category": "Eredivisie",
+      "publishedAt": "2026-12-12T19:48:47.879Z",
+      "match": {
+        "homeTeam": "FC Utrecht",
+        "awayTeam": "Fortuna Sittard",
+        "homeScore": 1,
+        "awayScore": 0,
+        "playedAt": "2026-12-12",
+        "date": "2026-12-12T15:30:00.000Z",
+        "status": "FT",
+        "venue": {
+          "id": 227,
+          "name": "Stadion Galgenwaard",
+          "latitude": 52.078333,
+          "longitude": 5.145833
+        },
+        "venueId": 227,
+        "venueName": "Stadion Galgenwaard"
+      },
+      "verifiedFacts": [
+        "FC Utrecht – Fortuna Sittard eindigde in 1-0.",
+        "Eredivisie, speelronde 16, gespeeld op 2026-12-12.",
+        "Ruststand 1-0.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 6 een doelpunt van Yoann Cathline, waarna de stand 1-0 was. De Sportmonks-participantregistratie koppelt Yoann Cathline als doelpuntenmaker aan FC Utrecht.",
+        "Sportmonks registreerde voor FC Utrecht 10 en voor Fortuna Sittard 2 bij schoten.",
+        "Sportmonks registreerde voor FC Utrecht 6 en voor Fortuna Sittard 0 bij schoten op doel.",
+        "Sportmonks registreerde voor FC Utrecht 8 en voor Fortuna Sittard 0 bij hoekschoppen.",
+        "Sportmonks registreerde voor FC Utrecht 57% en voor Fortuna Sittard 43% bij balbezit."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/stadium116-utrecht-report-night.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "assetSha256": "45385553f42f8ddea1a19a865a34b60294f6fd9f481419cfce1dbfa44f1a10b4",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [
+          "FC Utrecht",
+          "*"
+        ],
+        "imageKind": "report",
+        "stadiumOccupancy": "full",
+        "stadiumIdentity": "home:fcutrecht",
+        "homeClubReusable": true,
+        "imageIdentity": "507cf1b33b64157076276f87972e512a754d4e1363d28dd8144b25acd3b11d8d",
+        "generated": true,
+        "qualityTier": "contextual-illustration",
+        "visualQualityScore": 9.16,
+        "visualQualityStatus": "premium-reviewed"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "d6484300a5e37d9f7d99fa1a71d81ac33868de331baa213dbadfe1cbdba61eb5",
+      "imageAssetId": "stadium116-utrecht-report-night",
+      "imageCaption": "AI-illustratie van Stadion Galgenwaard voor Veldio.",
+      "imageVariants": [
+        {
+          "id": "stadium116-utrecht-report-night",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/stadium116-utrecht-report-night.webp",
+          "caption": "AI-illustratie van Stadion Galgenwaard voor Veldio.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "assetSha256": "45385553f42f8ddea1a19a865a34b60294f6fd9f481419cfce1dbfa44f1a10b4",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [
+              "FC Utrecht",
+              "*"
+            ],
+            "imageKind": "report",
+            "stadiumOccupancy": "full",
+            "stadiumIdentity": "home:fcutrecht",
+            "homeClubReusable": true,
+            "imageIdentity": "507cf1b33b64157076276f87972e512a754d4e1363d28dd8144b25acd3b11d8d",
+            "generated": true,
+            "qualityTier": "contextual-illustration",
+            "visualQualityScore": 9.16,
+            "visualQualityStatus": "premium-reviewed"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-utrecht-report-night",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "FC Utrecht",
+            "Fortuna Sittard"
+          ],
+          "fixtureId": "sm-19714561",
+          "competition": "Eredivisie",
+          "fixtureStatus": "FT",
+          "lighting": "night",
+          "daypart": "twilight",
+          "venueName": "Stadion Galgenwaard",
+          "venueId": 227,
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "venue:227",
+          "imageIdentity": "507cf1b33b64157076276f87972e512a754d4e1363d28dd8144b25acd3b11d8d"
+        },
+        "reason": "ordered-fixture"
+      },
+      "feedState": "current"
+    },
+    {
+      "id": "dd9c7af8-adc4-57ef-aee9-973d0a8ae04c",
+      "matchId": "sm-19714558",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "SC Heerenveen beslist duel met Go Ahead Eagles na rust",
+      "standfirst": "In de Eredivisie-wedstrijd tussen SC Heerenveen en Go Ahead Eagles op 12 december 2026 won Heerenveen met 3-0 na een doelpuntrijke tweede helft.",
+      "body": [
+        "De wedstrijd tussen SC Heerenveen en Go Ahead Eagles stond bij rust nog op 0-0. In de tweede helft brak Dylan Vente de ban voor SC Heerenveen met een doelpunt in de 56e minuut, gevolgd door een treffer van Maxence Rivera in de 77e minuut, waarmee de thuisploeg een comfortabele voorsprong nam.",
+        "Vlak voor het einde van de wedstrijd benutte Jacob Trenskow een strafschop in de 88e minuut, waardoor de eindstand op 3-0 kwam. Dit doelpunt maakte het verschil definitief en bezorgde SC Heerenveen een duidelijke overwinning.",
+        "SC Heerenveen schoot in totaal 17 keer op doel, tegenover 9 schoten van Go Ahead Eagles. De wedstrijd vond plaats in speelronde 16 van de Eredivisie op 12 december 2026 en kende een scoreverloop dat pas na rust tot doelpunten leidde."
+      ],
+      "why_it_matters": "",
+      "category": "Eredivisie",
+      "publishedAt": "2026-12-12T19:47:03.064Z",
+      "match": {
+        "homeTeam": "SC Heerenveen",
+        "awayTeam": "Go Ahead Eagles",
+        "homeScore": 3,
+        "awayScore": 0,
+        "playedAt": "2026-12-12",
+        "date": "2026-12-12T17:45:00.000Z",
+        "status": "FT",
+        "venue": {
+          "id": 407,
+          "name": "Abe Lenstra Stadion",
+          "latitude": 52.958611,
+          "longitude": 5.936111
+        },
+        "venueId": 407,
+        "venueName": "Abe Lenstra Stadion"
+      },
+      "verifiedFacts": [
+        "SC Heerenveen – Go Ahead Eagles eindigde in 3-0.",
+        "Eredivisie, speelronde 16, gespeeld op 2026-12-12.",
+        "Ruststand 0-0.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 56 een doelpunt van Dylan Vente, waarna de stand 1-0 was. De Sportmonks-participantregistratie koppelt Dylan Vente als doelpuntenmaker aan SC Heerenveen.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 77 een doelpunt van Maxence Rivera, waarna de stand 2-0 was. De Sportmonks-participantregistratie koppelt Maxence Rivera als doelpuntenmaker aan SC Heerenveen.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 88 een benutte strafschop van Jacob Trenskow, waarna de stand 3-0 was. De Sportmonks-participantregistratie koppelt Jacob Trenskow als doelpuntenmaker aan SC Heerenveen.",
+        "Sportmonks registreerde voor SC Heerenveen 17 en voor Go Ahead Eagles 9 bij schoten.",
+        "Sportmonks registreerde voor SC Heerenveen 6 en voor Go Ahead Eagles 3 bij schoten op doel.",
+        "Sportmonks registreerde voor SC Heerenveen 4 en voor Go Ahead Eagles 4 bij hoekschoppen.",
+        "Sportmonks registreerde voor SC Heerenveen 48% en voor Go Ahead Eagles 52% bij balbezit."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "3382cf87e946a6f8c4e48fcc1ee513919f90d69dabcad03b7af7ddca5c3ee453",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "ad386def5d1fb1afe4b566d373cfa8feb9841835e3e20f8cb43568e7249a651f",
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "3382cf87e946a6f8c4e48fcc1ee513919f90d69dabcad03b7af7ddca5c3ee453",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "SC Heerenveen",
+            "Go Ahead Eagles"
+          ],
+          "fixtureId": "sm-19714558",
+          "competition": "Eredivisie",
+          "fixtureStatus": "FT",
+          "lighting": "night",
+          "daypart": "night",
+          "venueName": "Abe Lenstra Stadion",
+          "venueId": 407,
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "venue:407",
+          "imageIdentity": "3382cf87e946a6f8c4e48fcc1ee513919f90d69dabcad03b7af7ddca5c3ee453"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
     {
       "id": "64dcb8e7-5bb2-5253-a91e-57e363657f38",
       "matchId": "sm-19715832",
