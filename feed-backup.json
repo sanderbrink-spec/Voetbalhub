@@ -1,9 +1,273 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-11T23:43:32.179Z",
-  "count": 27,
-  "sha256": "e2f67a1f72b7fe194b5bea0727a66099c9f8a2f06bc8c1d04b4e54a26630d001",
+  "generatedAt": "2026-12-12T04:42:10.783Z",
+  "count": 29,
+  "sha256": "d55e0c778f6c4811da001f73d5343f43580a72f392a620f48629835a7623167b",
   "articles": [
+    {
+      "id": "64dcb8e7-5bb2-5253-a91e-57e363657f38",
+      "matchId": "sm-19715832",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "NAC Breda boekt 1-2 zege bij Jong AZ dankzij vroege voorsprong",
+      "standfirst": "In de Keuken Kampioen Divisie won NAC Breda met 1-2 van Jong AZ. De ploeg kwam vlak voor rust op voorsprong en breidde die snel na rust uit.",
+      "body": [
+        "NAC Breda kwam op voorsprong vlak voor rust door een doelpunt van Moussa Soumano in de 44e minuut. Daarmee stond het bij de pauze 0-1 tegen Jong AZ.",
+        "Vijf minuten na rust verdubbelde Jannes Van Hecke de voorsprong voor NAC Breda met een treffer in de 50e minuut. Jong AZ kwam terug in de wedstrijd via Kiani Inge, die in de 67e minuut de 1-2 maakte.",
+        "De wedstrijd maakte deel uit van speelronde 19 in de Keuken Kampioen Divisie en eindigde in 1-2. NAC Breda stond bij rust al voor met 0-1 en wist die voorsprong vast te houden ondanks de aansluitingstreffer van Jong AZ."
+      ],
+      "why_it_matters": "",
+      "category": "Keuken Kampioen Divisie",
+      "publishedAt": "2026-12-12T04:42:08.285Z",
+      "match": {
+        "homeTeam": "Jong AZ",
+        "awayTeam": "NAC Breda",
+        "homeScore": 1,
+        "awayScore": 2,
+        "playedAt": "2026-12-11",
+        "date": "2026-12-11T19:00:00.000Z",
+        "status": "FT",
+        "venue": {
+          "id": 1820,
+          "name": "AFAS Trainingscomplex",
+          "latitude": 52.4727022,
+          "longitude": 4.8465083
+        },
+        "venueId": 1820,
+        "venueName": "AFAS Trainingscomplex"
+      },
+      "verifiedFacts": [
+        "Jong AZ – NAC Breda eindigde in 1-2.",
+        "Keuken Kampioen Divisie, speelronde 19, gespeeld op 2026-12-11.",
+        "Ruststand 0-1.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 44 een doelpunt van Moussa Soumano, waarna de stand 0-1 was. De Sportmonks-participantregistratie koppelt Moussa Soumano als doelpuntenmaker aan NAC Breda.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 50 een doelpunt van Jannes Van Hecke, waarna de stand 0-2 was. De Sportmonks-participantregistratie koppelt Jannes Van Hecke als doelpuntenmaker aan NAC Breda.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 67 een doelpunt van Kiani Inge, waarna de stand 1-2 was. De Sportmonks-participantregistratie koppelt Kiani Inge als doelpuntenmaker aan Jong AZ.",
+        "Sportmonks registreerde voor Jong AZ 15 en voor NAC Breda 9 bij schoten.",
+        "Sportmonks registreerde voor Jong AZ 8 en voor NAC Breda 5 bij schoten op doel.",
+        "Sportmonks registreerde voor Jong AZ 8 en voor NAC Breda 4 bij hoekschoppen.",
+        "Sportmonks registreerde voor Jong AZ 46% en voor NAC Breda 54% bij balbezit."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "86f0ca4b5c1865589caab9d5baf4a2b4de84fef2f78cfbbb809206f596d43dd8",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 88,
+      "reliabilityScore": 95,
+      "exemplarReviewHash": "2de07873b2fb6931f1e2686b91d62a59eab8f8eeba83eeec95698f06228aa557",
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "86f0ca4b5c1865589caab9d5baf4a2b4de84fef2f78cfbbb809206f596d43dd8",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Jong AZ",
+            "NAC Breda"
+          ],
+          "fixtureId": "sm-19715832",
+          "competition": "Keuken Kampioen Divisie",
+          "fixtureStatus": "FT",
+          "lighting": "night",
+          "daypart": "night",
+          "venueName": "AFAS Trainingscomplex",
+          "venueId": 1820,
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "venue:1820",
+          "imageIdentity": "86f0ca4b5c1865589caab9d5baf4a2b4de84fef2f78cfbbb809206f596d43dd8"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
+    {
+      "id": "06d1558d-f8b3-5dfd-a3b3-e44a091222e5",
+      "matchId": "sm-19715831",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "RKC Waalwijk wint dankzij late strafschop bij Jong FC Utrecht",
+      "standfirst": "In de Keuken Kampioen Divisie versloeg RKC Waalwijk Jong FC Utrecht met 1-2 na een vroege voorsprong en een late beslissing op strafschop.",
+      "body": [
+        "Yoram van der Veen opende de score voor RKC Waalwijk in de 30e minuut, waarmee hij de ruststand op 0-1 bracht tegen Jong FC Utrecht.",
+        "In de tweede helft maakte Wessel Kooy in de 78e minuut gelijk voor Jong FC Utrecht, maar vlak voor tijd benutte Finn Stokkers een strafschop voor RKC Waalwijk, waardoor de eindstand 1-2 werd.",
+        "De wedstrijd kende een ruststand van 0-1 in het voordeel van RKC Waalwijk, die met het vroege doelpunt de leiding nam en deze uiteindelijk met een strafschop in de blessuretijd wist te behouden."
+      ],
+      "why_it_matters": "",
+      "category": "Keuken Kampioen Divisie",
+      "publishedAt": "2026-12-12T04:40:14.201Z",
+      "match": {
+        "homeTeam": "Jong FC Utrecht",
+        "awayTeam": "RKC Waalwijk",
+        "homeScore": 1,
+        "awayScore": 2,
+        "playedAt": "2026-12-11",
+        "date": "2026-12-11T19:00:00.000Z",
+        "status": "FT",
+        "venue": {
+          "id": 102852,
+          "name": "Sportcomplex Zoudenbalch",
+          "latitude": 52.078333,
+          "longitude": 5.145833
+        },
+        "venueId": 102852,
+        "venueName": "Sportcomplex Zoudenbalch"
+      },
+      "verifiedFacts": [
+        "Jong FC Utrecht – RKC Waalwijk eindigde in 1-2.",
+        "Keuken Kampioen Divisie, speelronde 19, gespeeld op 2026-12-11.",
+        "Ruststand 0-1.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 30 een doelpunt van Yoram van der Veen, waarna de stand 0-1 was. De Sportmonks-participantregistratie koppelt Yoram van der Veen als doelpuntenmaker aan RKC Waalwijk.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 78 een doelpunt van Wessel Kooy, waarna de stand 1-1 was. De Sportmonks-participantregistratie koppelt Wessel Kooy als doelpuntenmaker aan Jong FC Utrecht.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 90+1 een benutte strafschop van Finn Stokkers, waarna de stand 1-2 was. De Sportmonks-participantregistratie koppelt Finn Stokkers als doelpuntenmaker aan RKC Waalwijk.",
+        "Sportmonks registreerde voor Jong FC Utrecht 21 en voor RKC Waalwijk 21 bij schoten.",
+        "Sportmonks registreerde voor Jong FC Utrecht 9 en voor RKC Waalwijk 6 bij schoten op doel.",
+        "Sportmonks registreerde voor Jong FC Utrecht 4 en voor RKC Waalwijk 5 bij hoekschoppen.",
+        "Sportmonks registreerde voor Jong FC Utrecht 57% en voor RKC Waalwijk 43% bij balbezit."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "30defbae861e088f895801d89074edcdcbb38d67ac27d0766bc39a09363f8336",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 90,
+      "reliabilityScore": 95,
+      "exemplarReviewHash": "b311a3e91108a595e0110b2d1ada0182f48f2cd93325d2195893668e0f7a7fd5",
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "30defbae861e088f895801d89074edcdcbb38d67ac27d0766bc39a09363f8336",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Jong FC Utrecht",
+            "RKC Waalwijk"
+          ],
+          "fixtureId": "sm-19715831",
+          "competition": "Keuken Kampioen Divisie",
+          "fixtureStatus": "FT",
+          "lighting": "night",
+          "daypart": "night",
+          "venueName": "Sportcomplex Zoudenbalch",
+          "venueId": 102852,
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "venue:102852",
+          "imageIdentity": "30defbae861e088f895801d89074edcdcbb38d67ac27d0766bc39a09363f8336"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
     {
       "id": "e0f5ebf9-60b4-567c-a7ff-e6613de7a41b",
       "matchId": "sm-19715833",
