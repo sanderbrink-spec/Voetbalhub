@@ -1,9 +1,137 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-12T19:58:10.187Z",
-  "count": 33,
-  "sha256": "dbc12e22ba4b0823cf0d2a0a6185f68ed602342bac444f6a2100e095ea6bc237",
+  "generatedAt": "2026-12-12T20:10:50.834Z",
+  "count": 34,
+  "sha256": "c5a6c6f1e6577f56c09c1505dd22bfacf52e06613d17452eb62708d1b688eeef",
   "articles": [
+    {
+      "compactVerified": true,
+      "id": "29e7711c-8262-5441-a34a-3c0841886e57",
+      "matchId": "sm-19722056",
+      "articleKind": "score_update",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Liverpool en Leeds United blijven steken op 0-0",
+      "standfirst": "In de vijftiende speelronde van de Premier League eindigde Liverpool tegen Leeds United in een doelpuntloos gelijkspel, met een ruststand van 0-0.",
+      "body": [
+        "Liverpool en Leeds United kwamen op 12 december 2026 niet tot scoren in hun Premier League-wedstrijd, die eindigde in 0-0. De ruststand was eveneens 0-0, wat aangeeft dat beide teams in de eerste helft en de gehele wedstrijd geen doelpunten wisten te maken."
+      ],
+      "why_it_matters": "",
+      "category": "Premier League",
+      "publishedAt": "2026-12-12T20:10:48.757Z",
+      "match": {
+        "homeTeam": "Liverpool",
+        "awayTeam": "Leeds United",
+        "homeScore": 0,
+        "awayScore": 0,
+        "playedAt": "2026-12-12",
+        "date": "2026-12-12T15:00:00.000Z",
+        "status": "FT",
+        "venue": {
+          "id": 230,
+          "name": "Anfield",
+          "latitude": 53.430833,
+          "longitude": -2.960833
+        },
+        "venueId": 230,
+        "venueName": "Anfield"
+      },
+      "verifiedFacts": [
+        "Liverpool – Leeds United eindigde in 0-0.",
+        "Premier League, speelronde 15, gespeeld op 2026-12-12.",
+        "Ruststand 0-0.",
+        "Sportmonks registreerde voor Liverpool 18 en voor Leeds United 12 bij schoten.",
+        "Sportmonks registreerde voor Liverpool 7 en voor Leeds United 1 bij schoten op doel.",
+        "Sportmonks registreerde voor Liverpool 9 en voor Leeds United 3 bij hoekschoppen.",
+        "Sportmonks registreerde voor Liverpool 51% en voor Leeds United 49% bij balbezit."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "0653934e072a82f984b06fb08b70a61e445756cbae64b06fd53d70dd8e448d5f",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "12f1021b86ee7cc7992a0da9abcfb076f934dc70ca52b88b08871f533120ff7b",
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "0653934e072a82f984b06fb08b70a61e445756cbae64b06fd53d70dd8e448d5f",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Liverpool",
+            "Leeds United"
+          ],
+          "fixtureId": "sm-19722056",
+          "competition": "Premier League",
+          "fixtureStatus": "FT",
+          "lighting": "day",
+          "daypart": "twilight",
+          "venueName": "Anfield",
+          "venueId": 230,
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "venue:230",
+          "imageIdentity": "0653934e072a82f984b06fb08b70a61e445756cbae64b06fd53d70dd8e448d5f"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
     {
       "compactVerified": true,
       "id": "bab5def0-e95e-5358-af11-013ca97434d4",
