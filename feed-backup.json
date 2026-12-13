@@ -1,9 +1,140 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-12T20:10:50.834Z",
-  "count": 34,
-  "sha256": "c5a6c6f1e6577f56c09c1505dd22bfacf52e06613d17452eb62708d1b688eeef",
+  "generatedAt": "2026-12-13T01:35:52.548Z",
+  "count": 35,
+  "sha256": "3efa5b59781930e3250a583b8d3510fc61fd3bead78310ba88433f04899b37e6",
   "articles": [
+    {
+      "id": "1ed08379-49bb-5b3a-a099-2e010c86fcbd",
+      "matchId": "sm-19714560",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Excelsior beslist duel bij PEC Zwolle met vroege goals",
+      "standfirst": "In de Eredivisie-wedstrijd tussen PEC Zwolle en Excelsior won Excelsior met 0-2 dankzij doelpunten in de eerste helft.",
+      "body": [
+        "Al in de tweede minuut opende Aymen Sliti de score voor Excelsior, waarmee hij zijn ploeg vroeg op voorsprong zette. Deze vroege treffer zette de toon voor de rest van de wedstrijd en gaf Excelsior een belangrijke voorsprong.",
+        "In de 22e minuut verdubbelde Mario Domínguez de score voor Excelsior, waardoor de bezoekers met 0-2 voor stonden. Deze stand bleef ongewijzigd tot het einde van de wedstrijd, waarmee Excelsior de overwinning veiligstelde.",
+        "De ruststand was 0-2 in het voordeel van Excelsior, wat aangeeft dat alle doelpunten in de eerste helft vielen. PEC Zwolle slaagde er niet in te scoren, waardoor Excelsior met een comfortabele voorsprong aan de tweede helft begon. De wedstrijd eindigde in 0-2, waarmee Excelsior drie punten mee naar huis nam."
+      ],
+      "why_it_matters": "",
+      "category": "Eredivisie",
+      "publishedAt": "2026-12-13T01:35:50.355Z",
+      "match": {
+        "homeTeam": "PEC Zwolle",
+        "awayTeam": "Excelsior",
+        "homeScore": 0,
+        "awayScore": 2,
+        "playedAt": "2026-12-12",
+        "date": "2026-12-12T20:00:00.000Z",
+        "status": "FT",
+        "venue": {
+          "id": 388,
+          "name": "MAC³PARK Stadion",
+          "latitude": 52.517181,
+          "longitude": 6.120869
+        },
+        "venueId": 388,
+        "venueName": "MAC³PARK Stadion"
+      },
+      "verifiedFacts": [
+        "PEC Zwolle – Excelsior eindigde in 0-2.",
+        "Eredivisie, speelronde 16, gespeeld op 2026-12-12.",
+        "Ruststand 0-2.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 2 een doelpunt van Aymen Sliti, waarna de stand 0-1 was. De Sportmonks-participantregistratie koppelt Aymen Sliti als doelpuntenmaker aan Excelsior.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 22 een doelpunt van Mario Domínguez, waarna de stand 0-2 was. De Sportmonks-participantregistratie koppelt Mario Domínguez als doelpuntenmaker aan Excelsior.",
+        "Sportmonks registreerde voor PEC Zwolle 20 en voor Excelsior 19 bij schoten.",
+        "Sportmonks registreerde voor PEC Zwolle 4 en voor Excelsior 12 bij schoten op doel.",
+        "Sportmonks registreerde voor PEC Zwolle 2 en voor Excelsior 6 bij hoekschoppen.",
+        "Sportmonks registreerde voor PEC Zwolle 58% en voor Excelsior 42% bij balbezit."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "f8a0d4098fc1aec410727979f6b5c8fdc7055d8f42b2602b38b8d770bbd1b11d",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "28a9aead96909937dbd9704eaf4a20a8287920f59327d07871caeb6166a2f871",
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "f8a0d4098fc1aec410727979f6b5c8fdc7055d8f42b2602b38b8d770bbd1b11d",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "PEC Zwolle",
+            "Excelsior"
+          ],
+          "fixtureId": "sm-19714560",
+          "competition": "Eredivisie",
+          "fixtureStatus": "FT",
+          "lighting": "night",
+          "daypart": "night",
+          "venueName": "MAC³PARK Stadion",
+          "venueId": 388,
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "venue:388",
+          "imageIdentity": "f8a0d4098fc1aec410727979f6b5c8fdc7055d8f42b2602b38b8d770bbd1b11d"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
     {
       "compactVerified": true,
       "id": "29e7711c-8262-5441-a34a-3c0841886e57",
