@@ -35,6 +35,41 @@
    (/\b(?:wint|won|overwinning)\b/i.test(prose)&&/\b(?:wedstrijd|duel|speelronde|slotfase|eredivisie|competitie|kwartfinale)\b/i.test(prose));
  };
  const validDate=value=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(value||''))return false;const d=new Date(value+'T12:00:00Z');return Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===value;};
+ // Full-time Sportmonks shot rows cannot substantiate a different metric,
+ // a different club or a count for part of the match.
+ function matchShotIssues(draft,facts,match){
+  const words='nul een twee drie vier vijf zes zeven acht negen tien elf twaalf dertien veertien vijftien zestien zeventien achttien negentien twintig'.split(' ');
+  const number='(\\d{1,3}|'+words.join('|')+')';
+  const clubs=[normalize(match.homeTeam),normalize(match.awayTeam)];
+  if(clubs[0]===clubs[1])return [];
+  const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  const expected=new Map(), issues=new Set();
+  for(const fact of facts.filter(f=>typeof f==='string')){
+   const row=normalize(fact).match(/^sportmonks registreerde voor (.+?) (\d{1,3}) en voor (.+?) (\d{1,3}) bij schoten( op doel)?$/u);
+   if(!row||row[1]!==clubs[0]||row[3]!==clubs[1])continue;
+   for(const [club,count] of [[row[1],row[2]],[row[3],row[4]]]){
+    const key=club+':'+Boolean(row[5]);
+    const values=expected.get(key)||new Set(); values.add(Number(count)); expected.set(key,values);
+   }
+  }
+  if(!expected.size)return [];
+  const check=(club,count,target)=>{
+   const values=expected.get(club+':'+target);
+   if(values?.size!==1)return;
+   const value=[...values][0], numeric=/^\d+$/.test(count)?Number(count):words.indexOf(count);
+   if(numeric!==value)issues.add('Wedstrijdstatistiek wijkt af voor '+club+': '+value+(target?' schoten op doel':' schoten totaal')+' volgens het gecontroleerde wedstrijdtotaal.');
+  };
+  const names=clubs.sort((a,b)=>b.length-a.length).map(esc).join('|');
+  const named=new RegExp('\\b('+names+') (?:schoot|schoten|schiet|had|noteerde|bracht|registreerde|kwam tot) (?:in totaal )?'+number+' (?:(?:keer|maal) op doel()|(?:schoten|doelpogingen)( op doel)?)(?= |$)','gu');
+  const inverted=new RegExp('\\b('+names+') (?:in totaal )?'+number+' (?:keer|maal) op doel (?:schoot|schoten|schiet)\\b','gu');
+  for(const sentence of blocks(draft).flatMap(p=>String(p).split(/(?<=[.!?;])\s+/u)).map(normalize)){
+   // Unparsed scoped, qualified and negated wording is not an exact full-match claim.
+   if(/\b(?:niet|geen|minstens|minimaal|maximaal|ten minste|in de (?:eerste|tweede) helft|voor (?:de )?rust|na (?:de )?rust|na de pauze|tot de rust|sinds de rust|in de slotfase|na de hervatting|in de verlenging|van afstand|van buiten|per wedstrijd|gemiddeld|dit seizoen)\b/u.test(sentence))continue;
+   for(const m of sentence.matchAll(named))check(m[1],m[2],m[3]!==undefined||m[4]!==undefined);
+   for(const m of sentence.matchAll(inverted))check(m[1],m[2],true);
+  }
+  return [...issues];
+ }
  function evidenceIssues(draft,facts=[],match=null,sourceName=''){
   const article=text(draft),evidence=facts.filter(x=>typeof x==='string').join(' '),issues=[];
   if(!match && /\bcontract\w*/i.test(article)) {
@@ -207,6 +242,7 @@
    for(const [pattern,label] of narrative)if(pattern.test(article)&&!pattern.test(evidence))issues.push('Niet aangeleverd wedstrijdverloop: '+label+'. Voeg controleerbare feiten toe of verwijder deze passage.');
   }
   if(anchored){
+   issues.push(...matchShotIssues(draft,facts,match));
    const factScores=new Set(scores(evidence));
    const finalScore=match.homeScore+'-'+match.awayScore;
    if(!factScores.has(finalScore))issues.push('De vastgelegde eindstand thuis-uit staat niet in de gecontroleerde feiten. Leg de bronuitslag expliciet vast.');

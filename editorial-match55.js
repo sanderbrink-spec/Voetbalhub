@@ -12,7 +12,7 @@ const MAX_AGE_MS = 48 * 3600000;
 const validScore = value => Number.isInteger(value) && value >= 0 && value <= 99;
 
 // Only a complete, chronologically consistent registered scoring sequence
-// can substantiate the match-changing context of a two-goal comeback.
+// can substantiate the match-changing context of overcoming a recorded deficit.
 function verifiedComebackFact(timeline, match, finalHome, finalAway) {
  if(!Array.isArray(timeline)||!timeline.length||finalHome===finalAway)return null;
  let priorHome=0,priorAway=0,priorMinute=-1,priorExtra=-1,best=null;
@@ -26,9 +26,11 @@ function verifiedComebackFact(timeline, match, finalHome, finalAway) {
      (event.away===priorAway+1&&event.home===priorHome)))return null;
   priorHome=event.home;priorAway=event.away;priorMinute=event.minute;priorExtra=event.extra||0;
   const deficit=finalHome>finalAway?event.away-event.home:event.home-event.away;
-  if(deficit>=2&&(!best||deficit>best.deficit))best={deficit,home:event.home,away:event.away,minute:event.minute,extra:event.extra||0};
+  if(deficit>=1&&(!best||deficit>best.deficit))best={deficit,home:event.home,away:event.away,minute:event.minute,extra:event.extra||0};
  }
  if(priorHome!==finalHome||priorAway!==finalAway||!best)return null;
+ if(best.deficit===1)return 'Volgens de volledige geverifieerde doelpuntenreeks heeft '+winner+' een '+best.home+'-'+best.away+
+  '-achterstand omgebogen in een '+finalHome+'-'+finalAway+'-zege.';
  const minute=best.minute+(best.extra?'+'+best.extra:'');
  return 'Volgens de volledige geverifieerde doelpuntenreeks is de '+best.home+'-'+best.away+
   '-achterstand in minuut '+minute+' door '+winner+' omgebogen naar een '+finalHome+'-'+finalAway+'-zege.';
