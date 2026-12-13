@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-13T01:35:52.548Z",
+  "generatedAt": "2026-12-13T07:54:34.793Z",
   "count": 35,
-  "sha256": "3efa5b59781930e3250a583b8d3510fc61fd3bead78310ba88433f04899b37e6",
+  "sha256": "88b56041644b5e135a80a2f3620c02fc9c90d2a645a10d341517a5fa3efa4288",
   "articles": [
     {
       "id": "1ed08379-49bb-5b3a-a099-2e010c86fcbd",
@@ -1712,12 +1712,12 @@
       "imageCategory": "report",
       "status": "published",
       "author": "Veldio Redactie",
-      "headline": "Viking FK en Feyenoord Rotterdam spelen gelijk in Champions League",
-      "standfirst": "De wedstrijd tussen Viking FK en Feyenoord Rotterdam eindigde in 3-3, met een ruststand van 2-1 in de competitiefase van de Champions League.",
+      "headline": "VAR keurt late gelijkmaker Feyenoord af, Viking wint met 3-2",
+      "standfirst": "Viking FK versloeg Feyenoord Rotterdam met 3-2 in de Champions League. De gelijkmaker van Gaoussou Diarra in blessuretijd werd na ingrijpen van de VAR afgekeurd wegens hands.",
       "body": [
-        "De wedstrijd in de Champions League tussen Viking FK en Feyenoord Rotterdam kende een ruststand van 2-1, waarna beide teams in de tweede helft nog twee keer scoorden.",
-        "Uiteindelijk eindigde het duel in een 3-3 gelijkspel, waarmee geen van beide ploegen de volle winst pakte in deze competitiefase.",
-        "Football data provided by the Football-Data.org API"
+        "Viking FK leidde bij rust met 2-1 en liep daarna uit naar 3-1. Luciano Valente bracht Feyenoord Rotterdam in de slotfase terug tot 3-2.",
+        "Gaoussou Diarra leek Feyenoord in blessuretijd alsnog aan een punt te helpen. Na de VAR-controle werd zijn treffer afgekeurd wegens hands. Daardoor hield Viking de overwinning vast.",
+        "Rectificatie: in een eerdere versie stond ten onrechte dat de wedstrijd in een gelijkspel eindigde. Viking won met 3-2."
       ],
       "why_it_matters": "",
       "category": "Champions League",
@@ -1726,17 +1726,25 @@
         "homeTeam": "Viking FK",
         "awayTeam": "Feyenoord Rotterdam",
         "homeScore": 3,
-        "awayScore": 3,
+        "awayScore": 2,
         "playedAt": "2026-12-08"
       },
       "verifiedFacts": [
-        "Viking FK – Feyenoord Rotterdam eindigde in 3-3.",
+        "Viking FK – Feyenoord Rotterdam eindigde in 3-2.",
         "Champions League, competitiefase, gespeeld op 2026-12-08.",
-        "Ruststand 2-1."
+        "Ruststand 2-1 voor Viking FK.",
+        "Viking FK kwam op 3-1; Luciano Valente scoorde de 3-2 voor Feyenoord Rotterdam.",
+        "De gelijkmaker van Gaoussou Diarra in blessuretijd werd na ingrijpen van de VAR afgekeurd wegens hands."
       ],
       "sources": [
         {
-          "url": "https://www.football-data.org/"
+          "url": "https://www.uefa.com/uefachampionsleague/match/2049651--viking-vs-feyenoord/"
+        },
+        {
+          "url": "https://www.vi.nl/wedstrijden/2026-12-08/viking-fk-vs-feyenoord"
+        },
+        {
+          "url": "https://www.aftenbladet.no/sport/i/JnJ46j/viking-feyenoord-i-champions-league"
         }
       ],
       "editorialChecks": {
@@ -1764,9 +1772,8 @@
         "qualityTier": "contextual-illustration"
       },
       "autoPublish": false,
-      "journalismScore": 85,
-      "reliabilityScore": 100,
-      "exemplarReviewHash": "7ad368bdc0bfa42fe05c6ab03a349a434ff57906f68a56aa22ddc19f2773601e",
+      "updatedAt": "2026-12-13T07:53:09.516Z",
+      "correctionNote": "Correctie: in een eerdere versie stond ten onrechte 3-3. De officiële eindstand was 3-2 voor Viking. De late treffer van Gaoussou Diarra werd na een VAR-controle afgekeurd wegens hands.",
       "imageAssetId": "stadium116-neutral-football",
       "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
       "imageVariants": [
