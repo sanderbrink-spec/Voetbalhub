@@ -1,9 +1,417 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-13T18:13:02.878Z",
-  "count": 36,
-  "sha256": "89fc150031fd6c2687b750f78dd63f5424bc5911579e9291014eb2ad7505bf2c",
+  "generatedAt": "2026-12-13T21:27:58.694Z",
+  "count": 39,
+  "sha256": "fa27caae268da9526721a9a245a99da2627084ef218ca883a06e66d0d1443d1a",
   "articles": [
+    {
+      "id": "27e4b2e2-30a8-5d1c-a8fc-52e3904a3a66",
+      "matchId": "sm-19722061",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Aston Villa wint overtuigend met 0-6 bij Coventry City",
+      "standfirst": "In de Premier League ontmoeting tussen Coventry City en Aston Villa won Aston Villa met 0-6, mede dankzij drie doelpunten van Nicolas Jackson.",
+      "body": [
+        "Nicolas Jackson opende de score voor Aston Villa in de 13e minuut, gevolgd door een treffer van Johan Manzambi in de 18e minuut. Hierdoor stond het bij rust al 0-2 in het voordeel van Aston Villa.",
+        "Na de rust breidde Nicolas Jackson de voorsprong uit met een doelpunt in de 49e minuut. Later in de wedstrijd scoorde Alysson tweemaal, in de 78e en 80e minuut, waarna Jackson in de 89e minuut de eindstand op 0-6 bepaalde.",
+        "Coventry City schoot 14 keer op doel, terwijl Aston Villa 17 schoten registreerde. Aston Villa is dit seizoen in de Premier League inmiddels 11 wedstrijden op rij ongeslagen."
+      ],
+      "why_it_matters": "",
+      "category": "Premier League",
+      "publishedAt": "2026-12-13T21:26:09.266Z",
+      "match": {
+        "homeTeam": "Coventry City",
+        "awayTeam": "Aston Villa",
+        "homeScore": 0,
+        "awayScore": 6,
+        "playedAt": "2026-12-13",
+        "date": "2026-12-13T16:30:00.000Z",
+        "status": "FT",
+        "venue": {
+          "id": 270,
+          "name": "The Coventry Building Society Arena",
+          "latitude": 52.44836,
+          "longitude": -1.49664
+        },
+        "venueId": 270,
+        "venueName": "The Coventry Building Society Arena"
+      },
+      "verifiedFacts": [
+        "Coventry City – Aston Villa eindigde in 0-6.",
+        "Premier League, speelronde 15, gespeeld op 2026-12-13.",
+        "Ruststand 0-2.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 13 een doelpunt van Nicolas Jackson, waarna de stand 0-1 was. De Sportmonks-participantregistratie koppelt Nicolas Jackson als doelpuntenmaker aan Aston Villa.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 18 een doelpunt van Johan Manzambi, waarna de stand 0-2 was. De Sportmonks-participantregistratie koppelt Johan Manzambi als doelpuntenmaker aan Aston Villa.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 49 een doelpunt van Nicolas Jackson, waarna de stand 0-3 was. De Sportmonks-participantregistratie koppelt Nicolas Jackson als doelpuntenmaker aan Aston Villa.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 78 een doelpunt van Alysson, waarna de stand 0-4 was. De Sportmonks-participantregistratie koppelt Alysson als doelpuntenmaker aan Aston Villa.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 80 een doelpunt van Alysson, waarna de stand 0-5 was. De Sportmonks-participantregistratie koppelt Alysson als doelpuntenmaker aan Aston Villa.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 89 een doelpunt van Nicolas Jackson, waarna de stand 0-6 was. De Sportmonks-participantregistratie koppelt Nicolas Jackson als doelpuntenmaker aan Aston Villa.",
+        "Sportmonks registreerde voor Coventry City 14 en voor Aston Villa 17 bij schoten.",
+        "Sportmonks registreerde voor Coventry City 0 en voor Aston Villa 8 bij schoten op doel.",
+        "Sportmonks registreerde voor Coventry City 4 en voor Aston Villa 6 bij hoekschoppen.",
+        "Sportmonks registreerde voor Coventry City 54% en voor Aston Villa 46% bij balbezit.",
+        "Volgens de volledige Sportmonks-seizoensregistratie: Aston Villa is 11 wedstrijden op rij ongeslagen in de Premier League dit seizoen."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "e70a295fc30dcf6518caab035e239a1dda0d333d75a47eccc4583096d1167a8b",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "4c6eff4dbe00d33efbd852ef7a65bf714384a997636c79d36d04df223870223f",
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "e70a295fc30dcf6518caab035e239a1dda0d333d75a47eccc4583096d1167a8b",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Coventry City",
+            "Aston Villa"
+          ],
+          "fixtureId": "sm-19722061",
+          "competition": "Premier League",
+          "fixtureStatus": "FT",
+          "lighting": "night",
+          "daypart": "twilight",
+          "venueName": "The Coventry Building Society Arena",
+          "venueId": 270,
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "venue:270",
+          "imageIdentity": "e70a295fc30dcf6518caab035e239a1dda0d333d75a47eccc4583096d1167a8b"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
+    {
+      "id": "79b0b88f-8e0c-567e-a6fb-691a2bbbdcb4",
+      "matchId": "sm-19722060",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Mateta scoort tweemaal in zege Crystal Palace op Manchester United",
+      "standfirst": "In de Premier League-wedstrijd tussen Crystal Palace en Manchester United won Crystal Palace met 2-1 dankzij twee doelpunten van Jean-Philippe Mateta.",
+      "body": [
+        "Jean-Philippe Mateta bracht Crystal Palace op voorsprong met een doelpunt in de 35e minuut, waarmee hij de ruststand op 1-0 bepaalde.",
+        "In de 59e minuut verdubbelde Mateta de voorsprong voor Crystal Palace door opnieuw te scoren, waardoor de stand op 2-0 kwam te staan.",
+        "Bryan Mbeumo scoorde in de 81e minuut voor Manchester United, maar dat was niet genoeg om een nederlaag te voorkomen. Crystal Palace had 9 schoten tegenover 25 van Manchester United."
+      ],
+      "why_it_matters": "",
+      "category": "Premier League",
+      "publishedAt": "2026-12-13T21:24:59.729Z",
+      "match": {
+        "homeTeam": "Crystal Palace",
+        "awayTeam": "Manchester United",
+        "homeScore": 2,
+        "awayScore": 1,
+        "playedAt": "2026-12-13"
+      },
+      "verifiedFacts": [
+        "Crystal Palace – Manchester United eindigde in 2-1.",
+        "Premier League, speelronde 15, gespeeld op 2026-12-13.",
+        "Ruststand 1-0.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 35 een doelpunt van Jean-Philippe Mateta, waarna de stand 1-0 was. De Sportmonks-participantregistratie koppelt Jean-Philippe Mateta als doelpuntenmaker aan Crystal Palace.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 59 een doelpunt van Jean-Philippe Mateta, waarna de stand 2-0 was. De Sportmonks-participantregistratie koppelt Jean-Philippe Mateta als doelpuntenmaker aan Crystal Palace.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 81 een doelpunt van Bryan Mbeumo, waarna de stand 2-1 was. De Sportmonks-participantregistratie koppelt Bryan Mbeumo als doelpuntenmaker aan Manchester United.",
+        "Sportmonks registreerde voor Crystal Palace 9 en voor Manchester United 25 bij schoten.",
+        "Sportmonks registreerde voor Crystal Palace 4 en voor Manchester United 8 bij schoten op doel.",
+        "Sportmonks registreerde voor Crystal Palace 0 en voor Manchester United 10 bij hoekschoppen.",
+        "Sportmonks registreerde voor Crystal Palace 36% en voor Manchester United 64% bij balbezit."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "8ed44c4ec3597e26451a6f018b285700a1c28d8b35d85fc9c79fef68d8b27fd2",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "b10cc625d84ff20041d53566b10ca346c18c908595c075733118f2b22160ca54",
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "8ed44c4ec3597e26451a6f018b285700a1c28d8b35d85fc9c79fef68d8b27fd2",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Crystal Palace",
+            "Manchester United"
+          ],
+          "fixtureId": "sm-19722060",
+          "competition": "Premier League",
+          "lighting": "neutral",
+          "daypart": "neutral",
+          "venueName": "",
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "home:crystalpalace",
+          "imageIdentity": "8ed44c4ec3597e26451a6f018b285700a1c28d8b35d85fc9c79fef68d8b27fd2"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
+    {
+      "id": "88cd4a1f-caa3-50ab-a78c-5829e35fba61",
+      "matchId": "sm-19714565",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Ajax blijft ongeslagen na nipte zege op SC Cambuur",
+      "standfirst": "In speelronde 16 van de Eredivisie versloeg Ajax SC Cambuur met 2-1. De wedstrijd kende een vroege voorsprong en een cruciale rode kaart.",
+      "body": [
+        "Julian Brandt opende de score voor Ajax in de 14e minuut, waarmee de thuisploeg met 1-0 de rust in ging. Dit doelpunt zette de toon voor de eerste helft van de wedstrijd.",
+        "Na rust bracht Morgan Costarelli SC Cambuur op gelijke hoogte in de 47e minuut. Vervolgens maakte Oliver Edvardsen, die in de 56e minuut inviel voor Julian Brandt, het winnende doelpunt voor Ajax in de 79e minuut. In de 84e minuut kreeg Ismaël Baouf een tweede gele kaart, waardoor zijn ploeg met tien man verder moest.",
+        "Ajax blijft met deze overwinning ongeslagen in twaalf Eredivisiewedstrijden dit seizoen. SC Cambuur daarentegen heeft nu drie wedstrijden op rij niet gewonnen. Ajax schoot 21 keer op doel, terwijl SC Cambuur 17 schoten registreerde."
+      ],
+      "why_it_matters": "",
+      "category": "Eredivisie",
+      "publishedAt": "2026-12-13T21:20:55.232Z",
+      "match": {
+        "homeTeam": "Ajax",
+        "awayTeam": "SC Cambuur",
+        "homeScore": 2,
+        "awayScore": 1,
+        "playedAt": "2026-12-13",
+        "date": "2026-12-13T19:00:00.000Z",
+        "status": "FT",
+        "venue": {
+          "id": 154,
+          "name": "Johan Cruijff Arena",
+          "latitude": 52.314167,
+          "longitude": 4.941944
+        },
+        "venueId": 154,
+        "venueName": "Johan Cruijff Arena"
+      },
+      "verifiedFacts": [
+        "Ajax – SC Cambuur eindigde in 2-1.",
+        "Eredivisie, speelronde 16, gespeeld op 2026-12-13.",
+        "Ruststand 1-0.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 14 een doelpunt van Julian Brandt, waarna de stand 1-0 was. De Sportmonks-participantregistratie koppelt Julian Brandt als doelpuntenmaker aan Ajax.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 47 een doelpunt van Morgan Costarelli, waarna de stand 1-1 was. De Sportmonks-participantregistratie koppelt Morgan Costarelli als doelpuntenmaker aan SC Cambuur.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 79 een doelpunt van Oliver Edvardsen, waarna de stand 2-1 was. De Sportmonks-participantregistratie koppelt Oliver Edvardsen als doelpuntenmaker aan Ajax.",
+        "Volgens de Sportmonks-wedstrijdregistratie kreeg Ismaël Baouf een tweede gele kaart in minuut 84.",
+        "Sportmonks registreerde voor Ajax 21 en voor SC Cambuur 17 bij schoten.",
+        "Sportmonks registreerde voor Ajax 6 en voor SC Cambuur 7 bij schoten op doel.",
+        "Sportmonks registreerde voor Ajax 3 en voor SC Cambuur 4 bij hoekschoppen.",
+        "Sportmonks registreerde voor Ajax 58% en voor SC Cambuur 42% bij balbezit.",
+        "Volgens de Sportmonks-wedstrijdregistratie kwam Oliver Edvardsen in minuut 56 voor Julian Brandt bij Ajax in het veld. Oliver Edvardsen maakte het winnende doelpunt.",
+        "Volgens de volledige Sportmonks-seizoensregistratie: Ajax is 12 wedstrijden op rij ongeslagen in de Eredivisie dit seizoen.",
+        "Volgens de volledige Sportmonks-seizoensregistratie: SC Cambuur heeft 3 wedstrijden op rij niet gewonnen in de Eredivisie dit seizoen."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/stadium116-ajax-report-night.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "assetSha256": "df910e56269beece4ad7f983b68dcd1626b388fc8125594918ab1b74d4aab629",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [
+          "Ajax",
+          "*"
+        ],
+        "imageKind": "report",
+        "stadiumOccupancy": "full",
+        "stadiumIdentity": "home:ajax",
+        "homeClubReusable": true,
+        "imageIdentity": "ecc3021de4088c0bc1c55ab1f2e866383f82d16b4b4e42177f9e3d1784e31046",
+        "generated": true,
+        "qualityTier": "contextual-illustration",
+        "visualQualityScore": 9.33,
+        "visualQualityStatus": "premium-reviewed"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "988cea676c051b3917c16a1e732bc8a3b0eef3ce3f28978a8d71a99d4bcbed74",
+      "imageAssetId": "stadium116-ajax-report-night",
+      "imageCaption": "AI-illustratie van Johan Cruijff ArenA voor Veldio.",
+      "imageVariants": [
+        {
+          "id": "stadium116-ajax-report-night",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/stadium116-ajax-report-night.webp",
+          "caption": "AI-illustratie van Johan Cruijff ArenA voor Veldio.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "assetSha256": "df910e56269beece4ad7f983b68dcd1626b388fc8125594918ab1b74d4aab629",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [
+              "Ajax",
+              "*"
+            ],
+            "imageKind": "report",
+            "stadiumOccupancy": "full",
+            "stadiumIdentity": "home:ajax",
+            "homeClubReusable": true,
+            "imageIdentity": "ecc3021de4088c0bc1c55ab1f2e866383f82d16b4b4e42177f9e3d1784e31046",
+            "generated": true,
+            "qualityTier": "contextual-illustration",
+            "visualQualityScore": 9.33,
+            "visualQualityStatus": "premium-reviewed"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-ajax-report-night",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Ajax",
+            "SC Cambuur"
+          ],
+          "fixtureId": "sm-19714565",
+          "competition": "Eredivisie",
+          "fixtureStatus": "FT",
+          "lighting": "night",
+          "daypart": "night",
+          "venueName": "Johan Cruijff Arena",
+          "venueId": 154,
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "venue:154",
+          "imageIdentity": "ecc3021de4088c0bc1c55ab1f2e866383f82d16b4b4e42177f9e3d1784e31046"
+        },
+        "reason": "ordered-fixture"
+      },
+      "feedState": "current"
+    },
     {
       "id": "9b640d49-40c0-5373-ac04-b85f169142a8",
       "matchId": "sm-19722063",
