@@ -9,6 +9,7 @@ const { halfTimeNarrativeIssues } = require('./editorial-chronology139');
 const revisions = require('./editorial-evidence/reviewed-revisions64.json');
 const incidentRevisions = require('./editorial-evidence/reviewed-revisions71.json');
 const copyRevisions = require('./editorial-evidence/reviewed-revisions96.json');
+const vikingScore = require('./editorial-evidence/viking-score-20261208.json');
 const day = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Amsterdam' });
 const factChecks = { resultVerified: true, namesVerified: true, dateVerified: true, timelineVerified: true };
 
@@ -63,6 +64,7 @@ function archiveAndReplace(client,key,history,previous,next) {
 }
 
 async function apply(client, getFixtures, logger = console) {
+ await correctVikingScore(client, logger);
  await correctPhase137Audit(client, logger);
  await correctMeilinkContract(client, logger);
  await correctCoventryReport(client, logger);
@@ -294,4 +296,30 @@ async function correctHonoraryMembership(client, logger) {
  if (written) logger.info('Editorial revision 97E applied:', id);
 }
 
-module.exports = { apply, archiveAndReplace, prepare, registrationMatches };
+function prepareVikingScore(previous, updatedAt) {
+ const row = vikingScore;
+ if (previous?.id !== row.id || previous.matchId !== row.matchId || previous.status !== 'published' ||
+     previous.articleKind !== 'score_update' || previous.match?.homeTeam !== row.match.homeTeam ||
+     previous.match?.awayTeam !== row.match.awayTeam || previous.match?.playedAt !== row.match.playedAt ||
+     previous.match?.homeScore !== row.previousScore.home || previous.match?.awayScore !== row.previousScore.away ||
+     contentHash(previous) !== row.previousCopy) return null;
+ const { draft, match, sources, verifiedFacts, correctionNote } = row;
+ const payload = { draft, match, sources, verifiedFacts, factChecks, articleKind: previous.articleKind };
+ const issues = [...draftIssues(draft), ...audit(payload), ...halfTimeNarrativeIssues(payload,draft)];
+ if (issues.length) throw Error('Viking-scorecorrectie geblokkeerd: '+issues.join(' '));
+ const next = {...previous,...draft,match,sources,verifiedFacts,updatedAt,correctionNote};
+ // The automatic scores/examples belong to the overwritten copy.
+ delete next.exemplarReviewHash;
+ delete next.journalismScore;
+ delete next.reliabilityScore;
+ return next;
+}
+async function correctVikingScore(client, logger) {
+ const key = 'article:'+vikingScore.id, history='article-revision:20261208-score:'+vikingScore.id;
+ const [raw, prior] = await client.mGet([key,history]);
+ if (!raw || prior) return;
+ const next = prepareVikingScore(JSON.parse(raw),new Date().toISOString());
+ if (next && await archiveAndReplace(client,key,history,raw,next)) logger.info('Viking-scorecorrectie gepubliceerd:',vikingScore.id);
+}
+
+module.exports = { apply, archiveAndReplace, prepare, registrationMatches, prepareVikingScore };
