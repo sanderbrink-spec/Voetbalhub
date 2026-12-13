@@ -1,5 +1,6 @@
 'use strict';
 const factRegister=require('./editorial-fact-register142');
+const turningPoint=require('./editorial-match-turning-point143');
 
 // Instructions are grounded only in the already validated match evidence.
 // A prompt never replaces fact auditing or the independent publication review.
@@ -145,6 +146,8 @@ function verifiedIncidentCoverageIssues(record={},draft={}){
 // the wrong paragraph; do not invent missing events or change the article score.
 function paragraphChronologyIssues(record = {},draft = {}) {
  const halfTimeIssues=require('./editorial-chronology139').halfTimeNarrativeIssues(record,draft);
+ const leadIssue=turningPoint.leadIssue(record,draft);
+ if(leadIssue)halfTimeIssues.push(leadIssue);
  const plan=paragraphPlan(record);
  if(plan.format!=='rich'||!Array.isArray(draft.body)||draft.body.length!==plan.body.length)return [...new Set([...halfTimeIssues,...verifiedIncidentCoverageIssues(record,draft)])];
  const facts=Array.isArray(record.verifiedFacts)?record.verifiedFacts:[];
@@ -196,7 +199,10 @@ function editorialAngleTraining(record={}){
  const score=facts.length?['F1']:[];
  const match=record.match;
  const draw=Number.isInteger(match?.homeScore)&&match.homeScore===match.awayScore;
+ const lead=turningPoint.leadContext(record);
  const candidates=[
+ {angle:'geverifieerde_hattrick',ids:[...score,...(lead?.hatTrick||[]).map(goal=>goal.id)],priority:lead?.hatTrick?86:0,question:'Een speler maakte drie reguliere doelpunten of strafschoppen voor de winnende ploeg. Benoem de speler en de prestatie; verzin geen tijdsinterval of overwicht.'},
+ {angle:'voorsprong_na_gelijkmaker',ids:[...score,...(lead?.previous&&lead.previous.home===lead.previous.away?[lead.previous.id,lead.decisive.id]:[])],priority:lead?.previous&&lead.previous.home===lead.previous.away?75:0,question:'Welke treffer bracht de winnaar definitief op voorsprong nadat de tegenstander gelijkmaakte? Geef eerder ingelopen doelpunten alleen als verloop, niet als verklaring voor de overwinning.'},
  {angle:'gemiste_strafschop_bij_gelijkspel',ids:[...score,...missed],priority:draw&&missed.length?100:0,question:'Welke bewezen gebeurtenis had de gelijke stand kunnen veranderen? Schrijf geen zekere overwinning toe aan een gemiste strafschop.'},
  {angle:'geverifieerde_bepalende_incidenten',ids:[...score,...cards,...varDecisions,...missed],priority:cards.length||varDecisions.length||missed.length?80:0,question:'Welk concreet incident geeft het resultaat betekenis? Geen causale koppeling zonder bewijs.'},
  {angle:'geverifieerd_sportief_belang',ids:[...score,...table],priority:table.length?90:0,question:'Welke expliciet bewezen sportieve consequentie of vormreeks maakt deze wedstrijd nieuwswaardig? Schrijf degradatiegevaar alleen wanneer dat afzonderlijk bewezen is; rangnummer of reeks alleen bewijst dit niet.'},

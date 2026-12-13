@@ -65,6 +65,7 @@ const editorialRecovery136=require('../editorial-recovery136');
 const {verifiedOfficialDisciplinaryDecision}=require('../editorial-official-decisions71');
 const {reopenVerifiedOfficialBrief,reopenVerifiedOfficialPublisher}=require('../editorial-brief-recovery71');
 const matchEvidence122=require('../editorial-match-evidence122');
+const {repairSameHalfInterval}=require('../editorial-match-turning-point143');
 const {CREDIT}=require('../football-results52');
 const {articleUrl,officialSourceAuthority,discoverGdelt,discoverCorroboration,linkedOfficialArticles,indexCorroborationCandidates,confirmedClubSquad,scanOfficialIndexes,unsupportedNewsResult,corroborationPriority,mergeResearchLinks}=require('./editorial-discovery53');
 const international=require('./editorial-international');
@@ -2801,7 +2802,7 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
   }).sort((a,b)=>b.enriched.verifiedFacts.length-a.enriched.verifiedFacts.length);
   for(const {doc,enriched} of options.slice(0,1)){
    group.push(doc);group.matchRecord=enriched;
-   report.signals.push({route:'match',matchId:original.matchId,outcome:'official_goal_timeline_verified',sourceUrl:doc.url,events:enriched.verifiedFacts.length-original.verifiedFacts.length});
+   report.signals.push({route:'match',matchId:original.matchId,outcome:enriched.matchEvidence?.kind==='corroborated_narrative'?'official_match_narrative_corroborated':'official_goal_timeline_verified',sourceUrl:doc.url,events:enriched.verifiedFacts.length-original.verifiedFacts.length});
    break;
   }
  }
@@ -3555,7 +3556,7 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
     // The AI writer still cannot invent goals, moments, names or match dynamics.
     if(matchRecord){
      const scoreSafe=repairReversedVerifiedScores(draft,matchRecord);
-     const narrativeSafe=matchGuidance.repairCompactLayout(matchRecord,repairUnverifiedMatchComeback(scoreSafe,matchRecord));
+     const narrativeSafe=matchGuidance.repairCompactLayout(matchRecord,repairSameHalfInterval(matchRecord,repairUnverifiedMatchComeback(scoreSafe,matchRecord)));
      if(narrativeSafe!==draft){draft=narrativeSafe;payload.draft=draft;}
     }
     if(group.clubPreview?.fixture?.id==='sm-19714591'){
