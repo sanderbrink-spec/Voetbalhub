@@ -1,0 +1,18 @@
+name: 143 news metadata probe
+on:
+  push:
+    branches: [phase-143-broad-news-shadow]
+    paths: ['.github/workflows/editorial-news-shadow-probe143.yml']
+permissions:
+  contents: read
+jobs:
+  probe:
+    if: github.ref == 'refs/heads/phase-143-broad-news-shadow'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node --version
+      - run: node scripts/editorial-news-probe143.js
