@@ -1,9 +1,141 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-13T21:27:58.694Z",
-  "count": 39,
-  "sha256": "fa27caae268da9526721a9a245a99da2627084ef218ca883a06e66d0d1443d1a",
+  "generatedAt": "2026-12-14T00:12:07.082Z",
+  "count": 40,
+  "sha256": "586aa8bc47f312b318620f353d7d23ef3187a201fe727beaadaad644acf64cd1",
   "articles": [
+    {
+      "id": "e12d4f26-c5d8-5502-afcb-a00063b198c6",
+      "matchId": "sm-19722062",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Brighton & Hove Albion boekt 2-1 zege op Everton",
+      "standfirst": "In de Premier League-wedstrijd tussen Brighton & Hove Albion en Everton trok Brighton aan het langste eind met 2-1.",
+      "body": [
+        "Pascal Groß opende de score voor Brighton & Hove Albion in de 21e minuut, waarmee hij zijn team op voorsprong zette. Later in de wedstrijd verdubbelde Charalampos Kostoulas de marge voor Brighton met een doelpunt in de 61e minuut.",
+        "Everton kwam terug in de wedstrijd dankzij een treffer van Tyler Dibling in de 72e minuut, maar slaagde er niet in de gelijkmaker te scoren. Brighton hield stand en won uiteindelijk met 2-1.",
+        "De ruststand was 1-0 in het voordeel van Brighton & Hove Albion. De wedstrijd vond plaats op 13 december 2026 in de Premier League, speelronde 15."
+      ],
+      "why_it_matters": "",
+      "category": "Premier League",
+      "publishedAt": "2026-12-14T00:12:04.456Z",
+      "match": {
+        "homeTeam": "Brighton & Hove Albion",
+        "awayTeam": "Everton",
+        "homeScore": 2,
+        "awayScore": 1,
+        "playedAt": "2026-12-13",
+        "date": "2026-12-13T14:00:00.000Z",
+        "status": "FT",
+        "venue": {
+          "id": 480,
+          "name": "The American Express Community Stadium",
+          "latitude": 50.861822,
+          "longitude": -0.083278
+        },
+        "venueId": 480,
+        "venueName": "The American Express Community Stadium"
+      },
+      "verifiedFacts": [
+        "Brighton & Hove Albion – Everton eindigde in 2-1.",
+        "Premier League, speelronde 15, gespeeld op 2026-12-13.",
+        "Ruststand 1-0.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 21 een doelpunt van Pascal Groß, waarna de stand 1-0 was. De Sportmonks-participantregistratie koppelt Pascal Groß als doelpuntenmaker aan Brighton & Hove Albion.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 61 een doelpunt van Charalampos Kostoulas, waarna de stand 2-0 was. De Sportmonks-participantregistratie koppelt Charalampos Kostoulas als doelpuntenmaker aan Brighton & Hove Albion.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 72 een doelpunt van Tyler Dibling, waarna de stand 2-1 was. De Sportmonks-participantregistratie koppelt Tyler Dibling als doelpuntenmaker aan Everton.",
+        "Sportmonks registreerde voor Brighton & Hove Albion 18 en voor Everton 13 bij schoten.",
+        "Sportmonks registreerde voor Brighton & Hove Albion 6 en voor Everton 3 bij schoten op doel.",
+        "Sportmonks registreerde voor Brighton & Hove Albion 1 en voor Everton 6 bij hoekschoppen.",
+        "Sportmonks registreerde voor Brighton & Hove Albion 46% en voor Everton 54% bij balbezit."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "43b8ca2128669b9f69d22a9a6eb5f9a90602f148b88e38f5deafcb4c36a60a82",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "67675bc7181222b417d5bf6a5d8b7382be0166cdbcdd8e6ad32c61657629e867",
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "43b8ca2128669b9f69d22a9a6eb5f9a90602f148b88e38f5deafcb4c36a60a82",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Brighton & Hove Albion",
+            "Everton"
+          ],
+          "fixtureId": "sm-19722062",
+          "competition": "Premier League",
+          "fixtureStatus": "FT",
+          "lighting": "day",
+          "daypart": "day",
+          "venueName": "The American Express Community Stadium",
+          "venueId": 480,
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "venue:480",
+          "imageIdentity": "43b8ca2128669b9f69d22a9a6eb5f9a90602f148b88e38f5deafcb4c36a60a82"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
     {
       "id": "27e4b2e2-30a8-5d1c-a8fc-52e3904a3a66",
       "matchId": "sm-19722061",
