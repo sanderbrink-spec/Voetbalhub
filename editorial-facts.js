@@ -59,14 +59,30 @@
    const value=[...values][0], numeric=/^\d+$/.test(count)?Number(count):words.indexOf(count);
    if(numeric!==value)issues.add('Wedstrijdstatistiek wijkt af voor '+club+': '+value+(target?' schoten op doel':' schoten totaal')+' volgens het gecontroleerde wedstrijdtotaal.');
   };
-  const names=clubs.sort((a,b)=>b.length-a.length).map(esc).join('|');
-  const named=new RegExp('\\b('+names+') (?:schoot|schoten|schiet|had|noteerde|bracht|registreerde|kwam tot) (?:in totaal )?'+number+' (?:(?:keer|maal) op doel()|(?:schoten|doelpogingen)( op doel)?)(?= |$)','gu');
+  const aliases=new Map(clubs.map(club=>[club,club]));
+  for(const [index,name] of [match.homeTeam,match.awayTeam].entries()){
+   const abbreviation=String(name).match(/^([A-Z]{2,5}) /)?.[1]?.toLowerCase();
+   if(abbreviation&&!aliases.has(abbreviation)&&!clubs[1-index].split(' ').includes(abbreviation))
+    aliases.set(abbreviation,clubs[index]);
+  }
+  const names=[...aliases.keys()].sort((a,b)=>b.length-a.length).map(esc).join('|');
+  const verb='(?:schoot|schoten|schiet|had|noteerde|bracht|registreerde|kwam tot)';
+  const named=new RegExp('\\b(?:('+names+') '+verb+'|'+verb+' ('+names+')) (?:in totaal )?'+number+' (?:(?:keer|maal) op doel()|(?:schoten|doelpogingen)( op doel)?)(?= |$)','gu');
   const inverted=new RegExp('\\b('+names+') (?:in totaal )?'+number+' (?:keer|maal) op doel (?:schoot|schoten|schiet)\\b','gu');
   for(const sentence of blocks(draft).flatMap(p=>String(p).split(/(?<=[.!?;])\s+/u)).map(normalize)){
    // Unparsed scoped, qualified and negated wording is not an exact full-match claim.
    if(/\b(?:niet|geen|minstens|minimaal|maximaal|ten minste|in de (?:eerste|tweede) helft|voor (?:de )?rust|na (?:de )?rust|na de pauze|tot de rust|sinds de rust|in de slotfase|na de hervatting|in de verlenging|van afstand|van buiten|per wedstrijd|gemiddeld|dit seizoen)\b/u.test(sentence))continue;
-   for(const m of sentence.matchAll(named))check(m[1],m[2],m[3]!==undefined||m[4]!==undefined);
-   for(const m of sentence.matchAll(inverted))check(m[1],m[2],true);
+   for(const m of sentence.matchAll(named)){
+    const target=m[4]!==undefined||m[5]!==undefined;
+    const club=aliases.get(m[1]||m[2]);
+    check(club,m[3],target);
+    // Compare the second count only if it explicitly names the other club
+    // and does not introduce a different metric or a new scoped claim.
+    const rest=sentence.slice(m.index+m[0].length);
+    const contrast=new RegExp('^ tegenover '+number+' voor ('+names+')(?:$| en verder | beide )','u').exec(rest);
+    if(contrast&&club!==aliases.get(contrast[2]))check(aliases.get(contrast[2]),contrast[1],target);
+   }
+   for(const m of sentence.matchAll(inverted))check(aliases.get(m[1]),m[2],true);
   }
   return [...issues];
  }
