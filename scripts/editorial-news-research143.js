@@ -88,4 +88,11 @@ async function researchOfficial(hints,{now,reader,partnerFinder=()=>[],limit=30}
  const statusCounts={};for(const r of results)statusCounts[r.status]=(statusCounts[r.status]||0)+1;
  return {counts,statusCounts,candidates};
 }
-module.exports={selectResearch,strictDate,explicitDate,researchOfficial};
+async function supplementResearch(report,{now,officialScanner,limit=30}={}){
+ const before=selectResearch(report.results,limit).length;
+ if(before>=limit||report.attempts?.some(a=>a.source==='official_indexes'))return {hints:report.results,supplement:null,before,after:before};
+ const reserve=await officialScanner({now});
+ const hints=[...report.results,...reserve.results];
+ return {hints,supplement:{source:reserve.source,status:reserve.status,requests:reserve.requests,counts:reserve.counts,sources:reserve.sources},before,after:selectResearch(hints,limit).length};
+}
+module.exports={selectResearch,strictDate,explicitDate,researchOfficial,supplementResearch};
