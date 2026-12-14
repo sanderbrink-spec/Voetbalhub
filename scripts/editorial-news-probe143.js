@@ -2,12 +2,15 @@
 // Manual, read-only shadow probe. No credentials, writes, AI or publication.
 const {scanWithFallback}=require('./editorial-gal-shadow143');
 const {scanOfficialReserve}=require('./editorial-official-shadow143');
+const {researchOfficial}=require('./editorial-news-research143');
+const {officialPage,partnerDocuments}=require('./automatic-publication');
 const {candidates}=require('./editorial-news-source-review143.json');
 async function main(){
  const report=await scanWithFallback(candidates,{now:Date.now(),officialScanner:scanOfficialReserve});
+ const research=await researchOfficial(report.results,{now:Date.now(),reader:officialPage,partnerFinder:partnerDocuments,limit:30});
  const categories={};
  for(const item of report.results)for(const category of item.categories)categories[category]=(categories[category]||0)+1;
- console.log(JSON.stringify({attribution:report.attribution,status:report.status,source:report.source,docStatus:report.docStatus??null,docRetryAt:report.docRetryAt,requests:report.requests,counts:report.counts,attempts:report.attempts,sources:report.sources??null,categories,verifiedPublicationDates:0,articlesWritten:0,articlesPublished:0},null,2));
- if(!report.results.length)process.exitCode=2;
+ console.log(JSON.stringify({attribution:report.attribution,status:report.status,source:report.source,docStatus:report.docStatus??null,docRetryAt:report.docRetryAt,requests:report.requests,counts:report.counts,attempts:report.attempts,sources:report.sources??null,categories,research:research.counts,researchStatus:research.statusCounts,researchCandidates:research.candidates,verifiedPublisherTimestamps:research.counts.current,confirmedIndependentFacts:0,articlesWritten:0,articlesPublished:0},null,2));
+ if(!report.results.length||!research.counts.current)process.exitCode=2;
 }
 main().catch(e=>{console.error('Shadow probe failed:',e.message,JSON.stringify({attempts:e.attempts??[],requests:e.requests??null,docRetryAt:e.docRetryAt??null}));process.exitCode=1;});
