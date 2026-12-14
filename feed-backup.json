@@ -1,9 +1,142 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-14T03:54:28.707Z",
-  "count": 41,
-  "sha256": "ca97d1cd6ff7d14d1f4890c5aa03cc2cb5db8c6eb96770862ff7d43a59b5a5e0",
+  "generatedAt": "2026-12-14T23:32:21.489Z",
+  "count": 42,
+  "sha256": "062418b7157e9f1e39efdda59c82269feda4ed857512b0d3e3375c871c99ed3b",
   "articles": [
+    {
+      "id": "684b9a57-4345-5c77-a7e0-eafb733d2abf",
+      "matchId": "sm-19715849",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "FC Volendam wint overtuigend van FC Eindhoven met 4-0",
+      "standfirst": "In de Keuken Kampioen Divisie versloeg FC Volendam FC Eindhoven met 4-0. De thuisploeg nam al vroeg de leiding en breidde die in de tweede helft uit.",
+      "body": [
+        "Reuven Niemeijer opende de score voor FC Volendam al in de tiende minuut, waarmee hij de ruststand op 1-0 bepaalde. Dit doelpunt gaf de thuisploeg een vroege voorsprong in de wedstrijd tegen FC Eindhoven.",
+        "Na de pauze zette Henk Veerman de score verder op 2-0 in de vijftigste minuut. Vervolgens maakte Alex Plat in de zevenenvijftigste minuut de derde treffer voor FC Volendam, waarna Nick Doodeman in de negenenzeventigste minuut de eindstand op 4-0 bracht.",
+        "De wedstrijd vond plaats op 14 december 2026 in de zeventiende speelronde van de Keuken Kampioen Divisie. FC Volendam wist met deze overwinning een duidelijke zege te boeken, terwijl FC Eindhoven zonder doelpunten bleef."
+      ],
+      "why_it_matters": "",
+      "category": "Keuken Kampioen Divisie",
+      "publishedAt": "2026-12-14T23:30:49.430Z",
+      "match": {
+        "homeTeam": "FC Volendam",
+        "awayTeam": "FC Eindhoven",
+        "homeScore": 4,
+        "awayScore": 0,
+        "playedAt": "2026-12-14",
+        "date": "2026-12-14T19:00:00.000Z",
+        "status": "FT",
+        "venue": {
+          "id": 1437,
+          "name": "Kras Stadion",
+          "latitude": 52.4963759,
+          "longitude": 5.0682736
+        },
+        "venueId": 1437,
+        "venueName": "Kras Stadion"
+      },
+      "verifiedFacts": [
+        "FC Volendam – FC Eindhoven eindigde in 4-0.",
+        "Keuken Kampioen Divisie, speelronde 17, gespeeld op 2026-12-14.",
+        "Ruststand 1-0.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 10 een doelpunt van Reuven Niemeijer, waarna de stand 1-0 was. De Sportmonks-participantregistratie koppelt Reuven Niemeijer als doelpuntenmaker aan FC Volendam.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 50 een doelpunt van Henk Veerman, waarna de stand 2-0 was. De Sportmonks-participantregistratie koppelt Henk Veerman als doelpuntenmaker aan FC Volendam.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 57 een doelpunt van Alex Plat, waarna de stand 3-0 was. De Sportmonks-participantregistratie koppelt Alex Plat als doelpuntenmaker aan FC Volendam.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 79 een doelpunt van Nick Doodeman, waarna de stand 4-0 was. De Sportmonks-participantregistratie koppelt Nick Doodeman als doelpuntenmaker aan FC Volendam.",
+        "Sportmonks registreerde voor FC Volendam 24 en voor FC Eindhoven 11 bij schoten.",
+        "Sportmonks registreerde voor FC Volendam 9 en voor FC Eindhoven 4 bij schoten op doel.",
+        "Sportmonks registreerde voor FC Volendam 6 en voor FC Eindhoven 6 bij hoekschoppen.",
+        "Sportmonks registreerde voor FC Volendam 52% en voor FC Eindhoven 48% bij balbezit."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "edbdf1814101927a2d4dc1a7e81204412db39ebcc3925feea3087cf20a200639",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 92,
+      "reliabilityScore": 98,
+      "exemplarReviewHash": "18a2fc1003ab8bab97aca62bbb0b635d443fc0bcff7947db4bf387ee0c4264b1",
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "edbdf1814101927a2d4dc1a7e81204412db39ebcc3925feea3087cf20a200639",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "FC Volendam",
+            "FC Eindhoven"
+          ],
+          "fixtureId": "sm-19715849",
+          "competition": "Keuken Kampioen Divisie",
+          "fixtureStatus": "FT",
+          "lighting": "night",
+          "daypart": "night",
+          "venueName": "Kras Stadion",
+          "venueId": 1437,
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "venue:1437",
+          "imageIdentity": "edbdf1814101927a2d4dc1a7e81204412db39ebcc3925feea3087cf20a200639"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
     {
       "compactVerified": true,
       "id": "fb784376-3a2b-56b0-a679-7728e8aa69df",
