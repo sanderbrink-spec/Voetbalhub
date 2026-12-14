@@ -9,10 +9,11 @@ jobs:
   probe:
     if: github.ref == 'refs/heads/phase-143-broad-news-shadow'
     runs-on: ubuntu-latest
-    timeout-minutes: 2
+    timeout-minutes: 3
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - run: node --version
+      - run: node --test scripts/editorial-gdelt-shadow143.test.js scripts/editorial-gal-shadow143.test.js
       - run: node scripts/editorial-news-probe143.js
