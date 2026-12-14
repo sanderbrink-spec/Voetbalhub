@@ -52,12 +52,18 @@ function parseGdelt(payload,registry,now){
  }
  return {attribution:ATTRIBUTION,counts,results};
 }
-async function scanGdelt(registry,{now,fetcher=globalThis.fetch}={}){
+function retryAfterAt(value,now){
+ const seconds=typeof value==='string'&&/^\d+$/.test(value.trim())?Number(value):NaN;
+ const at=Number.isFinite(seconds)?now+seconds*1000:typeof value==='string'&&value.includes(',')?Date.parse(value):NaN;
+ return Math.max(now+15*60*1000,Number.isFinite(at)?at:0);
+}
+async function scanGdelt(registry,{now,fetcher=globalThis.fetch,blockedUntil=0}={}){
  if(!Number.isFinite(now))throw new TypeError('Explicit audit clock required');
+ if(blockedUntil>now){const error=Error('GDELT HTTP 429 cooldown');error.status=429;error.retryAt=blockedUntil;error.requests=0;throw error;}
  const url=queryUrl(registry);
  if(!url)return {...parseGdelt({articles:[]},registry,now),status:'no_approved_sources',requests:0};
  const response=await fetcher(url,{redirect:'error',headers:{Accept:'application/json'},signal:AbortSignal.timeout(12000)});
- if(!response.ok){await response.body?.cancel();throw Error('GDELT HTTP '+response.status);}
+ if(!response.ok){const error=Error('GDELT HTTP '+response.status);error.status=response.status;error.requests=1;if(response.status===429)error.retryAt=retryAfterAt(response.headers.get('retry-after'),now);await response.body?.cancel();throw error;}
  if(!response.body)throw Error('Missing GDELT response body');
  const reader=response.body.getReader(), chunks=[];let total=0;
  try{while(true){const {done,value}=await reader.read();if(done)break;total+=value.byteLength;if(total>MAX_BYTES)throw Error('GDELT response too large');chunks.push(Buffer.from(value));}}
@@ -66,4 +72,4 @@ async function scanGdelt(registry,{now,fetcher=globalThis.fetch}={}){
  const report=parseGdelt(JSON.parse(Buffer.concat(chunks).toString('utf8')),registry,now);
  return {...report,status:'shadow_only',requests:1};
 }
-module.exports={queryUrl,parseGdelt,scanGdelt,ATTRIBUTION};
+module.exports={queryUrl,parseGdelt,scanGdelt,ATTRIBUTION,retryAfterAt};
