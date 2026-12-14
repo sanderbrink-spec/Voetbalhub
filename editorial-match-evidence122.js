@@ -155,9 +155,42 @@ function narrativeEvidence(record,doc,now){
  return {...record,verifiedFacts:[...record.verifiedFacts,fact],sources:[...record.sources,{url:doc.url}],
   matchEvidence:{url:doc.url,publishedAt:doc.publishedAt,text:doc.text,title:doc.title,kind:'corroborated_narrative'}};
 }
+const liverpoolReportUrl=url=>typeof url==='string'&&
+ /^https:\/\/www\.liverpoolfc\.com\/news\/match-report-liverpool-0-0-[a-z0-9-]+-premier-league\/?$/.test(url);
+const clearanceFact=/^Volgens het officiële clubverslag werd een poging van ([\p{L}\p{M} .'-]+) van de lijn gehaald\.$/u;
+function goallessClearance(record,doc,now){
+ const match=record?.match;
+ if(record?.articleKind!=='score_update'||record.category!=='Premier League'||match?.homeTeam!=='Liverpool'||
+    match?.homeScore!==0||match?.awayScore!==0||!liverpoolReportUrl(doc?.url)||
+    record.verifiedFacts?.[0]!==match.homeTeam+' – '+match.awayTeam+' eindigde in 0-0.'||
+    !record.verifiedFacts.includes('Ruststand 0-0.')||record.verifiedFacts.length>=20||
+    typeof doc.text!=='string'||doc.text.length<300||doc.text.length>14000||
+    !/^Match report:\s*Liverpool\b[^.!?]+\bdraw with /i.test(doc.title||''))return null;
+ const away=normalized(match.awayTeam);
+ if(!/^[A-Za-z][A-Za-z ]{2,65}$/.test(away)||
+    !new RegExp('\\bdraw with '+escape(away)+'(?:[.!?]|$)','i').test(doc.title)||
+    !doc.url.endsWith('/match-report-liverpool-0-0-'+away.toLowerCase().replace(/ +/g,'-')+'-premier-league')&&
+    !doc.url.endsWith('/match-report-liverpool-0-0-'+away.toLowerCase().replace(/ +/g,'-')+'-premier-league/'))return null;
+ const kickoff=Date.parse(record.publishedAt||''), published=Date.parse(doc.publishedAt||'');
+ const day=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Amsterdam'});
+ if(![kickoff,published,now].every(Number.isFinite)||published<kickoff+90*60000||published>now||
+    now-kickoff>48*3600000||day.format(new Date(kickoff))!==day.format(new Date(published)))return null;
+ const body=normalized(doc.text), afterHalf=body.split(/\bSecond half\b/i);
+ if(afterHalf.length!==2)return null;
+ const sentences=afterHalf[1].split(/(?<=[.!?])\s+/u);
+ const unambiguous=sentences.map(line=>line.match(/\bproduce a clearance off the line after ([A-Z][a-z]{2,30}) drove forward and bundled an effort on target\b/))
+  .flatMap((m,i)=>m&&!/\b(?:not|almost|could have|would have|nearly|if)\b/i.test(sentences[i])?[m[1]]:[]);
+ if(unambiguous.length!==1)return null;
+ const surname=unambiguous[0], names=new Set([...body.matchAll(new RegExp('\\b([A-Z][a-z]{2,30}) '+surname+'\\b','g'))].map(m=>m[0]));
+ if(names.size!==1)return null;
+ const [player]=names;
+ const fact='Volgens het officiële clubverslag werd een poging van '+player+' van de lijn gehaald.';
+ return {...record,verifiedFacts:[...record.verifiedFacts,fact],sources:[...record.sources,{url:doc.url}],
+  matchEvidence:{url:doc.url,publishedAt:doc.publishedAt,text:doc.text,title:doc.title,kind:'corroborated_narrative'}};
+}
 function attach(record,doc,now=Date.now()){
  const verified=evidence(record,doc,now);
- if(!verified)return narrativeEvidence(record,doc,now);
+ if(!verified)return narrativeEvidence(record,doc,now)||goallessClearance(record,doc,now);
  const primaryGoals = record.verifiedFacts.filter(fact => /waarna de stand/.test(fact));
  if (primaryGoals.length && verified.events.some((event, index) => {
   const minute = event.minute + (event.extra ? '+'+event.extra : '');
@@ -177,11 +210,11 @@ function attach(record,doc,now=Date.now()){
   }};
 }
 const hasNarrativeFact=record=>Array.isArray(record?.verifiedFacts)&&record.verifiedFacts.some(f=>
- /^Volgens het officiële clubverslag veranderde .+ een schot van richting bij de treffer voor \d{1,2}-\d{1,2}\.$/.test(f));
+ /^Volgens het officiële clubverslag veranderde .+ een schot van richting bij de treffer voor \d{1,2}-\d{1,2}\.$/.test(f)||clearanceFact.test(f));
 async function currentNarrativeReceipt(payload,load){
  if(!hasNarrativeFact(payload))return payload;
  const url=payload.matchEvidence?.url;
- if(!officialUrl(url)||!/^https:\/\/(?:www\.)?fcgroningen\.nl\/nieuws\/[a-z0-9-]+\/$/i.test(url))return null;
+ if(!liverpoolReportUrl(url)&&(!officialUrl(url)||!/^https:\/\/(?:www\.)?fcgroningen\.nl\/nieuws\/[a-z0-9-]+\/$/i.test(url)))return null;
  try{
   const fresh=await load(url);
   if(fresh?.url!==url||fresh.publishedAt!==payload.matchEvidence.publishedAt)return null;

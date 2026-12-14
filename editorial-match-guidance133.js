@@ -180,9 +180,10 @@ function compactNewsAssignment(record={}){
  const home=Number(values?.[2]),away=Number(values?.[4]);
  const contrast=verifiedPair&&((match.homeScore<match.awayScore&&home>=2*away&&home>=12)||(match.awayScore<match.homeScore&&away>=2*home&&away>=12));
  const stakes=cards.filter(c=>/^Volgens de (?:volledige Sportmonks-seizoensregistratie|Sportmonks-contextregistratie|Sportmonks-analysegegevens):/.test(c.text)&&/wedstrijden op rij|ranglijst van speelronde|topscorerslijst/.test(c.text)).slice(0,2);
- const lead=['F1',...(stakes.length?[stakes[0].id]:contrast?[shots.id]:[])];
- const first=[goal,...incident,...stakes,context,half,...(!contrast&&(goal||incident.length||stakes.length)?[shots]:[])].filter(Boolean).map(c=>c.id).filter(id=>!lead.includes(id));
- return {angle:stakes.length?'geverifieerd_sportief_belang':contrast?'uitslag_tegen_schotverhouding':goal?'beslissend_doelpunt':'uitslag_met_gecontroleerde_context',
+ const clearance=cards.find(c=>/^Volgens het officiële clubverslag werd een poging van .+ van de lijn gehaald\.$/.test(c.text));
+ const lead=['F1',...(stakes.length?[stakes[0].id]:clearance?[clearance.id]:contrast?[shots.id]:[])];
+ const first=[goal,...incident,...stakes,clearance,context,half,...(!contrast&&(goal||incident.length||stakes.length)?[shots]:[])].filter(Boolean).map(c=>c.id).filter(id=>!lead.includes(id));
+ return {angle:stakes.length?'geverifieerd_sportief_belang':clearance?'geverifieerde_redding_op_de_lijn':contrast?'uitslag_tegen_schotverhouding':goal?'beslissend_doelpunt':'uitslag_met_gecontroleerde_context',
   leadFactIds:lead,bodySections:[{factIds:first,role:'beslissend moment of sportieve inzet; hoogstens één cijferzin ter ondersteuning, nooit als aparte alinea'}],
   mandatoryIncidentIds:incident.map(c=>c.id),goalFactId:goal?.id||null,
   rules:['Geen club van een kaartontvanger zonder expliciete koppeling in het bewijs.','Herhaal de uitslag of de doelpuntenminuut niet in de body wanneer de intro die al geeft.','Schoten zijn geen bewezen kansen of dominantie.','De kop mag de invalshoek aankondigen; de intro en body voegen telkens nieuwe informatie toe.']};
