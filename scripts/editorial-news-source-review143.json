@@ -1,0 +1,49 @@
+{
+  "status": "shadow_review_only",
+  "reviewedOn": "2026-12-14",
+  "note": "Not a live allowlist. No source approved for this new ingestion use until specific permission and source-family verification is recorded. GDELT index times are not publication dates. No publisher content or images copied.",
+  "provider": {
+    "name": "The GDELT Project",
+    "url": "https://www.gdeltproject.org/",
+    "terms": "https://www.gdeltproject.org/about.html#termsofuse",
+    "documentation": "https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/",
+    "use": "metadata discovery only; upstream publisher rights remain separate"
+  },
+  "candidates": [
+    {
+      "hostname": "www.vi.nl",
+      "family": "pxr-review-pending",
+      "metadataAllowed": false,
+      "feed": "https://www.vi.nl/feed/news.xml",
+      "review": "Public RSS for displaying latest news, specific automated editorial ingestion permission not established",
+      "source": "https://www.vi.nl/pagina/rss-feeds"
+    },
+    {
+      "hostname": "www.voetbalprimeur.nl",
+      "family": "pxr-review-pending",
+      "metadataAllowed": false,
+      "feed": "https://www.voetbalprimeur.nl/feed/news.xml",
+      "review": "Public RSS for displaying latest news, specific automated editorial ingestion permission not established",
+      "source": "https://www.voetbalprimeur.nl/pagina/rss-feeds"
+    },
+    {
+      "hostname": "nos.nl",
+      "family": "nos",
+      "metadataAllowed": false,
+      "review": "RSS conditions separate from automated website access; intended use requires review",
+      "source": "https://over.nos.nl/organisatie/algemene-voorwaarden-nos/"
+    },
+    {
+      "hostname": "www.ajax.nl",
+      "family": "ajax",
+      "metadataAllowed": false,
+      "review": "Existing production official index; new ingestion scope must be reviewed independently"
+    },
+    {
+      "hostname": "www.fcgroningen.nl",
+      "family": "fcgroningen",
+      "metadataAllowed": false,
+      "review": "Existing production official index; new ingestion scope must be reviewed independently"
+    }
+  ]
+}
