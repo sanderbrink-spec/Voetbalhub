@@ -1,9 +1,126 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-14T00:12:07.082Z",
-  "count": 40,
-  "sha256": "586aa8bc47f312b318620f353d7d23ef3187a201fe727beaadaad644acf64cd1",
+  "generatedAt": "2026-12-14T03:54:28.707Z",
+  "count": 41,
+  "sha256": "ca97d1cd6ff7d14d1f4890c5aa03cc2cb5db8c6eb96770862ff7d43a59b5a5e0",
   "articles": [
+    {
+      "compactVerified": true,
+      "id": "fb784376-3a2b-56b0-a679-7728e8aa69df",
+      "matchId": "sm-19714564",
+      "articleKind": "score_update",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Bryan Linssen beslist: NEC wint 0-1 van AZ",
+      "standfirst": "NEC Nijmegen verslaat AZ Alkmaar met 0-1 dankzij een doelpunt van Bryan Linssen in de 32e minuut.",
+      "body": [
+        "Het enige doelpunt werd gemaakt door Bryan Linssen, waardoor NEC al bij rust in de leiding kwam. In de wedstrijd, die in de Eredivisie speelronde 16 op 13 december 2026 plaatsvond, had NEC 15 schoten op doel tegenover 8 voor AZ Alkmaar."
+      ],
+      "why_it_matters": "",
+      "category": "Eredivisie",
+      "publishedAt": "2026-12-14T03:52:33.368Z",
+      "match": {
+        "homeTeam": "AZ Alkmaar",
+        "awayTeam": "NEC Nijmegen",
+        "homeScore": 0,
+        "awayScore": 1,
+        "playedAt": "2026-12-13"
+      },
+      "verifiedFacts": [
+        "AZ Alkmaar – NEC Nijmegen eindigde in 0-1.",
+        "Eredivisie, speelronde 16, gespeeld op 2026-12-13.",
+        "Ruststand 0-1.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 32 een doelpunt van Bryan Linssen, waarna de stand 0-1 was. De Sportmonks-participantregistratie koppelt Bryan Linssen als doelpuntenmaker aan NEC Nijmegen.",
+        "Sportmonks registreerde voor AZ Alkmaar 8 en voor NEC Nijmegen 15 bij schoten.",
+        "Sportmonks registreerde voor AZ Alkmaar 4 en voor NEC Nijmegen 4 bij schoten op doel.",
+        "Sportmonks registreerde voor AZ Alkmaar 4 en voor NEC Nijmegen 9 bij hoekschoppen.",
+        "Sportmonks registreerde voor AZ Alkmaar 47% en voor NEC Nijmegen 53% bij balbezit."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "c9cb740c95ed7cfafcea27f08aedfb9ec12614805529ba9f8cb9618e3447dd15",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "de1574e14cc0e6a22a01acebb45e7e4fd39ea825c9208f00d492969dd4facb7e",
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "c9cb740c95ed7cfafcea27f08aedfb9ec12614805529ba9f8cb9618e3447dd15",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "AZ Alkmaar",
+            "NEC Nijmegen"
+          ],
+          "fixtureId": "sm-19714564",
+          "competition": "Eredivisie",
+          "lighting": "neutral",
+          "daypart": "neutral",
+          "venueName": "",
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "home:az",
+          "imageIdentity": "c9cb740c95ed7cfafcea27f08aedfb9ec12614805529ba9f8cb9618e3447dd15"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
     {
       "id": "e12d4f26-c5d8-5502-afcb-a00063b198c6",
       "matchId": "sm-19722062",
