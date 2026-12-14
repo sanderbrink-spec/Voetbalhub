@@ -42,12 +42,54 @@ async function scanGal(registry,{now,fetcher=globalThis.fetch}={}){
  catch(e){await reader.cancel().catch(()=>{});throw e;}finally{reader.releaseLock();}
  return {...parseGal(Buffer.concat(chunks).toString('utf8'),registry,now),status:'shadow_only',requests:1};
 }
-async function scanWithFallback(registry,options={}){
- try{return {...await scanGdelt(registry,options),source:'doc',docRetryAt:null};}
- catch(error){
-  if(error.status!==429)throw error;
-  const fallback=await scanGal(registry,options);
-  return {...fallback,source:'gal_rss',docStatus:429,docRetryAt:error.retryAt,requests:fallback.requests+(error.requests||0)};
- }
+// Transient provider failures and empty results allow a bounded reserve route.
+// A denied DOC request skips GAL; do not retry an access-denied provider.
+function transient(error){
+ return error?.status===429||error?.status===408||error?.status>=500||
+ ['TimeoutError','AbortError','SyntaxError'].includes(error?.name)||
+ /(?:fetch failed|network|timeout|timed out|GDELT response|GAL RSS|GAL HTTP (?:429|5\d\d)|Missing GAL response)/i.test(error?.message||'');
 }
-module.exports={parseGal,scanGal,scanWithFallback,FEED};
+async function scanWithFallback(registry,options={}){
+ const {officialScanner}=options;
+ const attempts=[];let requests=0,docStatus=null,docRetryAt=null,healthy=false,emptyReport=null;
+ const finish=(report,source)=>({...report,source,docStatus,docRetryAt,requests,attempts:[...attempts]});
+ function record(source,report){
+  requests+=report.requests||0;
+  attempts.push({source,status:report.status,accepted:report.counts?.accepted||0});
+  if(report.status==='shadow_only'||report.status==='no_leads'){healthy=true;emptyReport=report;}
+ }
+ function failed(source,e){
+  requests+=e.requests??1;
+  attempts.push({source,status:'unavailable',error:String(e.message||e).slice(0,200)});
+ }
+ let denied=false;
+ try{
+  const report=await scanGdelt(registry,options);
+  record('doc',report);
+  if(report.results.length||report.status==='no_approved_sources')return finish(report,'doc');
+ }catch(error){
+  if(!transient(error)&&![401,403].includes(error.status))throw error;
+  docStatus=error.status??error.name;
+  docRetryAt=error.retryAt??options.now+900000;
+  denied=[401,403].includes(error.status);
+  failed('doc',error);
+ }
+ if(!denied){
+  try{
+   const report=await scanGal(registry,options);
+   record('gal_rss',report);
+   if(report.results.length)return finish(report,'gal_rss');
+  }catch(error){failed('gal_rss',error);if(!officialScanner)throw error;}
+ }
+ if(typeof officialScanner==='function'){
+  try{
+   const report=await officialScanner(options);
+   record('official_indexes',report);
+   if(report.results.length)return finish(report,'official_indexes');
+  }catch(error){failed('official_indexes',error);}
+ }
+ if(healthy&&emptyReport)return finish({...emptyReport,status:'no_leads'},'none');
+ const error=Error('All news routes unavailable: '+attempts.map(a=>a.source+': '+(a.error||a.status)).join('; '));
+ error.attempts=attempts;error.requests=requests;error.docRetryAt=docRetryAt;throw error;
+}
+module.exports={parseGal,scanGal,scanWithFallback,FEED,transient};
