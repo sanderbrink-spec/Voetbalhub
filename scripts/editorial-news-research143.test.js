@@ -1,0 +1,17 @@
+'use strict';
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const {selectResearch,strictDate,explicitDate,researchOfficial}=require('./editorial-news-research143');
+const {classifyHeadline}=require('./editorial-news-shadow143');
+const now=Date.parse('2026-12-14T18:00:00Z');
+const url='https://www.fcgroningen.nl/nieuws/voorbeeld/';
+const second='https://www.ajax.nl/artikelen/voorbeeld/';
+const date='2026-12-14T12:00:00+01:00';
+const doc=(u=url,stamp=date)=>({url:u,title:'Hoofdtrainer reageert op blessure',text:'Voorbeeldtekst '.repeat(20),html:'<link rel="canonical" href="'+u+'"><meta property="article:published_time" content="'+stamp+'">'});
+test('extended taxonomy recognizes actual news forms without guessing unknown',()=>{assert.deepEqual(classifyHeadline('Hoofdtrainer reageert op blessure'),['injury','coach','interview']);assert.deepEqual(classifyHeadline('Selectie bekend voor loting'),['selection','competition']);assert.deepEqual(classifyHeadline('Een opvallend moment'),[]);});
+test('source-bound publication metadata only',()=>{assert.equal(explicitDate(doc(),url,now).status,'current');assert.equal(explicitDate(doc(second),url,now).status,'unbound_date');assert.equal(explicitDate({...doc(),html:'<link rel="canonical" href="'+url+'"><meta property="article:modified_time" content="'+date+'">'},url,now).status,'missing_date_evidence');});
+test('strict freshness and calendar guard',()=>{assert.equal(strictDate('2026-12-14',now).status,'ambiguous_date');assert.equal(strictDate('2026-02-30T12:00:00Z',now).status,'invalid_date');assert.equal(strictDate('2026-12-15T12:00:00Z',now).status,'future_date');assert.equal(strictDate('2026-12-10T12:00:00Z',now).status,'stale');});
+test('conflicting explicit publication dates are not accepted',()=>{assert.equal(explicitDate({...doc(),html:doc().html+'<meta property="article:published_time" content="2026-12-13T12:00:00Z">'},url,now).status,'conflicting_dates');});
+test('select only canonical existing official article URLs; bounded per host',()=>{const r=selectResearch([{url:'https://evil.example/nieuws/x'},{url},{url:url+'?utm_source=x'},{url:second},...Array.from({length:10},(_,i)=>({url:'https://www.fcgroningen.nl/nieuws/test-'+i+'/'}))]);assert.equal(r.length,7);assert.equal(r[0].url,url);assert.equal(r[1].url,second);});
+test('partner candidates do not grant publication or evidence',async()=>{const r=await researchOfficial([{url},{url:second}],{now,reader:async u=>doc(u),partnerFinder:(d,docs)=>docs.filter(x=>x.url!==d.url)});assert.equal(r.counts.current,2);assert.equal(r.counts.withPartnerCandidates,2);assert.ok(r.candidates.every(x=>!x.evidence&&!x.publicationAllowed));});
+test('unreadable and failed pages cannot become research candidates',async()=>{const r=await researchOfficial([{url},{url:second}],{now,reader:async u=>{if(u===second)throw Error('403');return {...doc(u),text:'too short'};}});assert.equal(r.counts.current,0);assert.deepEqual(r.statusCounts,{unreadable:1,unavailable:1});});
