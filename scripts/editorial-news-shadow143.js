@@ -3,14 +3,17 @@
 function classifyHeadline(title) {
  const t=String(title||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
  const rules=[
- ['transfer',/\b(transfer|transfergerucht|interesse|belangstelling|overstap|vertrek|huurovereenkomst|transferdoelwit|signing|loan move)\b/],
- ['injury',/\b(blessure|geblesseerd|kwetsuur|fitheid|injury|injured|sidelined|medische update)\b/],
+ ['transfer',/\b(transfer|transfergerucht|interesse|belangstelling|overstap|vertrek|huurovereenkomst|transferdoelwit|signing|loan move|aanwinst|verhuurd|overgenomen|neemt over|transfersom|transfermarkt|joins|signs)\b/],
+ ['injury',/\b(blessure|geblesseerd|kwetsuur|fitheid|injury|injured|sidelined|medische update|valt uit|geblesseerde|niet inzetbaar|revalidatie|herstel|hamstring)\b/],
  ['discipline',/\b(schorsing|geschorst|tuchtzaak|suspension|suspended|ban)\b/],
- ['coach',/\b(trainer|coach|manager|trainerswissel|ontslag|ontslaat|ontslagen|ontslagdreiging|sacked|dismissed)\b/],
- ['contract',/\b(contract|contractverlenging|verlengt|extension|renewal)\b/],
- ['interview',/\b(interview|persconferentie|zegt|reageert|uitspraak|uitspraken|speaks|says|press conference)\b/],
- ['analysis',/\b(analyse|historisch|historische|record|vrije val|analysis|statistieken|duiding)\b/],
- ['club',/\b(clubbeleid|bestuur|directie|aanvoerdersband|captaincy|stadion|supporters|board)\b/]
+ ['coach',/\b(trainer|coach|manager|trainerswissel|ontslag|ontslaat|ontslagen|ontslagdreiging|sacked|dismissed|hoofdtrainer|bondscoach|trainersstaf|assistent-trainer|stapt op)\b/],
+ ['contract',/\b(contract|contractverlenging|verlengt|extension|renewal|tekent|verlengd|verbintenis)\b/],
+ ['interview',/\b(interview|persconferentie|zegt|reageert|uitspraak|uitspraken|speaks|says|press conference|blikt terug|blikt vooruit|vertelt|gesprek|reactie|reacties)\b/],
+ ['analysis',/\b(analyse|historisch|historische|record|vrije val|analysis|statistieken|duiding|mijlpaal|historie|terugblik)\b/],
+ ['club',/\b(clubbeleid|bestuur|directie|aanvoerdersband|captaincy|stadion|supporters|board|directeur|kaartverkoop|fans|jubileum|clubnieuws)\b/],
+ ['selection',/\b(selectie|opstelling|basiself|opgeroepen|afgemeld|squad|lineup|line-up)\b/],
+ ['competition',/\b(loting|speelschema|speelronde|kwalificatie|loting|competitieprogramma|draw|qualification)\b/],
+ ['match',/\b(voorbeschouwing|wedstrijdverslag|overwinning|nederlaag|zege|gelijkspel|verslaat|wint|doelpunten|match report|preview)\b/]
  ];
  return rules.filter(([,re])=>re.test(t)).map(([key])=>key);
 }
