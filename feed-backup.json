@@ -1,9 +1,137 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-14T23:32:21.489Z",
-  "count": 42,
-  "sha256": "062418b7157e9f1e39efdda59c82269feda4ed857512b0d3e3375c871c99ed3b",
+  "generatedAt": "2026-12-15T01:40:08.439Z",
+  "count": 43,
+  "sha256": "213ccf128ff009f683290dd2e9efdfe0471b07d3fe97df87d170e9eddcc3b1c4",
   "articles": [
+    {
+      "compactVerified": true,
+      "id": "dd418f77-dd4c-587f-aa86-f1eba80c9727",
+      "matchId": "sm-19722058",
+      "articleKind": "score_update",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Hull City wint 2-0 van Tottenham in Premier League",
+      "standfirst": "Hull City behaalde een overtuigende 2-0 overwinning op Tottenham Hotspur in de 15e speelronde van de Premier League.",
+      "body": [
+        "De wedstrijd, gespeeld op 14 december 2026, viel in de 15e ronde van de Premier League. Hull City stond al bij rust met twee doelpunten, een voorsprong die ze behouden hield tot de eindstand."
+      ],
+      "why_it_matters": "",
+      "category": "Premier League",
+      "publishedAt": "2026-12-15T01:40:06.299Z",
+      "match": {
+        "homeTeam": "Hull City",
+        "awayTeam": "Tottenham Hotspur",
+        "homeScore": 2,
+        "awayScore": 0,
+        "playedAt": "2026-12-14",
+        "date": "2026-12-14T20:00:00.000Z",
+        "status": "FT",
+        "venue": {
+          "id": 199,
+          "name": "MKM Stadium",
+          "latitude": 53.74592,
+          "longitude": -0.36806
+        },
+        "venueId": 199,
+        "venueName": "MKM Stadium"
+      },
+      "verifiedFacts": [
+        "Hull City – Tottenham Hotspur eindigde in 2-0.",
+        "Premier League, speelronde 15, gespeeld op 2026-12-14.",
+        "Ruststand 2-0.",
+        "Sportmonks registreerde voor Hull City 11 en voor Tottenham Hotspur 21 bij schoten.",
+        "Sportmonks registreerde voor Hull City 5 en voor Tottenham Hotspur 6 bij schoten op doel.",
+        "Sportmonks registreerde voor Hull City 5 en voor Tottenham Hotspur 12 bij hoekschoppen.",
+        "Sportmonks registreerde voor Hull City 20% en voor Tottenham Hotspur 80% bij balbezit."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "8e56b0099844aecd2dfa7ff7a6717c3d499675692f2f58b1e23fe41238c62a11",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "c1a5f8f07e2d381fb09f362276e4b2b2108259dc9072136148727fb5bbd895ad",
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "8e56b0099844aecd2dfa7ff7a6717c3d499675692f2f58b1e23fe41238c62a11",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Hull City",
+            "Tottenham Hotspur"
+          ],
+          "fixtureId": "sm-19722058",
+          "competition": "Premier League",
+          "fixtureStatus": "FT",
+          "lighting": "night",
+          "daypart": "night",
+          "venueName": "MKM Stadium",
+          "venueId": 199,
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "venue:199",
+          "imageIdentity": "8e56b0099844aecd2dfa7ff7a6717c3d499675692f2f58b1e23fe41238c62a11"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
     {
       "id": "684b9a57-4345-5c77-a7e0-eafb733d2abf",
       "matchId": "sm-19715849",
