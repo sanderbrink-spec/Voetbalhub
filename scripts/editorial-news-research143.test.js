@@ -18,3 +18,84 @@ test('unreadable and failed pages cannot become research candidates',async()=>{c
 
 test('nonresearchable media leads activate official supplement',async()=>{const {supplementResearch}=require('./editorial-news-research143');const r=await supplementResearch({results:[{url:'https://www.vi.nl/nieuws/voorbeeld'}],attempts:[{source:'gal_rss'}]},{now,officialScanner:async()=>({source:'official_indexes',status:'shadow_only',requests:1,results:[{url}],counts:{accepted:1}})});assert.equal(r.before,0);assert.equal(r.after,1);assert.equal(r.hints.length,2);});
 test('already used official route is never repeated',async()=>{const {supplementResearch}=require('./editorial-news-research143');const r=await supplementResearch({results:[{url}],attempts:[{source:'official_indexes'}]},{now,officialScanner:()=>{throw Error('repeated call')}});assert.equal(r.supplement,null);assert.equal(r.after,1);});
+test('ten beats receive explicit research ownership or support, without conferring approval',()=>{
+ const {researchAssignment}=require('./editorial-news-research143');
+ const scenarios=[
+  ['eredivisie.nl','Competitieprogramma',[],'eredivisie'],
+  ['keukenkampioendivisie.nl','Speelronde',[],'keuken-kampioen-divisie'],
+  ['uefa.com','Draw',[],'internationaal'],
+  ['liverpoolfc.com','Dutch midfielder returns',[],'nederlanders-in-het-buitenland'],
+  ['psv.nl','Nieuwe speler',['transfer'],'transfers'],
+  ['fcgroningen.nl','Clubnieuws',[],'regionaal'],
+  ['ajax.nl','Wedstrijdverslag',['match'],'wedstrijd'],
+  ['uefa.com','Analyse',['analysis'],'tactiek-en-data'],
+  ['fctwente.nl','Persconferentie',['interview'],'achtergrond-en-interviews'],
+  ['onsoranje.nl','Nieuwe ontwikkeling',[],'onderzoeksjournalistiek']
+ ];
+ for(const [domain,title,categories,expected] of scenarios){
+  const job=researchAssignment({url:'https://'+domain+'/',title},categories);
+  assert.equal(job.leadBeat,expected);
+  assert.equal(job.publicationAllowed,false);
+  assert.deepEqual(job.reviewRoute,['check-evidence','check-quality']);
+ }
+});
+
+test('partner proposals must have passed the same audit and be from a different host',async()=>{
+ const stale='https://www.ajax.nl/artikelen/oud/';
+ const unselected='https://www.ajax.nl/artikelen/niet-gelezen/';
+ const unreadable='https://www.ajax.nl/artikelen/onleesbaar/';
+ const sameHost='https://www.fcgroningen.nl/nieuws/ander/';
+ const r=await researchOfficial([{url},{url:second},{url:stale},{url:unreadable},{url:sameHost}],{
+  now,
+  reader:async u=>u===stale?doc(u,'2026-12-10T12:00:00Z'):u===unreadable?{...doc(u),text:'too short'}:doc(u),
+  partnerFinder:()=>[{url:stale},{url:unselected},{url:unreadable},{url:sameHost},{url:second},{url:second+'?utm_source=x'}]
+ });
+ const lead=r.candidates.find(c=>c.url===url);
+ assert.deepEqual(lead.partnerCandidates,[second]);
+ assert.equal(lead.evidence,false);
+ assert.equal(lead.publicationAllowed,false);
+});
+test('non-array partner proposal fails closed without blocking the current dossier',async()=>{
+ const r=await researchOfficial([{url}],{now,reader:async u=>doc(u),partnerFinder:()=>null});
+ assert.equal(r.counts.current,1);
+ assert.deepEqual(r.candidates[0].partnerCandidates,[]);
+ assert.equal(r.candidates[0].publicationAllowed,false);
+});
+
+test('Dutch and English Ajax editions cannot corroborate each other',async()=>{
+ const english='https://english.ajax.nl/articles/example/';
+ const r=await researchOfficial([{url:second},{url:english},{url}],{
+  now,reader:async u=>doc(u),partnerFinder:(d,docs)=>docs.filter(x=>x.url!==d.url)
+ });
+ assert.equal(r.counts.current,3);
+ assert.deepEqual(r.candidates.find(c=>c.url===second).partnerCandidates,[url]);
+ assert.deepEqual(r.candidates.find(c=>c.url===english).partnerCandidates,[url]);
+});
+
+test('two articles from one publisher cannot occupy both partner slots',async()=>{
+ const english='https://english.ajax.nl/articles/example/';
+ const third='https://www.psv.nl/media/artikel/voorbeeld';
+ const r=await researchOfficial([{url},{url:second},{url:english},{url:third}],{
+  now,reader:async u=>doc(u),partnerFinder:(d,docs)=>docs.filter(x=>x.url!==d.url)
+ });
+ const lead=r.candidates.find(c=>c.url===url);
+ assert.deepEqual(lead.partnerCandidates,[second,third]);
+ assert.equal(lead.partnerStatus,'candidate_only');
+ assert.equal(lead.publicationAllowed,false);
+});
+test('partner lookup failure is isolated, recorded and never grants evidence',async()=>{
+ const r=await researchOfficial([{url},{url:second}],{
+  now,reader:async u=>doc(u),partnerFinder:(d,docs)=>{
+   if(d.url===url)throw Error('lookup failure');
+   return docs.filter(x=>x.url!==d.url);
+  }
+ });
+ assert.equal(r.counts.current,2);
+ assert.equal(r.counts.partnerLookupFailures,1);
+ assert.equal(r.counts.withPartnerCandidates,1);
+ const failed=r.candidates.find(c=>c.url===url);
+ assert.equal(failed.partnerStatus,'partner_lookup_failed');
+ assert.deepEqual(failed.partnerCandidates,[]);
+ assert.equal(failed.evidence,false);
+ assert.equal(failed.publicationAllowed,false);
+});

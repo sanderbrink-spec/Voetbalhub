@@ -12,6 +12,8 @@ const lessons = [
 
 function remember(job, kind, rejection) {
  const ids=lessons.filter(lesson=>lesson.pattern.test(rejection)).map(lesson=>lesson.id);
+ // Preserve the actual finding even when it matches no training lesson.
+ if (typeof rejection==='string' && rejection.trim()) job.lastEditorialFinding=rejection.trim().slice(0,600);
  if (!ids.length) return;
  job.editorLessons={kind, ids:[...new Set([...(job.editorLessons?.ids || []), ...ids])]};
 }
@@ -47,7 +49,7 @@ function decide(job, {ageHours, maxAgeHours, evidence, alternateWriter}) {
 
 function reopen(job, action, evidence, now) {
  if (!['research','rewrite','alternate_writer'].includes(action)) return false;
- job.recoveryHistory = [...(job.recoveryHistory || []), {action, evidence, at:now}];
+ job.recoveryHistory = [...(job.recoveryHistory || []), {action, evidence, at:now, reason:job.reason||null, stage:job.failureStage||null, finding:job.lastEditorialFinding||null}];
  job.status = 'pending';
  job.attempts = 0;
  job.nextAttemptAt = now;
