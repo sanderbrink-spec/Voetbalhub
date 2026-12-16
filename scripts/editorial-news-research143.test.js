@@ -39,3 +39,25 @@ test('ten beats receive explicit research ownership or support, without conferri
   assert.deepEqual(job.reviewRoute,['check-evidence','check-quality']);
  }
 });
+
+test('partner proposals must have passed the same audit and be from a different host',async()=>{
+ const stale='https://www.ajax.nl/artikelen/oud/';
+ const unselected='https://www.ajax.nl/artikelen/niet-gelezen/';
+ const unreadable='https://www.ajax.nl/artikelen/onleesbaar/';
+ const sameHost='https://www.fcgroningen.nl/nieuws/ander/';
+ const r=await researchOfficial([{url},{url:second},{url:stale},{url:unreadable},{url:sameHost}],{
+  now,
+  reader:async u=>u===stale?doc(u,'2026-12-10T12:00:00Z'):u===unreadable?{...doc(u),text:'too short'}:doc(u),
+  partnerFinder:()=>[{url:stale},{url:unselected},{url:unreadable},{url:sameHost},{url:second},{url:second+'?utm_source=x'}]
+ });
+ const lead=r.candidates.find(c=>c.url===url);
+ assert.deepEqual(lead.partnerCandidates,[second]);
+ assert.equal(lead.evidence,false);
+ assert.equal(lead.publicationAllowed,false);
+});
+test('non-array partner proposal fails closed without blocking the current dossier',async()=>{
+ const r=await researchOfficial([{url}],{now,reader:async u=>doc(u),partnerFinder:()=>null});
+ assert.equal(r.counts.current,1);
+ assert.deepEqual(r.candidates[0].partnerCandidates,[]);
+ assert.equal(r.candidates[0].publicationAllowed,false);
+});
