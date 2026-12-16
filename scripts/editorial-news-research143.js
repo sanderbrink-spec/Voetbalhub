@@ -1,6 +1,7 @@
 'use strict';
 // Read-only research: reuse existing official page reader and partner triage.
 // No publication, generated claims, source-authority overrides or AI calls.
+const {assign}=require('./newsroom-specialists128');
 const config=require('../automatic-editorial.json');
 const {articleUrl,scanOfficialIndexes}=require('./editorial-discovery53');
 const {classifyHeadline}=require('./editorial-news-shadow143');
@@ -71,7 +72,11 @@ async function researchOfficial(hints,{now,reader,partnerFinder=()=>[],limit=30}
  if(!Number.isFinite(now)||typeof reader!=='function')throw TypeError('Explicit audit clock and reader required');
  const selected=selectResearch(hints,limit);
  const rows=await scanOfficialIndexes(selected.map(x=>({url:x.url})),async item=>{
-  const doc=await reader(item.url);
+  let doc;
+  try { doc=await reader(item.url); }
+  catch (error) {
+   return {url:item.url,status:'unavailable',categories:[],reason:String(error.message||error).slice(0,200)};
+  }
   if(!doc||canonical(doc.url)!==item.url||typeof doc.title!=='string'||!doc.title.trim()||typeof doc.text!=='string'||doc.text.trim().length<80)return {url:item.url,status:'unreadable',categories:[]};
   const date=explicitDate(doc,item.url,now);
   const categories=classifyHeadline(doc.title);
@@ -82,11 +87,13 @@ async function researchOfficial(hints,{now,reader,partnerFinder=()=>[],limit=30}
  const candidates=dated.map(r=>{
   // Existing partner algorithm yields potential corroboration, NOT confirmed facts.
   const possible=partnerFinder(r.doc,dated.map(d=>d.doc)).filter(p=>canonical(p?.url)&&host(p.url)!==host(r.url));
-  return {url:r.url,sourceDate:r.publishedAt,categories:r.categories,partnerCandidates:[...new Set(possible.map(p=>canonical(p.url)))].slice(0,2),evidence:false,publicationAllowed:false};
+  return {assignment:assign({subject:r.doc.title}),url:r.url,sourceDate:r.publishedAt,categories:r.categories,partnerCandidates:[...new Set(possible.map(p=>canonical(p.url)))].slice(0,2),evidence:false,publicationAllowed:false};
  });
  const counts={selected:selected.length,readable:results.filter(r=>r.doc).length,classified:results.filter(r=>r.categories.length).length,current:dated.length,withPartnerCandidates:candidates.filter(r=>r.partnerCandidates.length).length};
  const statusCounts={};for(const r of results)statusCounts[r.status]=(statusCounts[r.status]||0)+1;
- return {counts,statusCounts,candidates};
+ const reviewLog=results.map(r=>({url:r.url,status:r.status,reason:r.reason||r.status,
+  action:r.status==='current'?'assigned_for_fact_check':'withheld_from_assignment'}));
+ return {counts,statusCounts,candidates,reviewLog};
 }
 async function supplementResearch(report,{now,officialScanner,limit=30}={}){
  const before=selectResearch(report.results,limit).length;

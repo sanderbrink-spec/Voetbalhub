@@ -191,3 +191,11 @@ test('141B2 other two observed match identities are individually bound to their 
   assert.equal(desk.recoverForRound(job,input).started,true);
  }
 });
+test('recovery records a concrete reviewer finding even without a matching lesson',()=>{
+ const job={status:'review',reason:'editorial_review_required',failureStage:'quality',failureCategory:'journalistic_rejection'};
+ desk.remember(job,'match_report','De keeper stond volgens de bron op de reservebank.');
+ const result=desk.recoverForRound(job,{...input,remaining:1,now:1234});
+ assert.equal(result.started,true);
+ assert.equal(job.recoveryHistory[0].finding,job.lastEditorialFinding);
+ assert.equal(job.recoveryHistory[0].action,'rewrite');
+});

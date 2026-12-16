@@ -3,10 +3,10 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const {scanWithFallback,FEED}=require('./editorial-gal-shadow143');
 const {selectedIndexes,indexHints,scanOfficialReserve}=require('./editorial-official-shadow143');
-const now=Date.parse('2026-12-14T12:00:00Z');
+const now=Date.parse('2026-12-14T12:15:00Z');
 const registry=[{hostname:'club.example',family:'club',metadataAllowed:true,approvalRef:'fixture'}];
 const rss='<rss><channel><item><title>Transfer</title><link>https://club.example/news/1</link></item></channel></rss>';
-const index=selectedIndexes().find(i=>new URL(i.url).hostname.replace(/^www\./,'')==='fcgroningen.nl');
+const index=selectedIndexes(now).find(i=>i.url.includes('fcgroningen.nl'));
 const html='<a href="/nieuws/voorbeeld/">Trainer reageert</a><a href="/nieuws/voorbeeld/?utm_source=x">Blessure</a><a href="https://evil.example/nieuws/voorbeeld/">Transfer</a>';
 const officialScanner=options=>scanOfficialReserve({...options,indexes:[index]});
 test('timeout fails over to GAL exactly once',async()=>{const calls=[];const r=await scanWithFallback(registry,{now,fetcher:async url=>{calls.push(url);if(url!==FEED)throw new DOMException('deadline','TimeoutError');return new Response(rss);}});assert.equal(r.source,'gal_rss');assert.equal(r.requests,2);assert.equal(calls.length,2);assert.equal(r.docStatus,'TimeoutError');assert.ok(r.docRetryAt>now);});
@@ -18,3 +18,14 @@ test('healthy empty responses are explicitly no leads',async()=>{const r=await s
 test('official reserve rejects unapproved index before network',async()=>{await assert.rejects(scanOfficialReserve({now,indexes:[{url:'https://evil.example',articlePath:'.*'}],fetcher:()=>{throw Error('network called')}}),/Unapproved official index/);});
 test('official hints never assert dates or evidence',()=>{const r=indexHints(html,index,now);assert.equal(r.length,1);assert.equal(r[0].indexedAt,null);assert.equal(r[0].publishedAt,null);assert.equal(r[0].evidence,false);assert.equal(r[0].publicationAllowed,false);});
 test('official reserve isolates denied or malformed source',async()=>{const r=await scanOfficialReserve({now,indexes:[index],fetcher:async()=>new Response('denied',{status:403})});assert.equal(r.status,'unavailable');assert.equal(r.results.length,0);assert.equal(r.sources[0].status,'unavailable');});
+test('two adjacent rounds broaden coverage within eight requests per round',()=>{
+ const first=selectedIndexes(now),second=selectedIndexes(now+900000);
+ assert.equal(first.length,8);
+ assert.equal(second.length,8);
+ assert.ok(new Set([...first,...second].map(i=>i.url)).size>8);
+});
+test('unknown index with missing article path fails before fetch',async()=>{
+ let calls=0;
+ await assert.rejects(scanOfficialReserve({now,indexes:[{url:'https://example.org'}],fetcher:()=>{calls++;}}),/Unapproved official index/);
+ assert.equal(calls,0);
+});

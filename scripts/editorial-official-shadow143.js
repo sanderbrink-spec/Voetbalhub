@@ -4,16 +4,19 @@
 const config=require('../automatic-editorial.json');
 const {articleUrl,scanOfficialIndexes}=require('./editorial-discovery53');
 const {classifyHeadline}=require('./editorial-news-shadow143');
-const HOSTS=new Set(['ajax.nl','fcgroningen.nl','psv.nl','feyenoord.com','eredivisie.nl','knvb.nl','onsoranje.nl','uefa.com']);
+const HOSTS=new Set(['ajax.nl','fcgroningen.nl','psv.nl','feyenoord.com','eredivisie.nl','knvb.nl','onsoranje.nl','uefa.com','az.nl','peczwolle.nl','fctwente.nl','fortunasittard.nl','willem-ii.nl','keukenkampioendivisie.nl']);
 const MAX_BYTES=3000000;
 const canonicalHost=u=>new URL(u).hostname.replace(/^www\./,'');
-function selectedIndexes(){
+function selectedIndexes(now=Date.now()){
  const seen=new Set();
- return config.newsIndexes.filter(i=>{
+ const eligible=config.newsIndexes.filter(i=>{
   const h=canonicalHost(i.url);
   if(!HOSTS.has(h)||!config.officialDomains.includes(h)||seen.has(h))return false;
   seen.add(h);return true;
- }).slice(0,8);
+ });
+ // Keep the request budget fixed while visiting every configured desk.
+ const start=(Math.floor(now/900000)*8)%eligible.length;
+ return eligible.concat(eligible).slice(start,start+Math.min(8,eligible.length));
 }
 function indexHints(html,index,now){
  const found=new Map();
@@ -28,10 +31,10 @@ function indexHints(html,index,now){
  }
  return [...found.values()];
 }
-async function scanOfficialReserve({now,fetcher=globalThis.fetch,indexes=selectedIndexes()}={}){
+async function scanOfficialReserve({now,fetcher=globalThis.fetch,indexes=selectedIndexes(now)}={}){
  if(!Number.isFinite(now))throw TypeError('Explicit audit clock required');
- const allowed=new Map(selectedIndexes().map(i=>[i.url,i.articlePath]));
- if(!Array.isArray(indexes)||indexes.length>8||indexes.some(i=>allowed.get(i.url)!==i.articlePath))throw Error('Unapproved official index');
+ const allowed=new Map(selectedIndexes(now).map(i=>[i.url,i.articlePath]));
+ if(!Array.isArray(indexes)||indexes.length>8||indexes.some(i=>!i||!allowed.has(i.url)||allowed.get(i.url)!==i.articlePath))throw Error('Unapproved official index');
  let requests=0;
  const results=await scanOfficialIndexes(indexes,async index=>{
   requests++;
@@ -43,12 +46,20 @@ async function scanOfficialReserve({now,fetcher=globalThis.fetch,indexes=selecte
   catch(e){await reader.cancel().catch(()=>{});throw e;}finally{reader.releaseLock();}
   return indexHints(Buffer.concat(chunks).toString('utf8'),index,now);
  });
- const sources=[],unique=new Map();
+ const sources=[];
  for(const [i,r] of results.entries()){
   sources.push({url:indexes[i].url,status:r.status==='fulfilled'?'ok':'unavailable',links:r.status==='fulfilled'?r.value.length:0,error:r.status==='rejected'?String(r.reason?.message||r.reason).slice(0,160):null});
-  if(r.status==='fulfilled')for(const hint of r.value)if(!unique.has(hint.url))unique.set(hint.url,hint);
  }
- const hints=[...unique.values()].slice(0,50);
+ // Interleave origins so a busy first index cannot crowd out later clubs.
+ const groups=results.filter(r=>r.status==='fulfilled').map(r=>r.value);
+ const balanced=new Map();
+ for(let offset=0;offset<12 && balanced.size<50;offset++){
+  for(const group of groups){
+   const item=group[offset];
+   if(item && balanced.size<50)balanced.set(item.url,item);
+  }
+ }
+ const hints=[...balanced.values()];
  return {source:'official_indexes',status:hints.length?'shadow_only':sources.some(s=>s.status==='ok')?'no_leads':'unavailable',requests,sources,counts:{accepted:hints.length,unclassified:hints.filter(h=>!h.categories.length).length},results:hints};
 }
 module.exports={selectedIndexes,indexHints,scanOfficialReserve};
