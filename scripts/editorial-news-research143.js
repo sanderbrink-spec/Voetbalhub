@@ -103,10 +103,20 @@ async function researchOfficial(hints,{now,reader,partnerFinder=()=>[],limit=30}
  });
  const results=rows.map((r,i)=>r.status==='fulfilled'?r.value:{url:selected[i].url,status:'unavailable',categories:[]});
  const dated=results.filter(r=>r.status==='current');
+ const currentByUrl=new Map(dated.map(r=>[r.url,r]));
  const candidates=dated.map(r=>{
-  // Existing partner algorithm yields potential corroboration, NOT confirmed facts.
-  const possible=partnerFinder(r.doc,dated.map(d=>d.doc)).filter(p=>canonical(p?.url)&&host(p.url)!==host(r.url));
-  return {assignment:researchAssignment(r.doc,r.categories),url:r.url,sourceDate:r.publishedAt,categories:r.categories,partnerCandidates:[...new Set(possible.map(p=>canonical(p.url)))].slice(0,2),evidence:false,publicationAllowed:false};
+  // A proposal is only a lead. Require it to resolve to a page that actually
+  // passed this audit's identity, readability and freshness checks.
+  const proposed=partnerFinder(r.doc,dated.map(d=>d.doc));
+  const possible=new Set();
+  for(const p of Array.isArray(proposed)?proposed:[]){
+   const key=canonical(p?.url);
+   const verified=currentByUrl.get(key);
+   if(!verified||host(verified.url)===host(r.url))continue;
+   possible.add(verified.url);
+   if(possible.size===2)break;
+  }
+  return {assignment:researchAssignment(r.doc,r.categories),url:r.url,sourceDate:r.publishedAt,categories:r.categories,partnerCandidates:[...possible],evidence:false,publicationAllowed:false};
  });
  const counts={selected:selected.length,readable:results.filter(r=>r.doc).length,classified:results.filter(r=>r.categories.length).length,current:dated.length,withPartnerCandidates:candidates.filter(r=>r.partnerCandidates.length).length};
  const statusCounts={};for(const r of results)statusCounts[r.status]=(statusCounts[r.status]||0)+1;
