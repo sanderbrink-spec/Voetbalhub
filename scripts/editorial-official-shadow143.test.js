@@ -3,7 +3,8 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const {scanWithFallback,FEED}=require('./editorial-gal-shadow143');
 const {selectedIndexes,indexHints,scanOfficialReserve}=require('./editorial-official-shadow143');
-const now=Date.parse('2026-12-14T12:15:00Z');
+const start=Date.parse('2026-12-14T12:15:00Z');
+const now=Array.from({length:8},(_,i)=>start+i*900000).find(t=>selectedIndexes(t).some(i=>i.url.includes('fcgroningen.nl')));
 const registry=[{hostname:'club.example',family:'club',metadataAllowed:true,approvalRef:'fixture'}];
 const rss='<rss><channel><item><title>Transfer</title><link>https://club.example/news/1</link></item></channel></rss>';
 const index=selectedIndexes(now).find(i=>i.url.includes('fcgroningen.nl'));
@@ -28,4 +29,20 @@ test('unknown index with missing article path fails before fetch',async()=>{
  let calls=0;
  await assert.rejects(scanOfficialReserve({now,indexes:[{url:'https://example.org'}],fetcher:()=>{calls++;}}),/Unapproved official index/);
  assert.equal(calls,0);
+});
+
+test('all approved configured indexes are visited without adding requests per quarter',()=>{
+ const config=require('../automatic-editorial.json');
+ const seen=new Set();
+ for(let quarter=0;quarter<100;quarter++){
+  const indexes=selectedIndexes(start+quarter*900000);
+  assert.equal(indexes.length,8);
+  assert.equal(new Set(indexes.map(i=>new URL(i.url).hostname.replace(/^www\./,''))).size,8);
+  for(const index of indexes){
+   assert.ok(config.officialDomains.includes(new URL(index.url).hostname.replace(/^www\./,'')));
+   assert.ok(config.newsIndexes.some(i=>i.url===index.url&&i.articlePath===index.articlePath));
+   seen.add(index.url);
+  }
+ }
+ for(const i of config.newsIndexes)assert.ok(seen.has(i.url),'Index never visited: '+i.url);
 });
