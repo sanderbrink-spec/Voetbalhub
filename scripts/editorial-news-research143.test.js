@@ -18,3 +18,24 @@ test('unreadable and failed pages cannot become research candidates',async()=>{c
 
 test('nonresearchable media leads activate official supplement',async()=>{const {supplementResearch}=require('./editorial-news-research143');const r=await supplementResearch({results:[{url:'https://www.vi.nl/nieuws/voorbeeld'}],attempts:[{source:'gal_rss'}]},{now,officialScanner:async()=>({source:'official_indexes',status:'shadow_only',requests:1,results:[{url}],counts:{accepted:1}})});assert.equal(r.before,0);assert.equal(r.after,1);assert.equal(r.hints.length,2);});
 test('already used official route is never repeated',async()=>{const {supplementResearch}=require('./editorial-news-research143');const r=await supplementResearch({results:[{url}],attempts:[{source:'official_indexes'}]},{now,officialScanner:()=>{throw Error('repeated call')}});assert.equal(r.supplement,null);assert.equal(r.after,1);});
+test('ten beats receive explicit research ownership or support, without conferring approval',()=>{
+ const {researchAssignment}=require('./editorial-news-research143');
+ const scenarios=[
+  ['eredivisie.nl','Competitieprogramma',[],'eredivisie'],
+  ['keukenkampioendivisie.nl','Speelronde',[],'keuken-kampioen-divisie'],
+  ['uefa.com','Draw',[],'internationaal'],
+  ['liverpoolfc.com','Dutch midfielder returns',[],'nederlanders-in-het-buitenland'],
+  ['psv.nl','Nieuwe speler',['transfer'],'transfers'],
+  ['fcgroningen.nl','Clubnieuws',[],'regionaal'],
+  ['ajax.nl','Wedstrijdverslag',['match'],'wedstrijd'],
+  ['uefa.com','Analyse',['analysis'],'tactiek-en-data'],
+  ['fctwente.nl','Persconferentie',['interview'],'achtergrond-en-interviews'],
+  ['onsoranje.nl','Nieuwe ontwikkeling',[],'onderzoeksjournalistiek']
+ ];
+ for(const [domain,title,categories,expected] of scenarios){
+  const job=researchAssignment({url:'https://'+domain+'/',title},categories);
+  assert.equal(job.leadBeat,expected);
+  assert.equal(job.publicationAllowed,false);
+  assert.deepEqual(job.reviewRoute,['check-evidence','check-quality']);
+ }
+});
