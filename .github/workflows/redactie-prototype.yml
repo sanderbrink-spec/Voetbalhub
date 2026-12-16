@@ -1,0 +1,56 @@
+name: Veldio Redactie prototype check
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'redactie/**'
+      - '.github/workflows/redactie-prototype.yml'
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Check required files
+        run: |
+          set -euo pipefail
+          test -s redactie/dashboard/index.html
+          test -s redactie/worker/index.js
+          test -s redactie/README.md
+          grep -q 'Veldio' redactie/dashboard/index.html
+          grep -q 'editorialReviewRequired' redactie/worker/index.js
+          echo 'Required editorial prototype files are present.'
+      - name: Check JavaScript syntax
+        run: |
+          set -euo pipefail
+          node --check redactie/worker/index.js
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          html = Path('redactie/dashboard/index.html').read_text(encoding='utf-8')
+          assert '<html lang="nl">' in html
+          assert 'id="make"' in html
+          assert 'id="preview"' in html
+          assert 'id="articles"' in html
+          scripts = re.findall(r'<script>(.*?)</script>', html, re.DOTALL)
+          assert scripts, 'No inline dashboard script found'
+          Path('/tmp/dashboard-inline.js').write_text(chr(10).join(scripts), encoding='utf-8')
+          print('Dashboard structure and script extraction checks passed.')
+          PY
+          node --check /tmp/dashboard-inline.js
+      - name: Run editorial API tests
+        run: node --test redactie/worker/index.test.js
+      - name: Package redactie dashboard and Worker source
+        run: zip -qr Veldio-Redactie-prototype.zip redactie
+      - name: Upload prototype package
+        uses: actions/upload-artifact@v4
+        with:
+          name: Veldio-Redactie-prototype
+          path: Veldio-Redactie-prototype.zip
+          if-no-files-found: error

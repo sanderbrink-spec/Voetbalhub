@@ -1,0 +1,470 @@
+{
+  "version": 74,
+  "season": "2026/27",
+  "qualityMinimum": 8.5,
+  "requiresExplicitArtworkApproval": true,
+  "requiresRightsReview": true,
+  "neverAutoApprove": true,
+  "requiredSlots": 36,
+  "clubs": [
+    {
+      "name": "ADO Den Haag",
+      "id": "adodenhaag",
+      "slots": {
+        "preview": {
+          "state": "repository-pending",
+          "source": "veldio_stadion_in_groen_en_geel.png",
+          "kind": "preview",
+          "occupancy": "empty",
+          "productionApproved": false,
+          "assetPath": "public/stadium74/adodenhaag-preview.webp",
+          "revision": 76,
+          "qualityReviewRequired": true,
+          "rightsReviewRequired": true,
+          "scoreClaim": "No score generated in revised base image; separate visual verification required"
+        },
+        "report": {
+          "state": "repository-pending",
+          "assetPath": "public/stadium75/adodenhaag-report.webp",
+          "kind": "report",
+          "occupancy": "full",
+          "productionApproved": false,
+          "reviewNote": "Bron is een bestaand AI-beeld; onafhankelijke eindbeoordeling ontbreekt.",
+          "revision": 76,
+          "qualityReviewRequired": true,
+          "rightsReviewRequired": true,
+          "scoreClaim": "No score generated in revised base image; separate visual verification required",
+          "source": "nachtelijke_voetbalavond_met_veldio_glow.png"
+        }
+      }
+    },
+    {
+      "name": "Ajax",
+      "id": "ajax",
+      "slots": {
+        "preview": {
+          "state": "repository-pending",
+          "source": "veldio-ajax-preview-dag.webp",
+          "kind": "preview",
+          "occupancy": "empty",
+          "productionApproved": false,
+          "assetPath": "public/stadium74/ajax-preview.webp"
+        },
+        "report": {
+          "state": "repository-pending",
+          "source": "veldio-ajax-verslag-avond.webp",
+          "kind": "report",
+          "occupancy": "full",
+          "productionApproved": false,
+          "assetPath": "public/stadium74/ajax-report.webp"
+        }
+      }
+    },
+    {
+      "name": "AZ",
+      "id": "az",
+      "slots": {
+        "preview": {
+          "state": "repository-pending",
+          "source": "a_cinematic_high_detail_sports_stadium_interior_s.png",
+          "kind": "preview",
+          "occupancy": "empty",
+          "productionApproved": false,
+          "assetPath": "public/stadium74/az-preview.webp"
+        },
+        "report": {
+          "state": "repository-pending",
+          "source": "a_cinematic_high_detail_stadium_interior_scene_in.png",
+          "kind": "report",
+          "occupancy": "full",
+          "productionApproved": false,
+          "assetPath": "public/stadium74/az-report.webp"
+        }
+      }
+    },
+    {
+      "name": "Excelsior Rotterdam",
+      "id": "excelsiorrotterdam",
+      "slots": {
+        "preview": {
+          "state": "repository-pending",
+          "source": "a_crisp_high_detail_realistic_sports_stadium_sce.png",
+          "kind": "preview",
+          "occupancy": "empty",
+          "productionApproved": false,
+          "assetPath": "public/stadium74/excelsiorrotterdam-preview.webp"
+        },
+        "report": {
+          "state": "repository-pending",
+          "source": "a_dramatic_ultra_realistic_stadium_night_scene_in.png",
+          "kind": "report",
+          "occupancy": "full",
+          "productionApproved": false,
+          "assetPath": "public/stadium74/excelsiorrotterdam-report.webp"
+        }
+      }
+    },
+    {
+      "name": "FC Groningen",
+      "id": "fcgroningen",
+      "slots": {
+        "preview": {
+          "state": "repository-pending",
+          "source": "veldio_in_een_groen_wit_stadion.png",
+          "kind": "preview",
+          "occupancy": "empty",
+          "productionApproved": false,
+          "assetPath": "public/stadium74/fcgroningen-preview.webp"
+        },
+        "report": {
+          "state": "repository-pending",
+          "source": "veldio_in_een_bruisend_voetbalstadion.png",
+          "kind": "report",
+          "occupancy": "full",
+          "productionApproved": false,
+          "assetPath": "public/stadium74/fcgroningen-report.webp"
+        }
+      }
+    },
+    {
+      "name": "FC Twente",
+      "id": "fctwente",
+      "slots": {
+        "preview": {
+          "state": "repository-pending",
+          "assetPath": "public/stadium75/fctwente-preview.webp",
+          "kind": "preview",
+          "occupancy": "empty",
+          "productionApproved": false,
+          "reviewNote": "Volledige native-resolutie kandidaat opgeslagen; geen automatisch kwaliteitsoordeel of rechtenvrijgave.",
+          "revision": 77,
+          "qualityReviewRequired": true,
+          "rightsReviewRequired": true,
+          "scoreClaim": "No score generated in revised base image; separate visual verification required",
+          "source": "leeg_voetbalstadion_met_groene_veldio_branding.png",
+          "sourceNativeCropWidth": 1672,
+          "sourceNativeCropHeight": 941
+        },
+        "report": {
+          "state": "repository-pending",
+          "source": "veldio_stadion_onder_stormlucht.png",
+          "kind": "report",
+          "occupancy": "full",
+          "productionApproved": false,
+          "assetPath": "public/stadium74/fctwente-report.webp",
+          "revision": 76,
+          "qualityReviewRequired": true,
+          "rightsReviewRequired": true,
+          "scoreClaim": "No score generated in revised base image; separate visual verification required"
+        }
+      }
+    },
+    {
+      "name": "FC Utrecht",
+      "id": "fcutrecht",
+      "slots": {
+        "preview": {
+          "state": "repository-pending",
+          "source": "veldio-fc-utrecht-preview-dag.webp",
+          "kind": "preview",
+          "occupancy": "empty",
+          "productionApproved": false,
+          "assetPath": "public/stadium74/fcutrecht-preview.webp"
+        },
+        "report": {
+          "state": "repository-pending",
+          "source": "veldio-fc-utrecht-verslag-avond.webp",
+          "kind": "report",
+          "occupancy": "full",
+          "productionApproved": false,
+          "assetPath": "public/stadium74/fcutrecht-report.webp"
+        }
+      }
+    },
+    {
+      "name": "Feyenoord",
+      "id": "feyenoord",
+      "slots": {
+        "preview": {
+          "state": "repository-pending",
+          "source": "veldio_in_een_lege_voetbaltempel.png",
+          "kind": "preview",
+          "occupancy": "empty",
+          "productionApproved": false,
+          "assetPath": "public/stadium74/feyenoord-preview.webp",
+          "revision": 76,
+          "qualityReviewRequired": true,
+          "rightsReviewRequired": true,
+          "scoreClaim": "No score generated in revised base image; separate visual verification required"
+        },
+        "report": {
+          "state": "repository-pending",
+          "assetPath": "public/stadium75/feyenoord-report.webp",
+          "kind": "report",
+          "occupancy": "full",
+          "productionApproved": false,
+          "reviewNote": "Bron is een bestaand AI-beeld; onafhankelijke eindbeoordeling ontbreekt.",
+          "revision": 76,
+          "qualityReviewRequired": true,
+          "rightsReviewRequired": true,
+          "scoreClaim": "No score generated in revised base image; separate visual verification required",
+          "source": "neonverlicht_veldio_stadion_bij_avondlicht.png"
+        }
+      }
+    },
+    {
+      "name": "Fortuna Sittard",
+      "id": "fortunasittard",
+      "slots": {
+        "preview": {
+          "state": "repository-pending",
+          "source": "veldio_in_een_leeg_fortuna_stadion.png",
+          "kind": "preview",
+          "occupancy": "empty",
+          "productionApproved": false,
+          "assetPath": "public/stadium74/fortunasittard-preview.webp"
+        },
+        "report": {
+          "state": "repository-pending",
+          "assetPath": "public/stadium75/fortunasittard-report.webp",
+          "kind": "report",
+          "occupancy": "full",
+          "productionApproved": false,
+          "reviewNote": "Bron is een bestaand AI-beeld; onafhankelijke eindbeoordeling ontbreekt."
+        }
+      }
+    },
+    {
+      "name": "Go Ahead Eagles",
+      "id": "goaheadeagles",
+      "slots": {
+        "preview": {
+          "state": "repository-pending",
+          "source": "veldio_stadion_in_rood_en_geel.png",
+          "kind": "preview",
+          "occupancy": "empty",
+          "productionApproved": false,
+          "assetPath": "public/stadium74/goaheadeagles-preview.webp"
+        },
+        "report": {
+          "state": "repository-pending",
+          "source": "veldio_onder_de_stadionlichten.png",
+          "kind": "report",
+          "occupancy": "full",
+          "productionApproved": false,
+          "assetPath": "public/stadium74/goaheadeagles-report.webp"
+        }
+      }
+    },
+    {
+      "name": "N.E.C. Nijmegen",
+      "id": "necnijmegen",
+      "slots": {
+        "preview": {
+          "state": "repository-pending",
+          "source": "a_crisp_photorealistic_wide_angle_view_of_a_footb.png",
+          "kind": "preview",
+          "occupancy": "empty",
+          "productionApproved": false,
+          "assetPath": "public/stadium74/necnijmegen-preview.webp"
+        },
+        "report": {
+          "state": "repository-pending",
+          "assetPath": "public/stadium75/necnijmegen-report.webp",
+          "kind": "report",
+          "occupancy": "full",
+          "productionApproved": false,
+          "reviewNote": "Volledige native-resolutie kandidaat opgeslagen; geen automatisch kwaliteitsoordeel of rechtenvrijgave.",
+          "revision": 77,
+          "sourceNativeCropWidth": 1672,
+          "sourceNativeCropHeight": 941,
+          "qualityReviewRequired": true,
+          "rightsReviewRequired": true
+        }
+      }
+    },
+    {
+      "name": "PEC Zwolle",
+      "id": "peczwolle",
+      "slots": {
+        "preview": {
+          "state": "repository-pending",
+          "source": "veldio_stadion_onder_heldere_hemel.png",
+          "kind": "preview",
+          "occupancy": "empty",
+          "productionApproved": false,
+          "assetPath": "public/stadium74/peczwolle-preview.webp"
+        },
+        "report": {
+          "state": "repository-pending",
+          "source": "veldio_in_een_bruisend_avondstadion.png",
+          "kind": "report",
+          "occupancy": "full",
+          "productionApproved": false,
+          "assetPath": "public/stadium74/peczwolle-report.webp"
+        }
+      }
+    },
+    {
+      "name": "PSV",
+      "id": "psv",
+      "slots": {
+        "preview": {
+          "state": "repository-pending",
+          "assetPath": "public/stadium75/psv-preview.webp",
+          "kind": "preview",
+          "occupancy": "empty",
+          "productionApproved": false,
+          "reviewNote": "Bron is een bestaand AI-beeld; onafhankelijke eindbeoordeling ontbreekt.",
+          "revision": 76,
+          "qualityReviewRequired": true,
+          "rightsReviewRequired": true,
+          "scoreClaim": "No score generated in revised base image; separate visual verification required",
+          "source": "veldio_in_een_modern_voetbalstadion.png"
+        },
+        "report": {
+          "state": "repository-pending",
+          "assetPath": "public/stadium75/psv-report.webp",
+          "kind": "report",
+          "occupancy": "full",
+          "productionApproved": false,
+          "reviewNote": "Bron is een bestaand AI-beeld; onafhankelijke eindbeoordeling ontbreekt.",
+          "revision": 76,
+          "qualityReviewRequired": true,
+          "rightsReviewRequired": true,
+          "scoreClaim": "No score generated in revised base image; separate visual verification required",
+          "source": "neonlicht_in_het_veldio_stadion.png"
+        }
+      }
+    },
+    {
+      "name": "SC Cambuur",
+      "id": "sccambuur",
+      "slots": {
+        "preview": {
+          "state": "repository-pending",
+          "assetPath": "public/stadium75/sccambuur-preview.webp",
+          "kind": "preview",
+          "occupancy": "empty",
+          "productionApproved": false,
+          "reviewNote": "Nieuwe full-resolution Veldio kandidaat; fotorealistische score, stadionidentiteit en rechten nog niet onafhankelijk beoordeeld.",
+          "source": "a_crisp_ultra_realistic_wide_angle_stadium_scene.png",
+          "revision": 78,
+          "qualityReviewRequired": true,
+          "rightsReviewRequired": true
+        },
+        "report": {
+          "state": "repository-pending",
+          "assetPath": "public/stadium75/sccambuur-report.webp",
+          "kind": "report",
+          "occupancy": "full",
+          "productionApproved": false,
+          "reviewNote": "Nieuwe full-resolution Veldio kandidaat; fotorealistische score, stadionidentiteit en rechten nog niet onafhankelijk beoordeeld.",
+          "source": "a_wide_cinematic_high_detail_sports_stadium_scen.png",
+          "revision": 78,
+          "qualityReviewRequired": true,
+          "rightsReviewRequired": true
+        }
+      }
+    },
+    {
+      "name": "sc Heerenveen",
+      "id": "scheerenveen",
+      "slots": {
+        "preview": {
+          "state": "repository-pending",
+          "assetPath": "public/stadium75/scheerenveen-preview.webp",
+          "kind": "preview",
+          "occupancy": "empty",
+          "productionApproved": false,
+          "reviewNote": "Bron is een bestaand AI-beeld; onafhankelijke eindbeoordeling ontbreekt."
+        },
+        "report": {
+          "state": "repository-pending",
+          "assetPath": "public/stadium75/scheerenveen-report.webp",
+          "kind": "report",
+          "occupancy": "full",
+          "productionApproved": false,
+          "reviewNote": "Bron is een bestaand AI-beeld; onafhankelijke eindbeoordeling ontbreekt."
+        }
+      }
+    },
+    {
+      "name": "Sparta Rotterdam",
+      "id": "spartarotterdam",
+      "slots": {
+        "preview": {
+          "state": "repository-pending",
+          "assetPath": "public/stadium75/spartarotterdam-preview.webp",
+          "kind": "preview",
+          "occupancy": "empty",
+          "productionApproved": false,
+          "reviewNote": "Volledige native-resolutie kandidaat opgeslagen; geen automatisch kwaliteitsoordeel of rechtenvrijgave.",
+          "revision": 77,
+          "qualityReviewRequired": true,
+          "rightsReviewRequired": true,
+          "scoreClaim": "No score generated in revised base image; separate visual verification required",
+          "source": "veldio_in_het_kasteel.png",
+          "sourceNativeCropWidth": 1672,
+          "sourceNativeCropHeight": 941
+        },
+        "report": {
+          "state": "repository-pending",
+          "assetPath": "public/stadium75/spartarotterdam-report.webp",
+          "kind": "report",
+          "occupancy": "full",
+          "productionApproved": false,
+          "reviewNote": "Volledige native-resolutie kandidaat opgeslagen; geen automatisch kwaliteitsoordeel of rechtenvrijgave.",
+          "revision": 77,
+          "qualityReviewRequired": true,
+          "rightsReviewRequired": true,
+          "scoreClaim": "No score generated in revised base image; separate visual verification required",
+          "source": "neonverlichte_voetbalavond_in_veldio_stadion.png",
+          "sourceNativeCropWidth": 1672,
+          "sourceNativeCropHeight": 941
+        }
+      }
+    },
+    {
+      "name": "Telstar",
+      "id": "telstar",
+      "slots": {
+        "preview": {
+          "state": "repository-pending",
+          "source": "veldio-telstar-preview-dag-concept.webp",
+          "kind": "preview",
+          "occupancy": "empty",
+          "productionApproved": false,
+          "assetPath": "public/stadium74/telstar-preview.webp"
+        },
+        "report": {
+          "state": "repository-pending",
+          "assetPath": "public/club-stadiums73/telstar-report-evening.webp",
+          "kind": "report",
+          "occupancy": "full",
+          "productionApproved": false
+        }
+      }
+    },
+    {
+      "name": "Willem II",
+      "id": "willemii",
+      "slots": {
+        "preview": {
+          "state": "repository-pending",
+          "assetPath": "public/club-stadiums73/willem-ii-preview-day.webp",
+          "kind": "preview",
+          "occupancy": "empty",
+          "productionApproved": false
+        },
+        "report": {
+          "state": "repository-pending",
+          "assetPath": "public/club-stadiums73/willem-ii-report-evening.webp",
+          "kind": "report",
+          "occupancy": "full",
+          "productionApproved": false
+        }
+      }
+    }
+  ]
+}

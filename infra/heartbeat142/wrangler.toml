@@ -1,0 +1,10 @@
+name = "veldio-external-heartbeat"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+[triggers]
+crons = ["11,26,41,56 * * * *"]
+
+[vars]
+ENABLE_DISPATCH = "false"

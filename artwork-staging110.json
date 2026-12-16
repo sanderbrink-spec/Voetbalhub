@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 110,
+  "generatedAt": "2026-11-22",
+  "note": "Drie originele ImageGen-wedstrijdillustraties staan uitsluitend als pending in GitHub met afzonderlijke hashes; geen commerciële of redactionele publicatievrijgave.",
+  "items": [
+    {
+      "fixtureId": "sm-19715868",
+      "homeTeam": "FC Eindhoven",
+      "awayTeam": "RKC Waalwijk",
+      "playedAt": "2026-11-21T15:30:00.000Z",
+      "verifiedCompetition": "Keuken Kampioen Divisie",
+      "verifiedDaypart": "twilight",
+      "imageKind": "report",
+      "stadiumOccupancy": "full",
+      "generation": "OpenAI ChatGPT ImageGen",
+      "generationId": "0ab7c5bf-2b39-4d94-9d29-2be3e0e1f5cd",
+      "originalImageFormat": "PNG",
+      "webpOutput": "veldio-sm-19715868-fceindhoven-rkc-twilight.webp",
+      "webpDimensions": [
+        1280,
+        720
+      ],
+      "webpSha256": "b8272d9f128fccb014a18e886d517e76f17f2745bab10ae344c3c6cdb4eb4885",
+      "status": "uploaded_repo_pending_review",
+      "approval": "pending",
+      "visualAssessment": "not_yet_independently_approved",
+      "commercialRightsEvidence": "requires_exact_file_provenance_and_source_input_verification",
+      "nextAction": "Verifieer de beeldkwaliteit, de juiste FC Eindhoven-sfeer, geen clublogo's of externe sponsors en de commerciële gebruiksrechten op exact dezelfde WEBP-hash. Behoud pending tot onafhankelijke expliciete goedkeuring. Pas daarna hercontrole artikel.",
+      "repoFile": "public/match-covers110/sm-19715868-fceindhoven-rkc-twilight.webp",
+      "assetId": "veldio110b-sm-19715868-eindhoven-rkc-report",
+      "pngSha256": "7d215a308da20063b2125934cdef2521ffc8dd2aa230155719078e82446ecc4c",
+      "transferVerification": "GitHub Actions SHA256 checked original WEBP against recorded b8272d9f128fccb014a18e886d517e76f17f2745bab10ae344c3c6cdb4eb4885; one-time import workflow removed prior to PR"
+    },
+    {
+      "fixtureId": "sm-19714592",
+      "homeTeam": "Ajax",
+      "awayTeam": "ADO Den Haag",
+      "playedAt": "2026-11-22T13:30:00.000Z",
+      "verifiedCompetition": "Eredivisie",
+      "verifiedDaypart": "day",
+      "imageKind": "report",
+      "stadiumOccupancy": "full",
+      "generation": "OpenAI ChatGPT ImageGen",
+      "generationId": "8a974e45-4f03-45de-b789-7d9069d4de76",
+      "originalImageFormat": "PNG",
+      "pngSha256": "a66b84f160f8a0eda4b28d324c527b3b054337bcfa648d61da89498885da3840",
+      "webpOutput": "veldio-sm-19714592-ajax-ado-day.webp",
+      "webpDimensions": [
+        1280,
+        720
+      ],
+      "webpSha256": "c5d0655f730675579c17846fea822177f7ea0e9ba3be85544ed277031da1e4dd",
+      "status": "uploaded_repo_pending_review",
+      "approval": "pending",
+      "visualAssessment": "not_yet_independently_approved",
+      "commercialRightsEvidence": "requires_exact_file_provenance_and_source_input_verification",
+      "assetId": "veldio110b-sm-19714592-ajax-ado-day-report",
+      "repoFile": "public/match-covers110/sm-19714592-ajax-ado-day.webp",
+      "transferVerification": "Eenmalige GitHub Actions import met SHA256-vergelijking van exact WEBP-bestand; tijdelijke overdrachtsworkflow na succes verwijderd.",
+      "nextAction": "Definitieve visuele eindcontrole en commerciële rechtenbeoordeling op exact SHA256-bestand; pending behouden tot expliciet bewijs en goedkeuring."
+    },
+    {
+      "fixtureId": "sm-19722098",
+      "homeTeam": "Hull City",
+      "awayTeam": "Brighton & Hove Albion",
+      "playedAt": "2026-11-22T14:00:00.000Z",
+      "verifiedCompetition": "Premier League",
+      "verifiedDaypart": "day",
+      "imageKind": "report",
+      "stadiumOccupancy": "full",
+      "generation": "OpenAI ChatGPT ImageGen",
+      "generationId": "79cd024d-c50e-46b5-bce3-e766279a29b8",
+      "originalImageFormat": "PNG",
+      "pngSha256": "a421796730e5880dc4a993546c799104ad63a4c02eb3689195c08a25950d6feb",
+      "webpOutput": "veldio-sm-19722098-hull-brighton-day.webp",
+      "webpDimensions": [
+        1280,
+        720
+      ],
+      "webpSha256": "1492633153e72ef4b9e7ff7145010deb75a1920ddf53b9e855d63bc7b12ef3ef",
+      "status": "uploaded_repo_pending_review",
+      "approval": "pending",
+      "visualAssessment": "not_yet_independently_approved",
+      "commercialRightsEvidence": "requires_independent_exact_file_origin_and_commercial_rights_review",
+      "sourceVerification": "Original generated PNG recovered from ChatGPT Library; SHA256 verified against the original 110C intake and dimensions 1672x941. No external input image.",
+      "conversion": "RGB Pillow resize 1280x720 Lanczos quality85 method4. Different derivative from unimported 110C planned hash; new actual hash tracked without treating as original old WEBP.",
+      "repoFile": "public/match-covers110/sm-19722098-hull-brighton-day.webp",
+      "assetId": "veldio110d-sm-19722098-hull-brighton-day-report",
+      "nextAction": "Controleer echte GitHub-bytes en SHA256, beoordeel afzonderlijk commerciële rechten, visuele kwaliteit en stadioncontext. Behoud pending tot expliciete vrijgave."
+    }
+  ]
+}
