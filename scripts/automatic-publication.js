@@ -1585,6 +1585,12 @@ function preflightArtwork(group,candidate,topic,resolver=require('../image-rotat
   ?{articleKind:match.articleKind,imageCategory:'report',matchId:match.matchId,match:match.match,category:match.category}
   :{articleKind:'preview',category:candidate.category,fixture,draft:{headline:topic,standfirst:''}};
  const result=resolver(probe);
+ const occupancy={match_report:'full',preview:'empty'}[probe.articleKind];
+ if(occupancy&&result.article){
+  const review=result.article.imageReview;
+  if(review?.neutralFootballIllustration||review?.stadiumOccupancy!==occupancy)
+   return {checked:true,approved:false,reason:occupancy==='full'?'Gevuld stadion vereist voor verslag.':'Leeg stadion vereist voor voorbeschouwing.'};
+ }
  return {checked:true,approved:Boolean(result.article),reason:result.assignment?.reason||'Geen passend goedgekeurd artikelbeeld beschikbaar.',...(result.article?.imageReview?.assetSha256?{assetSha256:result.article.imageReview.assetSha256}:{})};
 }
 // Proven multi-source Eredivisie previews may be written and independently

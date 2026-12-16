@@ -15,3 +15,14 @@ test('142D: independent reports with shared event details remain eligible',()=>{
  const partner={...ref,title:'Parrott beslist met kopbal bij Hoek',text:club.text};
  assert.deepEqual(partnerDocuments(club,[ref,partner]),[partner]);
 });
+for(const [kind,expected] of [['match_report','full'],['preview','empty']]){
+ test('142D: '+kind+' requires approved stadium occupancy, including final preflight',()=>{
+  const {preflightArtwork}=require('../scripts/automatic-publication');
+  const group=kind==='preview'?{clubPreview:{fixture:{id:'1'}}}:{matchRecord:{articleKind:kind}};
+  const approved=imageReview=>preflightArtwork(group,{kind},'test',()=>({article:{imageReview}})).approved;
+  assert.equal(approved({stadiumOccupancy:expected}),true);
+  assert.equal(approved({stadiumOccupancy:expected==='full'?'empty':'full'}),false);
+  assert.equal(approved({neutralFootballIllustration:true,stadiumOccupancy:expected}),false);
+  assert.equal(approved(undefined),false);
+ });
+}
