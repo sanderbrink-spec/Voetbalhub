@@ -1,0 +1,31 @@
+'use strict';
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const {audit}=require('../stadium-coverage141');
+const now=Date.parse('2026-12-07T18:00:00Z');
+const rows=require('../stadium-catalog116.json').assets;
+const fixture={id:'sm-101',competition:'premierleague',home:{name:'Brentford'},away:{name:'Manchester City'},resultSource:'Sportmonks Football API',resultExpiresAt:now+3600000};
+test('141: all observed clubs have four distinct slots and missing Premier League artwork remains explicit',()=>{
+ const article={id:'missing-brentford',status:'published',articleKind:'match_report',headline:'Brentford tegen Manchester City',category:'Premier League',matchId:'sm-101',publishedAt:'2026-12-07T15:00:00Z',match:{homeTeam:'Brentford',awayTeam:'Manchester City',homeScore:1,awayScore:1,playedAt:'2026-12-07'}};
+ const report=audit({articles:[article],fixtures:[fixture],rows,now});
+ assert.equal(report.verifiedFixtures,1);
+ assert.equal(report.observedClubs,2);
+ assert.equal(report.missingCurrentArticles,1);
+ assert.equal(report.neutralCurrentArticles,1);
+ assert.equal(report.missingSlots,8);
+ assert.equal(report.inventory[0].club,'Brentford');
+ assert.equal(report.inventory[0].slots.length,4);
+ assert.ok(report.inventory[0].slots.every(s=>s.state==='new-artwork-required'));
+});
+test('141: approved Ajax coverage is complete; expired fixtures and pending images do not count as approved',()=>{
+ const approved=rows.find(a=>a.id==='stadium116-ajax-preview-day');
+ const pending={...approved,approval:'pending'};
+ const f={...fixture,competition:'eredivisie',home:{name:'Ajax'},away:{name:'Sparta Rotterdam'}};
+ const report=audit({fixtures:[f,{...fixture,resultExpiresAt:now-1}],rows:rows.map(a=>a.id===approved.id?pending:a),now});
+ assert.equal(report.observedClubs,2);
+ const ajax=report.inventory.find(c=>c.club==='Ajax');
+ assert.equal(ajax.slots.filter(s=>s.state==='covered').length,3);
+ assert.equal(ajax.slots.find(s=>s.kind==='preview'&&s.lighting==='day').state,'review-or-replace');
+ const full=audit({fixtures:[f],rows,now});
+ assert.equal(full.inventory.find(c=>c.club==='Ajax').slots.filter(s=>s.state==='covered').length,4);
+});
