@@ -109,18 +109,23 @@ async function researchOfficial(hints,{now,reader,partnerFinder=()=>[],limit=30}
  const candidates=dated.map(r=>{
   // A proposal is only a lead. Require it to resolve to a page that actually
   // passed this audit's identity, readability and freshness checks.
-  const proposed=partnerFinder(r.doc,dated.map(d=>d.doc));
-  const possible=new Set();
+  let proposed,partnerStatus='no_candidate';
+  try{proposed=partnerFinder(r.doc,dated.map(d=>d.doc));}
+  catch{partnerStatus='partner_lookup_failed';}
+  const possible=new Map();
   for(const p of Array.isArray(proposed)?proposed:[]){
    const key=canonical(p?.url);
    const verified=currentByUrl.get(key);
-   if(!verified||sourceFamily(verified.url)===sourceFamily(r.url))continue;
-   possible.add(verified.url);
+   if(!verified)continue;
+   const family=sourceFamily(verified.url);
+   if(family===sourceFamily(r.url)||possible.has(family))continue;
+   possible.set(family,verified.url);
    if(possible.size===2)break;
   }
-  return {assignment:researchAssignment(r.doc,r.categories),url:r.url,sourceDate:r.publishedAt,categories:r.categories,partnerCandidates:[...possible],evidence:false,publicationAllowed:false};
+  if(possible.size)partnerStatus='candidate_only';
+  return {assignment:researchAssignment(r.doc,r.categories),url:r.url,sourceDate:r.publishedAt,categories:r.categories,partnerCandidates:[...possible.values()],partnerStatus,evidence:false,publicationAllowed:false};
  });
- const counts={selected:selected.length,readable:results.filter(r=>r.doc).length,classified:results.filter(r=>r.categories.length).length,current:dated.length,withPartnerCandidates:candidates.filter(r=>r.partnerCandidates.length).length};
+ const counts={selected:selected.length,readable:results.filter(r=>r.doc).length,classified:results.filter(r=>r.categories.length).length,current:dated.length,withPartnerCandidates:candidates.filter(r=>r.partnerCandidates.length).length,partnerLookupFailures:candidates.filter(r=>r.partnerStatus==='partner_lookup_failed').length};
  const statusCounts={};for(const r of results)statusCounts[r.status]=(statusCounts[r.status]||0)+1;
  const reviewLog=results.map(r=>({url:r.url,status:r.status,reason:r.reason||r.status,
   action:r.status==='current'?'assigned_for_fact_check':'withheld_from_assignment'}));
