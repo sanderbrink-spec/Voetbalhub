@@ -35,13 +35,32 @@ function actualCadence(items,now=Date.now()){
 function scheduledHeartbeat142(items,now=Date.now()){
  return actualCadence((Array.isArray(items)?items:[]).filter(r=>r?.event==='schedule'),now);
 }
-function publicationOpportunity117(items,now=Date.now()){
+const QUARTER_MS=15*60*1000;
+const EXTERNAL_OFFSET_MS=11*60*1000; // Wrangler :11/:26/:41/:56
+const EXTERNAL_SLOT_MAX_AGE_MS=2*60*1000;
+const EXTERNAL_START_GRACE_MS=60*1000;
+function externalSlot142D(value,now=Date.now()){
+ if(typeof value==='string'&&!/^\d{13}$/.test(value))return null;
+ if(typeof value!=='number'&&typeof value!=='string')return null;
+ const slot=Number(value);
+ return Number.isSafeInteger(slot)&&slot>0&&Number.isFinite(now)&&
+  (slot-EXTERNAL_OFFSET_MS)%QUARTER_MS===0&&now>=slot&&now-slot<EXTERNAL_SLOT_MAX_AGE_MS?slot:null;
+}
+function publicationOpportunity117(items,now=Date.now(),heartbeatSlot){
  const runs=Array.isArray(items)?items:[];
+ const slot=heartbeatSlot===undefined?null:externalSlot142D(heartbeatSlot,now);
+ if(heartbeatSlot!==undefined&&slot===null)return {allowed:false,reason:'invalid_external_slot'};
  if(runs.some(run=>run&&run.status!=='completed'))return {allowed:false,reason:'active'};
  const real=runs.filter(run=>run?.status==='completed'&&run.conclusion!=='skipped'&&!isNonProductionPush(run))
-  .map(run=>Date.parse(run.run_started_at||run.created_at||'')).filter(at=>Number.isFinite(at)&&at<=now);
- const last=real.length?Math.max(...real):null;
- if(last===null||now-last>=15*60000)return {allowed:true,reason:'overdue'};
+  .map(run=>({at:Date.parse(run.run_started_at||run.created_at||''),started:Boolean(run.run_started_at)}))
+  .filter(row=>Number.isFinite(row.at)&&row.at<=now).sort((a,b)=>b.at-a.at);
+ const last=real[0];
+ if(slot!==null&&last?.at>=slot)return {allowed:false,reason:'external_slot_covered'};
+ if(!last||now-last.at>=QUARTER_MS)return {allowed:true,reason:'overdue'};
+ // The fixed external slot must not be skipped solely because the preceding
+ // slot's real writer started a little late. No exception for queued times.
+ if(slot!==null&&last.started&&last.at>=slot-QUARTER_MS&&last.at<slot-QUARTER_MS+EXTERNAL_START_GRACE_MS&&
+  now-last.at>=QUARTER_MS-EXTERNAL_START_GRACE_MS)return {allowed:true,reason:'overdue_external_slot'};
  return {allowed:false,reason:'cooldown'};
 }
-module.exports={WINDOW_MS,isSafeValidationOnly,recoveryWindow,publicationOpportunity117,actualCadence,scheduledHeartbeat142,isNonProductionPush};
+module.exports={WINDOW_MS,isSafeValidationOnly,recoveryWindow,publicationOpportunity117,actualCadence,scheduledHeartbeat142,isNonProductionPush,externalSlot142D};
