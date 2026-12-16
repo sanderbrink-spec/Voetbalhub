@@ -1,0 +1,98 @@
+'use strict';
+// Read-only research: reuse existing official page reader and partner triage.
+// No publication, generated claims, source-authority overrides or AI calls.
+const config=require('../automatic-editorial.json');
+const {articleUrl,scanOfficialIndexes}=require('./editorial-discovery53');
+const {classifyHeadline}=require('./editorial-news-shadow143');
+const canonical=u=>articleUrl(u,config.newsIndexes);
+const host=u=>new URL(u).hostname.replace(/^www\./,'');
+function selectResearch(hints,limit=30){
+ if(!Array.isArray(hints)||!Number.isInteger(limit)||limit<1||limit>30)throw TypeError('Invalid research limits');
+ const groups=new Map(),seen=new Set();
+ for(const h of hints){
+  const url=canonical(h?.url);
+  if(!url||!config.officialDomains.includes(host(url))||seen.has(url))continue;
+  seen.add(url);const key=host(url);
+  if(!groups.has(key))groups.set(key,[]);
+  groups.get(key).push({url,hintCategories:Array.isArray(h.categories)?h.categories:[]});
+ }
+ const selected=[];
+ for(let i=0;i<6&&selected.length<limit;i++)for(const g of groups.values()){
+  if(g[i]&&selected.length<limit)selected.push(g[i]);
+ }
+ return selected;
+}
+function strictDate(value,now){
+ if(typeof value!=='string')return {status:'missing_date'};
+ if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(value))return {status:'ambiguous_date'};
+ const at=Date.parse(value),day=value.slice(0,10),d=Date.parse(day+'T00:00:00Z');
+ if(!Number.isFinite(at)||!Number.isFinite(d)||new Date(d).toISOString().slice(0,10)!==day)return {status:'invalid_date'};
+ if(at>now)return {status:'future_date'};
+ if(now-at>72*3600000)return {status:'stale'};
+ return {status:'current',publishedAt:new Date(at).toISOString()};
+}
+function tags(html,tag){return [...html.matchAll(new RegExp('<'+tag+'\\b[^>]*>','gi'))].map(m=>m[0]);}
+function attr(tag,key){return tag.match(new RegExp('(?:^|\\s)'+key+'\\s*=\\s*(["\\\'])(.*?)\\1','i'))?.[2]||'';}
+function explicitDate(doc,url,now){
+ // Require article-bound canonical identity and a single explicit publisher
+ // publication timestamp; never use retrieval time, dateModified or body dates.
+ if(typeof doc.html!=='string')return {status:'missing_date_evidence'};
+ const links=tags(doc.html,'link').filter(t=>attr(t,'rel').toLowerCase().split(/\s+/).includes('canonical'));
+ const canonicalValues=[...new Set(links.map(t=>canonical(attr(t,'href').replace(/&amp;/g,'&'))))];
+ if(canonicalValues.length!==1||canonicalValues[0]!==url)return {status:'unbound_date'};
+ const dateValues=[];
+ for(const t of tags(doc.html,'meta')){
+  if(['article:published_time','og:datepublished'].includes((attr(t,'property')||attr(t,'name')).toLowerCase()))dateValues.push(attr(t,'content'));
+ }
+ for(const m of doc.html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)){
+  try{
+   const walk=x=>{
+    if(!x||typeof x!=='object')return;
+    if(Array.isArray(x)){x.forEach(walk);return;}
+    const types=[x['@type']].flat();
+    if(types.some(t=>['NewsArticle','Article','BlogPosting','ReportageNewsArticle'].includes(t))&&typeof x.datePublished==='string'){
+     const identity=x.url||x.mainEntityOfPage?.['@id']||x.mainEntityOfPage||x['@id'];
+     if(typeof identity==='string'&&canonical(identity)===url)dateValues.push(x.datePublished);
+    }
+    if(x['@graph'])walk(x['@graph']);
+   };walk(JSON.parse(m[1]));
+  }catch{}
+ }
+ const unique=[...new Set(dateValues)];
+ if(!unique.length)return {status:'missing_date_evidence'};
+ const parsed=unique.map(v=>strictDate(v,now));
+ if(unique.length>1){
+  const instants=unique.map(Date.parse);
+  if(instants.some(n=>!Number.isFinite(n))||new Set(instants).size>1||parsed.some(p=>p.status==='ambiguous_date'||p.status==='invalid_date'))return {status:'conflicting_dates'};
+ }
+ return parsed[0];
+}
+async function researchOfficial(hints,{now,reader,partnerFinder=()=>[],limit=30}={}){
+ if(!Number.isFinite(now)||typeof reader!=='function')throw TypeError('Explicit audit clock and reader required');
+ const selected=selectResearch(hints,limit);
+ const rows=await scanOfficialIndexes(selected.map(x=>({url:x.url})),async item=>{
+  const doc=await reader(item.url);
+  if(!doc||canonical(doc.url)!==item.url||typeof doc.title!=='string'||!doc.title.trim()||typeof doc.text!=='string'||doc.text.trim().length<80)return {url:item.url,status:'unreadable',categories:[]};
+  const date=explicitDate(doc,item.url,now);
+  const categories=classifyHeadline(doc.title);
+  return {url:item.url,status:date.status,categories,publishedAt:date.publishedAt??null,doc};
+ });
+ const results=rows.map((r,i)=>r.status==='fulfilled'?r.value:{url:selected[i].url,status:'unavailable',categories:[]});
+ const dated=results.filter(r=>r.status==='current');
+ const candidates=dated.map(r=>{
+  // Existing partner algorithm yields potential corroboration, NOT confirmed facts.
+  const possible=partnerFinder(r.doc,dated.map(d=>d.doc)).filter(p=>canonical(p?.url)&&host(p.url)!==host(r.url));
+  return {url:r.url,sourceDate:r.publishedAt,categories:r.categories,partnerCandidates:[...new Set(possible.map(p=>canonical(p.url)))].slice(0,2),evidence:false,publicationAllowed:false};
+ });
+ const counts={selected:selected.length,readable:results.filter(r=>r.doc).length,classified:results.filter(r=>r.categories.length).length,current:dated.length,withPartnerCandidates:candidates.filter(r=>r.partnerCandidates.length).length};
+ const statusCounts={};for(const r of results)statusCounts[r.status]=(statusCounts[r.status]||0)+1;
+ return {counts,statusCounts,candidates};
+}
+async function supplementResearch(report,{now,officialScanner,limit=30}={}){
+ const before=selectResearch(report.results,limit).length;
+ if(before>=limit||report.attempts?.some(a=>a.source==='official_indexes'))return {hints:report.results,supplement:null,before,after:before};
+ const reserve=await officialScanner({now});
+ const hints=[...report.results,...reserve.results];
+ return {hints,supplement:{source:reserve.source,status:reserve.status,requests:reserve.requests,counts:reserve.counts,sources:reserve.sources},before,after:selectResearch(hints,limit).length};
+}
+module.exports={selectResearch,strictDate,explicitDate,researchOfficial,supplementResearch};
