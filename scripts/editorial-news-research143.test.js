@@ -61,3 +61,13 @@ test('non-array partner proposal fails closed without blocking the current dossi
  assert.deepEqual(r.candidates[0].partnerCandidates,[]);
  assert.equal(r.candidates[0].publicationAllowed,false);
 });
+
+test('Dutch and English Ajax editions cannot corroborate each other',async()=>{
+ const english='https://english.ajax.nl/articles/example/';
+ const r=await researchOfficial([{url:second},{url:english},{url}],{
+  now,reader:async u=>doc(u),partnerFinder:(d,docs)=>docs.filter(x=>x.url!==d.url)
+ });
+ assert.equal(r.counts.current,3);
+ assert.deepEqual(r.candidates.find(c=>c.url===second).partnerCandidates,[url]);
+ assert.deepEqual(r.candidates.find(c=>c.url===english).partnerCandidates,[url]);
+});
