@@ -71,3 +71,31 @@ test('Dutch and English Ajax editions cannot corroborate each other',async()=>{
  assert.deepEqual(r.candidates.find(c=>c.url===second).partnerCandidates,[url]);
  assert.deepEqual(r.candidates.find(c=>c.url===english).partnerCandidates,[url]);
 });
+
+test('two articles from one publisher cannot occupy both partner slots',async()=>{
+ const english='https://english.ajax.nl/articles/example/';
+ const third='https://www.psv.nl/media/artikel/voorbeeld';
+ const r=await researchOfficial([{url},{url:second},{url:english},{url:third}],{
+  now,reader:async u=>doc(u),partnerFinder:(d,docs)=>docs.filter(x=>x.url!==d.url)
+ });
+ const lead=r.candidates.find(c=>c.url===url);
+ assert.deepEqual(lead.partnerCandidates,[second,third]);
+ assert.equal(lead.partnerStatus,'candidate_only');
+ assert.equal(lead.publicationAllowed,false);
+});
+test('partner lookup failure is isolated, recorded and never grants evidence',async()=>{
+ const r=await researchOfficial([{url},{url:second}],{
+  now,reader:async u=>doc(u),partnerFinder:(d,docs)=>{
+   if(d.url===url)throw Error('lookup failure');
+   return docs.filter(x=>x.url!==d.url);
+  }
+ });
+ assert.equal(r.counts.current,2);
+ assert.equal(r.counts.partnerLookupFailures,1);
+ assert.equal(r.counts.withPartnerCandidates,1);
+ const failed=r.candidates.find(c=>c.url===url);
+ assert.equal(failed.partnerStatus,'partner_lookup_failed');
+ assert.deepEqual(failed.partnerCandidates,[]);
+ assert.equal(failed.evidence,false);
+ assert.equal(failed.publicationAllowed,false);
+});
