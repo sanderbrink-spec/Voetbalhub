@@ -7,6 +7,8 @@ const {articleUrl,scanOfficialIndexes}=require('./editorial-discovery53');
 const {classifyHeadline}=require('./editorial-news-shadow143');
 const canonical=u=>articleUrl(u,config.newsIndexes);
 const host=u=>new URL(u).hostname.replace(/^www\./,'');
+// Known language editions belong to the same publisher, never independent partners.
+const sourceFamily=u=>host(u)==='english.ajax.nl'?'ajax.nl':host(u);
 function selectResearch(hints,limit=30){
  if(!Array.isArray(hints)||!Number.isInteger(limit)||limit<1||limit>30)throw TypeError('Invalid research limits');
  const groups=new Map(),seen=new Set();
@@ -112,7 +114,7 @@ async function researchOfficial(hints,{now,reader,partnerFinder=()=>[],limit=30}
   for(const p of Array.isArray(proposed)?proposed:[]){
    const key=canonical(p?.url);
    const verified=currentByUrl.get(key);
-   if(!verified||host(verified.url)===host(r.url))continue;
+   if(!verified||sourceFamily(verified.url)===sourceFamily(r.url))continue;
    possible.add(verified.url);
    if(possible.size===2)break;
   }
