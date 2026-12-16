@@ -26,3 +26,13 @@ for(const [kind,expected] of [['match_report','full'],['preview','empty']]){
   assert.equal(approved(undefined),false);
  });
 }
+test('142D: both writer and revision avoid standalone numeric paragraphs',()=>{
+ const guide=require('../editorial-match-guidance133');
+ for(const articleKind of ['match_report','score_update']){
+  const record={articleKind,verifiedFacts:['a','b','c','d','e']};
+  for(const prompt of [guide.writingPrompt(record),guide.revisionPrompt(record)]){
+   assert.doesNotMatch(prompt,/of TWEE indien|Een tweede alinea mag alleen een relevante vergelijking/);
+   assert.match(prompt,/Zonder zo’n zin vervalt de statistiek/);
+  }
+ }
+});
