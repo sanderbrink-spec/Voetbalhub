@@ -18,11 +18,13 @@ async function runs(fetcher,token,workflow){
  if(!Array.isArray(data?.workflow_runs)||data.workflow_runs.some(r=>!r||typeof r.status!=='string'))throw Error('Invalid workflow history');
  return data.workflow_runs;
 }
-export async function tick(env,{fetcher=fetch,now=Date.now()}={}){
+export async function tick(env,{fetcher=fetch,now=Date.now(),scheduledTime}={}){
  const token=env.GITHUB_HEARTBEAT_TOKEN;
  if(typeof token!=='string'||!token.trim())return {status:'missing_secret'};
+ const slot=scheduledTime===undefined?undefined:watchdog.externalSlot142D(scheduledTime,now);
+ if(slot===null)return {status:'skipped',reason:'invalid_external_slot'};
  const production=await runs(fetcher,token,PRODUCTION);
- const decision=watchdog.publicationOpportunity117(production,now);
+ const decision=watchdog.publicationOpportunity117(production,now,slot);
  if(!decision.allowed)return {status:'skipped',reason:decision.reason};
  const monitors=await runs(fetcher,token,WATCHDOG);
  if(monitors.some(r=>r.status!=='completed'))return {status:'skipped',reason:'watchdog_active'};
@@ -34,13 +36,14 @@ export async function tick(env,{fetcher=fetch,now=Date.now()}={}){
  // Default is observation only. No public HTTP endpoint accepts dispatches.
  if(env.ENABLE_DISPATCH!=='true')return {status:'dry_run',reason:decision.reason};
  await request(fetcher,token,WATCHDOG+'/dispatches',{
-  method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ref:'main'})
+  method:'POST',headers:{'Content-Type':'application/json'},
+  body:JSON.stringify(slot===undefined?{ref:'main'}:{ref:'main',inputs:{external_slot:String(slot)}})
  });
  return {status:'watchdog_requested'};
 }
 export default {
- async scheduled(_event,env,_ctx){
-  const result=await tick(env);
+ async scheduled(event,env,_ctx){
+  const result=await tick(env,{scheduledTime:event?.scheduledTime??null});
   console.log(JSON.stringify(result));
  }
 };

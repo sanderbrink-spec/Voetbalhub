@@ -7,6 +7,11 @@ on:
   schedule:
     - cron: '4,19,34,49 * * * *'
   workflow_dispatch:
+    inputs:
+      external_slot:
+        description: Optionele geplande Cloudflare-start (UTC epoch-ms, maximaal 2 minuten oud)
+        required: false
+        type: string
   # Reuse the already running scouts as a heartbeat if GitHub drops cron events.
   workflow_run:
     workflows: ['Veldio 10 AI news scouts', 'Publish reviewed match images', 'Veldio checked stadium publication and feed mirror', 'Licensed football source health', 'Veldio automatische redactie', 'Verify and recover Render main revision', 'Artwork queue evidence audit', 'Veldio daily production quality', 'Automatic verified news and images']
@@ -55,7 +60,16 @@ jobs:
               .sort((a,b) => new Date(b.created_at)-new Date(a.created_at));
             // A new dispatch uses current main, never reruns an obsolete deployment.
             const {data:all} = await github.rest.actions.listWorkflowRuns({owner,repo,workflow_id,per_page:20});
-            const decision=publicationOpportunity117(all.workflow_runs);
+            // Only dispatches against main can carry the external slot. The
+            // shared gate validates alignment/freshness and rate limits it.
+            const slot=context.eventName==='workflow_dispatch' && context.ref==='refs/heads/main'
+              ? context.payload.inputs?.external_slot || undefined : undefined;
+            const decision=slot===undefined ? publicationOpportunity117(all.workflow_runs)
+              : publicationOpportunity117(all.workflow_runs, Date.now(), slot);
+            if(decision.reason==='invalid_external_slot') {
+              core.info('Externe kwartiertrigger verlopen of ongeldig; geen dispatch.');
+              return;
+            }
             const cadence=actualCadence(all.workflow_runs);
             core.info('Werkelijke workflowstarts (geen publicatiebewijs): '+JSON.stringify(cadence));
             // Alert on the missing scheduled heartbeat, separately from actual recovery.

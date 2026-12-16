@@ -1609,7 +1609,7 @@ test('98R checks exact approved fixture art before spending AI requests',()=>{
  const checked=preflightArtwork(match,{kind:'match_report'},'Ajax - PSV',payload=>{
   assert.equal(payload.matchId,'sm-19715860');
   assert.equal(payload.imageCategory,'report');
-  return {article:{imageUrl:'https://example.com/approved.webp'},assignment:{reason:'ordered-fixture'}};
+  return {article:{imageUrl:'https://example.com/approved.webp',imageReview:{stadiumOccupancy:'full'}},assignment:{reason:'ordered-fixture'}};
  });
  assert.equal(checked.approved,true);
  let called=false;

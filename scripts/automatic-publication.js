@@ -405,7 +405,7 @@ const editorialPriority=production.priority;
 function partnerDocuments(doc,documents){
  // Do not spend an extraction call on a second page chosen only for generic
  // football vocabulary. Literal evidence and the second reviewer still decide.
- const stop=new Set('voor naar vanaf tegen over deze dit een het zijn wordt worden door heeft hebben met van bij aan als ook meer nieuws nieuwe club clubs wedstrijd wedstrijden duel duels voetbal seizoen laatste the and with from this that news team teams match matches season league champions conference europese eredivisie persconferentie liveblog highlights selectie speelt'.split(' '));
+ const stop=new Set('voor naar vanaf tegen over deze dit een het zijn wordt worden door heeft hebben met van bij aan als ook meer nieuws nieuwe club clubs wedstrijd wedstrijden duel duels voetbal seizoen laatste the and with from this that news team teams match matches season league champions conference europese eredivisie persconferentie liveblog highlights selectie speelt eurojackpot knvb beker knvbbeker eurojackpotknvbbeker bekerduel bekerwedstrijd ronde eerste tweede derde vierde volgende achtste kwart halve finale'.split(' '));
  const tokens=value=>new Set(normalize(value).split(' ').filter(t=>t.length>3&&!stop.has(t)));
  const countMatches=(left,right)=>[...left].filter(token=>right.has(token)).length;
  const clubWords=new Set('ajax feyenoord psv az groningen twente pec zwolle sparta almere city ado haag willem fortuna sittard telstar nec utrecht heerenveen eagles emmen brugge inter liverpool'.split(' '));
@@ -1585,6 +1585,12 @@ function preflightArtwork(group,candidate,topic,resolver=require('../image-rotat
   ?{articleKind:match.articleKind,imageCategory:'report',matchId:match.matchId,match:match.match,category:match.category}
   :{articleKind:'preview',category:candidate.category,fixture,draft:{headline:topic,standfirst:''}};
  const result=resolver(probe);
+ const occupancy={match_report:'full',preview:'empty'}[probe.articleKind];
+ if(occupancy&&result.article){
+  const review=result.article.imageReview;
+  if(review?.neutralFootballIllustration||review?.stadiumOccupancy!==occupancy)
+   return {checked:true,approved:false,reason:occupancy==='full'?'Gevuld stadion vereist voor verslag.':'Leeg stadion vereist voor voorbeschouwing.'};
+ }
  return {checked:true,approved:Boolean(result.article),reason:result.assignment?.reason||'Geen passend goedgekeurd artikelbeeld beschikbaar.',...(result.article?.imageReview?.assetSha256?{assetSha256:result.article.imageReview.assetSha256}:{})};
 }
 // Proven multi-source Eredivisie previews may be written and independently
