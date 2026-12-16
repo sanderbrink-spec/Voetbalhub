@@ -4,19 +4,30 @@
 const config=require('../automatic-editorial.json');
 const {articleUrl,scanOfficialIndexes}=require('./editorial-discovery53');
 const {classifyHeadline}=require('./editorial-news-shadow143');
-const HOSTS=new Set(['ajax.nl','fcgroningen.nl','psv.nl','feyenoord.com','eredivisie.nl','knvb.nl','onsoranje.nl','uefa.com','az.nl','peczwolle.nl','fctwente.nl','fortunasittard.nl','willem-ii.nl','keukenkampioendivisie.nl']);
+const HOSTS=new Set(['ajax.nl','fcgroningen.nl','psv.nl','feyenoord.com','eredivisie.nl','knvb.nl','onsoranje.nl','uefa.com','az.nl','peczwolle.nl','fctwente.nl','fortunasittard.nl','willem-ii.nl','keukenkampioendivisie.nl','ussoccer.com','inter.it','liverpoolfc.com','eurojackpotknvbbeker.nl','english.ajax.nl','ohleuven.com']);
 const MAX_BYTES=3000000;
 const canonicalHost=u=>new URL(u).hostname.replace(/^www\./,'');
 function selectedIndexes(now=Date.now()){
- const seen=new Set();
- const eligible=config.newsIndexes.filter(i=>{
+ const groups=new Map();
+ for(const i of config.newsIndexes){
   const h=canonicalHost(i.url);
-  if(!HOSTS.has(h)||!config.officialDomains.includes(h)||seen.has(h))return false;
-  seen.add(h);return true;
+  if(!HOSTS.has(h)||!config.officialDomains.includes(h))continue;
+  if(!groups.has(h))groups.set(h,[]);
+  const group=groups.get(h);
+  if(!group.some(entry=>entry.url===i.url))group.push(i);
+ }
+ const desks=[...groups.values()];
+ if(!desks.length)return [];
+ // Visit distinct hosts in each quarter; on each full traversal rotate that
+ // host's configured index, so UEFA's other competitions are not starved.
+ const count=Math.min(8,desks.length);
+ const start=Math.floor(now/900000)*count;
+ return Array.from({length:count},(_,offset)=>{
+  const visit=start+offset;
+  const group=desks[((visit%desks.length)+desks.length)%desks.length];
+  const cycle=Math.floor(visit/desks.length);
+  return group[((cycle%group.length)+group.length)%group.length];
  });
- // Keep the request budget fixed while visiting every configured desk.
- const start=(Math.floor(now/900000)*8)%eligible.length;
- return eligible.concat(eligible).slice(start,start+Math.min(8,eligible.length));
 }
 function indexHints(html,index,now){
  const found=new Map();
