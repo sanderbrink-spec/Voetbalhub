@@ -1,9 +1,286 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-15T01:40:08.439Z",
-  "count": 43,
-  "sha256": "213ccf128ff009f683290dd2e9efdfe0471b07d3fe97df87d170e9eddcc3b1c4",
+  "generatedAt": "2026-12-18T22:01:13.269Z",
+  "count": 45,
+  "sha256": "f46b80b6ef96f5e2d76024ca0c99ba34261601c47c074168a21ca4978044381c",
   "articles": [
+    {
+      "id": "bcc063e2-fbfe-55a6-a0f0-230df1fa5b77",
+      "matchId": "sm-19714548",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Telstar beslist duel tegen Willem II met vroege doelpunten",
+      "standfirst": "In de Eredivisie-wedstrijd tussen Telstar en Willem II op 18 december 2026 won Telstar met 2-0 dankzij twee vroege treffers.",
+      "body": [
+        "Rui Mendes opende de score voor Telstar in de 20e minuut, waarmee hij de thuisploeg op voorsprong zette. Daarna verdubbelde Marvin Peersman de score, waardoor Telstar al vroeg in de wedstrijd een comfortabele 2-0 voorsprong nam.",
+        "De rust viel met deze stand, waarna Willem II niet meer wist te scoren. Het bleef 2-0 in het voordeel van Telstar, die daarmee de volle winst pakte in speelronde 17 van de Eredivisie.",
+        "Telstar hield Willem II zonder tegendoelpunt en bouwde de voorsprong in de eerste helft op. De vroege doelpunten waren bepalend voor het verloop van de wedstrijd en zorgden ervoor dat Willem II geen grip kreeg op het duel. De wedstrijd eindigde in 2-0, waarmee Telstar drie punten veiligstelde."
+      ],
+      "why_it_matters": "",
+      "category": "Eredivisie",
+      "publishedAt": "2026-12-18T21:59:23.146Z",
+      "match": {
+        "homeTeam": "Telstar",
+        "awayTeam": "Willem II",
+        "homeScore": 2,
+        "awayScore": 0,
+        "playedAt": "2026-12-18",
+        "date": "2026-12-18T19:00:00.000Z",
+        "status": "FT",
+        "venue": {
+          "id": 339003,
+          "name": "BUKO Stadion",
+          "latitude": 52.455,
+          "longitude": 4.635
+        },
+        "venueId": 339003,
+        "venueName": "BUKO Stadion"
+      },
+      "verifiedFacts": [
+        "Telstar – Willem II eindigde in 2-0.",
+        "Eredivisie, speelronde 17, gespeeld op 2026-12-18.",
+        "Ruststand 2-0.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 20 een doelpunt van Rui Mendes, waarna de stand 1-0 was. De Sportmonks-participantregistratie koppelt Rui Mendes als doelpuntenmaker aan Telstar.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 23 een doelpunt van Marvin Peersman, waarna de stand 2-0 was. De Sportmonks-participantregistratie koppelt Marvin Peersman als doelpuntenmaker aan Telstar.",
+        "Sportmonks registreerde voor Telstar 10 en voor Willem II 15 bij schoten.",
+        "Sportmonks registreerde voor Telstar 2 en voor Willem II 4 bij schoten op doel.",
+        "Sportmonks registreerde voor Telstar 1 en voor Willem II 2 bij hoekschoppen.",
+        "Sportmonks registreerde voor Telstar 40% en voor Willem II 60% bij balbezit."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/stadium116-telstar-report-night.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "assetSha256": "d1c04215ab77189cedcd55d2a07c78f2158ff9c7ab5a424a7abad1a017e0b3f3",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [
+          "Telstar",
+          "*"
+        ],
+        "imageKind": "report",
+        "stadiumOccupancy": "full",
+        "stadiumIdentity": "home:telstar",
+        "homeClubReusable": true,
+        "imageIdentity": "7c742969d97176c87cd03cf9401ae2f04375726ad2dfb74b6fa444660cb19236",
+        "generated": true,
+        "qualityTier": "contextual-illustration",
+        "visualQualityScore": 9.1,
+        "visualQualityStatus": "premium-reviewed"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "9cc1b43eb1d638eaca76c7490707293d7870510ce7448840f31a441a7c334aaa",
+      "imageAssetId": "stadium116-telstar-report-night",
+      "imageCaption": "AI-illustratie van Sportpark Schoonenberg voor Veldio.",
+      "imageVariants": [
+        {
+          "id": "stadium116-telstar-report-night",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/stadium116-telstar-report-night.webp",
+          "caption": "AI-illustratie van Sportpark Schoonenberg voor Veldio.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "assetSha256": "d1c04215ab77189cedcd55d2a07c78f2158ff9c7ab5a424a7abad1a017e0b3f3",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [
+              "Telstar",
+              "*"
+            ],
+            "imageKind": "report",
+            "stadiumOccupancy": "full",
+            "stadiumIdentity": "home:telstar",
+            "homeClubReusable": true,
+            "imageIdentity": "7c742969d97176c87cd03cf9401ae2f04375726ad2dfb74b6fa444660cb19236",
+            "generated": true,
+            "qualityTier": "contextual-illustration",
+            "visualQualityScore": 9.1,
+            "visualQualityStatus": "premium-reviewed"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-telstar-report-night",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Telstar",
+            "Willem II"
+          ],
+          "fixtureId": "sm-19714548",
+          "competition": "Eredivisie",
+          "fixtureStatus": "FT",
+          "lighting": "night",
+          "daypart": "night",
+          "venueName": "BUKO Stadion",
+          "venueId": 339003,
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "venue:339003",
+          "imageIdentity": "7c742969d97176c87cd03cf9401ae2f04375726ad2dfb74b6fa444660cb19236"
+        },
+        "reason": "ordered-fixture"
+      },
+      "feedState": "current"
+    },
+    {
+      "compactVerified": true,
+      "id": "8c119c20-dc8f-59da-a4b4-004734d82eaf",
+      "matchId": "sm-19715823",
+      "articleKind": "score_update",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Tarik Essakkati beslist duel Helmond Sport tegen Jong AZ",
+      "standfirst": "Helmond Sport won met 1-0 van Jong AZ dankzij een doelpunt van Tarik Essakkati in de eerste helft van de Keuken Kampioen Divisie.",
+      "body": [
+        "In de 34e minuut scoorde Tarik Essakkati het enige doelpunt van de wedstrijd, waarmee hij Helmond Sport op voorsprong zette. Deze treffer bleek uiteindelijk beslissend in het duel tegen Jong AZ.",
+        "De wedstrijd in de Keuken Kampioen Divisie bleef na rust ongewijzigd, waardoor Helmond Sport de drie punten veiligstelde met een 1-0 overwinning. De ruststand was eveneens 1-0."
+      ],
+      "why_it_matters": "",
+      "category": "Keuken Kampioen Divisie",
+      "publishedAt": "2026-12-18T21:57:38.399Z",
+      "match": {
+        "homeTeam": "Helmond Sport",
+        "awayTeam": "Jong AZ",
+        "homeScore": 1,
+        "awayScore": 0,
+        "playedAt": "2026-12-18",
+        "date": "2026-12-18T19:00:00.000Z",
+        "status": "FT",
+        "venue": {
+          "id": 284699,
+          "name": "SolarUnie Stadion",
+          "latitude": 51.4790956,
+          "longitude": 5.6557686
+        },
+        "venueId": 284699,
+        "venueName": "SolarUnie Stadion"
+      },
+      "verifiedFacts": [
+        "Helmond Sport – Jong AZ eindigde in 1-0.",
+        "Keuken Kampioen Divisie, speelronde 20, gespeeld op 2026-12-18.",
+        "Ruststand 1-0.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 34 een doelpunt van Tarik Essakkati, waarna de stand 1-0 was. De Sportmonks-participantregistratie koppelt Tarik Essakkati als doelpuntenmaker aan Helmond Sport.",
+        "Sportmonks registreerde voor Helmond Sport 11 en voor Jong AZ 15 bij schoten.",
+        "Sportmonks registreerde voor Helmond Sport 4 en voor Jong AZ 2 bij schoten op doel.",
+        "Sportmonks registreerde voor Helmond Sport 5 en voor Jong AZ 10 bij hoekschoppen.",
+        "Sportmonks registreerde voor Helmond Sport 28% en voor Jong AZ 72% bij balbezit."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "2050bc6ea89e84c582f81cbbfde2c4e34f1f73c9fed6a5d5696d6a9f1e89fdea",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "66befce10139b0b5a0d3e131bbde965e0f9806e40960b41a53f88b69b00a809c",
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "2050bc6ea89e84c582f81cbbfde2c4e34f1f73c9fed6a5d5696d6a9f1e89fdea",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Helmond Sport",
+            "Jong AZ"
+          ],
+          "fixtureId": "sm-19715823",
+          "competition": "Keuken Kampioen Divisie",
+          "fixtureStatus": "FT",
+          "lighting": "night",
+          "daypart": "night",
+          "venueName": "SolarUnie Stadion",
+          "venueId": 284699,
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "venue:284699",
+          "imageIdentity": "2050bc6ea89e84c582f81cbbfde2c4e34f1f73c9fed6a5d5696d6a9f1e89fdea"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
     {
       "compactVerified": true,
       "id": "dd418f77-dd4c-587f-aa86-f1eba80c9727",
