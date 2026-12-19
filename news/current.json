@@ -1,8 +1,155 @@
 {
   "rightsPolicyVersion": 26,
-  "rightsExpiresAt": 1797584942560,
-  "count": 32,
+  "rightsExpiresAt": 1797839500443,
+  "count": 33,
   "articles": [
+    {
+      "id": "bcc063e2-fbfe-55a6-a0f0-230df1fa5b77",
+      "matchId": "sm-19714548",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Telstar beslist duel tegen Willem II met vroege doelpunten",
+      "standfirst": "In de Eredivisie-wedstrijd tussen Telstar en Willem II op 18 december 2026 won Telstar met 2-0 dankzij twee vroege treffers.",
+      "body": [
+        "Rui Mendes opende de score voor Telstar in de 20e minuut, waarmee hij de thuisploeg op voorsprong zette. Daarna verdubbelde Marvin Peersman de score, waardoor Telstar al vroeg in de wedstrijd een comfortabele 2-0 voorsprong nam.",
+        "De rust viel met deze stand, waarna Willem II niet meer wist te scoren. Het bleef 2-0 in het voordeel van Telstar, die daarmee de volle winst pakte in speelronde 17 van de Eredivisie.",
+        "Telstar hield Willem II zonder tegendoelpunt en bouwde de voorsprong in de eerste helft op. De vroege doelpunten waren bepalend voor het verloop van de wedstrijd en zorgden ervoor dat Willem II geen grip kreeg op het duel. De wedstrijd eindigde in 2-0, waarmee Telstar drie punten veiligstelde."
+      ],
+      "why_it_matters": "",
+      "category": "Eredivisie",
+      "publishedAt": "2026-12-18T21:59:23.146Z",
+      "match": {
+        "homeTeam": "Telstar",
+        "awayTeam": "Willem II",
+        "homeScore": 2,
+        "awayScore": 0,
+        "playedAt": "2026-12-18",
+        "date": "2026-12-18T19:00:00.000Z",
+        "status": "FT",
+        "venue": {
+          "id": 339003,
+          "name": "BUKO Stadion",
+          "latitude": 52.455,
+          "longitude": 4.635
+        },
+        "venueId": 339003,
+        "venueName": "BUKO Stadion"
+      },
+      "verifiedFacts": [
+        "Telstar – Willem II eindigde in 2-0.",
+        "Eredivisie, speelronde 17, gespeeld op 2026-12-18.",
+        "Ruststand 2-0.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 20 een doelpunt van Rui Mendes, waarna de stand 1-0 was. De Sportmonks-participantregistratie koppelt Rui Mendes als doelpuntenmaker aan Telstar.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 23 een doelpunt van Marvin Peersman, waarna de stand 2-0 was. De Sportmonks-participantregistratie koppelt Marvin Peersman als doelpuntenmaker aan Telstar.",
+        "Sportmonks registreerde voor Telstar 10 en voor Willem II 15 bij schoten.",
+        "Sportmonks registreerde voor Telstar 2 en voor Willem II 4 bij schoten op doel.",
+        "Sportmonks registreerde voor Telstar 1 en voor Willem II 2 bij hoekschoppen.",
+        "Sportmonks registreerde voor Telstar 40% en voor Willem II 60% bij balbezit."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/stadium116-telstar-report-night.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "assetSha256": "d1c04215ab77189cedcd55d2a07c78f2158ff9c7ab5a424a7abad1a017e0b3f3",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [
+          "Telstar",
+          "*"
+        ],
+        "imageKind": "report",
+        "stadiumOccupancy": "full",
+        "stadiumIdentity": "home:telstar",
+        "homeClubReusable": true,
+        "imageIdentity": "7c742969d97176c87cd03cf9401ae2f04375726ad2dfb74b6fa444660cb19236",
+        "generated": true,
+        "qualityTier": "contextual-illustration",
+        "visualQualityScore": 9.1,
+        "visualQualityStatus": "premium-reviewed"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "9cc1b43eb1d638eaca76c7490707293d7870510ce7448840f31a441a7c334aaa",
+      "imageAssetId": "stadium116-telstar-report-night",
+      "imageCaption": "AI-illustratie van Sportpark Schoonenberg voor Veldio.",
+      "imageVariants": [
+        {
+          "id": "stadium116-telstar-report-night",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/stadium116-telstar-report-night.webp",
+          "caption": "AI-illustratie van Sportpark Schoonenberg voor Veldio.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "assetSha256": "d1c04215ab77189cedcd55d2a07c78f2158ff9c7ab5a424a7abad1a017e0b3f3",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [
+              "Telstar",
+              "*"
+            ],
+            "imageKind": "report",
+            "stadiumOccupancy": "full",
+            "stadiumIdentity": "home:telstar",
+            "homeClubReusable": true,
+            "imageIdentity": "7c742969d97176c87cd03cf9401ae2f04375726ad2dfb74b6fa444660cb19236",
+            "generated": true,
+            "qualityTier": "contextual-illustration",
+            "visualQualityScore": 9.1,
+            "visualQualityStatus": "premium-reviewed"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-telstar-report-night",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Telstar",
+            "Willem II"
+          ],
+          "fixtureId": "sm-19714548",
+          "competition": "Eredivisie",
+          "fixtureStatus": "FT",
+          "lighting": "night",
+          "daypart": "night",
+          "venueName": "BUKO Stadion",
+          "venueId": 339003,
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "venue:339003",
+          "imageIdentity": "7c742969d97176c87cd03cf9401ae2f04375726ad2dfb74b6fa444660cb19236"
+        },
+        "reason": "ordered-fixture"
+      },
+      "feedState": "current"
+    },
     {
       "id": "684b9a57-4345-5c77-a7e0-eafb733d2abf",
       "matchId": "sm-19715849",
@@ -4227,6 +4374,6 @@
     }
   ],
   "imagePolicyVersion": 69,
-  "mirroredAt": "2026-12-16T21:09:02.352Z",
+  "mirroredAt": "2026-12-19T19:51:40.231Z",
   "source": "https://voetbalhub-redactie.onrender.com/articles"
 }
