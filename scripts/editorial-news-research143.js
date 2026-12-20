@@ -67,6 +67,21 @@ function explicitDate(doc,url,now){
  }
  return parsed[0];
 }
+// Suppress syndicated leads, never infer independence from different hosts.
+function signature(text){
+ const words=text.slice(0,24000).normalize('NFKC').toLowerCase().match(/[\p{L}\p{N}]+/gu)||[];
+ const grams=new Set();
+ for(let i=4;i<words.length;i++)grams.add(words.slice(i-4,i+1).join(' '));
+ return {normalized:words.join(' '),grams};
+}
+function copied(a,b){
+ if(!a.normalized||!b.normalized||a.normalized===b.normalized)return true;
+ const size=Math.min(a.grams.size,b.grams.size);
+ if(size<12)return false;
+ let shared=0;
+ for(const gram of a.grams)if(b.grams.has(gram))shared++;
+ return shared/size>=0.8;
+}
 async function researchOfficial(hints,{now,reader,partnerFinder=()=>[],limit=30}={}){
  if(!Number.isFinite(now)||typeof reader!=='function')throw TypeError('Explicit audit clock and reader required');
  const selected=selectResearch(hints,limit);
@@ -79,12 +94,20 @@ async function researchOfficial(hints,{now,reader,partnerFinder=()=>[],limit=30}
  });
  const results=rows.map((r,i)=>r.status==='fulfilled'?r.value:{url:selected[i].url,status:'unavailable',categories:[]});
  const dated=results.filter(r=>r.status==='current');
+ const checked=new Map(dated.map(r=>[r.url,signature(r.doc.text)]));
+ const syndication=new Set();
  const candidates=dated.map(r=>{
   // Existing partner algorithm yields potential corroboration, NOT confirmed facts.
-  const possible=partnerFinder(r.doc,dated.map(d=>d.doc)).filter(p=>canonical(p?.url)&&host(p.url)!==host(r.url));
+  const possible=partnerFinder(r.doc,dated.map(d=>d.doc)).filter(p=>{
+   const url=canonical(p?.url);
+   if(!checked.has(url)||host(url)===host(r.url))return false;
+   if(!copied(checked.get(r.url),checked.get(url)))return true;
+   syndication.add([url,r.url].sort().join('|'));
+   return false;
+  });
   return {url:r.url,sourceDate:r.publishedAt,categories:r.categories,partnerCandidates:[...new Set(possible.map(p=>canonical(p.url)))].slice(0,2),evidence:false,publicationAllowed:false};
  });
- const counts={selected:selected.length,readable:results.filter(r=>r.doc).length,classified:results.filter(r=>r.categories.length).length,current:dated.length,withPartnerCandidates:candidates.filter(r=>r.partnerCandidates.length).length};
+ const counts={syndicatedPairs:syndication.size,selected:selected.length,readable:results.filter(r=>r.doc).length,classified:results.filter(r=>r.categories.length).length,current:dated.length,withPartnerCandidates:candidates.filter(r=>r.partnerCandidates.length).length};
  const statusCounts={};for(const r of results)statusCounts[r.status]=(statusCounts[r.status]||0)+1;
  return {counts,statusCounts,candidates};
 }

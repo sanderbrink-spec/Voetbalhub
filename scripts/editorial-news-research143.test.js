@@ -13,8 +13,22 @@ test('source-bound publication metadata only',()=>{assert.equal(explicitDate(doc
 test('strict freshness and calendar guard',()=>{assert.equal(strictDate('2026-12-14',now).status,'ambiguous_date');assert.equal(strictDate('2026-02-30T12:00:00Z',now).status,'invalid_date');assert.equal(strictDate('2026-12-15T12:00:00Z',now).status,'future_date');assert.equal(strictDate('2026-12-10T12:00:00Z',now).status,'stale');});
 test('conflicting explicit publication dates are not accepted',()=>{assert.equal(explicitDate({...doc(),html:doc().html+'<meta property="article:published_time" content="2026-12-13T12:00:00Z">'},url,now).status,'conflicting_dates');});
 test('select only canonical existing official article URLs; bounded per host',()=>{const r=selectResearch([{url:'https://evil.example/nieuws/x'},{url},{url:url+'?utm_source=x'},{url:second},...Array.from({length:10},(_,i)=>({url:'https://www.fcgroningen.nl/nieuws/test-'+i+'/'}))]);assert.equal(r.length,7);assert.equal(r[0].url,url);assert.equal(r[1].url,second);});
-test('partner candidates do not grant publication or evidence',async()=>{const r=await researchOfficial([{url},{url:second}],{now,reader:async u=>doc(u),partnerFinder:(d,docs)=>docs.filter(x=>x.url!==d.url)});assert.equal(r.counts.current,2);assert.equal(r.counts.withPartnerCandidates,2);assert.ok(r.candidates.every(x=>!x.evidence&&!x.publicationAllowed));});
+test('partner candidates do not grant publication or evidence',async()=>{const r=await researchOfficial([{url},{url:second}],{now,reader:async u=>u===url?doc(u):{...doc(u),text:"Eigen onafhankelijk verslag ".repeat(10)},partnerFinder:(d,docs)=>docs.filter(x=>x.url!==d.url)});assert.equal(r.counts.current,2);assert.equal(r.counts.withPartnerCandidates,2);assert.ok(r.candidates.every(x=>!x.evidence&&!x.publicationAllowed));});
 test('unreadable and failed pages cannot become research candidates',async()=>{const r=await researchOfficial([{url},{url:second}],{now,reader:async u=>{if(u===second)throw Error('403');return {...doc(u),text:'too short'};}});assert.equal(r.counts.current,0);assert.deepEqual(r.statusCounts,{unreadable:1,unavailable:1});});
 
 test('nonresearchable media leads activate official supplement',async()=>{const {supplementResearch}=require('./editorial-news-research143');const r=await supplementResearch({results:[{url:'https://www.vi.nl/nieuws/voorbeeld'}],attempts:[{source:'gal_rss'}]},{now,officialScanner:async()=>({source:'official_indexes',status:'shadow_only',requests:1,results:[{url}],counts:{accepted:1}})});assert.equal(r.before,0);assert.equal(r.after,1);assert.equal(r.hints.length,2);});
 test('already used official route is never repeated',async()=>{const {supplementResearch}=require('./editorial-news-research143');const r=await supplementResearch({results:[{url}],attempts:[{source:'official_indexes'}]},{now,officialScanner:()=>{throw Error('repeated call')}});assert.equal(r.supplement,null);assert.equal(r.after,1);});
+
+test('Syndication across two official domains counts once and yields no partner',async()=>{
+ const original=Array.from({length:65},(_,i)=>'woord'+i).join(' ');
+ for(const copy of [original.toUpperCase()+'!', 'Extra intro '+original.replace('woord20 ','ander ')+' einde']){
+  const r=await researchOfficial([{url},{url:second}],{now,reader:async u=>({...doc(u),text:u===url?original:copy}),partnerFinder:(_,docs)=>docs});
+  assert.equal(r.counts.syndicatedPairs,1);
+  assert.equal(r.counts.withPartnerCandidates,0);
+  assert.equal(r.counts.current,2);
+ }
+});
+test('Unknown partner outside the dated batch is ignored',async()=>{
+ const r=await researchOfficial([{url}],{now,reader:async u=>doc(u),partnerFinder:()=>[doc(second)]});
+ assert.equal(r.counts.withPartnerCandidates,0);
+});
