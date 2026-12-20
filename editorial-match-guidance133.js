@@ -82,12 +82,15 @@ function verifiedScoreContext(record={}){
  return result;
 }
 // The writer gets a bounded evidence packet; reviewers retain the original record.
-function writerPacket(record={},reason=''){
+function omitStatistics(previous,reason){
+ return previous===true||/statistiekenlijst/i.test(String(reason));
+}
+function writerPacket(record={},reason='',previous=false){
  const facts=Array.isArray(record.verifiedFacts)?record.verifiedFacts:[];
  const cards=factRegister.factCards(facts).map(card=>({...card,text:String(card.text)}));
  const isStat=c=>/^Sportmonks registreerde voor /.test(c.text);
  const selected=selectContextCards(cards).filter(isStat).slice(0,1);
- const noStats=/statistiekenlijst/i.test(String(reason));
+ const noStats=omitStatistics(previous,reason);
  const allowed=new Set(noStats?[]:selected.map(c=>c.id));
  const retained=cards.filter(c=>!isStat(c)||allowed.has(c.id));
  const verifiedFacts=retained.map(c=>facts[c.index]);
@@ -284,4 +287,4 @@ function repairCompactLayout(record,draft){
  }
  return draft;
 }
-module.exports = {verifiedScoreContext,writerPacket,editorialAngleTraining,compactNewsAssignment,repairCompactLayout,isRichMatch,allowedNumbers,allowedScores,paragraphPlan,paragraphChronologyIssues,verifiedIncidentCoverageIssues,writingPrompt,revisionPrompt};
+module.exports = {omitStatistics,verifiedScoreContext,writerPacket,editorialAngleTraining,compactNewsAssignment,repairCompactLayout,isRichMatch,allowedNumbers,allowedScores,paragraphPlan,paragraphChronologyIssues,verifiedIncidentCoverageIssues,writingPrompt,revisionPrompt};

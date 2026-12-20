@@ -1308,7 +1308,7 @@ function finalizeCheckedRevision(revised,payload,candidate,docs) {
  return corrected;
 }
 
-async function reviseDraft(payload,candidate,docs,reason,options,published=[],reviewFeedback=null){
+async function reviseDraft(payload,candidate,docs,reason,options,published=[],reviewFeedback=null,omitStats=false){
  const drawBrief=payload.verifiedDrawBrief?drawWritingBrief(payload.verifiedFacts):null;
  if(payload.verifiedDrawBrief&&!drawBrief)return null;
  const structure=(M.briefEligible(payload)||(payload.matchId&&['match_report','score_update'].includes(payload.articleKind)&&!matchGuidance.isRichMatch(payload)))?M.compactStructure:M.standardStructure;
@@ -1317,7 +1317,7 @@ async function reviseDraft(payload,candidate,docs,reason,options,published=[],re
  const safeRejection=drawBrief?'Herstel zelfstandige formulering, correcte feitelijke voorwaardelijkheid en afzonderlijke alinea-inhoud volgens de onafhankelijke controle.':String(reason||'').replace(/"[^"\n]{20,}"/g,'"[bronpassage weggelaten]"');
  const forbiddenPhrases=!drawBrief&&String(reason).includes('Woordelijke bronoverlap.')
   ?[...new Set(docs.flatMap(doc=>overlapPhrases(doc.text,payload.draft)))].slice(0,6):[];
- const matchPacket=payload.matchId?matchGuidance.writerPacket(payload,reason):null;
+ const matchPacket=payload.matchId?matchGuidance.writerPacket(payload,reason,omitStats):null;
  const writerFacts=matchPacket?matchPacket.verifiedFacts:candidate.kind==='preview'?M.previewWritingFacts(payload.verifiedFacts):payload.verifiedFacts;
  const factRoles=(matchPacket?writerFacts:payload.verifiedFacts).map((fact,i)=>({id:'F'+(i+1),kind:String(fact).includes(': ,,')||String(fact).includes(': „')||String(fact).includes(': “')?'toegeschreven_uitspraak':'gecontroleerd_bronfeit'}));
  const coachRewritePrompt='Je bent de onafhankelijke Nederlandstalige Veldio-herschrijver. Schrijf de kop, intro en alle alinea’s uitsluitend in natuurlijk Nederlands. Engelse JSON-veldnamen zijn geen instructie om Engels te schrijven. Het vorige concept is bewust weggelaten omdat het onjuiste claims of brontekst kan bevatten. '+
@@ -3614,11 +3614,12 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
     // Use the additional proof-run revision only for actionable review scores.
     if(revision===revisionLimit||(revision===2&&!assessment&&!candidate.verifiedOfficialFinal))
      throw Error('Kwaliteitscontrole na '+revision+' herschrijvingen: '+rejection);
-    const revised=await reviseDraft(payload,candidate,group,rejection,ai,comparison,editorialRewriteFeedback(assessment,review));
+    const omitStats=Boolean(matchRecord&&matchGuidance.omitStatistics(checkpoint.omitStats,rejection));
+    const revised=await reviseDraft(payload,candidate,group,rejection,ai,comparison,editorialRewriteFeedback(assessment,review),omitStats);
     if(!revised)throw Error('Onvoldoende feiten voor verantwoorde herschrijving.');
     payload.draft=revised;
     draft=revised;
-    await checkpointStep({draft,revisions:revision+1});
+    await checkpointStep({draft,revisions:revision+1,omitStats});
    }
    report.counts.approved++;
    if(validationOnly){
@@ -3784,6 +3785,7 @@ function runExitCode(report,env=process.env){
  // A normally empty scheduled news hour is healthy; explicit publication
  // proofs must not be green when they selected a topic but published nothing.
  // Quality rejections remain authoritative and visible in the run artifact.
+ if(require('./editorial-outcome142').explainedBlock(report,env))return 0;
  if(report.status==='scout_research_complete')return report.counts.publicationAttempts===report.counts.published?0:1;
  if(report.validationOnly)return report.status==='validation_complete'&&report.counts.publicationAttempts===0?0:1;
  if(report.focusSourceUrl&&report.counts?.published===0)return 1;
