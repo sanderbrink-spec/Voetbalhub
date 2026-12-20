@@ -95,6 +95,22 @@ function recoverForRound(job,{record,ageHours,maxAgeHours,evidence,alternateWrit
   }];
   return result('verified_competition_name_repair',true);
  }
+ // #570: a single new draft after the verified club-name and statistics
+ // fixes. Bind to the original rejection, evidence and match clock.
+ if(job.matchId==='sm-19714555'&&record?.matchId===job.matchId&&
+    record.articleKind==='score_update'&&record.match?.homeTeam==='FC Utrecht'&&
+    record.match.awayTeam==='SC Heerenveen'&&record.match.homeScore===0&&record.match.awayScore===0&&
+    job.failureStage==='quality'&&job.failureCategory==='journalistic_rejection'&&
+    job.reason==='editorial_review_required'&&job.errorHash==='f83b09bc16d074218ae191ba7d7f538af1e6b5cc7d1dc0aefae959fcc3086d58'&&
+    Number.isFinite(now)&&Number.isFinite(job.eventPublishedAt)&&now>=job.eventPublishedAt&&
+    now-job.eventPublishedAt<48*3600000&&
+    Array.isArray(job.recoveryHistory)&&job.recoveryHistory.length===2&&
+    evidence==='65539abfd73837cf789e83909a1c4b75241c04f18960737c42f347717381bf07'&&
+    job.recoveryHistory.every(x=>x.evidence===evidence&&!x.repair)){
+  reopen(job,'rewrite',evidence,now);
+  job.recoveryHistory.at(-1).repair='club_statistics_142d';
+  return result('club_statistics_142d',true);
+ }
  if(scoreWritingRepairEligible(job,record,now)){
   if(reopen(job,'rewrite',evidence,now)){
    job.recoveryHistory[job.recoveryHistory.length-1].repair=scoreWritingRepair141B2;
