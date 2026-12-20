@@ -175,7 +175,15 @@
   const verifiedMatchClubAlias=name=>normalize(name)==='atletico madrid'&&anchored&&
    [match.homeTeam,match.awayTeam].some(team=>normalize(team)==='club atletico de madrid')&&
    facts.some(f=>typeof f==='string'&&(' '+normalize(f)+' ').includes(' club atletico de madrid '));
-  const missingNames=[...new Set(nameOccurrences.filter(entry=>{const name=entry.name;return !verifiedCompetitionOpening(entry)&&!grammaticalStatusName(name)&&!verifiedUefaCompetitionLabel(name)&&!verifiedUefaLeagueOpening(name)&&!verifiedStadiumArticle(name)&&!verifiedLeagueAbbreviation(name)&&!competitionPhrasing.test(name)&&!verifiedCompetitionCompound(name)&&!verifiedLeagueCompound(name)&&!verifiedGeographicArticle(name)&&!sentenceStarters.has(name.split(' ')[0])&&!verifiedUefaStatusGrammar(name)&&!verifiedClubDemonym(name)&&!verifiedMatchClubAlias(name)&&!known.includes(normalize(name));}).map(entry=>entry.name))];
+  // Match the complete registered participant after a conjunction.
+  const verifiedClubOpening=({name,suffix})=>anchored&&/^Hoewel (?:SC|FC)$/.test(name)&&
+   [match.homeTeam,match.awayTeam].some(team=>{
+    const phrase=name.slice(7)+suffix;
+    return team.startsWith(name.slice(7)+' ')&&phrase.startsWith(team)&&
+     !/^[\p{L}\p{N}'’-]/u.test(phrase.slice(team.length))&&
+     facts.some(f=>typeof f==='string'&&(' '+normalize(f)+' ').includes(' '+normalize(team)+' '));
+   });
+  const missingNames=[...new Set(nameOccurrences.filter(entry=>{const name=entry.name;return !verifiedClubOpening(entry)&&!verifiedCompetitionOpening(entry)&&!grammaticalStatusName(name)&&!verifiedUefaCompetitionLabel(name)&&!verifiedUefaLeagueOpening(name)&&!verifiedStadiumArticle(name)&&!verifiedLeagueAbbreviation(name)&&!competitionPhrasing.test(name)&&!verifiedCompetitionCompound(name)&&!verifiedLeagueCompound(name)&&!verifiedGeographicArticle(name)&&!sentenceStarters.has(name.split(' ')[0])&&!verifiedUefaStatusGrammar(name)&&!verifiedClubDemonym(name)&&!verifiedMatchClubAlias(name)&&!known.includes(normalize(name));}).map(entry=>entry.name))];
   if(missingNames.length)issues.push('Controleer namen die niet in de aangeleverde feiten staan: '+missingNames.join(', ')+'.');
   const quotations=[...article.matchAll(/[“"]([^”"\n]{10,})[”"]/g)].map(m=>m[1]);
   if(quotations.some(q=>!normalize(evidence).includes(normalize(q))))issues.push('Citaat ontbreekt letterlijk in de gecontroleerde feiten. Controleer de uitspraak en de spreker.');
