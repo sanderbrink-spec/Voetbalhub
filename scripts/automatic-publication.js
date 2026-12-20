@@ -3517,12 +3517,13 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
     throw new ProviderUnavailable([{provider:'independent_review',reason:'capacity'}],3600);
    }
    const writingLessons=[recoveryDesk.instructions(durable.queue.records,candidate.kind,job),recoveryDesk.exemplarInstructions(comparison,candidate.kind)].filter(Boolean).join(' ');
+   if(job.recoveryHistory?.at(-1)?.repair==='club_statistics_142d')checkpoint.omitStats=true;
    let draft=checkpoint.draft;
    if(!draft&&matchRecord){
     draft=await complete([
       {role:'system',content:M.storyStyle+' '+matchGuidance.writingPrompt(matchRecord)+' '+writingLessons+(recoveryAction==='rewrite'?' '+recoveryDesk.rewriteBrief:'')},
       {role:'user',content:JSON.stringify({
-       ...matchGuidance.writerPacket({...matchRecord,verifiedFacts:facts}),
+       ...matchGuidance.writerPacket({...matchRecord,verifiedFacts:facts},'',checkpoint.omitStats),
        sourceName:sources[0].url===matches.FD?CREDIT:sources[0].url===matches.SM?'Sportmonks Football API':'OpenFootball',
        sourceUrls:sources.map(s=>s.url)
       })}
