@@ -1,9 +1,140 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-18T22:01:13.269Z",
-  "count": 45,
-  "sha256": "f46b80b6ef96f5e2d76024ca0c99ba34261601c47c074168a21ca4978044381c",
+  "generatedAt": "2026-12-20T00:55:44.685Z",
+  "count": 46,
+  "sha256": "197266ca7a4a8341cbc4d5096bc328371261924e3219bdd6fc72daf51e871dc6",
   "articles": [
+    {
+      "compactVerified": true,
+      "id": "6cbbac0a-819f-52b3-a037-3e18735a2190",
+      "matchId": "sm-19715827",
+      "articleKind": "score_update",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Gemiste strafschop bepaalt zege Vitesse bij Almere City",
+      "standfirst": "Vitesse wint met 0-1 dankzij een doelpunt van Filipe de Carvalho. Almere City mist een strafschop in de slotfase van de Keuken Kampioen Divisie.",
+      "body": [
+        "Filipe de Carvalho scoorde in de 58e minuut het enige doelpunt van de wedstrijd tussen Almere City en Vitesse, die eindigde in 0-1. De ruststand was 0-0, waarna Vitesse met dit doelpunt de leiding nam.",
+        "In de 84e minuut miste Hamza el Dahri een strafschop voor Almere City, waardoor de gelijkmaker uitbleef. Vitesse had 16 schoten tegenover 11 van Almere City, maar het gemiste strafschopmoment gaf de doorslag in deze Keuken Kampioen Divisie-wedstrijd."
+      ],
+      "why_it_matters": "",
+      "category": "Keuken Kampioen Divisie",
+      "publishedAt": "2026-12-20T00:55:41.208Z",
+      "match": {
+        "homeTeam": "Almere City",
+        "awayTeam": "Vitesse",
+        "homeScore": 0,
+        "awayScore": 1,
+        "playedAt": "2026-12-19",
+        "date": "2026-12-19T19:00:00.000Z",
+        "status": "FT",
+        "venue": {
+          "id": 655,
+          "name": "Yanmar Stadion",
+          "latitude": 52.394364,
+          "longitude": 5.240478
+        },
+        "venueId": 655,
+        "venueName": "Yanmar Stadion"
+      },
+      "verifiedFacts": [
+        "Almere City – Vitesse eindigde in 0-1.",
+        "Keuken Kampioen Divisie, speelronde 20, gespeeld op 2026-12-19.",
+        "Ruststand 0-0.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 58 een doelpunt van Filipe de Carvalho, waarna de stand 0-1 was. De Sportmonks-participantregistratie koppelt Filipe de Carvalho als doelpuntenmaker aan Vitesse.",
+        "Volgens de Sportmonks-wedstrijdregistratie miste Hamza el Dahri een strafschop in minuut 84.",
+        "Sportmonks registreerde voor Almere City 11 en voor Vitesse 16 bij schoten.",
+        "Sportmonks registreerde voor Almere City 3 en voor Vitesse 6 bij schoten op doel.",
+        "Sportmonks registreerde voor Almere City 7 en voor Vitesse 8 bij hoekschoppen.",
+        "Sportmonks registreerde voor Almere City 62% en voor Vitesse 38% bij balbezit."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "eab3148eb32e9a5a3dbf7ca3f33ecb7de4464e81c50ab3b51214bbbb1070f3e2",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 88,
+      "reliabilityScore": 95,
+      "exemplarReviewHash": "ed470571b0fc59568e4bf12b24264570b4ad78a6d4e13fc4d12bc84766763691",
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "eab3148eb32e9a5a3dbf7ca3f33ecb7de4464e81c50ab3b51214bbbb1070f3e2",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Almere City",
+            "Vitesse"
+          ],
+          "fixtureId": "sm-19715827",
+          "competition": "Keuken Kampioen Divisie",
+          "fixtureStatus": "FT",
+          "lighting": "night",
+          "daypart": "night",
+          "venueName": "Yanmar Stadion",
+          "venueId": 655,
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "venue:655",
+          "imageIdentity": "eab3148eb32e9a5a3dbf7ca3f33ecb7de4464e81c50ab3b51214bbbb1070f3e2"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
     {
       "id": "bcc063e2-fbfe-55a6-a0f0-230df1fa5b77",
       "matchId": "sm-19714548",
