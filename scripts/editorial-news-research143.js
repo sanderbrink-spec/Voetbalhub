@@ -81,9 +81,10 @@ function explicitDate(doc,url,now){
  }
  for(const m of doc.html.matchAll(/<script\b[^>]*type\s*=\s*["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)){
   try{
-   const walk=x=>{
+   const walk=(x,depth=0)=>{
+    if(depth>12)return;
     if(!x||typeof x!=='object')return;
-    if(Array.isArray(x)){x.forEach(walk);return;}
+    if(Array.isArray(x)){x.forEach(item=>walk(item,depth+1));return;}
     const types=[x['@type']].flat().map(t=>String(t).replace(/^https?:\/\/schema\.org\//,''));
     if(types.some(t=>['NewsArticle','Article','BlogPosting','ReportageNewsArticle','AnalysisNewsArticle','BackgroundNewsArticle'].includes(t))&&typeof x.datePublished==='string'){
      const page=x.mainEntityOfPage?.['@id']||x.mainEntityOfPage?.url||x.mainEntityOfPage;
@@ -95,7 +96,13 @@ function explicitDate(doc,url,now){
       if(typeof x.url==='string'&&identityKey(canonical(x.url))===identityKey(url))boundArticle=true;
      }
     }
-    if(x['@graph'])walk(x['@graph']);
+    if(types.includes('WebPage')&&links.length&&typeof x.url==='string'&&bound(x.url)){
+     if(typeof x.datePublished==='string'&&(!x['@id']||(typeof x['@id']==='string'&&bound(x['@id'])))){
+      dateValues.push(x.datePublished);
+     }
+     if(x.mainEntity)walk(x.mainEntity,depth+1);
+    }
+    if(x['@graph'])walk(x['@graph'],depth+1);
    };walk(JSON.parse(m[1]));
   }catch{}
  }

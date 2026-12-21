@@ -70,3 +70,14 @@ test('schema.org article URL and main page must agree',()=>{
  assert.equal(check(link+json({url:'https://example.org/'})).reason,'article_identity_unconfirmed');
  assert.equal(check(link+'<time datetime="'+stamp+'"></time>').reason,'unlabelled_time');
 });
+test('dated WebPage needs matching URL and canonical, nested article retains its own checks',()=>{
+ const page={'@type':'WebPage'};
+ assert.equal(check(link+json(page)).status,'current');
+ assert.equal(check(social+json(page)).status,'unbound_date');
+ assert.equal(check(link+json({...page,url:'https://example.org/'})).status,'missing_date_evidence');
+ assert.equal(check(link+json({...page,'@id':'https://example.org/'})).status,'missing_date_evidence');
+ const mainEntity={'@type':'NewsArticle',url,datePublished:stamp};
+ assert.equal(check(link+json({...page,datePublished:null,mainEntity})).status,'current');
+ assert.equal(check(link+json({...page,datePublished:null,mainEntity:{...mainEntity,url:'https://example.org/'}})).status,'missing_date_evidence');
+ assert.equal(check(link+json({...page,datePublished:stamp.replace('13:','11:'),mainEntity})).status,'conflicting_dates');
+});
