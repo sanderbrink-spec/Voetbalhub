@@ -1,9 +1,138 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-20T00:55:44.685Z",
-  "count": 46,
-  "sha256": "197266ca7a4a8341cbc4d5096bc328371261924e3219bdd6fc72daf51e871dc6",
+  "generatedAt": "2026-12-21T01:33:44.571Z",
+  "count": 47,
+  "sha256": "50d89812663231b6789255ddc6f90a72a78e1fd7d3e83240391f6fabf78621c9",
   "articles": [
+    {
+      "compactVerified": true,
+      "id": "e6c5181f-a5e9-50dc-aec2-7cbfcad96eca",
+      "matchId": "sm-19714550",
+      "articleKind": "score_update",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Ricardo Pepi beslist PSV‑overwinning op PEC Zwolle",
+      "standfirst": "PSV behaalt 1-0 tegen PEC Zwolle dankzij een doelpunt van Ricardo Pepi in de tweede helft.",
+      "body": [
+        "In de 52e minuut zette Ricardo Pepi PSV op voorsprong met een kopbal. De wedstrijd, onderdeel van de Eredivisie ronde 17 op 20 december 2026, bleef tot rust 0‑0. PSV schoot 26 keer, Zwolle drie."
+      ],
+      "why_it_matters": "",
+      "category": "Eredivisie",
+      "publishedAt": "2026-12-21T01:30:22.274Z",
+      "match": {
+        "homeTeam": "PSV",
+        "awayTeam": "PEC Zwolle",
+        "homeScore": 1,
+        "awayScore": 0,
+        "playedAt": "2026-12-20",
+        "date": "2026-12-20T19:00:00.000Z",
+        "status": "FT",
+        "venue": {
+          "id": 181,
+          "name": "Philips Stadion",
+          "latitude": 51.441667,
+          "longitude": 5.4675
+        },
+        "venueId": 181,
+        "venueName": "Philips Stadion"
+      },
+      "verifiedFacts": [
+        "PSV – PEC Zwolle eindigde in 1-0.",
+        "Eredivisie, speelronde 17, gespeeld op 2026-12-20.",
+        "Ruststand 0-0.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 52 een doelpunt van Ricardo Pepi, waarna de stand 1-0 was. De Sportmonks-participantregistratie koppelt Ricardo Pepi als doelpuntenmaker aan PSV.",
+        "Sportmonks registreerde voor PSV 26 en voor PEC Zwolle 3 bij schoten.",
+        "Sportmonks registreerde voor PSV 4 en voor PEC Zwolle 1 bij schoten op doel.",
+        "Sportmonks registreerde voor PSV 13 en voor PEC Zwolle 1 bij hoekschoppen.",
+        "Sportmonks registreerde voor PSV 78% en voor PEC Zwolle 22% bij balbezit."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "a0761ebe7323c1f4c6836600edf01eea58bff0f26129c802c67fbbf21bcf434f",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "cf7852b20ea0874c6791e97145430ee0969fbcc02866789030c05e8144095b4f",
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "a0761ebe7323c1f4c6836600edf01eea58bff0f26129c802c67fbbf21bcf434f",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "PSV",
+            "PEC Zwolle"
+          ],
+          "fixtureId": "sm-19714550",
+          "competition": "Eredivisie",
+          "fixtureStatus": "FT",
+          "lighting": "night",
+          "daypart": "night",
+          "venueName": "Philips Stadion",
+          "venueId": 181,
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "venue:181",
+          "imageIdentity": "a0761ebe7323c1f4c6836600edf01eea58bff0f26129c802c67fbbf21bcf434f"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
     {
       "compactVerified": true,
       "id": "6cbbac0a-819f-52b3-a037-3e18735a2190",
