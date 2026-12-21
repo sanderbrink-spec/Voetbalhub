@@ -101,5 +101,6 @@ test('142C: watchdog listens to the actual automatic publication workflow',()=>{
  const yaml=fs.readFileSync('.github/workflows/editorial-watchdog.yml','utf8');
  const name=fs.readFileSync('.github/workflows/automatic-publication.yml','utf8').match(/^name: (.+)$/m)[1];
  assert.ok(yaml.includes("'"+name+"'"));
- assert.match(yaml,/scheduledHeartbeat142\(all\.workflow_runs\)/);
+ assert.match(yaml,/workflow_id, branch:'main', event: 'schedule'/);
+ assert.match(yaml,/scheduledHeartbeat142\(data\.workflow_runs\)/);
 });
