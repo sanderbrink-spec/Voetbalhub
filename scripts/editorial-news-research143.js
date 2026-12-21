@@ -67,17 +67,29 @@ function explicitDate(doc,url,now){
  if(social.some(t=>!bound(attr(t,'content'))))return unbound('social_mismatch');
  let boundArticle=false;
  const dateValues=[];
+ // Only page-level publication metadata. No timestamps from widgets, fixtures or updates.
+ const head=doc.html.match(/<head\b[^>]*>([\s\S]*?)<\/head\s*>/i)?.[1]||'';
+ for(const tag of tags(head,'meta')){
+  const name=attr(tag,'name').toLowerCase();
+  if(attr(tag,'itemprop')==='datePublished'||['dcterms.issued','dc.date.issued'].includes(name)){
+   dateValues.push(attr(tag,'content'));
+  }
+ }
+ let unmatched=false,identityConflict=false;
  for(const t of tags(doc.html,'meta')){
   if(['article:published_time','og:datepublished'].includes((attr(t,'property')||attr(t,'name')).toLowerCase()))dateValues.push(attr(t,'content'));
  }
- for(const m of doc.html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)){
+ for(const m of doc.html.matchAll(/<script\b[^>]*type\s*=\s*["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)){
   try{
    const walk=x=>{
     if(!x||typeof x!=='object')return;
     if(Array.isArray(x)){x.forEach(walk);return;}
-    const types=[x['@type']].flat();
-    if(types.some(t=>['NewsArticle','Article','BlogPosting','ReportageNewsArticle'].includes(t))&&typeof x.datePublished==='string'){
-     const identity=x.url||x.mainEntityOfPage?.['@id']||x.mainEntityOfPage||x['@id'];
+    const types=[x['@type']].flat().map(t=>String(t).replace(/^https?:\/\/schema\.org\//,''));
+    if(types.some(t=>['NewsArticle','Article','BlogPosting','ReportageNewsArticle','AnalysisNewsArticle','BackgroundNewsArticle'].includes(t))&&typeof x.datePublished==='string'){
+     const page=x.mainEntityOfPage?.['@id']||x.mainEntityOfPage?.url||x.mainEntityOfPage;
+     const identity=x.url||page||x['@id'];
+     if(x.url&&page&&typeof page==='string'&&bound(x.url)!==bound(page))identityConflict=true;
+     unmatched=true;
      if(typeof identity==='string'&&bound(identity)){
       dateValues.push(x.datePublished);
       if(typeof x.url==='string'&&identityKey(canonical(x.url))===identityKey(url))boundArticle=true;
@@ -89,8 +101,11 @@ function explicitDate(doc,url,now){
  }
  // Without a canonical, require both Open Graph and an explicitly dated article URL.
  if(!links.length&&(!social.length||!boundArticle))return unbound('canonical_missing');
+ if(identityConflict)return unbound('article_identity_conflict');
  const unique=[...new Set(dateValues)];
- if(!unique.length)return {status:'missing_date_evidence'};
+ if(!unique.length)return {status:'missing_date_evidence',reason:unmatched?'article_identity_unconfirmed':
+  /datePublished/i.test(doc.html)?'unbound_publication_field':
+  /<time\b[^>]*datetime/i.test(doc.html)?'unlabelled_time':'no_publication_field'};
  const parsed=unique.map(v=>strictDate(v,now));
  if(unique.length>1){
   const instants=unique.map(Date.parse);

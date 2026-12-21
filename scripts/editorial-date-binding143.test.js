@@ -57,3 +57,16 @@ test('Ajax editions never corroborate each other, even with different texts',asy
  assert.equal(r.counts.current,2);
  assert.equal(r.counts.withPartnerCandidates,0);
 });
+test('page metadata is distinct from related dates and modification times',()=>{
+ const field='<meta itemprop="datePublished" content="'+stamp+'">';
+ assert.equal(check('<head>'+link+field+'</head>').status,'current');
+ assert.equal(check('<head>'+link+'</head><body>'+field+'</body>').status,'missing_date_evidence');
+ assert.equal(check('<head>'+link+field.replace('datePublished','dateModified')+'</head>').status,'missing_date_evidence');
+ assert.equal(check('<head>'+link+field+meta.replace('13:','11:')+'</head>').status,'conflicting_dates');
+});
+test('schema.org article URL and main page must agree',()=>{
+ assert.equal(check(link+json({'@type':'https://schema.org/NewsArticle'}).replace('type=', 'type = ')).status,'current');
+ assert.equal(check(link+json({mainEntityOfPage:{url:url+'other/'}})).reason,'article_identity_conflict');
+ assert.equal(check(link+json({url:'https://example.org/'})).reason,'article_identity_unconfirmed');
+ assert.equal(check(link+'<time datetime="'+stamp+'"></time>').reason,'unlabelled_time');
+});
