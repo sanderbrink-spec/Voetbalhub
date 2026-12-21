@@ -53,13 +53,13 @@ jobs:
             const {publicationOpportunity117,actualCadence,scheduledHeartbeat142} = require('./scripts/editorial-watchdog113');
             const title = '[Veldio] Automatische redactie: herhaalde uitvoeringsfouten';
             const {data} = await github.rest.actions.listWorkflowRuns({
-              owner, repo, workflow_id, event: 'schedule', per_page: 20
+              owner, repo, workflow_id, branch:'main', event: 'schedule', per_page: 20
             });
             const runs = data.workflow_runs
               .filter(run => run.status === 'completed')
               .sort((a,b) => new Date(b.created_at)-new Date(a.created_at));
             // A new dispatch uses current main, never reruns an obsolete deployment.
-            const {data:all} = await github.rest.actions.listWorkflowRuns({owner,repo,workflow_id,per_page:20});
+            const {data:all} = await github.rest.actions.listWorkflowRuns({owner,repo,workflow_id,branch:'main',per_page:20});
             // Only dispatches against main can carry the external slot. The
             // shared gate validates alignment/freshness and rate limits it.
             const slot=context.eventName==='workflow_dispatch' && context.ref==='refs/heads/main'
@@ -73,7 +73,7 @@ jobs:
             const cadence=actualCadence(all.workflow_runs);
             core.info('Werkelijke workflowstarts (geen publicatiebewijs): '+JSON.stringify(cadence));
             // Alert on the missing scheduled heartbeat, separately from actual recovery.
-            const scheduledCadence = scheduledHeartbeat142(all.workflow_runs);
+            const scheduledCadence = scheduledHeartbeat142(data.workflow_runs);
             const stale = scheduledCadence.overdue;
             core.info('Geplande workflowstarts: '+JSON.stringify(scheduledCadence));
             const missingTitle = '[Veldio] Automatische redactie: geplande rondes ontbreken';
@@ -95,6 +95,17 @@ jobs:
             }
             // Close the cadence incident only after sustained recovery has been verified.
             if (decision.allowed) {
+              // A native start can race the issue requests above. Recheck before dispatch.
+              const {data:fresh}=await github.rest.actions.listWorkflowRuns({owner,repo,workflow_id,branch:'main',per_page:20});
+              if(!Array.isArray(fresh?.workflow_runs)||(!fresh.workflow_runs.length&&all.workflow_runs.length)){
+                core.setFailed('Onvolledige productiehistorie bij hercontrole.');
+                return;
+              }
+              const current=publicationOpportunity117(fresh.workflow_runs,Date.now(),slot);
+              if(!current.allowed){
+                core.info('Hercontrole voorkomt extra redactieronde: '+current.reason);
+                return;
+              }
               await github.rest.actions.createWorkflowDispatch({owner,repo,workflow_id,ref:'main',inputs:{sportmonks_only:'false',validation_only:'false'}});
               core.notice('Volledige redactieronde aangevraagd: '+decision.reason);
               return;
