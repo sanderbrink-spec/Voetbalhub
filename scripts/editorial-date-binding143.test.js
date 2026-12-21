@@ -39,3 +39,21 @@ test('audit includes rejects and excludes page bodies',async()=>{
  assert.equal(result.candidates[0].publicationAllowed,false);
  assert.ok(!JSON.stringify(result).includes('PRIVATE'));
 });
+test('Ajax accepts a single trailing slash difference only for identical articles',()=>{
+ const u='https://www.ajax.nl/artikelen/voorbeeld/';
+ const read=canonical=>explicitDate({url:u,html:'<link rel="canonical" href="'+canonical+'">'+meta},u,now);
+ assert.equal(read(u.slice(0,-1)).status,'current');
+ assert.equal(read(u.replace('voorbeeld','ander')).status,'unbound_date');
+ assert.equal(read(u.replace('ajax.nl','ajax.nl.example')).status,'unbound_date');
+ assert.equal(check(link.replace('voorbeeld/','voorbeeld')+meta).status,'unbound_date');
+});
+test('Ajax editions never corroborate each other, even with different texts',async()=>{
+ const u='https://www.ajax.nl/artikelen/voorbeeld/';
+ const v='https://english.ajax.nl/articles/example';
+ const r=await researchOfficial([u,u.slice(0,-1),v].map(url=>({url})),{
+  now,reader:async url=>({url,html:'<link rel="canonical" href="'+url+'">'+meta,title:'Nieuws',text:(url===u?'origineel ':'translation ').repeat(20)}),
+  partnerFinder:(_,docs)=>docs
+ });
+ assert.equal(r.counts.current,2);
+ assert.equal(r.counts.withPartnerCandidates,0);
+});

@@ -6,13 +6,23 @@ const {articleUrl,scanOfficialIndexes}=require('./editorial-discovery53');
 const {classifyHeadline}=require('./editorial-news-shadow143');
 const canonical=u=>articleUrl(u,config.newsIndexes);
 const host=u=>new URL(u).hostname.replace(/^www\./,'');
+// Ajax links from the index end in a slash, publisher metadata may omit it.
+function identityKey(url){
+ return url?.startsWith('https://www.ajax.nl/artikelen/')?url.replace(/\/$/,''):url;
+}
+function family(url){
+ const domain=host(url);
+ if(domain==='english.ajax.nl')return 'ajax.nl';
+ if(['onsoranje.nl','eurojackpotknvbbeker.nl'].includes(domain))return 'knvb.nl';
+ return domain;
+}
 function selectResearch(hints,limit=30){
  if(!Array.isArray(hints)||!Number.isInteger(limit)||limit<1||limit>30)throw TypeError('Invalid research limits');
  const groups=new Map(),seen=new Set();
  for(const h of hints){
   const url=canonical(h?.url);
-  if(!url||!config.officialDomains.includes(host(url))||seen.has(url))continue;
-  seen.add(url);const key=host(url);
+  if(!url||!config.officialDomains.includes(host(url))||seen.has(identityKey(url)))continue;
+  seen.add(identityKey(url));const key=family(url);
   if(!groups.has(key))groups.set(key,[]);
   groups.get(key).push({url,hintCategories:Array.isArray(h.categories)?h.categories:[]});
  }
@@ -48,12 +58,13 @@ function explicitDate(doc,url,now){
   }
   return canonical(raw);
  };
- const identities=new Set(links.map(t=>absolute(attr(t,'href'))));
+ const bound=value=>identityKey(absolute(value))===identityKey(url);
+ const identities=new Set(links.map(t=>identityKey(absolute(attr(t,'href')))));
  if(identities.size>1)return unbound('canonical_conflict');
  if(identities.has(null))return unbound('canonical_invalid');
- if(links.length&&!identities.has(url))return unbound('canonical_mismatch');
+ if(links.length&&!identities.has(identityKey(url)))return unbound('canonical_mismatch');
  const social=tags(doc.html,'meta').filter(t=>attr(t,'property').toLowerCase()==='og:url');
- if(social.some(t=>absolute(attr(t,'content'))!==url))return unbound('social_mismatch');
+ if(social.some(t=>!bound(attr(t,'content'))))return unbound('social_mismatch');
  let boundArticle=false;
  const dateValues=[];
  for(const t of tags(doc.html,'meta')){
@@ -67,9 +78,9 @@ function explicitDate(doc,url,now){
     const types=[x['@type']].flat();
     if(types.some(t=>['NewsArticle','Article','BlogPosting','ReportageNewsArticle'].includes(t))&&typeof x.datePublished==='string'){
      const identity=x.url||x.mainEntityOfPage?.['@id']||x.mainEntityOfPage||x['@id'];
-     if(typeof identity==='string'&&absolute(identity)===url){
+     if(typeof identity==='string'&&bound(identity)){
       dateValues.push(x.datePublished);
-      if(typeof x.url==='string'&&canonical(x.url)===url)boundArticle=true;
+      if(typeof x.url==='string'&&identityKey(canonical(x.url))===identityKey(url))boundArticle=true;
      }
     }
     if(x['@graph'])walk(x['@graph']);
@@ -120,7 +131,7 @@ async function researchOfficial(hints,{now,reader,partnerFinder=()=>[],limit=30}
   // Existing partner algorithm yields potential corroboration, NOT confirmed facts.
   const possible=partnerFinder(r.doc,dated.map(d=>d.doc)).filter(p=>{
    const url=canonical(p?.url);
-   if(!checked.has(url)||host(url)===host(r.url))return false;
+   if(!checked.has(url)||family(url)===family(r.url))return false;
    if(!copied(checked.get(r.url),checked.get(url)))return true;
    syndication.add([url,r.url].sort().join('|'));
    return false;
