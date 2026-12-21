@@ -38,8 +38,23 @@ function explicitDate(doc,url,now){
  // publication timestamp; never use retrieval time, dateModified or body dates.
  if(typeof doc.html!=='string')return {status:'missing_date_evidence'};
  const links=tags(doc.html,'link').filter(t=>attr(t,'rel').toLowerCase().split(/\s+/).includes('canonical'));
- const canonicalValues=[...new Set(links.map(t=>canonical(attr(t,'href').replace(/&amp;/g,'&'))))];
- if(canonicalValues.length!==1||canonicalValues[0]!==url)return {status:'unbound_date'};
+ const unbound=reason=>({status:'unbound_date',reason});
+ if(!url||canonical(url)!==url||canonical(doc.url)!==url)return unbound('document_mismatch');
+ const absolute=value=>{
+  const raw=value.trim().replace(/&amp;/g,'&');
+  if(/^\/(?!\/)/.test(raw)){
+   if(tags(doc.html,'base').length||raw.includes('\\'))return null;
+   try{return canonical(new URL(raw,doc.url).href);}catch{return null;}
+  }
+  return canonical(raw);
+ };
+ const identities=new Set(links.map(t=>absolute(attr(t,'href'))));
+ if(identities.size>1)return unbound('canonical_conflict');
+ if(identities.has(null))return unbound('canonical_invalid');
+ if(links.length&&!identities.has(url))return unbound('canonical_mismatch');
+ const social=tags(doc.html,'meta').filter(t=>attr(t,'property').toLowerCase()==='og:url');
+ if(social.some(t=>absolute(attr(t,'content'))!==url))return unbound('social_mismatch');
+ let boundArticle=false;
  const dateValues=[];
  for(const t of tags(doc.html,'meta')){
   if(['article:published_time','og:datepublished'].includes((attr(t,'property')||attr(t,'name')).toLowerCase()))dateValues.push(attr(t,'content'));
@@ -52,12 +67,17 @@ function explicitDate(doc,url,now){
     const types=[x['@type']].flat();
     if(types.some(t=>['NewsArticle','Article','BlogPosting','ReportageNewsArticle'].includes(t))&&typeof x.datePublished==='string'){
      const identity=x.url||x.mainEntityOfPage?.['@id']||x.mainEntityOfPage||x['@id'];
-     if(typeof identity==='string'&&canonical(identity)===url)dateValues.push(x.datePublished);
+     if(typeof identity==='string'&&absolute(identity)===url){
+      dateValues.push(x.datePublished);
+      if(typeof x.url==='string'&&canonical(x.url)===url)boundArticle=true;
+     }
     }
     if(x['@graph'])walk(x['@graph']);
    };walk(JSON.parse(m[1]));
   }catch{}
  }
+ // Without a canonical, require both Open Graph and an explicitly dated article URL.
+ if(!links.length&&(!social.length||!boundArticle))return unbound('canonical_missing');
  const unique=[...new Set(dateValues)];
  if(!unique.length)return {status:'missing_date_evidence'};
  const parsed=unique.map(v=>strictDate(v,now));
@@ -90,7 +110,7 @@ async function researchOfficial(hints,{now,reader,partnerFinder=()=>[],limit=30}
   if(!doc||canonical(doc.url)!==item.url||typeof doc.title!=='string'||!doc.title.trim()||typeof doc.text!=='string'||doc.text.trim().length<80)return {url:item.url,status:'unreadable',categories:[]};
   const date=explicitDate(doc,item.url,now);
   const categories=classifyHeadline(doc.title);
-  return {url:item.url,status:date.status,categories,publishedAt:date.publishedAt??null,doc};
+  return {url:item.url,status:date.status,reason:date.reason,categories,publishedAt:date.publishedAt??null,doc};
  });
  const results=rows.map((r,i)=>r.status==='fulfilled'?r.value:{url:selected[i].url,status:'unavailable',categories:[]});
  const dated=results.filter(r=>r.status==='current');
@@ -109,7 +129,11 @@ async function researchOfficial(hints,{now,reader,partnerFinder=()=>[],limit=30}
  });
  const counts={syndicatedPairs:syndication.size,selected:selected.length,readable:results.filter(r=>r.doc).length,classified:results.filter(r=>r.categories.length).length,current:dated.length,withPartnerCandidates:candidates.filter(r=>r.partnerCandidates.length).length};
  const statusCounts={};for(const r of results)statusCounts[r.status]=(statusCounts[r.status]||0)+1;
- return {counts,statusCounts,candidates};
+ const audit=results.map(({url,status,reason,categories,publishedAt})=>({
+  url,status,reason:reason??null,categories,publishedAt:publishedAt??null,
+  partnerCount:status==='current'?candidates.find(c=>c.url===url).partnerCandidates.length:null
+ }));
+ return {counts,statusCounts,candidates,audit};
 }
 async function supplementResearch(report,{now,officialScanner,limit=30}={}){
  const before=selectResearch(report.results,limit).length;

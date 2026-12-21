@@ -1,0 +1,41 @@
+'use strict';
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const {explicitDate,researchOfficial}=require('./editorial-news-research143');
+const url='https://www.fcgroningen.nl/nieuws/voorbeeld/';
+const now=Date.parse('2026-12-21T14:00:00Z');
+const stamp='2026-12-21T13:00:00Z';
+const meta='<meta property="article:published_time" content="'+stamp+'">';
+const link='<link rel="canonical" href="/nieuws/voorbeeld/">';
+const social='<meta property="og:url" content="'+url+'">';
+const json=(props={})=>'<script type="application/ld+json">'+JSON.stringify({
+ '@type':'NewsArticle',url,datePublished:stamp,...props
+})+'</script>';
+const check=html=>explicitDate({html,url},url,now);
+test('root relative canonical is bound only on the retrieved site',()=>{
+ assert.equal(check(link+meta).status,'current');
+ assert.equal(check('<base href="https://example.org/">'+link+meta).reason,'canonical_invalid');
+ assert.equal(check(link.replace('/nieuws','//example.org/nieuws')+meta).status,'unbound_date');
+ assert.equal(check(link+link.replace('voorbeeld','ander')+meta).reason,'canonical_conflict');
+});
+test('fallback needs both publisher identifiers and dated article',()=>{
+ assert.equal(check(social+json()).publishedAt,stamp.replace('Z','.000Z'));
+ for(const html of [json(),social+meta,social+json({url:url+'ander/'}),social+json({datePublished:null}),social+json({'@type':'Event'})]){
+  assert.equal(check(html).status,'unbound_date');
+ }
+});
+test('never override conflicts, future dates or expired dates',()=>{
+ assert.equal(check(link.replace('voorbeeld','ander')+social+json()).reason,'canonical_mismatch');
+ assert.equal(check(link+social.replace('voorbeeld','ander')+json()).reason,'social_mismatch');
+ assert.equal(check(social+json()+meta.replace('13:','12:')).status,'conflicting_dates');
+ assert.equal(check(social+json({datePublished:'2026-12-22T13:00:00Z'})).status,'future_date');
+ assert.equal(check(social+json({datePublished:'2026-12-10T13:00:00Z'})).status,'stale');
+});
+test('audit includes rejects and excludes page bodies',async()=>{
+ const result=await researchOfficial([{url},{url:url.replace('voorbeeld','ander')}],{
+  now,reader:async u=>({url:u,html:u===url?link+meta:meta,title:'Nieuws',text:'PRIVATE '.repeat(20)})
+ });
+ assert.deepEqual(result.audit.map(x=>[x.reason,x.partnerCount]),[[null,0],['canonical_missing',null]]);
+ assert.equal(result.candidates[0].publicationAllowed,false);
+ assert.ok(!JSON.stringify(result).includes('PRIVATE'));
+});
