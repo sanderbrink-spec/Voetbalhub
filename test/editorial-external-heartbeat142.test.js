@@ -49,3 +49,25 @@ test('142C2: missing credentials and API failures fail closed',async()=>{
  await assert.rejects(tick(env,{fetcher:f.fetcher,now}),/HTTP 403/);
  assert.equal(f.calls.length,1);
 });
+
+test('142D: skipped monitor cannot consume a valid external slot',async()=>{
+ const {tick}=await import('../infra/heartbeat142/worker.mjs');
+ const scheduledTime=Date.parse('2026-12-11T20:26:00Z');
+ const clock={scheduledTime,now:scheduledTime+15000};
+ const skipped={status:'completed',event:'workflow_run',conclusion:'skipped',
+  created_at:new Date(scheduledTime-30000).toISOString()};
+ const f=fake([old],[skipped]);
+ assert.equal((await tick(env,{...clock,fetcher:f.fetcher})).status,'watchdog_requested');
+ assert.equal(f.calls.filter(c=>c.method==='POST').length,1);
+ assert.match(f.calls[2].url,/editorial-watchdog\.yml\/dispatches$/);
+ assert.deepEqual(JSON.parse(f.calls[2].body),{ref:'main',inputs:{external_slot:String(scheduledTime)}});
+ const dry=fake([old],[skipped]);
+ assert.equal((await tick({...env,ENABLE_DISPATCH:'false'},{...clock,fetcher:dry.fetcher})).status,'dry_run');
+ assert.equal(dry.calls.length,2);
+ for(const other of [{status:'queued'},{status:'in_progress'},
+  {...skipped,conclusion:'success'},{...skipped,conclusion:'failure'},{...skipped,conclusion:null}]){
+  const guard=fake([old],[skipped,other]);
+  assert.equal((await tick(env,{...clock,fetcher:guard.fetcher})).status,'skipped');
+  assert.equal(guard.calls.length,2);
+ }
+});
