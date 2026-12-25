@@ -189,12 +189,24 @@ async function scanOfficialIndexes(indexes, readIndex) {
 
 // Research-slot triage only; never grant source authority or publication approval.
 // Keep the result exclusion identical to the normal discovery gate.
-function unsupportedNewsResult(title,scoring=false){
- return !scoring&&/\b(?:uitgeschakeld|nederlaag|overwinning|zege|verslaat|wint|won|doelpunten|nabeschouwing|samenvatting|highlights|liveblog|in beeld|komt tekort)\b/i.test(String(title||''));
+// An organiser's aggregate can enter corroboration, never single-source approval.
+function leagueSeasonStatistics(doc){
+ if(!/^https:\/\/(?:www\.)?eredivisie\.nl\/nieuws\/[a-z0-9-]+\/?$/i.test(doc?.url||''))return false;
+ const title=String(doc.title||''),lead=String(doc.text||'').slice(0,2000);
+ if(!/\beredivisie\b/i.test(title)||!/\b(?:kerstrapport|seizoenshelft|seizoensoverzicht|seizoenscijfers)\b/i.test(title))return false;
+ if(/\b(?:wedstrijdverslag|uitslag|eindstand|derby|tegen|scoort|gelijkspel|vrouwen|jeugd)\b|\d\s*[-–:]\s*\d/i.test(title))return false;
+ return /\b(?:seizoenshelft|speelrondes)\b/i.test(lead)&&
+  /\b(?:gemiddeld\s+\d+[,.]\d+\s+doelpunten per wedstrijd|doelpuntengemiddelde)\b/i.test(lead);
+}
+function unsupportedNewsResult(title,scoring=false,doc){
+ if(scoring)return false;
+ const text=String(title||'');
+ if(/\b(?:uitgeschakeld|nederlaag|overwinning|zege|verslaat|wint|won|nabeschouwing|samenvatting|highlights|liveblog|in beeld|komt tekort)\b/i.test(text))return true;
+ return /\bdoelpunten\b/i.test(text)&&!(doc?.title===title&&leagueSeasonStatistics(doc));
 }
 function corroborationPriority(doc,{scoring=false}={}){
  const title=String(doc?.title||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
- if(!title||unsupportedNewsResult(doc.title,scoring)||
+ if(!title||unsupportedNewsResult(doc.title,scoring,doc)||
     /\b(?:luister naar|ajax radio|wedstrijd op de radio|top 10 goals|top 10 doelpunten|programma .*academie|toen .* bijna)\b/.test(title))return -1;
  if(/\b(?:schikkingsvoorstel|tuchtvoorstel|schorsing|ontslag|hoofdtrainer|trainerswissel|contractverlenging|blessure|geblesseerd|selectie|opstelling|kwalificatie|loting|transfer|appointed|travelling squad|confirmed line.up)\b/.test(title))return 2;
  return 0;

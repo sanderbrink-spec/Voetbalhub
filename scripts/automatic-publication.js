@@ -2752,7 +2752,7 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
   const scoring=internationalScoring(doc);
   if(!draw&&!nationallyRelevant(doc,scoring)){signal.outcome='no_national_relevance';continue;}
   report.counts.relevant++;
-  if(unsupportedNewsResult(doc.title,Boolean(scoring))){signal.outcome='unsupported_result';continue;}
+  if(unsupportedNewsResult(doc.title,Boolean(scoring),doc)){signal.outcome='unsupported_result';continue;}
   if(!validationOnly&&published.some(a=>articleUrl(a.sources?.[0]?.url,config.newsIndexes)===linkFor(doc))){signal.outcome='duplicate_primary_source';continue;}
   report.counts.eligible++;
   if(draw){
