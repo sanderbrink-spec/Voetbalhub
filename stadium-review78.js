@@ -3,7 +3,8 @@
 const fs=require('node:fs');
 const path=require('node:path');
 const crypto=require('node:crypto');
-const rows=require('./image-library49.json').assets;
+// Keep new review candidates outside the historical Eredivisie batch and public catalogue.
+const rows=[...require('./image-library49.json').assets, ...require('./stadium-intake577.json').assets];
 const normalize=require('./stadium-venue74').norm;
 function readCandidate(id,{root=__dirname}={}){
  if(!/^[a-z0-9-]{1,80}$/.test(String(id||'')))return {status:404,error:'Niet gevonden.'};
