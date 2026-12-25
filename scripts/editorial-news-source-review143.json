@@ -1,0 +1,101 @@
+{
+  "status": "shadow_metadata_only",
+  "reviewedOn": "2026-12-14",
+  "note": "GDELT dataset use only, no publisher requests, no title or image redistribution, no proof or publication authority. Source family labels are conservative routing hints, not proof of independence.",
+  "provider": {
+    "name": "The GDELT Project",
+    "url": "https://www.gdeltproject.org/",
+    "terms": "https://gdeltproject.org/about.html",
+    "documentation": "https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/",
+    "use": "GDELT dataset metadata discovery only; publisher rights separate"
+  },
+  "candidates": [
+    {
+      "hostname": "vi.nl",
+      "family": "unverified-sports-media",
+      "metadataAllowed": true,
+      "approvalRef": "https://gdeltproject.org/about.html#termsofuse — GDELT dataset only, not publisher permission",
+      "publisherFetchAllowed": false,
+      "articleReuseAllowed": false
+    },
+    {
+      "hostname": "www.vi.nl",
+      "family": "unverified-sports-media",
+      "metadataAllowed": true,
+      "approvalRef": "https://gdeltproject.org/about.html#termsofuse — GDELT dataset only, not publisher permission",
+      "publisherFetchAllowed": false,
+      "articleReuseAllowed": false
+    },
+    {
+      "hostname": "voetbalprimeur.nl",
+      "family": "unverified-sports-media",
+      "metadataAllowed": true,
+      "approvalRef": "https://gdeltproject.org/about.html#termsofuse — GDELT dataset only, not publisher permission",
+      "publisherFetchAllowed": false,
+      "articleReuseAllowed": false
+    },
+    {
+      "hostname": "www.voetbalprimeur.nl",
+      "family": "unverified-sports-media",
+      "metadataAllowed": true,
+      "approvalRef": "https://gdeltproject.org/about.html#termsofuse — GDELT dataset only, not publisher permission",
+      "publisherFetchAllowed": false,
+      "articleReuseAllowed": false
+    },
+    {
+      "hostname": "ajax.nl",
+      "family": "ajax",
+      "metadataAllowed": true,
+      "approvalRef": "https://gdeltproject.org/about.html#termsofuse — GDELT dataset only, not publisher permission",
+      "publisherFetchAllowed": false,
+      "articleReuseAllowed": false
+    },
+    {
+      "hostname": "www.ajax.nl",
+      "family": "ajax",
+      "metadataAllowed": true,
+      "approvalRef": "https://gdeltproject.org/about.html#termsofuse — GDELT dataset only, not publisher permission",
+      "publisherFetchAllowed": false,
+      "articleReuseAllowed": false
+    },
+    {
+      "hostname": "fcgroningen.nl",
+      "family": "fcgroningen",
+      "metadataAllowed": true,
+      "approvalRef": "https://gdeltproject.org/about.html#termsofuse — GDELT dataset only, not publisher permission",
+      "publisherFetchAllowed": false,
+      "articleReuseAllowed": false
+    },
+    {
+      "hostname": "www.fcgroningen.nl",
+      "family": "fcgroningen",
+      "metadataAllowed": true,
+      "approvalRef": "https://gdeltproject.org/about.html#termsofuse — GDELT dataset only, not publisher permission",
+      "publisherFetchAllowed": false,
+      "articleReuseAllowed": false
+    },
+    {
+      "hostname": "psv.nl",
+      "family": "psv",
+      "metadataAllowed": true,
+      "approvalRef": "https://gdeltproject.org/about.html#termsofuse — GDELT dataset only, not publisher permission",
+      "publisherFetchAllowed": false,
+      "articleReuseAllowed": false
+    },
+    {
+      "hostname": "www.psv.nl",
+      "family": "psv",
+      "metadataAllowed": true,
+      "approvalRef": "https://gdeltproject.org/about.html#termsofuse — GDELT dataset only, not publisher permission",
+      "publisherFetchAllowed": false,
+      "articleReuseAllowed": false
+    }
+  ],
+  "excluded": [
+    {
+      "hostname": "nos.nl",
+      "reason": "NOS restricts RSS to personal noncommercial use; no direct access under this connector",
+      "source": "https://over.nos.nl/organisatie/algemene-voorwaarden-nos/"
+    }
+  ]
+}
