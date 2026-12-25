@@ -29,6 +29,9 @@ export async function tick(env,{fetcher=fetch,now=Date.now(),scheduledTime}={}){
  const monitors=await runs(fetcher,token,WATCHDOG);
  if(monitors.some(r=>r.status!=='completed'))return {status:'skipped',reason:'watchdog_active'};
  if(monitors.some(r=>{
+  // A filtered workflow_run never entered the monitor job. It could not
+  // have requested a writer and must not consume the external quarter.
+  if(r.status==='completed'&&r.conclusion==='skipped')return false;
   const age=now-Date.parse(r.created_at||'');
   return Number.isFinite(age)&&age>=0&&age<AGE_MS;
  }))return {status:'skipped',reason:'watchdog_recent'};
