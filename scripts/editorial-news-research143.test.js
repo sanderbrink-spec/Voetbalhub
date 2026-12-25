@@ -7,7 +7,7 @@ const now=Date.parse('2026-12-14T18:00:00Z');
 const url='https://www.fcgroningen.nl/nieuws/voorbeeld/';
 const second='https://www.ajax.nl/artikelen/voorbeeld/';
 const date='2026-12-14T12:00:00+01:00';
-const doc=(u=url,stamp=date)=>({url:u,title:'Hoofdtrainer reageert op blessure',text:'Voorbeeldtekst '.repeat(20),html:'<link rel="canonical" href="'+u+'"><meta property="article:published_time" content="'+stamp+'">'});
+const doc=(u=url,stamp=date)=>({url:u,title:'Hoofdtrainer reageert op blessure',text:'Voorbeeldtekst '.repeat(20)+' Redactionele bijdrage '+u,html:'<link rel="canonical" href="'+u+'"><meta property="article:published_time" content="'+stamp+'">'});
 test('extended taxonomy recognizes actual news forms without guessing unknown',()=>{assert.deepEqual(classifyHeadline('Hoofdtrainer reageert op blessure'),['injury','coach','interview']);assert.deepEqual(classifyHeadline('Selectie bekend voor loting'),['selection','competition']);assert.deepEqual(classifyHeadline('Een opvallend moment'),[]);});
 test('source-bound publication metadata only',()=>{assert.equal(explicitDate(doc(),url,now).status,'current');assert.equal(explicitDate(doc(second),url,now).status,'unbound_date');assert.equal(explicitDate({...doc(),html:'<link rel="canonical" href="'+url+'"><meta property="article:modified_time" content="'+date+'">'},url,now).status,'missing_date_evidence');});
 test('strict freshness and calendar guard',()=>{assert.equal(strictDate('2026-12-14',now).status,'ambiguous_date');assert.equal(strictDate('2026-02-30T12:00:00Z',now).status,'invalid_date');assert.equal(strictDate('2026-12-15T12:00:00Z',now).status,'future_date');assert.equal(strictDate('2026-12-10T12:00:00Z',now).status,'stale');});
@@ -130,4 +130,25 @@ test('KNVB publications share a family; withheld pages stay in the category audi
  assert.equal(r.counts.withPartnerCandidates,0);
  assert.deepEqual(r.byCategory.injury.withheld,{stale:1});
  assert.deepEqual(r.byCategory.unclassified.withheld,{unreadable:1});
+});
+
+test('an exact copy on another domain cannot confirm the source, even if proposed explicitly',async()=>{
+ const r=await researchOfficial([{url},{url:second}],{now,
+  reader:async u=>({...doc(u),text:u===url?'Dit is hetzelfde bericht. '.repeat(12):'DIT IS   HETZELFDE BERICHT.\n'.repeat(12)}),
+  partnerFinder:()=>[{url},{url:second}]});
+ assert.equal(r.counts.current,2);
+ assert.equal(r.counts.duplicateCurrentTexts,1);
+ assert.equal(r.counts.withPartnerCandidates,0);
+ assert.ok(r.candidates.every(c=>!c.evidence&&!c.publicationAllowed));
+});
+test('a repeated partner text leaves room for a different account',async()=>{
+ const third='https://www.psv.nl/media/artikel/voorbeeld';
+ const fourth='https://www.az.nl/inside-az/nieuws/2026/december/voorbeeld';
+ const urls=[url,second,third,fourth];
+ const r=await researchOfficial(urls.map(url=>({url})),{now,
+  reader:async u=>({...doc(u),text:u===third?doc(second).text:doc(u).text}),
+  partnerFinder:(d,pool)=>pool.slice(0,2)});
+ assert.equal(r.counts.current,4);
+ assert.deepEqual(r.candidates[0].partnerCandidates,[second,fourth]);
+ assert.equal(r.counts.duplicateCurrentTexts,1);
 });
