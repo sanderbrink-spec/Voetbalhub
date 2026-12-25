@@ -1,0 +1,80 @@
+{
+  "assets": [
+    {
+      "id": "veldio-manchesterunited-preview-night",
+      "file": "public/stadium116/veldio-manchesterunited-preview-night.webp",
+      "sha256": "c3a951ab1e4c5cb0013cfa5fcec4bdd5de01f7c1b6059cc9e5ed379947057c8a",
+      "categories": [
+        "preview"
+      ],
+      "clubs": [
+        "Manchester United",
+        "*"
+      ],
+      "competitions": [
+        "Premier League"
+      ],
+      "keywords": [
+        "Old Trafford"
+      ],
+      "questionIds": [],
+      "imageKind": "preview",
+      "stadiumOccupancy": "empty",
+      "daypart": "night",
+      "sceneDaypart": "night",
+      "stadiumIdentity": "home:manchesterunited",
+      "homeClubReusable": true,
+      "homeVenueAliases": [
+        "Old Trafford"
+      ],
+      "subject": "Old Trafford",
+      "variant": "preview-night",
+      "origin": "Veldio / ChatGPT Library, Old-Trafford-Voorbeschouwing.png (1672×941), SHA256 bd1cc45866e7e1afe4e1a7a2cbc8ba2854ce67a72c494d332e686086631e54f5",
+      "rights": "original-ai",
+      "rightsEvidence": "AI-illustratie uit Veldio-project. Definitieve rechten-, merk- en stadioncontrole staat open.",
+      "caption": "Veldio · AI-illustratie van Old Trafford. Geen wedstrijdfoto.",
+      "lastUsed": null,
+      "approval": "pending",
+      "intakeStatus": "pending-visual-and-legal-review",
+      "contextSource": "https://www.manutd.com/en/matches/mens-team/manchester-united-v-nottingham-forest-premier-league-20261227"
+    },
+    {
+      "id": "veldio-manchesterunited-report-night",
+      "file": "public/stadium116/veldio-manchesterunited-report-night.webp",
+      "sha256": "6733e1c30c3a472238a48407d87869fd85c5e8616d08f251fc1520580a8ec679",
+      "categories": [
+        "report"
+      ],
+      "clubs": [
+        "Manchester United",
+        "*"
+      ],
+      "competitions": [
+        "Premier League"
+      ],
+      "keywords": [
+        "Old Trafford"
+      ],
+      "questionIds": [],
+      "imageKind": "report",
+      "stadiumOccupancy": "full",
+      "daypart": "night",
+      "sceneDaypart": "night",
+      "stadiumIdentity": "home:manchesterunited",
+      "homeClubReusable": true,
+      "homeVenueAliases": [
+        "Old Trafford"
+      ],
+      "subject": "Old Trafford",
+      "variant": "report-night",
+      "origin": "Veldio / ChatGPT Library, Old-Trafford-Wedstrijdverslag.png (1672×941), SHA256 58667d6bc627e41ce30b60e65821ff2ed2d420d377caa432604a69fe668f5a16",
+      "rights": "original-ai",
+      "rightsEvidence": "AI-illustratie uit Veldio-project. Definitieve rechten-, merk- en stadioncontrole staat open.",
+      "caption": "Veldio · AI-illustratie van Old Trafford. Geen wedstrijdfoto.",
+      "lastUsed": null,
+      "approval": "pending",
+      "intakeStatus": "pending-visual-and-legal-review",
+      "contextSource": "https://www.manutd.com/en/matches/mens-team/manchester-united-v-nottingham-forest-premier-league-20261227"
+    }
+  ]
+}
