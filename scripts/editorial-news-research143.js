@@ -8,7 +8,11 @@ const {classifyHeadline}=require('./editorial-news-shadow143');
 const canonical=u=>articleUrl(u,config.newsIndexes);
 const host=u=>new URL(u).hostname.replace(/^www\./,'');
 // Known language editions belong to the same publisher, never independent partners.
-const sourceFamily=u=>host(u)==='english.ajax.nl'?'ajax.nl':host(u);
+function sourceFamily(u){
+ const name=host(u);
+ if(['knvb.nl','eurojackpotknvbbeker.nl','onsoranje.nl'].includes(name))return 'knvb.nl';
+ return name==='english.ajax.nl'?'ajax.nl':name;
+}
 function selectResearch(hints,limit=30){
  if(!Array.isArray(hints)||!Number.isInteger(limit)||limit<1||limit>30)throw TypeError('Invalid research limits');
  const groups=new Map(),seen=new Set();
@@ -105,31 +109,55 @@ async function researchOfficial(hints,{now,reader,partnerFinder=()=>[],limit=30}
  });
  const results=rows.map((r,i)=>r.status==='fulfilled'?r.value:{url:selected[i].url,status:'unavailable',categories:[]});
  const dated=results.filter(r=>r.status==='current');
+ const documents=dated.map(r=>({...r.doc,publishedAt:r.publishedAt}));
  const currentByUrl=new Map(dated.map(r=>[r.url,r]));
- const candidates=dated.map(r=>{
+ const candidates=dated.map((r,index)=>{
   // A proposal is only a lead. Require it to resolve to a page that actually
   // passed this audit's identity, readability and freshness checks.
-  let proposed,partnerStatus='no_candidate';
-  try{proposed=partnerFinder(r.doc,dated.map(d=>d.doc));}
-  catch{partnerStatus='partner_lookup_failed';}
-  const possible=new Map();
-  for(const p of Array.isArray(proposed)?proposed:[]){
-   const key=canonical(p?.url);
-   const verified=currentByUrl.get(key);
-   if(!verified)continue;
-   const family=sourceFamily(verified.url);
-   if(family===sourceFamily(r.url)||possible.has(family))continue;
-   possible.set(family,verified.url);
-   if(possible.size===2)break;
+  const possible=new Map(),own=sourceFamily(r.url);
+  let partnerStatus='no_candidate';
+  // The production ranker returns only its top two pages. If both belong
+  // to one publisher, try once more in memory without that publisher.
+  for(let pass=0;pass<2;pass++){
+   const pool=documents.filter(d=>sourceFamily(d.url)!==own&&!possible.has(sourceFamily(d.url)));
+   if(!pool.length)break;
+   let proposed;
+   try{proposed=partnerFinder(documents[index],pool);}
+   catch{possible.clear();partnerStatus='partner_lookup_failed';break;}
+   if(!Array.isArray(proposed))break;
+   let duplicate=false;
+   for(const p of proposed){
+    const verified=currentByUrl.get(canonical(p?.url));
+    if(!verified)continue;
+    const family=sourceFamily(verified.url);
+    if(family===own)continue;
+    if(possible.has(family)){duplicate=true;continue;}
+    possible.set(family,verified.url);
+    if(possible.size===2)break;
+   }
+   if(!duplicate||possible.size!==1)break;
   }
   if(possible.size)partnerStatus='candidate_only';
   return {assignment:researchAssignment(r.doc,r.categories),url:r.url,sourceDate:r.publishedAt,categories:r.categories,partnerCandidates:[...possible.values()],partnerStatus,evidence:false,publicationAllowed:false};
  });
  const counts={selected:selected.length,readable:results.filter(r=>r.doc).length,classified:results.filter(r=>r.categories.length).length,current:dated.length,withPartnerCandidates:candidates.filter(r=>r.partnerCandidates.length).length,partnerLookupFailures:candidates.filter(r=>r.partnerStatus==='partner_lookup_failed').length};
  const statusCounts={};for(const r of results)statusCounts[r.status]=(statusCounts[r.status]||0)+1;
+ // Multi-label totals overlap. A matched publisher is still only a lead.
+ const byCategory={};
+ const partners=new Map(candidates.map(c=>[c.url,c.partnerStatus]));
+ for(const r of results)for(const category of r.categories.length?r.categories:['unclassified']){
+  const bucket=byCategory[category]??={selected:0,current:0,withPartnerCandidates:0,lookupFailures:0,withheld:{}};
+  bucket.selected++;
+  if(r.status!=='current')bucket.withheld[r.status]=(bucket.withheld[r.status]||0)+1;
+  else {
+   bucket.current++;
+   if(partners.get(r.url)==='candidate_only')bucket.withPartnerCandidates++;
+   if(partners.get(r.url)==='partner_lookup_failed')bucket.lookupFailures++;
+  }
+ }
  const reviewLog=results.map(r=>({url:r.url,status:r.status,reason:r.reason||r.status,
   action:r.status==='current'?'assigned_for_fact_check':'withheld_from_assignment'}));
- return {counts,statusCounts,candidates,reviewLog};
+ return {counts,statusCounts,candidates,reviewLog,byCategory};
 }
 async function supplementResearch(report,{now,officialScanner,limit=30}={}){
  const before=selectResearch(report.results,limit).length;

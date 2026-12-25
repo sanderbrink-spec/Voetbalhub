@@ -99,3 +99,35 @@ test('partner lookup failure is isolated, recorded and never grants evidence',as
  assert.equal(failed.evidence,false);
  assert.equal(failed.publicationAllowed,false);
 });
+
+test('top-two ranking retries a duplicate family without refetching pages',async()=>{
+ const english='https://english.ajax.nl/articles/example/';
+ const third='https://www.psv.nl/media/artikel/voorbeeld';
+ let reads=0,calls=0;
+ const r=await researchOfficial([url,second,english,third].map(url=>({url})),{
+  now,reader:async u=>{reads++;return doc(u);},partnerFinder:(d,pool)=>{
+   if(d.url!==url)return [];
+   calls++;
+   assert.equal(d.publishedAt,new Date(date).toISOString());
+   return pool.slice(0,2);
+  }
+ });
+ assert.equal(reads,4);
+ assert.equal(calls,2);
+ assert.deepEqual(r.candidates[0].partnerCandidates,[second,third]);
+ assert.equal(r.byCategory.interview.withPartnerCandidates,1);
+ assert.equal(r.byCategory.coach.current,4);
+ assert.equal(r.candidates[0].publicationAllowed,false);
+});
+test('KNVB publications share a family; withheld pages stay in the category audit',async()=>{
+ const a='https://www.onsoranje.nl/nieuws/nederlands-elftal-mannen/123/test';
+ const b='https://www.eurojackpotknvbbeker.nl/nieuws/eurojackpot-knvb-beker/test';
+ const r=await researchOfficial([a,b,url,second].map(url=>({url})),{
+  now,reader:async u=>u===url?doc(u,'2026-12-01T10:00:00Z'):u===second?null:doc(u),
+  partnerFinder:(d,pool)=>pool
+ });
+ assert.equal(r.counts.current,2);
+ assert.equal(r.counts.withPartnerCandidates,0);
+ assert.deepEqual(r.byCategory.injury.withheld,{stale:1});
+ assert.deepEqual(r.byCategory.unclassified.withheld,{unreadable:1});
+});
