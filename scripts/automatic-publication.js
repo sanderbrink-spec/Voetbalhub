@@ -3371,6 +3371,14 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
  }
  report.counts.uniqueGroups=seenGroups.size;
  report.counts.queued=jobs.size;
+ // Finalise orphaned result retries even in a quiet round with zero groups.
+ // A fixture observed this round stays under the normal live evidence checks.
+ if(!validationOnly&&!discoveryOnly&&!focusSourceUrl&&!sportmonksOnly){
+  const expired=require('./editorial-artwork-expiry142').expireArtworkRetries(
+   durable.queue,now,config.maxAgeHours,seenGroups);
+  if(expired.length)report.signals.push({route:'match',outcome:'expired_artwork_retries',
+   count:expired.length,matchIds:expired.slice(0,20),maxAgeHours:config.maxAgeHours});
+ }
  await durable.save();
  report.queue=editorialRecovery136.summarizeQueue105A(durable.queue.records,now,focusSourceUrl);
  if(!jobs.size)return report;
