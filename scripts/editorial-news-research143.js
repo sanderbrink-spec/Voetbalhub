@@ -111,15 +111,21 @@ async function researchOfficial(hints,{now,reader,partnerFinder=()=>[],limit=30}
  const dated=results.filter(r=>r.status==='current');
  const documents=dated.map(r=>({...r.doc,publishedAt:r.publishedAt}));
  const currentByUrl=new Map(dated.map(r=>[r.url,r]));
+ // A syndicated copy is not a second account, even on another domain.
+ // Keep text inside this audit; report counts and URLs only.
+ const bodyKey=text=>text.normalize('NFKC').toLowerCase().replace(/\s+/gu,' ').trim();
+ const bodies=new Map(dated.map(r=>[r.url,bodyKey(r.doc.text)]));
  const candidates=dated.map((r,index)=>{
   // A proposal is only a lead. Require it to resolve to a page that actually
   // passed this audit's identity, readability and freshness checks.
   const possible=new Map(),own=sourceFamily(r.url);
+  const usedBodies=new Set([bodies.get(r.url)]);
   let partnerStatus='no_candidate';
   // The production ranker returns only its top two pages. If both belong
   // to one publisher, try once more in memory without that publisher.
   for(let pass=0;pass<2;pass++){
-   const pool=documents.filter(d=>sourceFamily(d.url)!==own&&!possible.has(sourceFamily(d.url)));
+   const pool=documents.filter(d=>sourceFamily(d.url)!==own&&!possible.has(sourceFamily(d.url))&&
+    !usedBodies.has(bodies.get(canonical(d.url))));
    if(!pool.length)break;
    let proposed;
    try{proposed=partnerFinder(documents[index],pool);}
@@ -131,7 +137,8 @@ async function researchOfficial(hints,{now,reader,partnerFinder=()=>[],limit=30}
     if(!verified)continue;
     const family=sourceFamily(verified.url);
     if(family===own)continue;
-    if(possible.has(family)){duplicate=true;continue;}
+    if(possible.has(family)||usedBodies.has(bodies.get(verified.url))){duplicate=true;continue;}
+    usedBodies.add(bodies.get(verified.url));
     possible.set(family,verified.url);
     if(possible.size===2)break;
    }
@@ -140,7 +147,7 @@ async function researchOfficial(hints,{now,reader,partnerFinder=()=>[],limit=30}
   if(possible.size)partnerStatus='candidate_only';
   return {assignment:researchAssignment(r.doc,r.categories),url:r.url,sourceDate:r.publishedAt,categories:r.categories,partnerCandidates:[...possible.values()],partnerStatus,evidence:false,publicationAllowed:false};
  });
- const counts={selected:selected.length,readable:results.filter(r=>r.doc).length,classified:results.filter(r=>r.categories.length).length,current:dated.length,withPartnerCandidates:candidates.filter(r=>r.partnerCandidates.length).length,partnerLookupFailures:candidates.filter(r=>r.partnerStatus==='partner_lookup_failed').length};
+ const counts={duplicateCurrentTexts:dated.length-new Set(bodies.values()).size,selected:selected.length,readable:results.filter(r=>r.doc).length,classified:results.filter(r=>r.categories.length).length,current:dated.length,withPartnerCandidates:candidates.filter(r=>r.partnerCandidates.length).length,partnerLookupFailures:candidates.filter(r=>r.partnerStatus==='partner_lookup_failed').length};
  const statusCounts={};for(const r of results)statusCounts[r.status]=(statusCounts[r.status]||0)+1;
  // Multi-label totals overlap. A matched publisher is still only a lead.
  const byCategory={};
