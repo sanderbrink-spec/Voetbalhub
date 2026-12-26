@@ -16,18 +16,19 @@ function selectedIndexes(now=Date.now()){
   const group=groups.get(h);
   if(!group.some(entry=>entry.url===i.url))group.push(i);
  }
+ const fixed=['ajax.nl','eredivisie.nl'].filter(h=>groups.has(h)).map(h=>{const desk=groups.get(h);groups.delete(h);return desk[0];});
  const desks=[...groups.values()];
- if(!desks.length)return [];
+ if(!desks.length)return fixed;
  // Visit distinct hosts in each quarter; on each full traversal rotate that
  // host's configured index, so UEFA's other competitions are not starved.
- const count=Math.min(8,desks.length);
+ const count=Math.min(8-fixed.length,desks.length);
  const start=Math.floor(now/900000)*count;
- return Array.from({length:count},(_,offset)=>{
+ return fixed.concat(Array.from({length:count},(_,offset)=>{
   const visit=start+offset;
   const group=desks[((visit%desks.length)+desks.length)%desks.length];
   const cycle=Math.floor(visit/desks.length);
   return group[((cycle%group.length)+group.length)%group.length];
- });
+ }));
 }
 function indexHints(html,index,now){
  const found=new Map();
@@ -74,3 +75,4 @@ async function scanOfficialReserve({now,fetcher=globalThis.fetch,indexes=selecte
  return {source:'official_indexes',status:hints.length?'shadow_only':sources.some(s=>s.status==='ok')?'no_leads':'unavailable',requests,sources,counts:{accepted:hints.length,unclassified:hints.filter(h=>!h.categories.length).length},results:hints};
 }
 module.exports={selectedIndexes,indexHints,scanOfficialReserve};
+

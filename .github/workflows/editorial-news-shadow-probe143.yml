@@ -2,7 +2,13 @@ name: 143 news metadata probe
 on:
   push:
     branches: [phase-143-broad-news-shadow]
-    paths: ['.github/workflows/editorial-news-shadow-probe143.yml']
+    paths:
+      - '.github/workflows/editorial-news-shadow-probe143.yml'
+      - 'scripts/editorial-news-research143.js'
+      - 'scripts/editorial-news-probe143.js'
+concurrency:
+  group: veldio-readonly-probe143
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:

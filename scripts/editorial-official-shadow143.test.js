@@ -46,3 +46,4 @@ test('all approved configured indexes are visited without adding requests per qu
  }
  for(const i of config.newsIndexes)assert.ok(seen.has(i.url),'Index never visited: '+i.url);
 });
+

@@ -7,19 +7,23 @@ const {articleUrl,scanOfficialIndexes}=require('./editorial-discovery53');
 const {classifyHeadline}=require('./editorial-news-shadow143');
 const canonical=u=>articleUrl(u,config.newsIndexes);
 const host=u=>new URL(u).hostname.replace(/^www\./,'');
-// Known language editions belong to the same publisher, never independent partners.
-function sourceFamily(u){
- const name=host(u);
- if(['knvb.nl','eurojackpotknvbbeker.nl','onsoranje.nl'].includes(name))return 'knvb.nl';
- return name==='english.ajax.nl'?'ajax.nl':name;
+// Ajax links from the index end in a slash, publisher metadata may omit it.
+function identityKey(url){
+ return url?.startsWith('https://www.ajax.nl/artikelen/')?url.replace(/\/$/,''):url;
+}
+function sourceFamily(url){
+ const domain=host(url);
+ if(domain==='english.ajax.nl')return 'ajax.nl';
+ if(['onsoranje.nl','eurojackpotknvbbeker.nl'].includes(domain))return 'knvb.nl';
+ return domain;
 }
 function selectResearch(hints,limit=30){
  if(!Array.isArray(hints)||!Number.isInteger(limit)||limit<1||limit>30)throw TypeError('Invalid research limits');
  const groups=new Map(),seen=new Set();
  for(const h of hints){
   const url=canonical(h?.url);
-  if(!url||!config.officialDomains.includes(host(url))||seen.has(url))continue;
-  seen.add(url);const key=host(url);
+  if(!url||!config.officialDomains.includes(host(url))||seen.has(identityKey(url)))continue;
+  seen.add(identityKey(url));const key=sourceFamily(url);
   if(!groups.has(key))groups.set(key,[]);
   groups.get(key).push({url,hintCategories:Array.isArray(h.categories)?h.categories:[]});
  }
@@ -45,28 +49,71 @@ function explicitDate(doc,url,now){
  // publication timestamp; never use retrieval time, dateModified or body dates.
  if(typeof doc.html!=='string')return {status:'missing_date_evidence'};
  const links=tags(doc.html,'link').filter(t=>attr(t,'rel').toLowerCase().split(/\s+/).includes('canonical'));
- const canonicalValues=[...new Set(links.map(t=>canonical(attr(t,'href').replace(/&amp;/g,'&'))))];
- if(canonicalValues.length!==1||canonicalValues[0]!==url)return {status:'unbound_date'};
+ const unbound=reason=>({status:'unbound_date',reason});
+ if(!url||canonical(url)!==url||canonical(doc.url)!==url)return unbound('document_mismatch');
+ const absolute=value=>{
+  const raw=value.trim().replace(/&amp;/g,'&');
+  if(/^\/(?!\/)/.test(raw)){
+   if(tags(doc.html,'base').length||raw.includes('\\'))return null;
+   try{return canonical(new URL(raw,doc.url).href);}catch{return null;}
+  }
+  return canonical(raw);
+ };
+ const bound=value=>identityKey(absolute(value))===identityKey(url);
+ const identities=new Set(links.map(t=>identityKey(absolute(attr(t,'href')))));
+ if(identities.size>1)return unbound('canonical_conflict');
+ if(identities.has(null))return unbound('canonical_invalid');
+ if(links.length&&!identities.has(identityKey(url)))return unbound('canonical_mismatch');
+ const social=tags(doc.html,'meta').filter(t=>attr(t,'property').toLowerCase()==='og:url');
+ if(social.some(t=>!bound(attr(t,'content'))))return unbound('social_mismatch');
+ let boundArticle=false;
  const dateValues=[];
+ // Only page-level publication metadata. No timestamps from widgets, fixtures or updates.
+ const head=doc.html.match(/<head\b[^>]*>([\s\S]*?)<\/head\s*>/i)?.[1]||'';
+ for(const tag of tags(head,'meta')){
+  const name=attr(tag,'name').toLowerCase();
+  if(attr(tag,'itemprop')==='datePublished'||['dcterms.issued','dc.date.issued'].includes(name)){
+   dateValues.push(attr(tag,'content'));
+  }
+ }
+ let unmatched=false,identityConflict=false;
  for(const t of tags(doc.html,'meta')){
   if(['article:published_time','og:datepublished'].includes((attr(t,'property')||attr(t,'name')).toLowerCase()))dateValues.push(attr(t,'content'));
  }
- for(const m of doc.html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)){
+ for(const m of doc.html.matchAll(/<script\b[^>]*type\s*=\s*["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)){
   try{
-   const walk=x=>{
+   const walk=(x,depth=0)=>{
+    if(depth>12)return;
     if(!x||typeof x!=='object')return;
-    if(Array.isArray(x)){x.forEach(walk);return;}
-    const types=[x['@type']].flat();
-    if(types.some(t=>['NewsArticle','Article','BlogPosting','ReportageNewsArticle'].includes(t))&&typeof x.datePublished==='string'){
-     const identity=x.url||x.mainEntityOfPage?.['@id']||x.mainEntityOfPage||x['@id'];
-     if(typeof identity==='string'&&canonical(identity)===url)dateValues.push(x.datePublished);
+    if(Array.isArray(x)){x.forEach(item=>walk(item,depth+1));return;}
+    const types=[x['@type']].flat().map(t=>String(t).replace(/^https?:\/\/schema\.org\//,''));
+    if(types.some(t=>['NewsArticle','Article','BlogPosting','ReportageNewsArticle','AnalysisNewsArticle','BackgroundNewsArticle'].includes(t))&&typeof x.datePublished==='string'){
+     const page=x.mainEntityOfPage?.['@id']||x.mainEntityOfPage?.url||x.mainEntityOfPage;
+     const identity=x.url||page||x['@id'];
+     if(x.url&&page&&typeof page==='string'&&bound(x.url)!==bound(page))identityConflict=true;
+     unmatched=true;
+     if(typeof identity==='string'&&bound(identity)){
+      dateValues.push(x.datePublished);
+      if(typeof x.url==='string'&&identityKey(canonical(x.url))===identityKey(url))boundArticle=true;
+     }
     }
-    if(x['@graph'])walk(x['@graph']);
+    if(types.includes('WebPage')&&links.length&&typeof x.url==='string'&&bound(x.url)){
+     if(typeof x.datePublished==='string'&&(!x['@id']||(typeof x['@id']==='string'&&bound(x['@id'])))){
+      dateValues.push(x.datePublished);
+     }
+     if(x.mainEntity)walk(x.mainEntity,depth+1);
+    }
+    if(x['@graph'])walk(x['@graph'],depth+1);
    };walk(JSON.parse(m[1]));
   }catch{}
  }
+ // Without a canonical, require both Open Graph and an explicitly dated article URL.
+ if(!links.length&&(!social.length||!boundArticle))return unbound('canonical_missing');
+ if(identityConflict)return unbound('article_identity_conflict');
  const unique=[...new Set(dateValues)];
- if(!unique.length)return {status:'missing_date_evidence'};
+ if(!unique.length)return {status:'missing_date_evidence',reason:unmatched?'article_identity_unconfirmed':
+  /datePublished/i.test(doc.html)?'unbound_publication_field':
+  /<time\b[^>]*datetime/i.test(doc.html)?'unlabelled_time':'no_publication_field'};
  const parsed=unique.map(v=>strictDate(v,now));
  if(unique.length>1){
   const instants=unique.map(Date.parse);
@@ -93,6 +140,21 @@ function researchAssignment(doc,categories){
  const [leadBeat,...supportBeats]=beats;
  return {...assignment,leadBeat,supportBeats};
 }
+// Suppress syndicated leads, never infer independence from different hosts.
+function signature(text){
+ const words=text.slice(0,24000).normalize('NFKC').toLowerCase().match(/[\p{L}\p{N}]+/gu)||[];
+ const grams=new Set();
+ for(let i=4;i<words.length;i++)grams.add(words.slice(i-4,i+1).join(' '));
+ return {normalized:words.join(' '),grams};
+}
+function copied(a,b){
+ if(!a.normalized||!b.normalized||a.normalized===b.normalized)return true;
+ const size=Math.min(a.grams.size,b.grams.size);
+ if(size<12)return false;
+ let shared=0;
+ for(const gram of a.grams)if(b.grams.has(gram))shared++;
+ return shared/size>=0.8;
+}
 async function researchOfficial(hints,{now,reader,partnerFinder=()=>[],limit=30}={}){
  if(!Number.isFinite(now)||typeof reader!=='function')throw TypeError('Explicit audit clock and reader required');
  const selected=selectResearch(hints,limit);
@@ -105,7 +167,7 @@ async function researchOfficial(hints,{now,reader,partnerFinder=()=>[],limit=30}
   if(!doc||canonical(doc.url)!==item.url||typeof doc.title!=='string'||!doc.title.trim()||typeof doc.text!=='string'||doc.text.trim().length<80)return {url:item.url,status:'unreadable',categories:[]};
   const date=explicitDate(doc,item.url,now);
   const categories=classifyHeadline(doc.title);
-  return {url:item.url,status:date.status,categories,publishedAt:date.publishedAt??null,doc};
+  return {url:item.url,status:date.status,reason:date.reason,categories,publishedAt:date.publishedAt??null,doc};
  });
  const results=rows.map((r,i)=>r.status==='fulfilled'?r.value:{url:selected[i].url,status:'unavailable',categories:[]});
  const dated=results.filter(r=>r.status==='current');
@@ -115,6 +177,8 @@ async function researchOfficial(hints,{now,reader,partnerFinder=()=>[],limit=30}
  // Keep text inside this audit; report counts and URLs only.
  const bodyKey=text=>text.normalize('NFKC').toLowerCase().replace(/\s+/gu,' ').trim();
  const bodies=new Map(dated.map(r=>[r.url,bodyKey(r.doc.text)]));
+ const checked=new Map(dated.map(r=>[r.url,signature(r.doc.text)]));
+ const syndication=new Set();
  const candidates=dated.map((r,index)=>{
   // A proposal is only a lead. Require it to resolve to a page that actually
   // passed this audit's identity, readability and freshness checks.
@@ -137,6 +201,12 @@ async function researchOfficial(hints,{now,reader,partnerFinder=()=>[],limit=30}
     if(!verified)continue;
     const family=sourceFamily(verified.url);
     if(family===own)continue;
+    const duplicateOf=[r.url,...possible.values()].find(url=>copied(checked.get(url),checked.get(verified.url)));
+    if(duplicateOf){
+     syndication.add([duplicateOf,verified.url].sort().join('|'));
+     duplicate=true;
+     continue;
+    }
     if(possible.has(family)||usedBodies.has(bodies.get(verified.url))){duplicate=true;continue;}
     usedBodies.add(bodies.get(verified.url));
     possible.set(family,verified.url);
@@ -147,7 +217,7 @@ async function researchOfficial(hints,{now,reader,partnerFinder=()=>[],limit=30}
   if(possible.size)partnerStatus='candidate_only';
   return {assignment:researchAssignment(r.doc,r.categories),url:r.url,sourceDate:r.publishedAt,categories:r.categories,partnerCandidates:[...possible.values()],partnerStatus,evidence:false,publicationAllowed:false};
  });
- const counts={duplicateCurrentTexts:dated.length-new Set(bodies.values()).size,selected:selected.length,readable:results.filter(r=>r.doc).length,classified:results.filter(r=>r.categories.length).length,current:dated.length,withPartnerCandidates:candidates.filter(r=>r.partnerCandidates.length).length,partnerLookupFailures:candidates.filter(r=>r.partnerStatus==='partner_lookup_failed').length};
+ const counts={syndicatedPairs:syndication.size,duplicateCurrentTexts:dated.length-new Set(bodies.values()).size,selected:selected.length,readable:results.filter(r=>r.doc).length,classified:results.filter(r=>r.categories.length).length,current:dated.length,withPartnerCandidates:candidates.filter(r=>r.partnerCandidates.length).length,partnerLookupFailures:candidates.filter(r=>r.partnerStatus==='partner_lookup_failed').length};
  const statusCounts={};for(const r of results)statusCounts[r.status]=(statusCounts[r.status]||0)+1;
  // Multi-label totals overlap. A matched publisher is still only a lead.
  const byCategory={};
@@ -164,7 +234,11 @@ async function researchOfficial(hints,{now,reader,partnerFinder=()=>[],limit=30}
  }
  const reviewLog=results.map(r=>({url:r.url,status:r.status,reason:r.reason||r.status,
   action:r.status==='current'?'assigned_for_fact_check':'withheld_from_assignment'}));
- return {counts,statusCounts,candidates,reviewLog,byCategory};
+ const audit=results.map(({url,status,reason,categories,publishedAt})=>({
+  url,status,reason:reason??null,categories,publishedAt:publishedAt??null,
+  partnerCount:status==='current'?candidates.find(c=>c.url===url).partnerCandidates.length:null
+ }));
+ return {counts,statusCounts,candidates,reviewLog,byCategory,audit};
 }
 async function supplementResearch(report,{now,officialScanner,limit=30}={}){
  const before=selectResearch(report.results,limit).length;
