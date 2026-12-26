@@ -22,8 +22,12 @@ function queryUrl(registry){
  if(!hosts.length)return null;
  if(hosts.length>10)throw Error('Maximum ten source hosts per request');
  const url=new URL(ENDPOINT);
- const domain=hosts.map(h=>'domainis:'+h).join(' OR ');
- url.search=new URLSearchParams({query:hosts.length===1?domain:'('+domain+')',mode:'artlist',format:'json',timespan:'24h',sort:'datedesc',maxrecords:String(LIMIT)});
+ // Combine approved bare/www pairs in the provider query only.
+ // parseGdelt still validates every returned hostname against the exact registry.
+ const terms=hosts.filter(h=>!h.startsWith('www.')||!hosts.includes(h.slice(4)))
+  .map(h=>hosts.includes('www.'+h)?'domain:'+h:'domainis:'+h);
+ const domain=terms.join(' OR ');
+ url.search=new URLSearchParams({query:terms.length===1?domain:'('+domain+')',mode:'artlist',format:'json',timespan:'24h',sort:'datedesc',maxrecords:String(LIMIT)});
  return url.href;
 }
 function parseSeen(value){

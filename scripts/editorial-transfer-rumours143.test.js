@@ -47,3 +47,10 @@ test('RSS discovery without an index time cannot establish recent coverage',()=>
  assert.equal(summarize(r.results,now)[0].distinctMedia,0);
  assert.ok(r.results.every(x=>!x.title&&!x.evidence&&!x.publicationAllowed));
 });
+
+test('short discovery query retains all five outlets and rejects unlisted subdomains',()=>{
+ const q=new URL(queryUrl(media)).searchParams.get('query');
+ assert.equal(q.split(' OR ').length,5);
+ assert.ok(q.length<150);
+ assert.equal(scan([lead('other.vi.nl','PSV denkt aan Sam Voorbeeld')]).length,0);
+});
