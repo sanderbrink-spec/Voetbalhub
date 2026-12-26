@@ -8,6 +8,14 @@ import java.util.*;
 /** Updates the article rows in place, without rebuilding the screen or carousel. */
 public final class FeedPanel extends LinearLayout implements FeedRepository.Listener {
  private final Activity activity;private final LinearLayout rows;private final TextView status;private final ProgressBar spinner;private final HomeFeatureView.OpenArticle open;private final String category;private final boolean column;private final int startIndex,maxItems;
+ static String transferLabel(JSONObject article){
+  switch(article.optString("transferStatus")){
+   case "rumour": return "Transfergerucht";
+   case "denied": return "Gerucht ontkend";
+   case "confirmed": return "Transfer bevestigd";
+   default: return "";
+  }
+ }
  private Button retry;
  void artworkChanged(){rendered="";}
  private String rendered="";private boolean attached;
@@ -43,7 +51,9 @@ public final class FeedPanel extends LinearLayout implements FeedRepository.List
   int matching=0;
 
   for(JSONObject original:sorted){JSONObject row;try{row=ArticleArtwork.selected(activity,new JSONObject(original.toString()));}catch(Exception ignored){continue;}boolean isColumn="column".equalsIgnoreCase(row.optString("type"))||"column".equalsIgnoreCase(row.optString("category"))||"de derde helft".equalsIgnoreCase(row.optString("category"));if(column!=isColumn||!ids.add(row.optString("id"))||!headlines.add(row.optString("headline").trim().toLowerCase(Locale.ROOT)))continue;
-   String cat=row.optString("category").toLowerCase(Locale.ROOT),title=row.optString("headline").toLowerCase(Locale.ROOT);if(!column&&"Transfers".equals(category)&&!cat.contains("transfer")&&!title.matches(".*(transfer|contract|versterking|vertrek).*"))continue;
+   String transfer=transferLabel(row);
+   if("Geruchten".equals(category)&&!"rumour".equals(row.optString("transferStatus")))continue;
+   String cat=row.optString("category").toLowerCase(Locale.ROOT),title=row.optString("headline").toLowerCase(Locale.ROOT);if(!column&&"Transfers".equals(category)&&transfer.isEmpty()&&!cat.contains("transfer")&&!title.matches(".*(transfer|contract|versterking|vertrek).*"))continue;
    if(!column&&"Eredivisie".equals(category)&&!cat.contains("eredivisie"))continue;
    if(!column&&"Buitenland".equals(category)&&!cat.matches(".*(buitenland|premier league|bundesliga|serie a|la liga|champions|europa|conference).*"))continue;
    int presentationIndex=matching++;
@@ -52,7 +62,7 @@ public final class FeedPanel extends LinearLayout implements FeedRepository.List
    try{row.put("presentationIndex40",presentationIndex);}catch(Exception ignored){}
    NewsListCard card=new NewsListCard(activity,row,()->open.open(row));card.setTag(row.optString("id"));LayoutParams lp=new LayoutParams(-1,-2);lp.setMargins(dp(6),dp(4),dp(6),dp(5));rows.addView(card,lp);
   }
-  if(rows.getChildCount()==0&&startIndex==0){TextView empty=new TextView(activity);empty.setText("Er zijn nog geen berichten in deze rubriek.");empty.setTextColor(0xFFB5C9BB);empty.setPadding(dp(12),dp(12),dp(12),dp(12));rows.addView(empty);}
+  if(rows.getChildCount()==0&&startIndex==0){TextView empty=new TextView(activity);empty.setText("Geruchten".equals(category)?"Er zijn nu geen openstaande transfergeruchten.":"Er zijn nog geen berichten in deze rubriek.");empty.setTextColor(0xFFB5C9BB);empty.setPadding(dp(12),dp(12),dp(12),dp(12));rows.addView(empty);}
   final String keep=anchor;final int dy=offset;if(sc!=null&&keep!=null)rows.post(()->{for(int i=0;i<rows.getChildCount();i++){View child=rows.getChildAt(i);if(keep.equals(child.getTag())){int[] cp=new int[2],sp=new int[2];child.getLocationOnScreen(cp);sc.getLocationOnScreen(sp);sc.scrollBy(0,cp[1]-sp[1]-dy);break;}}});
  }
 }
