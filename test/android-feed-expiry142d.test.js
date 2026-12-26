@@ -11,7 +11,8 @@ const read=name=>fs.readFileSync(path.join(root,name+'.java'),'utf8');
 test('Android cache clock and preview deadlines use absolute time',()=>{
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'veldio-clock-'));
  try {
-  const file=path.join(dir,'ClockCheck.java');
+  const file=path.join(dir,'nl/voetbalhub/app/ClockCheck.java');
+  fs.mkdirSync(path.dirname(file),{recursive:true});
   fs.writeFileSync(file,read('FeedExpiry').replace('final class FeedExpiry',`
 class ClockCheck {
  public static void main(String[] args) {
