@@ -1,4 +1,5 @@
 'use strict';
+const {extract}=require('./editorial-transfer-rumours143');
 // Separate shadow-only GDELT connector. Never fetch publisher pages or publish.
 const {classifyHeadline}=require('./editorial-news-shadow143');
 const ATTRIBUTION='The GDELT Project — https://www.gdeltproject.org/';
@@ -45,10 +46,13 @@ function parseGdelt(payload,registry,now){
   u.hash='';for(const k of [...u.searchParams.keys()])if(/^utm_/i.test(k)||/^(fbclid|gclid)$/i.test(k))u.searchParams.delete(k);u.searchParams.sort();
   const url=u.href;if(seen.has(url)){counts.duplicate++;continue;}seen.add(url);
   const categories=classifyHeadline(a.title);
-  if(!categories.length)counts.unclassified++;
+  
   counts.accepted++;
   // seendate is discovery/index time, NOT verified publisher publication time.
-  results.push({url,sourceFamily:family,indexedAt:new Date(indexed).toISOString(),publishedAt:null,categories,classification:'metadata_hint_only',evidence:false,publicationAllowed:false});
+  const rumour=extract(a.title);
+  if(rumour&&!categories.includes('transfer'))categories.push('transfer');
+  if(!categories.length)counts.unclassified++;
+  results.push({url,...(rumour?{rumour}:{}),sourceFamily:family,indexedAt:new Date(indexed).toISOString(),publishedAt:null,categories,classification:'metadata_hint_only',evidence:false,publicationAllowed:false});
  }
  return {attribution:ATTRIBUTION,counts,results};
 }

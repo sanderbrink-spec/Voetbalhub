@@ -1,4 +1,5 @@
 'use strict';
+const {extract}=require('./editorial-transfer-rumours143');
 const {classifyHeadline}=require('./editorial-news-shadow143');
 const {scanGdelt,ATTRIBUTION}=require('./editorial-gdelt-shadow143');
 const FEED='https://data.gdeltproject.org/gdeltv3/gal/feed.rss';
@@ -25,10 +26,13 @@ function parseGal(xml,registry,now){
   u.hash='';for(const k of [...u.searchParams.keys()])if(/^utm_/i.test(k)||/^(fbclid|gclid)$/i.test(k))u.searchParams.delete(k);u.searchParams.sort();
   const url=u.href;if(seen.has(url)){counts.duplicate++;continue;}seen.add(url);
   if(results.length>=50){counts.truncated++;continue;}
-  const categories=classifyHeadline(textValue(title));if(!categories.length)counts.unclassified++;
+  const categories=classifyHeadline(textValue(title));
   counts.accepted++;
   // Feed retrieval time is not an article publication or index time.
-  results.push({url,sourceFamily:family,retrievedAt:new Date(now).toISOString(),indexedAt:null,publishedAt:null,categories,classification:'metadata_hint_only',evidence:false,publicationAllowed:false});
+  const rumour=extract(textValue(title));
+  if(rumour&&!categories.includes('transfer'))categories.push('transfer');
+  if(!categories.length)counts.unclassified++;
+  results.push({url,...(rumour?{rumour}:{}),sourceFamily:family,retrievedAt:new Date(now).toISOString(),indexedAt:null,publishedAt:null,categories,classification:'metadata_hint_only',evidence:false,publicationAllowed:false});
  }
  return {attribution:ATTRIBUTION,counts,results};
 }
