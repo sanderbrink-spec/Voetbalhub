@@ -116,9 +116,14 @@ print("PASS: packaged Android 16 WebView timeline, round label and expand/collap
 # Isolated debug emulator. No fixture is sent to the server or packaged in the app.
 from xml.sax.saxutils import escape
 adb("shell","am","force-stop",package)
+adb("shell","pm","clear",package)
+# Stop a fast live refresh overwriting the synthetic cache on emulator ethernet.
+adb("shell","settings","put","global","http_proxy","127.0.0.1:1")
+adb("shell","cmd","connectivity","airplane-mode","enable")
 adb("shell","svc","wifi","disable")
 adb("shell","svc","data","disable")
 try:
+    time.sleep(3)
     now_ms=int(adb("shell","date","+%s").strip())*1000
     def fixture(status):
         return dict(id="fixture-"+status, status="published", transferStatus=status,
@@ -133,12 +138,13 @@ try:
     adb("shell","run-as",package,"mkdir","-p","shared_prefs")
     subprocess.run(["adb","shell","run-as",package,"tee","shared_prefs/voetbalhub_editorial.xml"],
                    input=xml,text=True,stdout=subprocess.DEVNULL,check=True,timeout=15)
+    assert "Proefbericht rumour" in adb("shell","run-as",package,"cat","shared_prefs/voetbalhub_editorial.xml")
     adb("shell","am","start","-W","-n",package+"/nl.voetbalhub.app.MainActivity")
     assert device(descriptionContains="Proefbericht rumour").wait(timeout=20),device.dump_hierarchy()
     tab=device(textMatches="(?i)geruchten")
-    if not tab.exists:
+    if not tab.exists or tab.info["bounds"]["right"]>1040:
         bar=device(className="android.widget.HorizontalScrollView",instance=0)
-        bar.swipe("left")
+        device.swipe(950,bar.center()[1],100,bar.center()[1],0.35)
     assert tab.wait(timeout=5),device.dump_hierarchy()
     tab.click()
     assert tab.exists
@@ -155,5 +161,7 @@ try:
 finally:
     adb("shell","am","force-stop",package)
     adb("shell","pm","clear",package)
+    adb("shell","settings","put","global","http_proxy",":0")
+    adb("shell","cmd","connectivity","airplane-mode","disable")
     adb("shell","svc","data","enable")
     adb("shell","svc","wifi","enable")
