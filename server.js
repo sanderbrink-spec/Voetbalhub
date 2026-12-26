@@ -746,6 +746,10 @@ $('draft').onclick=async()=>{ $('draft').disabled=true;try{const r=await fetch('
   if (!authorizeRequest(req,res)) return;
   let body;
   try { body = await readBody(req); } catch (e) { return send(res, 400, { error: e.message === "body_too_large" ? "Verzoek te groot." : "Ongeldige JSON." }); }
+  if (url.pathname === '/editorial-quarter') {
+    const [status, result] = await require('./editorial-quarter').claim(client, body, runtime.revision());
+    return send(res, status, result);
+  }
   if(url.pathname==='/football-review'){
     try{return send(res,200,{snapshot:await football47.publish(body),published:true});}catch(e){return send(res,400,{error:e.message});}
   }

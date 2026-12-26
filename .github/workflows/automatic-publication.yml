@@ -112,8 +112,15 @@ jobs:
           exit 1
       - name: Remove any test-only report before a real production attempt
         run: rm -rf .automatic-output
+      - name: Claim automatic editorial quarter
+        id: quarter
+        if: ${{ vars.VELDIO_QUARTER_GUARD == 'true' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.actor == 'github-actions[bot]' && !inputs.validation_only && !inputs.sportmonks_only && !inputs.source_url)) }}
+        env:
+          HUB_API_SECRET: ${{ secrets.HUB_API_SECRET }}
+        run: node editorial-quarter.js
       - name: Collect official sources and publish checked stories with artwork
         id: production
+        if: ${{ success() && steps.quarter.outputs.decision != 'duplicate' }}
         env:
           EDITORIAL_DISCOVERY_ONLY: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[verify-editorial-sources]') }}
           EDITORIAL_SPORTMONKS_ONLY: ${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[sportmonks-ten]')) || (github.event_name == 'workflow_dispatch' && inputs.sportmonks_only) }}
@@ -129,11 +136,11 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: node scripts/automatic-publication.js
       - name: Diagnose publication desk bottlenecks (111B, read-only)
-        if: ${{ always() && hashFiles('scripts/editorial-desk-diagnostic111.js') != '' }}
+        if: ${{ always() && steps.quarter.outputs.decision != 'duplicate' && hashFiles('scripts/editorial-desk-diagnostic111.js') != '' }}
         run: node scripts/editorial-desk-diagnostic111.js .automatic-output/report.json .automatic-output/desk-diagnostic111.json
 
       - name: Preserve the verified public feed outside volatile Render storage
-        if: ${{ always() && !inputs.validation_only && github.event_name != 'push' }}
+        if: ${{ always() && steps.quarter.outcome != 'failure' && steps.quarter.outputs.decision != 'duplicate' && !inputs.validation_only && github.event_name != 'push' }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/feed-backup.js
@@ -152,7 +159,7 @@ jobs:
           if-no-files-found: error
 
       - name: Signal technical failures and unexplained zero publication
-        if: ${{ always() && !inputs.validation_only && !(github.event_name == 'push' && contains(github.event.head_commit.message, '[validate-editorial-generation]')) }}
+        if: ${{ always() && steps.quarter.outputs.decision != 'duplicate' && !inputs.validation_only && !(github.event_name == 'push' && contains(github.event.head_commit.message, '[validate-editorial-generation]')) }}
         uses: actions/github-script@v7
         with:
           script: |
