@@ -1,9 +1,139 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-21T01:33:44.571Z",
-  "count": 47,
-  "sha256": "50d89812663231b6789255ddc6f90a72a78e1fd7d3e83240391f6fabf78621c9",
+  "generatedAt": "2026-12-26T19:01:12.708Z",
+  "count": 48,
+  "sha256": "91aeec1dbea9f72057496c33d2974300f3387d71c51faac18926dc1c6368d5bd",
   "articles": [
+    {
+      "compactVerified": true,
+      "id": "4b598851-2bc8-5850-a751-2455e6db0057",
+      "matchId": "sm-19722034",
+      "articleKind": "score_update",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "James Maddison beslist Premier League-wedstrijd Tottenham tegen Bournemouth",
+      "standfirst": "Tottenham Hotspur won met 1-0 van AFC Bournemouth dankzij een doelpunt van James Maddison in de 12e minuut. De voorsprong bij rust bleef ongewijzigd.",
+      "body": [
+        "James Maddison opende de score al vroeg in de wedstrijd, in de 12e minuut, waardoor Tottenham Hotspur een voorsprong nam die ze niet meer uit handen gaven. Dit doelpunt bleek uiteindelijk beslissend in de Premier League-wedstrijd tegen AFC Bournemouth.",
+        "De ruststand was ook 1-0 in het voordeel van Tottenham Hotspur, wat aangeeft dat Bournemouth er niet in slaagde om terug te komen in de eerste helft. De zege verstevigt de positie van Tottenham in de competitie."
+      ],
+      "why_it_matters": "",
+      "category": "Premier League",
+      "publishedAt": "2026-12-26T19:01:10.503Z",
+      "match": {
+        "homeTeam": "Tottenham Hotspur",
+        "awayTeam": "AFC Bournemouth",
+        "homeScore": 1,
+        "awayScore": 0,
+        "playedAt": "2026-12-26",
+        "date": "2026-12-26T15:00:00.000Z",
+        "status": "FT",
+        "venue": {
+          "id": 281313,
+          "name": "Tottenham Hotspur Stadium",
+          "latitude": 51.604444,
+          "longitude": -0.066389
+        },
+        "venueId": 281313,
+        "venueName": "Tottenham Hotspur Stadium"
+      },
+      "verifiedFacts": [
+        "Tottenham Hotspur – AFC Bournemouth eindigde in 1-0.",
+        "Premier League, speelronde 17, gespeeld op 2026-12-26.",
+        "Ruststand 1-0.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 12 een doelpunt van James Maddison, waarna de stand 1-0 was. De Sportmonks-participantregistratie koppelt James Maddison als doelpuntenmaker aan Tottenham Hotspur.",
+        "Sportmonks registreerde voor Tottenham Hotspur 14 en voor AFC Bournemouth 11 bij schoten.",
+        "Sportmonks registreerde voor Tottenham Hotspur 4 en voor AFC Bournemouth 3 bij schoten op doel.",
+        "Sportmonks registreerde voor Tottenham Hotspur 5 en voor AFC Bournemouth 4 bij hoekschoppen.",
+        "Sportmonks registreerde voor Tottenham Hotspur 49% en voor AFC Bournemouth 51% bij balbezit."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "da54e6609d062da2b92a14571ed879974ea50ee2e1df2a9221ca5baed54a22c8",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "4eca32138d5d2a6877426ca38d3f048ebeb3b41ca6b58ce538f34fe65dc123e4",
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "da54e6609d062da2b92a14571ed879974ea50ee2e1df2a9221ca5baed54a22c8",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Tottenham Hotspur",
+            "AFC Bournemouth"
+          ],
+          "fixtureId": "sm-19722034",
+          "competition": "Premier League",
+          "fixtureStatus": "FT",
+          "lighting": "day",
+          "daypart": "twilight",
+          "venueName": "Tottenham Hotspur Stadium",
+          "venueId": 281313,
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "venue:281313",
+          "imageIdentity": "da54e6609d062da2b92a14571ed879974ea50ee2e1df2a9221ca5baed54a22c8"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
     {
       "compactVerified": true,
       "id": "e6c5181f-a5e9-50dc-aec2-7cbfcad96eca",
