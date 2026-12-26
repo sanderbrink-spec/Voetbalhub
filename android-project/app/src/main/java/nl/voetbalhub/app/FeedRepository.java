@@ -18,6 +18,35 @@ public final class FeedRepository {
  private static final ArrayList<Listener> listeners=new ArrayList<>();
  private static final java.util.concurrent.ExecutorService NETWORK=Executors.newFixedThreadPool(2);
  private static JSONObject snapshot;
+ private static long snapshotAt, nextDeadline;
+ private static final Runnable expiryCheck=FeedRepository::checkExpiry;
+ private static void install(JSONObject data,long timestamp)throws org.json.JSONException {
+  long next=Math.min(timestamp+CACHE_MAX_AGE_MS,FeedVisibility.nextDeadline(data));
+  if(next<=System.currentTimeMillis())throw new org.json.JSONException("Expired news");
+  snapshot=data;
+  snapshotAt=timestamp;
+  nextDeadline=next;
+  UI.removeCallbacks(expiryCheck);
+  UI.postDelayed(expiryCheck,Math.max(1,next-System.currentTimeMillis()));
+ }
+ private static void checkExpiry(){
+  if(snapshot==null)return;
+  long now=System.currentTimeMillis();
+  if(FeedExpiry.fresh(snapshotAt,now,CACHE_MAX_AGE_MS)&&now<nextDeadline){
+   UI.removeCallbacks(expiryCheck);
+   UI.postDelayed(expiryCheck,nextDeadline-now);
+   return;
+  }
+  JSONObject previous=snapshot;
+  snapshot=null;
+  UI.removeCallbacks(expiryCheck);
+  if(FeedExpiry.fresh(snapshotAt,now,CACHE_MAX_AGE_MS)&&
+     (!previous.has("rightsPolicyVersion")||PublicationPolicy.allows(previous))){
+   try{install(FeedVisibility.filter(previous),snapshotAt);}catch(org.json.JSONException ignored){}
+  }
+  if(snapshot==null)failed=true;
+  notifyListeners();
+ }
  private static boolean loading,failed,slow;
  private static long lastAttempt;
  private static int generation;
@@ -49,17 +78,21 @@ public final class FeedRepository {
  // The persisted bytes were already filtered against image rights and publication
  // policy at download time. A bounded age prevents indefinite stale articles.
  private static void restoreApprovedSnapshot(){
+  checkExpiry();
   if(snapshot!=null||context==null)return;
   android.content.SharedPreferences prefs=context.getSharedPreferences("voetbalhub_editorial",0);
-  long cachedAt=prefs.getLong(CACHE_AT,0),age=System.currentTimeMillis()-cachedAt;
-  if(cachedAt<=0||age<0||age>CACHE_MAX_AGE_MS)return;
+  long cachedAt=prefs.getLong(CACHE_AT,0);
+  if(!FeedExpiry.fresh(cachedAt,System.currentTimeMillis(),CACHE_MAX_AGE_MS))return;
   try{
    JSONObject stored=new JSONObject(prefs.getString(CACHE_KEY,"{}"));
-   if(ArticleArtwork.feedApproved(stored)&&stored.optJSONArray("articles")!=null)
-    snapshot=stored;
+   if(ArticleArtwork.feedApproved(stored)){
+    JSONObject approved=PublicationPolicy.articleFeed(stored);
+    if(approved!=null)install(FeedVisibility.filter(approved),cachedAt);
+   }
   }catch(org.json.JSONException ignored){}
  }
  public static void refresh(boolean force){
+  checkExpiry();
   if(context==null||loading||(!force&&pending!=null&&!pending.isDone())||
      (!force&&lastAttempt>0&&android.os.SystemClock.elapsedRealtime()-lastAttempt<30000))return;
   // An explicit retry replaces a slow request. Late responses from the old request
@@ -78,7 +111,11 @@ public final class FeedRepository {
    JSONObject result=null;
    try{
     JSONObject raw=new JSONObject(DeadlineHttp.get(address,45000,3000000,45000));
-    if(ArticleArtwork.feedApproved(raw))result=FeedVisibility.filter(PublicationPolicy.articleFeed(raw));
+    if(ArticleArtwork.feedApproved(raw)){
+     result=FeedVisibility.filter(PublicationPolicy.articleFeed(raw));
+     // Legacy articleFeed rebuilds its envelope. Preserve the verified image policy for offline use.
+     if(result!=null)result.put("imagePolicyVersion",raw.getInt("imagePolicyVersion"));
+    }
    }catch(Exception error){android.util.Log.w("VeldioFeed",error.getClass().getSimpleName());}
    final JSONObject data=result;
    UI.post(()->{
@@ -88,11 +125,13 @@ public final class FeedRepository {
     loading=false;slow=false;
     failed=data==null;
     if(data!=null){
-     snapshot=Branding.response(data);
+     try{
+      install(Branding.response(data),System.currentTimeMillis());
+     }catch(org.json.JSONException invalid){failed=true;notifyListeners();return;}
      // Only save validated and visibility-filtered articles, never raw API data.
      context.getSharedPreferences("voetbalhub_editorial",0).edit()
       .putString(CACHE_KEY,snapshot.toString())
-      .putLong(CACHE_AT,System.currentTimeMillis())
+      .putLong(CACHE_AT,snapshotAt)
       .remove("last_articles").putLong("last_fetch_at",System.currentTimeMillis()).apply();
     }
     notifyListeners();
