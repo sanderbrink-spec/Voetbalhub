@@ -71,3 +71,45 @@ test('142D: skipped monitor cannot consume a valid external slot',async()=>{
   assert.equal(guard.calls.length,2);
  }
 });
+
+test('142D: failed pre-slot schedule needs a fresh production check before recovery',async()=>{
+ const {tick}=await import('../infra/heartbeat142/worker.mjs');
+ const scheduledTime=Date.parse('2026-12-11T20:26:00Z');
+ const failed={status:'completed',event:'schedule',conclusion:'failure',created_at:new Date(scheduledTime-60000).toISOString()};
+ for(const [fresh,expected] of [
+  [[], 'watchdog_requested'],[[{status:'queued'}],'skipped'],
+  [[{...old,run_started_at:new Date(scheduledTime).toISOString()}],'skipped']
+ ]){
+  const f=fake([], [failed]);
+  const fetcher=async(url,init)=>{
+   const response=await f.fetcher(url,init);
+   if(f.calls.length===3){
+    assert.match(url,/automatic-publication\.yml\/runs/);
+    response.json=async()=>({workflow_runs:fresh});
+   }
+   return response;
+  };
+  const result=await tick(env,{fetcher,scheduledTime,now:scheduledTime+1000});
+  assert.equal(result.status,expected);
+  assert.equal(f.calls.filter(c=>c.method==='POST').length,expected==='skipped'?0:1);
+  if(expected!=='skipped')assert.match(f.calls.at(-1).url,/editorial-watchdog\.yml\/dispatches$/);
+ }
+ for(const change of [{event:'workflow_dispatch'},{event:'workflow_run'},{conclusion:'success'},
+   {created_at:new Date(scheduledTime).toISOString()}]){
+  const f=fake([],[{...failed,...change}]);
+  assert.equal((await tick(env,{fetcher:f.fetcher,scheduledTime,now:scheduledTime+1000})).reason,'watchdog_recent');
+  assert.equal(f.calls.length,2);
+ }
+ const dry=fake([],[failed]);
+ assert.equal((await tick({...env,ENABLE_DISPATCH:'false'},{fetcher:dry.fetcher,scheduledTime,now:scheduledTime+1000})).status,'dry_run');
+ assert.equal(dry.calls.length,3);
+});
+
+test('142D: API latency cannot dispatch an expired slot',async()=>{
+ const {tick}=await import('../infra/heartbeat142/worker.mjs');
+ const scheduledTime=Date.parse('2026-12-11T20:26:00Z');
+ const f=fake([],[]);
+ const clock=()=>scheduledTime+(f.calls.length===2?120000:1000);
+ assert.equal((await tick(env,{fetcher:f.fetcher,scheduledTime,clock})).reason,'invalid_external_slot');
+ assert.equal(f.calls.length,2);
+});
