@@ -54,3 +54,28 @@ test('short discovery query retains all five outlets and rejects unlisted subdom
  assert.ok(q.length<150);
  assert.equal(scan([lead('other.vi.nl','PSV denkt aan Sam Voorbeeld')]).length,0);
 });
+
+test('rumour artwork matches the actual subject, never implies a confirmed deal',()=>{
+ const fs=require('node:fs'),path=require('node:path');
+ const used=new Set();
+ const pick=(one,two,three)=>{
+  const [item]=scan([lead('vi.nl',one),lead('fcupdate.nl',two),lead('voetbalprimeur.nl',three)]);
+  const art=item.draft.cover;
+  assert.equal(art.publicationAllowed,false);
+  assert.match(art.caption,/AI-illustratie/);
+  const bytes=fs.readFileSync(path.resolve(__dirname,'..',art.file));
+  assert.equal(bytes.toString('ascii',8,12),'WEBP');
+  assert.equal(require('node:crypto').createHash('sha256').update(bytes).digest('hex'),art.sha256);
+  used.add(art.id);
+  return art.id;
+ };
+ const third='Sam Voorbeeld mogelijk naar PSV';
+ assert.equal(pick('PSV praat met Sam Voorbeeld','Sam Voorbeeld in gesprek met PSV',third),'gesprekken');
+ assert.equal(pick('Sam Voorbeeld vliegt naar PSV','Sam Voorbeeld reist af naar PSV',third),'vertrek');
+ assert.equal(pick('PSV volgt Sam Voorbeeld','Sam Voorbeeld in beeld bij PSV',third),'radar');
+ for(const club of ['PSV','Ajax','Feyenoord','FC Groningen','AZ','NEC']){
+  const name=pick('Sam Voorbeeld op weg naar '+club,club+' denkt aan Sam Voorbeeld','Sam Voorbeeld mogelijk naar '+club);
+  assert.ok(['radar','mysterie'].includes(name));
+ }
+ assert.equal(used.size,4);
+});
