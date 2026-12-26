@@ -2486,19 +2486,6 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
  const todayCount=published.filter(a=>Number.isFinite(Date.parse(a.publishedAt))&&new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Amsterdam'}).format(new Date(a.publishedAt))===today).length;
  const limit=validationOnly?3:Math.min(singlePublication?1:config.maxPerRun,Math.max(0,config.maxPerDay-todayCount));
  if(!limit&&!discoveryOnly){report.status='daily_limit';return report;}
- if(process.env.VELDIO_TRANSFER_NEWS==='true'&&!focusSourceUrl&&!validationOnly&&!discoveryOnly&&
-    process.env.EDITORIAL_SPORTMONKS_ONLY!=='true'&&expectedRevision){
-  try{
-   report.transfers=await require('./transfer-round143').processTransfers({api,verifyRevision,published,now,fetcher});
-   if(report.transfers.published){
-    const row=report.transfers.published;
-    report.published.push({...row,url:API+'/articles?id='+row.id});
-    for(const key of ['selected','approved','publicationAttempts','published'])report.counts[key]++;
-    report.routes.news.selected++;report.routes.news.published++;
-    if(report.published.length>=limit)return report;
-   }
-  }catch(error){report.processingErrors.push({topic:'Transfernieuws',stage:'publication',reason:error.message});}
- }
  const durable=discoveryOnly?{queue:new production.EditorialQueue()}:await production.openQueue({token:githubToken,branch:config.mediaBranch,fetcher,isolated:validationOnly});
  const docs=new Map(), attempts=new Map();
  async function load(url){
@@ -2744,6 +2731,19 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
   }catch(error){
    report.sourceErrors.push({source:'official men internationals',error:error.message});
   }
+ }
+ if(process.env.VELDIO_TRANSFER_NEWS==='true'&&!focusSourceUrl&&!validationOnly&&!discoveryOnly&&
+    process.env.EDITORIAL_SPORTMONKS_ONLY!=='true'&&expectedRevision){
+  try{
+   report.transfers=await require('./transfer-round143').processTransfers({api,verifyRevision,published,now,fetcher,documents:discovered});
+   if(report.transfers.published){
+    const row=report.transfers.published;
+    report.published.push({...row,url:API+'/articles?id='+row.id});
+    for(const key of ['selected','approved','publicationAttempts','published'])report.counts[key]++;
+    report.routes.news.selected++;report.routes.news.published++;
+    if(report.published.length>=limit)return report;
+   }
+  }catch(error){report.processingErrors.push({topic:'Transfernieuws',stage:'publication',reason:error.message});}
  }
  for(const doc of discovered.sort((a,b)=>editorialPriority(b)-editorialPriority(a)||(Date.parse(b.publishedAt)||0)-(Date.parse(a.publishedAt)||0))){
   const publishedTime=Date.parse(doc.publishedAt||'');

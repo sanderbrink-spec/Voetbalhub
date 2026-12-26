@@ -98,3 +98,18 @@ test('transfer: authenticated desk to Android feed and atomic correction in Redi
  assert.ok(feed[0].sources.length>=4);
  assert.equal((await processTransfers({...options,published:feed})).published,null);
 });
+test('transfer: a club statement queues a correction only for the matching open dossier',async()=>{
+ const p=make(),id=desk.topic(p.transfer);
+ const previous={...p,id,status:'published',editorialDraftId:'earlier',publishedAt:new Date(now-20000).toISOString()};
+ const doc={title:'PSV contracteert Sam Voorbeeld',text:'Voorbeeld '.repeat(40),url:'https://www.psv.nl/nieuws/test',publishedAt:new Date(now-1000).toISOString()};
+ assert.equal(desk.statement(previous,[doc],now).status,'confirmed');
+ assert.equal(desk.statement(previous,[{...doc,title:'PSV ontkent interesse in Sam Voorbeeld'}],now).status,'denied');
+ for(const change of [{title:'PSV contracteert Sam Voorbeeld?'},{url:'https://psv.nl.example.org/test'},{publishedAt:previous.publishedAt},{title:'PSV contracteert Sam Anders'}])
+  assert.equal(desk.statement(previous,[{...doc,...change}],now),null);
+ const writes=[];
+ await processTransfers({api:async(path,body)=>{if(body)writes.push(body);return {items:[]};},
+  verifyRevision:async()=>{},published:[previous],documents:[doc],now,scan:async()=>({results:[]})});
+ assert.equal(writes.length,1);
+ assert.equal(writes[0].approve,false);
+ assert.equal(writes[0].payload.transfer.previousDraft,'earlier');
+});

@@ -12,7 +12,7 @@ const clubs=new Map(Object.entries({
  'PEC Zwolle':'peczwolle.nl','NAC Breda':'nac.nl','Excelsior':'excelsiorrotterdam.nl','Telstar':'sctelstar.nl'
 }));
 const short=(v,n=100)=>typeof v==='string'?v.trim().slice(0,n):'';
-const normalize=v=>short(v).normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/\s+/g,' ');
+const normalize=v=>short(v,500).normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/\s+/g,' ');
 function topic(t){
  const hex=crypto.createHash('sha256').update(JSON.stringify([normalize(t.player),normalize(t.club)])).digest('hex');
  return hex.slice(0,8)+'-'+hex.slice(8,12)+'-5'+hex.slice(13,16)+'-a'+hex.slice(17,20)+'-'+hex.slice(20,32);
@@ -85,4 +85,25 @@ function artwork(article){
   imageUrl:url,imageSource:'Veldio',imageCredit:'Veldio',imageCaption:caption,imageReview:review,imageAssetId:id,
   imageRights:'cleared',imageVariants:[variant],imageRotation:{method:'approved-article-v69',selectedId:id,count:1,reason:'transfer-news'}}};
 }
-module.exports={fields,issue,artwork,serve,topic};
+function statement(article,documents,now){
+ const t=article.transfer;
+ if(!t?.player||!clubs.has(t.club))return null;
+ const valid=documents.filter(doc=>{
+  const time=Date.parse(doc.publishedAt);
+  return domain(doc.url)===clubs.get(t.club)&&time>Date.parse(article.publishedAt)&&
+   time<=now&&now-time<=86400000&&!doc.storedEvidenceSourceRun&&
+   typeof doc.text==='string'&&doc.text.length>=300&&
+   normalize(doc.title).includes(normalize(t.player));
+ });
+ for(const doc of valid.sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt))){
+  const title=doc.title;
+  if(/\?|mogelijk|zou |volgens|niet uitgesloten|ontkent niet|geen commentaar/i.test(title))continue;
+  const denied=/\b(ontkent|weerspreekt|spreekt .* tegen|geen interesse in)\b/i.test(title);
+  const confirmed=/\b(contracteert|verwelkomt|legt .* vast|tekent bij|neemt .* over)\b/i.test(title)&&
+   !/\b(geen|niet|vertrek|verlenging|verlengt|verhuurt)\b/i.test(title);
+  if(denied===confirmed)continue;
+  return {status:denied?'denied':'confirmed',url:doc.url,publishedAt:doc.publishedAt};
+ }
+ return null;
+}
+module.exports={statement,fields,issue,artwork,serve,topic};
