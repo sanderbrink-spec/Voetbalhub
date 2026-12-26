@@ -108,5 +108,21 @@ assert.equal(posted.length,1); // Only the earlier explicitly approved mock arti
 assert.deepEqual(errors,[]);
 assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth),false);
 console.log('49-loaded/0-visible regression passed: startup recovery, archive labels, explicit filters, reset and no automatic publication.');
+// Draft review on a narrow phone. Never send a real transfer.
+const transfer=await page.evaluate(()=>{
+ const p={articleKind:'transfer_news',transferStatus:'rumour',category:'Transfers',
+ transfer:{player:'Sam Voorbeeld',club:'PSV',cover:'radar',sourceChecks:[]},
+ draft:{headline:'Transfergerucht: Sam Voorbeeld in beeld bij PSV',body:[]},
+ sources:['vi.nl','voetbalprimeur.nl','fcupdate.nl'].map(host=>({url:'https://'+host+'/test'}))};
+ openOwnRecord({id:'local-transfer',status:'draft',revision:1,payload:p});
+ const active=!document.querySelector('#transferReview').hidden;
+ const count=payload().transfer.sourceChecks.length;
+ const cover=payload().transfer.cover;
+ document.querySelector('#editor').hidden=true;
+ openItem({});
+ return {active,count,cover,clean:!payload().transfer};
+});
+assert.deepEqual(transfer,{active:true,count:3,cover:'radar',clean:true});
+assert.deepEqual(errors,[]);
 await browser.close();await new Promise(r=>server.close(r));console.log('Mobile browser checks passed: queue, search, recovery, checkbox reset, image reset, preview, one explicit publish, no overflow or JS errors.');
 })().catch(e=>{console.error(e);process.exit(1)});

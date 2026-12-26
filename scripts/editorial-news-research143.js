@@ -1,6 +1,7 @@
 'use strict';
 // Read-only research: reuse existing official page reader and partner triage.
 // No publication, generated claims, source-authority overrides or AI calls.
+const {assign}=require('./newsroom-specialists128');
 const config=require('../automatic-editorial.json');
 const {articleUrl,scanOfficialIndexes}=require('./editorial-discovery53');
 const {classifyHeadline}=require('./editorial-news-shadow143');
@@ -10,7 +11,7 @@ const host=u=>new URL(u).hostname.replace(/^www\./,'');
 function identityKey(url){
  return url?.startsWith('https://www.ajax.nl/artikelen/')?url.replace(/\/$/,''):url;
 }
-function family(url){
+function sourceFamily(url){
  const domain=host(url);
  if(domain==='english.ajax.nl')return 'ajax.nl';
  if(['onsoranje.nl','eurojackpotknvbbeker.nl'].includes(domain))return 'knvb.nl';
@@ -22,7 +23,7 @@ function selectResearch(hints,limit=30){
  for(const h of hints){
   const url=canonical(h?.url);
   if(!url||!config.officialDomains.includes(host(url))||seen.has(identityKey(url)))continue;
-  seen.add(identityKey(url));const key=family(url);
+  seen.add(identityKey(url));const key=sourceFamily(url);
   if(!groups.has(key))groups.set(key,[]);
   groups.get(key).push({url,hintCategories:Array.isArray(h.categories)?h.categories:[]});
  }
@@ -120,6 +121,25 @@ function explicitDate(doc,url,now){
  }
  return parsed[0];
 }
+// These desks assign research work. A publisher or keyword cannot confirm a claim.
+function researchAssignment(doc,categories){
+ const assignment=assign({subject:doc.title});
+ const publisher=host(doc.url);
+ const beats=new Set();
+ if(categories.includes('transfer')||categories.includes('contract'))beats.add('transfers');
+ if(categories.includes('match'))beats.add('wedstrijd');
+ if(categories.includes('analysis'))beats.add('tactiek-en-data');
+ if(categories.includes('interview'))beats.add('achtergrond-en-interviews');
+ if(publisher==='keukenkampioendivisie.nl')beats.add('keuken-kampioen-divisie');
+ if(publisher==='eredivisie.nl')beats.add('eredivisie');
+ const international=['uefa.com','inter.it','liverpoolfc.com','ussoccer.com','ohleuven.com'].includes(publisher);
+ if(international&&/\b(?:nederlander|nederlandse (?:voetballer|aanvaller|verdediger|middenvelder|doelman)|dutch (?:player|forward|defender|midfielder|goalkeeper))\b/i.test(doc.title))beats.add('nederlanders-in-het-buitenland');
+ if(international)beats.add('internationaal');
+ if(['fcgroningen.nl','az.nl','ajax.nl','psv.nl','feyenoord.com','peczwolle.nl','fctwente.nl','fortunasittard.nl','willem-ii.nl'].includes(publisher))beats.add('regionaal');
+ beats.add('onderzoeksjournalistiek');
+ const [leadBeat,...supportBeats]=beats;
+ return {...assignment,leadBeat,supportBeats};
+}
 // Suppress syndicated leads, never infer independence from different hosts.
 function signature(text){
  const words=text.slice(0,24000).normalize('NFKC').toLowerCase().match(/[\p{L}\p{N}]+/gu)||[];
@@ -139,7 +159,11 @@ async function researchOfficial(hints,{now,reader,partnerFinder=()=>[],limit=30}
  if(!Number.isFinite(now)||typeof reader!=='function')throw TypeError('Explicit audit clock and reader required');
  const selected=selectResearch(hints,limit);
  const rows=await scanOfficialIndexes(selected.map(x=>({url:x.url})),async item=>{
-  const doc=await reader(item.url);
+  let doc;
+  try { doc=await reader(item.url); }
+  catch (error) {
+   return {url:item.url,status:'unavailable',categories:[],reason:String(error.message||error).slice(0,200)};
+  }
   if(!doc||canonical(doc.url)!==item.url||typeof doc.title!=='string'||!doc.title.trim()||typeof doc.text!=='string'||doc.text.trim().length<80)return {url:item.url,status:'unreadable',categories:[]};
   const date=explicitDate(doc,item.url,now);
   const categories=classifyHeadline(doc.title);
@@ -147,26 +171,74 @@ async function researchOfficial(hints,{now,reader,partnerFinder=()=>[],limit=30}
  });
  const results=rows.map((r,i)=>r.status==='fulfilled'?r.value:{url:selected[i].url,status:'unavailable',categories:[]});
  const dated=results.filter(r=>r.status==='current');
+ const documents=dated.map(r=>({...r.doc,publishedAt:r.publishedAt}));
+ const currentByUrl=new Map(dated.map(r=>[r.url,r]));
+ // A syndicated copy is not a second account, even on another domain.
+ // Keep text inside this audit; report counts and URLs only.
+ const bodyKey=text=>text.normalize('NFKC').toLowerCase().replace(/\s+/gu,' ').trim();
+ const bodies=new Map(dated.map(r=>[r.url,bodyKey(r.doc.text)]));
  const checked=new Map(dated.map(r=>[r.url,signature(r.doc.text)]));
  const syndication=new Set();
- const candidates=dated.map(r=>{
-  // Existing partner algorithm yields potential corroboration, NOT confirmed facts.
-  const possible=partnerFinder(r.doc,dated.map(d=>d.doc)).filter(p=>{
-   const url=canonical(p?.url);
-   if(!checked.has(url)||family(url)===family(r.url))return false;
-   if(!copied(checked.get(r.url),checked.get(url)))return true;
-   syndication.add([url,r.url].sort().join('|'));
-   return false;
-  });
-  return {url:r.url,sourceDate:r.publishedAt,categories:r.categories,partnerCandidates:[...new Set(possible.map(p=>canonical(p.url)))].slice(0,2),evidence:false,publicationAllowed:false};
+ const candidates=dated.map((r,index)=>{
+  // A proposal is only a lead. Require it to resolve to a page that actually
+  // passed this audit's identity, readability and freshness checks.
+  const possible=new Map(),own=sourceFamily(r.url);
+  const usedBodies=new Set([bodies.get(r.url)]);
+  let partnerStatus='no_candidate';
+  // The production ranker returns only its top two pages. If both belong
+  // to one publisher, try once more in memory without that publisher.
+  for(let pass=0;pass<2;pass++){
+   const pool=documents.filter(d=>sourceFamily(d.url)!==own&&!possible.has(sourceFamily(d.url))&&
+    !usedBodies.has(bodies.get(canonical(d.url))));
+   if(!pool.length)break;
+   let proposed;
+   try{proposed=partnerFinder(documents[index],pool);}
+   catch{possible.clear();partnerStatus='partner_lookup_failed';break;}
+   if(!Array.isArray(proposed))break;
+   let duplicate=false;
+   for(const p of proposed){
+    const verified=currentByUrl.get(canonical(p?.url));
+    if(!verified)continue;
+    const family=sourceFamily(verified.url);
+    if(family===own)continue;
+    const duplicateOf=[r.url,...possible.values()].find(url=>copied(checked.get(url),checked.get(verified.url)));
+    if(duplicateOf){
+     syndication.add([duplicateOf,verified.url].sort().join('|'));
+     duplicate=true;
+     continue;
+    }
+    if(possible.has(family)||usedBodies.has(bodies.get(verified.url))){duplicate=true;continue;}
+    usedBodies.add(bodies.get(verified.url));
+    possible.set(family,verified.url);
+    if(possible.size===2)break;
+   }
+   if(!duplicate||possible.size!==1)break;
+  }
+  if(possible.size)partnerStatus='candidate_only';
+  return {assignment:researchAssignment(r.doc,r.categories),url:r.url,sourceDate:r.publishedAt,categories:r.categories,partnerCandidates:[...possible.values()],partnerStatus,evidence:false,publicationAllowed:false};
  });
- const counts={syndicatedPairs:syndication.size,selected:selected.length,readable:results.filter(r=>r.doc).length,classified:results.filter(r=>r.categories.length).length,current:dated.length,withPartnerCandidates:candidates.filter(r=>r.partnerCandidates.length).length};
+ const counts={syndicatedPairs:syndication.size,duplicateCurrentTexts:dated.length-new Set(bodies.values()).size,selected:selected.length,readable:results.filter(r=>r.doc).length,classified:results.filter(r=>r.categories.length).length,current:dated.length,withPartnerCandidates:candidates.filter(r=>r.partnerCandidates.length).length,partnerLookupFailures:candidates.filter(r=>r.partnerStatus==='partner_lookup_failed').length};
  const statusCounts={};for(const r of results)statusCounts[r.status]=(statusCounts[r.status]||0)+1;
+ // Multi-label totals overlap. A matched publisher is still only a lead.
+ const byCategory={};
+ const partners=new Map(candidates.map(c=>[c.url,c.partnerStatus]));
+ for(const r of results)for(const category of r.categories.length?r.categories:['unclassified']){
+  const bucket=byCategory[category]??={selected:0,current:0,withPartnerCandidates:0,lookupFailures:0,withheld:{}};
+  bucket.selected++;
+  if(r.status!=='current')bucket.withheld[r.status]=(bucket.withheld[r.status]||0)+1;
+  else {
+   bucket.current++;
+   if(partners.get(r.url)==='candidate_only')bucket.withPartnerCandidates++;
+   if(partners.get(r.url)==='partner_lookup_failed')bucket.lookupFailures++;
+  }
+ }
+ const reviewLog=results.map(r=>({url:r.url,status:r.status,reason:r.reason||r.status,
+  action:r.status==='current'?'assigned_for_fact_check':'withheld_from_assignment'}));
  const audit=results.map(({url,status,reason,categories,publishedAt})=>({
   url,status,reason:reason??null,categories,publishedAt:publishedAt??null,
   partnerCount:status==='current'?candidates.find(c=>c.url===url).partnerCandidates.length:null
  }));
- return {counts,statusCounts,candidates,audit};
+ return {counts,statusCounts,candidates,reviewLog,byCategory,audit};
 }
 async function supplementResearch(report,{now,officialScanner,limit=30}={}){
  const before=selectResearch(report.results,limit).length;
@@ -175,4 +247,4 @@ async function supplementResearch(report,{now,officialScanner,limit=30}={}){
  const hints=[...report.results,...reserve.results];
  return {hints,supplement:{source:reserve.source,status:reserve.status,requests:reserve.requests,counts:reserve.counts,sources:reserve.sources},before,after:selectResearch(hints,limit).length};
 }
-module.exports={selectResearch,strictDate,explicitDate,researchOfficial,supplementResearch};
+module.exports={researchAssignment,selectResearch,strictDate,explicitDate,researchOfficial,supplementResearch};

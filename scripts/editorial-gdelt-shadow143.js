@@ -1,4 +1,5 @@
 'use strict';
+const {extract}=require('./editorial-transfer-rumours143');
 // Separate shadow-only GDELT connector. Never fetch publisher pages or publish.
 const {classifyHeadline}=require('./editorial-news-shadow143');
 const ATTRIBUTION='The GDELT Project — https://www.gdeltproject.org/';
@@ -21,8 +22,12 @@ function queryUrl(registry){
  if(!hosts.length)return null;
  if(hosts.length>10)throw Error('Maximum ten source hosts per request');
  const url=new URL(ENDPOINT);
- const domain=hosts.map(h=>'domainis:'+h).join(' OR ');
- url.search=new URLSearchParams({query:hosts.length===1?domain:'('+domain+')',mode:'artlist',format:'json',timespan:'24h',sort:'datedesc',maxrecords:String(LIMIT)});
+ // Combine approved bare/www pairs in the provider query only.
+ // parseGdelt still validates every returned hostname against the exact registry.
+ const terms=hosts.filter(h=>!h.startsWith('www.')||!hosts.includes(h.slice(4)))
+  .map(h=>hosts.includes('www.'+h)?'domain:'+h:'domainis:'+h);
+ const domain=terms.join(' OR ');
+ url.search=new URLSearchParams({query:terms.length===1?domain:'('+domain+')',mode:'artlist',format:'json',timespan:'24h',sort:'datedesc',maxrecords:String(LIMIT)});
  return url.href;
 }
 function parseSeen(value){
@@ -45,10 +50,13 @@ function parseGdelt(payload,registry,now){
   u.hash='';for(const k of [...u.searchParams.keys()])if(/^utm_/i.test(k)||/^(fbclid|gclid)$/i.test(k))u.searchParams.delete(k);u.searchParams.sort();
   const url=u.href;if(seen.has(url)){counts.duplicate++;continue;}seen.add(url);
   const categories=classifyHeadline(a.title);
-  if(!categories.length)counts.unclassified++;
+  
   counts.accepted++;
   // seendate is discovery/index time, NOT verified publisher publication time.
-  results.push({url,sourceFamily:family,indexedAt:new Date(indexed).toISOString(),publishedAt:null,categories,classification:'metadata_hint_only',evidence:false,publicationAllowed:false});
+  const rumour=extract(a.title);
+  if(rumour&&!categories.includes('transfer'))categories.push('transfer');
+  if(!categories.length)counts.unclassified++;
+  results.push({url,...(rumour?{rumour}:{}),sourceFamily:family,indexedAt:new Date(indexed).toISOString(),publishedAt:null,categories,classification:'metadata_hint_only',evidence:false,publicationAllowed:false});
  }
  return {attribution:ATTRIBUTION,counts,results};
 }
