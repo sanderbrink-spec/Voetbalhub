@@ -284,11 +284,13 @@ const europeanEditorial=require('./editorial-match55').europeanRegistry({
 const contactHandler=require("./contact-mail").createContactHandler({redis:client});
 const quizHandler=require("./quiz39/service").create({redis:client,football:football47});
 function publicationId(record) {
+  if(record.payload.articleKind==='transfer_news')return require('./transfer-desk143').topic(record.payload.transfer);
   if (!record.payload.matchId) return record.payload.replacePreviewId || record.id.slice(14);
   const hash = require('node:crypto').createHash('sha256').update(record.payload.matchId).digest('hex');
   return hash.slice(0,8)+'-'+hash.slice(8,12)+'-5'+hash.slice(13,16)+'-a'+hash.slice(17,20)+'-'+hash.slice(20,32);
 }
 async function automaticEvidenceIssue(payload) {
+  if(payload?.articleKind==='transfer_news')return require('./transfer-desk143').issue(payload);
   const matchArticle = ['match_report', 'score_update'].includes(payload?.articleKind);
   if (matchArticle && !payload.matchId) return 'Wedstrijdpublicatie vereist een geregistreerd wedstrijd-ID.';
   const newsArticle = ['preview','announcement'].includes(payload?.articleKind);
@@ -383,6 +385,7 @@ async function handle(req, res) {
   }
   if (req.method === "GET" && url.pathname === "/beeldcollectie")
     return send(res, 410, {error:"De illustraties verschijnen bij Veldio-artikelen."});
+  if(require('./transfer-desk143').serve(req,res,url.pathname))return;
   if(require("./image-library49").serve(req,res,url.pathname))return;
   if(require("./media43").serve(req,res,url.pathname))return;
   if(await quizHandler(req,res))return;
@@ -956,6 +959,7 @@ $('draft').onclick=async()=>{ $('draft').disabled=true;try{const r=await fetch('
       } catch(error) { return send(res,error.status||500,{error:error.status?error.message:"Concept niet beschikbaar."}); }
     }
     if(reviewedDraft)body={...reviewedDraft.payload,approved:body.approved};
+    if(body.articleKind==='transfer_news'&&!reviewedDraft)return send(res,400,{error:'Beoordeeld transferdossier vereist.'});
     if ((body.matchId || body.primaryAuthority || ["match_report", "score_update", "preview", "announcement"].includes(body.articleKind)) && !reviewedDraft)
       return send(res,400,{error:"Automatische publicatie vereist een goedgekeurd concept."});
     const automaticIssue = await automaticEvidenceIssue(body);
@@ -967,6 +971,19 @@ $('draft').onclick=async()=>{ $('draft').disabled=true;try{const r=await fetch('
     try { feedLifecycle = require("./feed-policy").publicationLifecycle(body.feedLifecycle); }
     catch(error) { return send(res,400,{error:error.message}); }
     let replacementRaw, replacement;
+    if(body.articleKind==='transfer_news'){
+      const id=publicationId(reviewedDraft);
+      replacementRaw=await client.get('article:'+id);
+      replacement=replacementRaw&&JSON.parse(replacementRaw);
+      if(replacement?.editorialDraftId===reviewedDraft.id)return send(res,200,{status:'published',article:replacement});
+      if(body.transferStatus==='rumour'){
+        if(replacement)return send(res,409,{error:'Dit transferdossier bestaat al.'});
+      }else if(!replacement||replacement.articleKind!=='transfer_news'||replacement.status!=='published'||
+         replacement.transferStatus!=='rumour'||replacement.editorialDraftId!==body.transfer.previousDraft||
+         Date.parse(body.transfer.reviewedAt)<=Date.parse(replacement.transfer.reviewedAt)){
+        return send(res,409,{error:'Deze update past niet meer bij het openstaande gerucht.'});
+      }
+    }
     if (body.replacePreviewId) {
       if (!reviewedDraft || body.articleKind !== 'preview' || !/^uefa-\d+$/.test(body.fixture?.id || '') ||
           !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(body.replacePreviewId) ||
@@ -1035,14 +1052,29 @@ $('draft').onclick=async()=>{ $('draft').disabled=true;try{const r=await fetch('
       return send(res,409,{error:"Voorbeschouwing verlopen: de aftrap is bereikt."});
     const now = new Date().toISOString();
     const article = { ...(compactVerified ? {compactVerified:true} : {}), ...(feedLifecycle ? {feedLifecycle} : {}), id: reviewedDraft ? publicationId(reviewedDraft) : crypto.randomUUID(), ...(body.matchId ? {matchId:body.matchId} : {}), ...(body.articleKind ? {articleKind:body.articleKind} : {}), ...(body.imageCategory ? {imageCategory:body.imageCategory} : {}), status: "published", author: "Veldio Redactie", headline: d.headline.slice(0,200), standfirst: d.standfirst.slice(0,500), body: publishBody.slice(0,5), why_it_matters: String(d.why_it_matters || "").slice(0,1000), category: String(body.category || "Voetbal").slice(0,80), publishedAt: now, ...(body.match ? {match: body.match} : {}), ...(reviewedDraft && body.fixture ? {fixture:body.fixture} : {}), verifiedFacts: facts, sources, editorialChecks: requiredChecks.reduce((out, key) => (out[key] = true, out), {}), ...(imageUrl ? {imageUrl,imageSource,imageCredit,imageRights,imageReview:body.imageReview} : {imageRights}), autoPublish: false };
+    if(body.articleKind==='transfer_news'){
+      const {player,club,cover,reviewedAt}=body.transfer;
+      Object.assign(article,{transferStatus:body.transferStatus,transfer:{player,club,cover,reviewedAt},editorialDraftId:reviewedDraft.id});
+    }
     if (reviewedDraft) Object.assign(article,require('./editorial-recovery-desk').publicationExampleMetadata(article,reviewedDraft.payload));
     if (replacement) {
+      if(body.articleKind==='transfer_news'){
+        const oldSources=replacement.sources.filter(s=>!sources.some(n=>n.url===s.url));
+        article.sources=[...sources,...oldSources];
+        article.originalPublishedAt=replacement.publishedAt;
+        article.updatedAt=now;
+        const written=await require('./editorial-revisions64').archiveAndReplace(client,'article:'+article.id,
+          'article-revision:transfer:'+article.id+':'+replacement.editorialDraftId,replacementRaw,article);
+        if(Number(written)!==1)return send(res,409,{error:'Transferbericht intussen gewijzigd.'});
+      }else{
       Object.assign(article,{publishedAt:replacement.publishedAt,updatedAt:now,editorialDraftId:reviewedDraft.id});
       const written=await require("./editorial-revisions64").archiveAndReplace(client,"article:"+article.id,
         "article-revision:preview:"+article.id,replacementRaw,article);
       if (Number(written)!==1) return send(res,409,{error:"De bestaande voorbeschouwing is intussen gewijzigd."});
+      }
     } else {
       const written=await client.set("article:" + article.id, JSON.stringify(article), {NX:true});
+      if(written===null&&body.articleKind==='transfer_news')return send(res,409,{error:'Transferdossier bestaat al.'});
       if(written===null){const existing=await client.get("article:"+article.id);return send(res,200,{status:"published",article:JSON.parse(existing)});}
     }
     if(reviewedDraft) { try {await require("./editorial-drafts").markPublished(client,reviewedDraft,article.id);} catch {console.warn("Published article retained; draft status update deferred.");} }

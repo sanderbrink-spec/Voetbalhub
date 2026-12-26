@@ -17,4 +17,4 @@ function suggestCover(item){
   caption:'AI-illustratie bij een onbevestigd transfergerucht. '+description,
   publicationAllowed:false};
 }
-module.exports={suggestCover};
+module.exports={suggestCover,covers};
