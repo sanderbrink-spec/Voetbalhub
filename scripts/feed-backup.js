@@ -21,6 +21,11 @@ async function main() {
   const feed = await json(endpoint);
   const articles = Array.isArray(feed) ? feed : feed.articles;
   const archive = buildArchive(articles);
+  // Refresh priorities even when the archive itself has not changed.
+  if (process.env.GITHUB_ACTIONS === 'true') {
+    try { require('./stadium-briefs142d').report(archive.articles); }
+    catch { console.warn('::warning::Stadionoverzicht ontbreekt. De back-up gaat door.'); }
+  }
   let current, sha;
   try {
     const file = await json(api+'?ref='+encodeURIComponent(branch), {headers});
