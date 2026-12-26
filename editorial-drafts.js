@@ -32,6 +32,7 @@ function cleanPayload(value={}){
   Number.isFinite(Date.parse(incomingFixture.date));
  const fixture=(uefaPreview||clubPreview)?incomingFixture:null;
  return {
+  ...require('./transfer-desk143').fields(value),
   draft:{headline:String(d.headline||'').trim().slice(0,200),standfirst:String(d.standfirst||'').trim().slice(0,700),body:Array.isArray(d.body)?d.body.filter(x=>typeof x==='string').map(x=>x.trim().slice(0,6000)).filter(Boolean).slice(0,5):[],why_it_matters:String(d.why_it_matters||'').slice(0,1000)},
   ...(fixture ? {fixture:clubPreview?{
    id:fixture.id,competition:'eredivisie',status:'NS',

@@ -1,0 +1,14 @@
+'use strict';
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const {parseGal,scanWithFallback,FEED}=require('./editorial-gal-shadow143');
+const {retryAfterAt}=require('./editorial-gdelt-shadow143');
+const now=Date.parse('2026-12-14T12:00:00Z');
+const registry=[{hostname:'club.example',family:'club',metadataAllowed:true,approvalRef:'fixture'}];
+const rss='<rss version="2.0"><channel><item><title><![CDATA[Trainer reageert]]></title><link>https://club.example/news?a=1&amp;b=2</link></item><item><title>Transfer</title><link>https://other.example/1</link></item></channel></rss>';
+test('RSS hints do not imply publication date or evidence',()=>{const r=parseGal(rss,registry,now);assert.equal(r.counts.accepted,1);assert.equal(r.counts.unapproved,1);assert.equal(r.results[0].url,'https://club.example/news?a=1&b=2');assert.deepEqual(r.results[0].categories,['coach','interview']);assert.equal(r.results[0].publishedAt,null);assert.equal(r.results[0].indexedAt,null);assert.equal(r.results[0].evidence,false);assert.equal(r.results[0].publicationAllowed,false);});
+test('reject XML entity declarations and HTML error pages',()=>{assert.throws(()=>parseGal('<!DOCTYPE rss><rss></rss>',registry,now));assert.throws(()=>parseGal('<html>error</html>',registry,now));});
+test('minimum cooldown and provider retry after',()=>{assert.equal(retryAfterAt(null,now),now+900000);assert.equal(retryAfterAt('1800',now),now+1800000);});
+test('429 sends one DOC and one official RSS request without immediate DOC retry',async()=>{const calls=[];const r=await scanWithFallback(registry,{now,fetcher:async url=>{calls.push(url);return url===FEED?new Response(rss):new Response('limited',{status:429,headers:{'retry-after':'1800'}});}});assert.equal(calls.length,2);assert.equal(calls[1],FEED);assert.equal(r.docRetryAt,now+1800000);assert.equal(r.counts.accepted,1);assert.equal(r.source,'gal_rss');});
+test('caller cooldown skips DOC network request',async()=>{const r=await scanWithFallback(registry,{now,blockedUntil:now+900000,fetcher:async url=>{assert.equal(url,FEED);return new Response(rss);}});assert.equal(r.requests,1);});
+test('failed reserve remains a failure',async()=>{await assert.rejects(scanWithFallback(registry,{now,fetcher:async url=>new Response('unavailable',{status:url===FEED?503:429})}),/GAL HTTP 503/);});
