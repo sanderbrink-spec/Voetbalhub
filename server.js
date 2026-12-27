@@ -341,8 +341,10 @@ async function automaticEvidenceIssue(payload) {
       domestic: competition => football47.get(competition),
       recent: competition => football47.editorialRecent(competition)
     });
-    if (!registration.matchesRegistration(payload, fixtures, Date.now()))
-      return 'De primaire wedstrijdregistratie bevestigt de aangeleverde feiten niet.';
+    const registeredPayload=await require('./editorial-match-evidence122').currentNarrativeReceipt(payload,
+      url=>require('./scripts/automatic-publication').officialPage(url));
+    if (!registeredPayload||!registration.matchesRegistration(registeredPayload, fixtures, Date.now()))
+      return 'De wedstrijdregistratie of het officiële clubverslag bevestigt de aangeleverde feiten niet.';
     if (payload.sources[0].url === require('./editorial-match55').FD &&
         !payload.draft?.body?.some(p => typeof p === 'string' && p.includes(require('./football-results52').CREDIT)))
       return 'Verplichte bronvermelding ontbreekt.';

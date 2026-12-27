@@ -112,8 +112,52 @@ function verifiedArbitrationFacts(doc) {
      !/did not agree with the VAR[^.!?]{0,150}(?:committed a foul|no penalty)/i.test(review)) return [];
  return ['Volgens het officiële wedstrijdverslag onderbrak de scheidsrechter een kansrijke aanval voor een VAR-beoordeling en gaf hij na het bekijken van de beelden geen strafschop.'];
 }
+// Narrow fallback for FC Groningen's narrative report template. It neither
+// invents a goal register nor substitutes prose for the independent match data.
+function narrativeEvidence(record,doc,now){
+ const match=record?.match;
+ if(record?.category!=='Eredivisie'||!match||!officialUrl(doc?.url)||
+    !/^https:\/\/(?:www\.)?fcgroningen\.nl\/nieuws\/[a-z0-9-]+\/$/i.test(doc.url)||
+    ![match.homeTeam,match.awayTeam].includes('FC Groningen')||
+    typeof doc.text!=='string'||doc.text.length<300||doc.text.length>14000||
+    !Array.isArray(record.verifiedFacts)||record.verifiedFacts.length>=20)return null;
+ if(/\b(?:vrouwen|women|u[12]\d|onder\s+\d+|jeugd|toss|voorbeschouwing|vooruitblik|preview|ticket\w*|kaartverkoop)\b/i.test(doc.title||''))return null;
+ const played=Date.parse(record.publishedAt||''), published=Date.parse(doc.publishedAt||'');
+ if(![now,played,published].every(Number.isFinite)||!String(doc.publishedAt).includes('T')||
+    published<played+90*60000||published>now||now-played>48*3600000)return null;
+ const day=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Amsterdam'});
+ if(day.format(new Date(played))!==day.format(new Date(published)))return null;
+ const content=normalized(doc.text);
+ const head=content.slice(0,700);
+ const pair=new RegExp('(?:^|\\s)'+escape(normalized(match.homeTeam))+'\\s*[-–]\\s*'+escape(normalized(match.awayTeam))+'(?=\\s|[.,])','i').exec(head);
+ if(!pair)return null;
+ const afterPair=head.slice(pair.index+pair[0].length);
+ const stated=/(?:\(|(?:eindigde|gewonnen|winst|langste eind)[^.!?]{0,40})\s*(\d{1,2})\s*[-–]\s*(\d{1,2})(?=\)|\s|[.,])/i.exec(afterPair);
+ if(!stated||Number(stated[1])!==match.homeScore||Number(stated[2])!==match.awayScore)return null;
+ const turning=require('./editorial-match-turning-point143');
+ const lead=turning.leadContext(record);
+ if(!lead?.previous||lead.previous.home!==lead.previous.away||lead.previous.home===0||lead.decisive.ownGoal)return null;
+ const goals=turning.checkedGoals(record);
+ const player=normalized(lead.decisive.player);
+ if(!/^[A-Za-z][A-Za-z .'-]{2,65}$/.test(player))return null;
+ const surname=player.split(/\s+/).at(-1);
+ const owners=new Set(goals.map(g=>normalized(g.player))
+  .filter(name=>name.split(/\s+/).at(-1).toLowerCase()===surname.toLowerCase()));
+ if(owners.size!==1||surname.length<4)return null;
+ const score=lead.decisive.home+'\\s*[-–]\\s*'+lead.decisive.away;
+ // Require an explicit equalizer, then regained lead, and the same decisive
+ // scorer and score in an unambiguous single deflection clause. Nothing else
+ // (e.g. form streaks, assists or the original shooter's identity) is admitted.
+ const passage=new RegExp('\\bmaakte[^.!?]{0,125}\\bgelijk\\b[^.!?]{0,125}[.!?][\\s\\S]{0,650}?\\bpak(?:te|ten)\\b[^.!?]{0,75}\\bweer de leiding\\b[^.!?]{0,100}[.!?]\\s*([^.!?]{0,180}?\\bvan richting veranderd door\\s+(?:'+escape(player)+'|(?:[A-Za-z]+ ){0,2}'+escape(surname)+')(?=\\s|[,.;])[^.!?]{0,125}[:;]\\s*'+score+')(?=[.!?]|$)','i').exec(content);
+ if(!passage||/\b(?:geen|niet|mogelijk|zou)\b/i.test(passage[1]))return null;
+ const fact='Volgens het officiële clubverslag veranderde '+lead.decisive.player+
+  ' een schot van richting bij de treffer voor '+lead.decisive.home+'-'+lead.decisive.away+'.';
+ return {...record,verifiedFacts:[...record.verifiedFacts,fact],sources:[...record.sources,{url:doc.url}],
+  matchEvidence:{url:doc.url,publishedAt:doc.publishedAt,text:doc.text,title:doc.title,kind:'corroborated_narrative'}};
+}
 function attach(record,doc,now=Date.now()){
- const verified=evidence(record,doc,now);if(!verified)return null;
+ const verified=evidence(record,doc,now);
+ if(!verified)return narrativeEvidence(record,doc,now);
  const primaryGoals = record.verifiedFacts.filter(fact => /waarna de stand/.test(fact));
  if (primaryGoals.length && verified.events.some((event, index) => {
   const minute = event.minute + (event.extra ? '+'+event.extra : '');
@@ -132,4 +176,16 @@ function attach(record,doc,now=Date.now()){
    text:doc.text,title:doc.title
   }};
 }
-module.exports={evidence,attach,officialUrl,verifiedDisciplinaryFacts};
+const hasNarrativeFact=record=>Array.isArray(record?.verifiedFacts)&&record.verifiedFacts.some(f=>
+ /^Volgens het officiële clubverslag veranderde .+ een schot van richting bij de treffer voor \d{1,2}-\d{1,2}\.$/.test(f));
+async function currentNarrativeReceipt(payload,load){
+ if(!hasNarrativeFact(payload))return payload;
+ const url=payload.matchEvidence?.url;
+ if(!officialUrl(url)||!/^https:\/\/(?:www\.)?fcgroningen\.nl\/nieuws\/[a-z0-9-]+\/$/i.test(url))return null;
+ try{
+  const fresh=await load(url);
+  if(fresh?.url!==url||fresh.publishedAt!==payload.matchEvidence.publishedAt)return null;
+  return {...payload,matchEvidence:{url:fresh.url,title:fresh.title,text:fresh.text,publishedAt:fresh.publishedAt}};
+ }catch{return null;}
+}
+module.exports={evidence,attach,officialUrl,verifiedDisciplinaryFacts,currentNarrativeReceipt};

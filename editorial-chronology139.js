@@ -88,4 +88,4 @@ function halfTimeNarrativeIssues(record={},draft={}) {
  return [...new Set(issues)];
 }
 
-module.exports={halfTimeNarrativeIssues};
+module.exports={halfTimeNarrativeIssues,goalFacts,goalSequenceIssues};
