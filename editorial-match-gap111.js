@@ -1,7 +1,7 @@
 'use strict';
 // Publicatiedesk 111A: remove an unverified numerical goal-to-goal gap only
 // when two exact, distinct source-receipted goals are identifiable in the
-// same sentence. No new event, scorer, score or minute is ever manufactured.
+// same sentence or adjacent paragraphs. No new event, scorer, score or minute is ever manufactured.
 // This is a copyedit only: the normal factual and 85/90 reviews still run.
 
 const GAP=/\b(?:[\p{L}]+|\d+)\s+minut(?:en|e)\s+(?:later|daarna|verder)\b/giu;
@@ -31,17 +31,51 @@ function eventNamedAndScored(text,goal){
  if(!text.toLocaleLowerCase('nl').includes(goal.player.toLocaleLowerCase('nl')))return false;
  return new RegExp('(?<!\\d)'+goal.home+'\\s*[-–‑]\\s*'+goal.away+'(?!\\d)','u').test(text);
 }
+// Across paragraphs, require two adjacent events with explicit player and
+// minute. Drop the relative claim, never calculate a replacement interval.
+function timedGoal(sentence,events){
+ const times=[...sentence.matchAll(/\b(?:minuut\s+(\d{1,3})|(\d{1,3})(?:e|ste|de)\s+minuut)\b/giu)];
+ if(times.length!==1||sentence.includes('+'))return;
+ const minute=Number(times[0][1]||times[0][2]);
+ const names=events.filter(e=>{
+  const escaped=e.player.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  return new RegExp('(?<![\\p{L}\\p{N}])'+escaped+'(?![\\p{L}\\p{N}])','iu').test(sentence);
+ });
+ const matches=names.filter(e=>e.minute===minute&&!e.extra);
+ if(matches.length!==1||new Set(names.map(e=>e.player)).size!==1)return;
+ const goal=matches[0];
+ for(const score of sentence.matchAll(/\b(\d+)\s*[-–‑]\s*(\d+)\b/g))
+  if(+score[1]!==goal.home||+score[2]!==goal.away)return;
+ return goal;
+}
+function adjacentGoals(previous,current,events,record){
+ if(typeof previous!=='string'||!/^\s*(?:\d+|[\p{L}]+)\s+minuten\s+(?:later|daarna|verder)\b/iu.test(current))return false;
+ const sentences=previous.trim().split(/(?<=[.!?])\s+/u);
+ if(sentences.length>2)return false;
+ const a=timedGoal(sentences.at(-1),events)||
+  (sentences.length===2&&/\b(?:ruststand|bij rust|dit doelpunt|zijn doelpunt)\b/i.test(sentences[1])&&
+   !/\bminuut\b/i.test(sentences[1])&&timedGoal(sentences[0],events));
+ const b=timedGoal(current,events);
+ if(!a||!b||a.minute<46||b.minute>90||a.minute>=b.minute)return false;
+ if(events.indexOf(b)!==events.indexOf(a)+1||
+    b.home<a.home||b.away<a.away||b.home+b.away!==a.home+a.away+1)return false;
+ return !require('./editorial-chronology139').halfTimeNarrativeIssues(record,{body:[]}).length;
+}
 function repairUnsupportedGoalGap111(draft,record) {
  if(!draft||!Array.isArray(draft.body))return draft;
  const events=verifiedGoals(record);
  if(events.length<2)return draft;
  let changed=false;
- const body=draft.body.map(paragraph=>{
+ const body=draft.body.map((paragraph,i)=>{
   if(typeof paragraph!=='string'||!GAP.test(paragraph)){GAP.lastIndex=0;return paragraph;}
   GAP.lastIndex=0;
   const sentences=paragraph.split(/(?<=[.!?])\s+/u);
   const revised=sentences.map((sentence,index)=>{
    const next=sentence.replace(GAP,(phrase,offset)=>{
+    if(index===0&&offset===0&&adjacentGoals(draft.body[i-1],sentence,events,record)){
+     changed=true;
+     return 'Daarna';
+    }
     const before=sentence.slice(0,offset),after=sentence.slice(offset+phrase.length);
     const localPrevious=events.filter(e=>eventNamedAndScored(before,e));
     // A new sentence commonly starts with an unsupported interval. Only
