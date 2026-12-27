@@ -6,6 +6,21 @@ const BASE='https://voetbalhub-redactie.onrender.com';
 const REPO='sanderbrink-spec/Voetbalhub';
 const DAY=86400000;
 const normalize=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+// Fixed rolling windows. Feed inventory only, never infer approval from a run.
+function publicationWindow(articles,now=Date.now()){
+ const unique=new Map();
+ for(const a of articles){
+  const at=Date.parse(a.publishedAt);
+  if(!a.id||a.type==='column'||(a.status&&a.status!=='published')||
+     !(at>now-7*DAY&&at<=now)||unique.has(a.id))continue;
+  unique.set(a.id,a);
+ }
+ const rows=[...unique.values()];
+ const count=kind=>rows.filter(a=>a.articleKind===kind).length;
+ return {last24h:rows.filter(a=>Date.parse(a.publishedAt)>now-DAY).length,
+  last7d:rows.length,reports7d:count('match_report'),scores7d:count('score_update'),
+  other7d:rows.length-count('match_report')-count('score_update')};
+}
 function articlesChecks(articles,now=Date.now()){
  const checks=[],seen=new Map();
  const add=(id,status,detail)=>checks.push({id,status,detail});
@@ -89,7 +104,12 @@ async function audit({fetcher=fetch,now=Date.now(),token=process.env.GITHUB_TOKE
  try{const origin='https://voetbalhub-redactiedashboard.onrender.com',r=await fetcher(BASE+'/football-review',{method:'OPTIONS',redirect:'error',signal:AbortSignal.timeout(20000),headers:{Origin:origin,'Access-Control-Request-Method':'POST','Access-Control-Request-Headers':'authorization, content-type'}});add('dashboard.cors',r.ok&&r.headers.get('access-control-allow-origin')===origin&&/authorization/i.test(r.headers.get('access-control-allow-headers')||'')?'pass':'fail','Toegang vanaf bestaand redactiedashboard');await r.body?.cancel();}catch(e){add('dashboard.cors','fail',e.message);}
  const routes=['/desk','/football-desk','/contact','/privacy','/integrations/football/catalog'];
  for(const path of routes)try{await request(BASE+path,{fetcher,json:false});add('route:'+path,'pass','Bereikbaar');}catch(e){add('route:'+path,'fail',e.message);}
- try{const r=await get('/articles?view=all');if(!Array.isArray(r.articles))throw Error('Ongeldige artikelenresponse');articles=r.articles;report.checks.push(...articlesChecks(articles,now));}catch(e){add('news.response','fail',e.message);}
+ try{const r=await get('/articles?view=all');if(!Array.isArray(r.articles))throw Error('Ongeldige artikelenresponse');articles=r.articles;
+  const w=report.publicationWindow=publicationWindow(articles,now);
+  add('news.production',w.last24h?'pass':'warn',
+   'Unieke publicaties in de feed in 24 uur: '+w.last24h+'. In 7 dagen: '+w.last7d+
+   ' (verslagen '+w.reports7d+', score-updates '+w.scores7d+', overige '+w.other7d+').');
+  report.checks.push(...articlesChecks(articles,now));}catch(e){add('news.response','fail',e.message);}
  for(const key of ['eredivisie','kkd','bundesliga','premierleague','laliga','championsleague','europaleague','conferenceleague'])try{report.checks.push(...footballChecks(key,await get('/integrations/football?competition='+key),now));}catch(e){add('football.'+key+'.response','fail',e.message);}
  try{const r=await get('/integrations/videos43');add('videos.catalogue',r.videos?.length&&Date.parse(r.expiresAt)>now?'pass':'fail',r.playlistStatus||'Geen status');if(r.videos?.some(v=>v.embeddable&&v.verification!=='youtube-data-api'))add('videos.embedding','fail','Insluittoestemming niet bevestigd');}catch(e){add('videos.catalogue','fail',e.message);}
  if(checkLinks){
@@ -104,4 +124,4 @@ async function audit({fetcher=fetch,now=Date.now(),token=process.env.GITHUB_TOKE
 }
 function markdown(r){return '# Veldio productiecontrole\n\nControle: '+r.checkedAt+'  \nCommit: '+(r.revision||'onbekend')+'  \nStatus: '+r.status+'; '+r.failed+' fouten, '+r.warnings+' waarschuwingen.\n\n| Controle | Status | Bevinding |\n| --- | --- | --- |\n'+r.checks.map(c=>'| '+[c.id,c.status,c.detail].map(s=>String(s).replace(/\|/g,' / ').replace(/[\r\n]/g,' ')).join(' | ')+' |').join('\n')+'\n';}
 if(require.main===module)audit().then(r=>{fs.mkdirSync('.quality-output',{recursive:true});fs.writeFileSync('.quality-output/production-health.json',JSON.stringify(r,null,2)+'\n');const md=markdown(r);fs.writeFileSync('.quality-output/production-health.md',md);if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,md);console.log('Veldio productiecontrole: '+r.status+'; '+r.failed+' fouten, '+r.warnings+' waarschuwingen');process.exitCode=r.failed?1:0;}).catch(e=>{console.error(e.message);process.exitCode=1;});
-module.exports={articlesChecks,footballChecks,workflowChecks,allowedLink,request,audit,markdown};
+module.exports={publicationWindow,articlesChecks,footballChecks,workflowChecks,allowedLink,request,audit,markdown};
