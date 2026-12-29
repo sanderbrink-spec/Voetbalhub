@@ -20,7 +20,14 @@ async function audit({token,fetcher=fetch,sourceBody=async r=>r.text(),now=Date.
   requests++;
   try{
    const response=await fetcher(url.href,{headers:{Authorization:token},redirect:'error',signal:AbortSignal.timeout(8000)});
-   if(!response.ok){try{await response.body?.cancel();}catch{}
+   if(!response.ok){
+    if(response.status===422&&path.endsWith('/jerseys')){
+     const reply=JSON.parse(await sourceBody(response));
+     const fields=Object.keys(reply.errors||{}).filter(x=>/^[a-zA-Z_]{1,24}$/.test(x));
+     const terms=String(reply.message||'').match(/(?:season|team|filter|date|type|colour|color|format|style|player|jersey|fixture|size|parameter|include|league|year|round|stage|id|missing|required|mandatory)[a-z_]{0,14}/ig);
+     return {error:'http_422',fields,terms};
+    }
+    try{await response.body?.cancel();}catch{}
     if([401,429].includes(response.status))stop='http_'+response.status;
     return {error:'http_'+response.status};
    }
@@ -87,24 +94,27 @@ async function audit({token,fetcher=fetch,sourceBody=async r=>r.text(),now=Date.
   const diag=catalogue.get(8).formats={};
   const shape=(v,d=0)=>{
    if(Array.isArray(v))return [v.length,shape(v[0],d)];
-   if(!v||typeof v!=='object'||d>=2)return typeof v;
-   return Object.fromEntries(Object.keys(v).filter(k=>/^[a-zA-Z_]{1,36}$/.test(k)).slice(0,40).map(k=>[k,shape(v[k],d+1)]));
+   if(!v||typeof v!=='object'||d>=3)return typeof v;
+   return Object.fromEntries(Object.keys(v).filter(k=>/^[a-zA-Z0-9_]{1,36}$/.test(k)).slice(0,40).map(k=>[k,shape(v[k],d+1)]));
   };
-  const resources=await request('my/resources');
-  const relevant=resources?.data?.filter(x=>/jerseys|simulations/i.test(x.description||x.name));
-  diag.resources=shape(relevant);
-  diag.paths=(relevant||[]).flatMap(x=>Object.values(x).filter(v=>typeof v==='string'&&/^[a-zA-Z0-9_{}:/.-]+$/.test(v)&&/jerseys|simulations/i.test(v)&&v.includes('/')&&v.length<130));
   const season=!activeSeason&&(await request('football/seasons',{filters:'seasonLeagues:8',order:'desc',per_page:10}))?.data?.find(s=>s.league_id===8&&s.is_current);
   const sid=activeSeason||season?.id;
   if(Number.isSafeInteger(sid)){
    const teams=await request('football/teams/seasons/'+sid,{include:'trophies;rankings',per_page:5});
    const team=teams?.data?.find(t=>t.trophies?.length);
-   diag.trophies=shape(team?.trophies);
-   if(team)diag.rank=shape((await request('football/team-rankings/teams/'+team.id))?.data);
-   for(const path of ['leagues/8/jerseys','jerseys/leagues/8','seasons/'+sid+'/simulations','season-simulations/seasons/'+sid]){
-    if(stop)break;
-    const r=await request('football/'+path,{},true);
-    diag[path]=r?.error||shape(r?.data);
+   const sample=team?.trophies[0];
+   if(sample){
+    const record=await request('football/seasons/'+sample.season_id,{include:'league'},true);
+    diag.trophy={league:sample.league_id,trophy:sample.trophy_id,seasonLookup:record?.error||!!record?.data?.league?.name};
+   }
+   const forecast=await request('football/season-simulations/seasons/'+sid,{},true);
+   const item=forecast?.data?.teams?.[0];
+   diag.simulation=shape(item);
+   diag.probabilitySum=Object.values(item?.position_probs||{}).reduce((a,b)=>a+Number(b),0);
+   for(const params of [{season_id:sid},{season:sid},{filters:'seasonId:'+sid}]){
+    const shirts=await request('football/leagues/8/jerseys',params,true);
+    diag[Object.keys(params)[0]]=shirts?.error?shirts:shape(shirts?.data);
+    if(shirts?.data)break;
    }
   }
  }
