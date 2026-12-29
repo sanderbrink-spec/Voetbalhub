@@ -233,10 +233,10 @@ function create({fetcher=fetch,redis,clock=Date.now,resultsToken=process.env.FOO
  const analysisReader=require('./sportmonks-analysis139').createReader({fetcher,token:sportmonksToken,sourceBody,clock});
  // Phase 139A/B: existing recent request, with bounded round-table enrichment.
  async function editorialRecent(competition){
-  const fixtures=await sportmonks.loadRecent({fetcher,token:sportmonksToken,now:clock(),sourceBody,competition,extendedContext:process.env.SPORTMONKS_EDITORIAL_EXTRA_REQUESTS==='true'});
+  const fixtures=await sportmonks.loadRecent({fetcher,token:sportmonksToken,now:clock(),sourceBody,competition,extendedContext:require('./sportmonks-football').extraEnabled()});
   const snapshot=cache.get(competition)?.value;
   const enriched=require('./sportmonks-form139').enrichRecent(fixtures,snapshot,clock(),sportmonks.EVENT_PARSER_REVISION);
-  if(process.env.SPORTMONKS_EDITORIAL_EXTRA_REQUESTS!=='true')return enriched;
+  if(!require('./sportmonks-football').extraEnabled())return enriched;
   return analysisReader.enrich(await standingReader.enrich(enriched,competition),competition);
  }
  // Only already fetched, current licensed data; no new API request per news view.

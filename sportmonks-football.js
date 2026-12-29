@@ -327,4 +327,8 @@ async function statisticsCoverage({fixtureId,token,fetcher=fetch,sourceBody}){
   return {status:valid.length?'available':'no_data',fixtureId,records:valid.length,types:new Set(valid.map(row=>row.type_id)).size};
  }catch{return {status:'unavailable'};}
 }
-module.exports={statisticsCoverage,verifiedTeamStatistics,verifiedVenue,EVENT_PARSER_REVISION,LEAGUES,EDITORIAL_LEAGUES,CREDIT,SOURCE,parseFixture,confirmedGoals,verifiedMatchEvents,load,loadRecent};
+// Honour an explicit opt-out. Default on only for the verified production service.
+function extraEnabled(env=process.env){
+ return (env.SPORTMONKS_EDITORIAL_EXTRA_REQUESTS??(env.RENDER_SERVICE_ID==='srv-dbdn1duq1p3s73965iq0'?'true':'false'))==='true';
+}
+module.exports={extraEnabled,statisticsCoverage,verifiedTeamStatistics,verifiedVenue,EVENT_PARSER_REVISION,LEAGUES,EDITORIAL_LEAGUES,CREDIT,SOURCE,parseFixture,confirmedGoals,verifiedMatchEvents,load,loadRecent};

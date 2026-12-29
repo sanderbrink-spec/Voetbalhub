@@ -1573,6 +1573,7 @@ private void showScores() {
         list.addView(tv("Meer", 26, C.TEXT, true));
         list.addView(tv("Instellingen, informatie en extra onderdelen", 14, C.MUTED, false));
         moreSection(list,"Ontdekken");
+        PremiumDesign40.menuRow(list,"Competities","Voetbalcentrum","Live, opstellingen, spelers en transfers",()->openArticle(EDITORIAL_API_URL+"/voetbalcentrum","Voetbalcentrum"));
         addMoreFeature(list,"Video","Video's","Officiële samenvattingen en interviews","videos",this::showVideos);
         addMoreFeature(list,"Column","De Derde Helft","Wekelijkse column van Sander Brink","column",this::showColumn);
         addMoreFeature(list,"Clubquiz","Voetbalquiz","Test je voetbalkennis","quiz",this::showClubQuiz);

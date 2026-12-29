@@ -359,6 +359,7 @@ async function automaticEvidenceIssue(payload) {
 async function handle(req, res) {
   security.harden(req,res,process.env);
   const url = new URL(req.url, "http://localhost");
+  if(req.method==='GET'&&url.pathname==='/voetbalcentrum')return require('./football-centre-page').serve(res,url.searchParams);
   if(req.method==='GET'&&url.pathname==='/integrations/football/catalog')return send(res,200,{competitions:football47.catalog()});
   if(req.method==='GET'&&['/integrations/statistics','/integrations/football'].includes(url.pathname)){
     const key=url.searchParams.get('competition')||'eredivisie';
@@ -706,7 +707,7 @@ $('draft').onclick=async()=>{ $('draft').disabled=true;try{const r=await fetch('
   // Protected, read-only transfer scouting. Never automatically publish a transfer.
   if(req.method==='GET'&&url.pathname==='/editorial-sportmonks-transfer-signals'){
     if(!authorizeRequest(req,res))return;
-    if(process.env.SPORTMONKS_EDITORIAL_EXTRA_REQUESTS!=='true')return send(res,200,{status:'disabled',signals:[],complete:false});
+    if(!require('./sportmonks-football').extraEnabled())return send(res,200,{status:'disabled',signals:[],complete:false});
     return send(res,200,await require('./sportmonks-scout139').cachedTransfers({
       token:process.env.SPORTMONKS_API_TOKEN?.trim(),sourceBody:require('./football-data47').sourceBody
     }));
@@ -1073,4 +1074,3 @@ async function start() {
   server.listen(PORT, "0.0.0.0", () => console.log("Veldio API listening on", PORT));
 }
 start();
-
