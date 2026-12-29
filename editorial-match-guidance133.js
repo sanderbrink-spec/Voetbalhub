@@ -85,11 +85,48 @@ function verifiedScoreContext(record={}){
 function omitStatistics(previous,reason){
  return previous===true||/statistiekenlijst/i.test(String(reason));
 }
+// Distinguish attempts from attempts on target. Never reinterpret either as chance quality.
+function shotAngle(record,cards){
+ const m=record.match;
+ if(!m?.homeTeam||!m.awayTeam||![m.homeScore,m.awayScore].every(Number.isInteger))return null;
+ const choices=[];
+ for(const card of cards){
+  const pair=card.text.match(/^Sportmonks registreerde voor (.+) (\d+) en voor (.+) (\d+) bij (schoten(?: op doel)?)\.$/);
+  if(!pair||pair[1]!==m.homeTeam||pair[3]!==m.awayTeam)continue;
+  const h=Number(pair[2]),a=Number(pair[4]),target=pair[5]==='schoten op doel';
+  if(Math.max(h,a)>150||Math.abs(h-a)<(target?2:5))continue;
+  const side=h>a?'home':'away',other=h>a?'away':'home';
+  if(m[side+'Score']>m[other+'Score'])continue;
+  choices.push({card,target,metric:pair[5],club:m[side+'Team'],other:m[other+'Team'],
+   more:Math.max(h,a),less:Math.min(h,a),result:m.homeScore===m.awayScore?'gelijkspel':'nederlaag'});
+ }
+ const best=choices.find(x=>x.target)||choices[0];
+ if(!best)return null;
+ if(best.target&&m.homeScore===0&&m.awayScore===0){
+  const possession=cards.find(c=>{
+   const v=c.text.match(/^Sportmonks registreerde voor (.+) (\d+(?:\.\d+)?)% en voor (.+) (\d+(?:\.\d+)?)% bij balbezit\.$/);
+   if(!v||v[1]!==m.homeTeam||v[3]!==m.awayTeam)return false;
+   const h=Number(v[2]),a=Number(v[4]);
+   return Math.abs(h+a-100)<=2&&h<=100&&a<=100&&(best.club===m.homeTeam?a:h)>=55;
+  });
+  if(possession)best.possession=possession;
+ }
+ return best;
+}
+const narrativeBrief='Schrijf met het ritme van een voetbalverslag. Kies het scherpste bewezen contrast. Gebruik bij tegengestelde cijfers één contrastzin over balbezit en schoten op doel. Zet een opvallend verschil in schoten op doel direct naast de uitslag als de ploeg met de meeste schoten op doel niet won. Benoem beide clubs en hun juiste aantallen in de intro. Gebruik daarna een ander bewijsstuk, bijvoorbeeld een eerdere ontmoeting met een heel ander scorebeeld of de actuele positie. Schrijf alleen dat een club stijgt of blijft staan als ook de vorige stand is bewezen. Een 0-0 vertelt niets over het aantal hoogtepunten. Geen herhaling van de ruststand bij 0-0, kale formaties, kalenderopening of verzonnen kansen. Schoten op doel bewijzen uitsluitend wie vaker op doel schoot. Gebruik een eerdere ontmoeting alleen als vergelijking, zonder aan te nemen dat die dit seizoen was.';
+function writerPlan(record,rich){
+ const plan=paragraphPlan(record,{rich});
+ const assignment=compactNewsAssignment(record);
+ if(!rich&&['schotverschil_zonder_zege','contrast_eerdere_ontmoeting'].includes(assignment?.angle))
+  return {...plan,lead:assignment.leadFactIds,body:assignment.bodySections.map((part,i)=>({section:i+1,...part}))};
+ return plan;
+}
 function writerPacket(record={},reason='',previous=false){
  const facts=Array.isArray(record.verifiedFacts)?record.verifiedFacts:[];
  const cards=factRegister.factCards(facts).map(card=>({...card,text:String(card.text)}));
  const isStat=c=>/^Sportmonks registreerde voor /.test(c.text);
- const selected=selectContextCards(cards).filter(isStat).slice(0,1);
+ const contrast=shotAngle(record,cards);
+ const selected=contrast?[contrast.card,contrast.possession].filter(Boolean):selectContextCards(cards).filter(isStat).slice(0,1);
  const noStats=omitStatistics(previous,reason);
  const allowed=new Set(noStats?[]:selected.map(c=>c.id));
  const retained=cards.filter(c=>!isStat(c)||allowed.has(c.id));
@@ -100,7 +137,7 @@ function writerPacket(record={},reason='',previous=false){
   .filter(key=>Object.hasOwn(record.match,key)).map(key=>[key,record.match[key]])):null;
  return {verifiedFacts,writerFactMap:factRegister.writerFactMap(retained),match,articleKind:record.articleKind,verifiedScoreContext:verifiedScoreContext(writerRecord),
   allowedNumbers:allowedNumbers(verifiedFacts),allowedScores:allowedScores(verifiedFacts),
-  paragraphPlan:paragraphPlan(writerRecord,{rich:isRichMatch(record)}),
+  paragraphPlan:writerPlan(writerRecord,isRichMatch(record)),
   compactNewsAssignment:compactNewsAssignment(writerRecord),
   editorialAngleTraining:editorialAngleTraining(writerRecord)};
 }
@@ -180,6 +217,16 @@ function compactNewsAssignment(record={}){
  const home=Number(values?.[2]),away=Number(values?.[4]);
  const contrast=verifiedPair&&((match.homeScore<match.awayScore&&home>=2*away&&home>=12)||(match.awayScore<match.homeScore&&away>=2*home&&away>=12));
  const stakes=cards.filter(c=>/^Volgens de (?:volledige Sportmonks-seizoensregistratie|Sportmonks-contextregistratie|Sportmonks-analysegegevens):/.test(c.text)&&/wedstrijden op rij|ranglijst van speelronde|topscorerslijst/.test(c.text)).slice(0,2);
+ const comparison=cards.find(c=>c.text.includes('eerdere ontmoeting tussen ')&&!c.text.includes(' in 0-0 '));
+ const angle=shotAngle(record,cards);
+ if(match?.homeScore===0&&match.awayScore===0&&!incident.length&&(angle||comparison)){
+  const leadFactIds=['F1',angle?angle.card.id:comparison.id,...(angle?.possession?[angle.possession.id]:[])];
+  const bodySections=[];
+  if(angle&&comparison)bodySections.push({factIds:[comparison.id],role:'Vergelijk de eerdere uitslag met het huidige duel. Duid de datum nauwkeurig.'});
+  if(stakes.length)bodySections.push({factIds:stakes.map(c=>c.id),role:'Sluit af met de bewezen stand of reeks, zonder een positiewijziging te veronderstellen.'});
+  return {angle:angle?'schotverschil_zonder_zege':'contrast_eerdere_ontmoeting',leadFactIds,bodySections,
+   mandatoryIncidentIds:[],goalFactId:null,rules:[narrativeBrief,'Zonder zelfstandige vervolgfeiten: skip.']};
+ }
  const lead=['F1',...(stakes.length?[stakes[0].id]:contrast?[shots.id]:[])];
  const first=[goal,...incident,...stakes,context,half,...(!contrast&&(goal||incident.length||stakes.length)?[shots]:[])].filter(Boolean).map(c=>c.id).filter(id=>!lead.includes(id));
  return {angle:stakes.length?'geverifieerd_sportief_belang':contrast?'uitslag_tegen_schotverhouding':goal?'beslissend_doelpunt':'uitslag_met_gecontroleerde_context',
@@ -199,7 +246,10 @@ function editorialAngleTraining(record={}){
  const score=facts.length?['F1']:[];
  const match=record.match;
  const draw=Number.isInteger(match?.homeScore)&&match.homeScore===match.awayScore;
+ const contrast=shotAngle(record,facts);
  const candidates=[
+ ...(contrast?[{angle:'schotverschil_zonder_zege',ids:[...score,contrast.card.id,...(contrast.possession?[contrast.possession.id]:[])],priority:cards.length||varDecisions.length||missed.length?65:draw?95:75,
+  question:(contrast.possession?contrast.other+' had meer balbezit, maar ':'')+contrast.club+' noteerde meer '+contrast.metric+' dan '+contrast.other+' ('+contrast.more+' tegenover '+contrast.less+'). Hoe contrasteert dat met de uitkomst? Beperk de conclusie tot deze meting.'}]:[]),
  {angle:'gemiste_strafschop_bij_gelijkspel',ids:[...score,...missed],priority:draw&&missed.length?100:0,question:'Welke bewezen gebeurtenis had de gelijke stand kunnen veranderen? Schrijf geen zekere overwinning toe aan een gemiste strafschop.'},
  {angle:'geverifieerde_bepalende_incidenten',ids:[...score,...cards,...varDecisions,...missed],priority:cards.length||varDecisions.length||missed.length?80:0,question:'Welk concreet incident geeft het resultaat betekenis? Geen causale koppeling zonder bewijs.'},
  {angle:'geverifieerd_sportief_belang',ids:[...score,...table],priority:table.length?90:0,question:'Welke expliciet bewezen sportieve consequentie of vormreeks maakt deze wedstrijd nieuwswaardig? Schrijf degradatiegevaar alleen wanneer dat afzonderlijk bewezen is; rangnummer of reeks alleen bewijst dit niet.'},
@@ -209,7 +259,7 @@ function editorialAngleTraining(record={}){
  return {selected:candidates[0]||null,alternatives:candidates.slice(1),mustCover:[...new Set([...cards,...varDecisions,...missed])],rules:['Kies één nieuwskern; gebruik alleen gekoppelde bewijsnummers.','Onderzoek wat het resultaat betekent; laat gevolgen weg als bewijs ontbreekt.','Een statistiek bewijst geen tactiek of oorzaak.','Onderscheid nieuwsfeiten, toetsbare analyse en mening. Een wedstrijdverslag bevat geen onbewezen mening.','Geen imitatie van een individuele journalist; zelfstandig Veldio-geluid.']};
 }
 function compactWritingPrompt(){
- return [
+ return [narrativeBrief,
  "Redactieopleiding: beoordeel intern eerst de beschikbare invalshoeken, kies de best bewezen nieuwskern, zoek een tegenargument tegen een te stellige duiding, bepaal welke informatie ontbreekt en selecteer alleen details die de gekozen kern verdiepen. Gebruik editorialAngleTraining bij deze afweging; de geselecteerde optie is een voorstel, geen bewijs of verplichting om een onbewezen bewering te doen. Schrijf scherp maar neutraal: een gemiste strafschop bij gelijkspel is nieuws, maar bewijst geen zekere overwinning. Een schotenverschil bewijst geen dominantie. Als je een analyse niet kunt staven, laat die weg. Gebruik geen privékennis of stijl van een individuele journalist.",
  'Schrijf één zelfstandig kort Nederlands voetbalnieuwsbericht. Je krijgt geverifieerde feiten en een compactNewsAssignment met de vooraf gekozen invalshoek. De feiten zijn de enige bewijsbron.',
  'Geef uitsluitend JSON met headline (5-14 woorden), standfirst (8-35 woorden) en body als array. EXACT ÉÉN inhoudelijke alinea van 10-65 woorden, of TWEE van elk 10-65 woorden wanneer het feitenplan een zelfstandige tweede sectie biedt. Geen extra velden.',
@@ -226,7 +276,7 @@ function compactWritingPrompt(){
 function writingPrompt(record = {}) {
  if(record.articleKind==='score_update')return compactWritingPrompt();
  const rich = isRichMatch(record);
- const common = [
+ const common = [narrativeBrief,
   "Redactieopleiding: beoordeel intern eerst de beschikbare invalshoeken, kies de best bewezen nieuwskern, zoek een tegenargument tegen een te stellige duiding, bepaal welke informatie ontbreekt en selecteer alleen details die de gekozen kern verdiepen. Gebruik editorialAngleTraining bij deze afweging; de geselecteerde optie is een voorstel, geen bewijs of verplichting om een onbewezen bewering te doen. Schrijf scherp maar neutraal: een gemiste strafschop bij gelijkspel is nieuws, maar bewijst geen zekere overwinning. Een schotenverschil bewijst geen dominantie. Als je een analyse niet kunt staven, laat die weg. Gebruik geen privékennis of stijl van een individuele journalist.",
   'Je bent de onafhankelijke Nederlandstalige voetbalverslaggever van Veldio. Lever uitsluitend JSON met headline, standfirst en body als array van volledige Nederlandse alinea’s, of {"skip":true} wanneer een goed bericht feitelijk niet haalbaar is.',
   'Gebruik alleen verifiedFacts als bewijs voor beweringen. Match en sourceName helpen bij de identificatie maar leveren geen extra gebeurtenissen of interpretaties. URL’s zijn geen door jou gelezen bronnen.',

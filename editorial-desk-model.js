@@ -164,6 +164,15 @@
    return sentences.some(measurements)&&!sentences.some(sentence=>!measurements(sentence)&&footballNarrative.test(sentence));
  })&&!issues.length)
   issues.push('Statistiekenlijst: een cijferalinea mag niet op zichzelf staan. Beschrijf een concreet geverifieerd wedstrijdmoment of sportieve inzet; laat losse statistieken weg.');
+ if(payload.match?.homeScore===0&&payload.match.awayScore===0){
+  const copy=blocks.join(' ');
+  if(/\b(?:weinig hoogtepunt(en)?|weinig te beleven|geen spektakel|saaie wedstrijd|elkaar niet te passeren|ongewijzigde ruststand)\b/i.test(copy))
+   issues.push('Beschrijf een bewezen verschil of moment. Een 0-0 zegt niets over het aantal hoogtepunten.');
+  if(/\b(?:bij rust|halverwege|ruststand|de rust in|gingen rusten)\b[^.!?]{0,42}\b0[-–]0\b|\b0[-–]0\b[^.!?]{0,35}\b(?:bij rust|de rust in|de kleedkamer in)\b/i.test(copy))
+   issues.push('Schrap de herhaalde ruststand en geef een nieuw wedstrijdfeit.');
+  if(/^in speelronde\s+\d+/i.test(String(d.standfirst||'').trim()))
+   issues.push('Open de intro met het nieuws uit de wedstrijd, niet met de speelronde.');
+ }
  const opening=String(d.body?.[0]||'');
  if(payload.articleKind==='match_report'&&/\d/.test(opening)&&[...opening.matchAll(statPattern)].length&&!/\b(?:scoorde|scoorden|opende|treffer|gelijkmaker|langszij|doelpunt|doelpunten|strafschop|penalty|rode kaart|VAR|raak|benutte|miste|maakte gelijk|op voorsprong|gelijkgemaakt)\b/i.test(opening))
   issues.push('Begin het wedstrijdverhaal met een bewezen wedstrijdmoment, niet met statistieken.');
