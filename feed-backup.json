@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-29T22:31:08.223Z",
+  "generatedAt": "2026-12-29T23:03:50.975Z",
   "count": 49,
-  "sha256": "883f0cecd6a320bb76ae67eaaedee52b4398e56162a5bff084d228da7bec9e9b",
+  "sha256": "515460c30c3412a2998fc100c245c5b6e386be5271698b5b678df7e56d84f2f2",
   "articles": [
     {
       "compactVerified": true,
@@ -12,11 +12,11 @@
       "imageCategory": "report",
       "status": "published",
       "author": "Veldio Redactie",
-      "headline": "Everton en Manchester City blijven steken op 0-0 in Premier League",
-      "standfirst": "In speelronde 18 van de Premier League eindigde Everton tegen Manchester City in een doelpuntloos gelijkspel, met een ongewijzigde ruststand.",
+      "headline": "Manchester City heeft de bal, Everton schiet vaker op doel",
+      "standfirst": "Manchester City had op bezoek bij Everton 58 procent balbezit, maar schoot slechts één keer op doel. De thuisploeg deed dat drie keer. Het bleef 0-0.",
       "body": [
-        "De wedstrijd tussen Everton en Manchester City kende weinig hoogtepunten en bleef zonder doelpunten, ook bij rust stond het 0-0. Beide teams begonnen met een 4-2-3-1 formatie, maar wisten elkaar niet te passeren op het veld.",
-        "Met deze uitslag behoudt Everton de dertiende plaats met 19 punten, terwijl Manchester City tweede blijft met 35 punten in de Premier League. Eerder dit seizoen eindigde hun ontmoeting in een spectaculaire 3-3 gelijkspel."
+        "Ook in mei 2026 deelden beide ploegen de punten in de Premier League. Toen eindigde hun ontmoeting in 3-3.",
+        "Manchester City staat na speelronde 18 tweede in de Premier League met 35 punten. Everton bezet met 19 punten de dertiende plaats."
       ],
       "why_it_matters": "",
       "category": "Premier League",
@@ -84,6 +84,8 @@
       "journalismScore": 85,
       "reliabilityScore": 100,
       "exemplarReviewHash": "a967df298f4f245cdd803d2bd7dad3f19924dcd27ab230655a3328f752bb0877",
+      "updatedAt": "2026-12-29T23:02:29.186Z",
+      "correctionNote": "Wedstrijdcijfers toegevoegd en de verwijzing naar de eerdere ontmoeting verduidelijkt.",
       "imageAssetId": "stadium116-neutral-football",
       "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
       "imageVariants": [
