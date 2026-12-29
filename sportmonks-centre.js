@@ -78,7 +78,7 @@ function createCentre(options){
   if(!Object.hasOwn(LEAGUES,key))throw Error();
   const id=LEAGUES[key],rows=[],links=[],tabs=[],coverage={};
   const row=(title,detail,stat,next)=>{
-   if(title)rows.push({title,detail,stat,href:next?route({...ctx,...next}):null});
+   if(title)rows.push({title,detail,stat,href:next?route({...ctx,...next,back:ref&&!expired?"?ref="+ref:"?league="+key}):null});
   };
   const tab=(label,next)=>tabs.push({label,href:route({...ctx,...next})});
   const league=await read('leagues/'+id,'seasons',3600);
@@ -207,13 +207,16 @@ function createCentre(options){
       const standings=await read('standings/seasons/'+sid,'participant',900);
       const place=arr(standings).find(x=>scoped(x)&&x.participant_id===team);
       if(place&&positive(place.position))row(labels[key],join(current.name,place.points!=null?place.points+' punten':''),'Nr. '+place.position);
-      coverage.rankings=arr(t.rankings).length;
+      const rankingData=arr(t.rankings).length?t.rankings:await read('team-rankings/teams/'+team,'',21600);
+      const rankings=arr(rankingData).filter(r=>r.team_id===team&&positive(r.current_rank)&&/^\d{4}-\d{2}-\d{2}$/.test(r.date))
+       .sort((a,b)=>b.date.localeCompare(a.date));
+      coverage.rankings=rankings.length;
+      const best=rankings[0];
+      if(best)row('Sportmonks-clubranking',join(best.date,Number.isFinite(best.scaled_score)?'Score '+best.scaled_score+'/100':''),'Nr. '+best.current_rank);
       const before=rows.length;
       trophies(t);
       coverage.named=rows.length-before;
       if(!coverage.named&&coverage.trophies)row('Erelijst','Sportmonks vermeldt geen namen bij deze registraties.',coverage.trophies+' registraties');
-      const rankings=arr(t.rankings).length?arr(t.rankings):arr([t.rankings]);
-      for(const r of rankings.slice(0,30))if(r.rank??r.position)row(r.name||'Clubranking',join(r.date,r.points??r.score),r.rank??r.position);
      }else{
       row(t.name,t.founded?'Opgericht in '+t.founded:'',t.short_code);
       row(t.venue?.name,join(t.venue?.city_name,t.venue?.surface),t.venue?.capacity);
@@ -319,7 +322,7 @@ function createCentre(options){
   }
   const nav=Object.keys(menu).filter(v=>(v!=='week'||current.is_current)&&(v!=='cup'||['knvbbeker','eredivisieplayoffs'].includes(key))).map(v=>({label:menu[v],active:view===v,href:route({key,season:sid,view:v})}));
   if(current.is_current)nav.unshift({label:titles.live,href:route({key,season:sid,view:'live'}),active:view==='live'});
-  return {key,title,view,links,tabs,nav,rows,notice,coverage};
+  return {key,title,view,links,tabs,nav,rows,notice,coverage,back:ctx.back};
  }
  return page;
 }

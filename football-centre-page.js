@@ -1,7 +1,7 @@
 'use strict';
 const {labels,createCentre}=require('./sportmonks-centre');
 const escape=v=>typeof v==='string'||Number.isFinite(v)?String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'):'';
-function render({title,key,view,links=[],nav=[],tabs=[],rows=[],notice}){
+function render({title,key,view,back,links=[],nav=[],tabs=[],rows=[],notice}){
  const chips=items=>items.length?'<nav>'+items.map(x=>'<a '+(x.active?'aria-current="page" ':'')+'href="'+escape(x.href)+'">'+escape(x.label)+'</a>').join('')+'</nav>':'';
  const competitions=Object.entries(labels).map(([k,label])=>({href:'?league='+k,label,active:key===k}));
  const cards=rows.map(({title,detail,stat,href})=>{
@@ -14,10 +14,12 @@ function render({title,key,view,links=[],nav=[],tabs=[],rows=[],notice}){
  header,.item{display:flex;align-items:center;gap:12px}header{justify-content:space-between}
  header strong,b,span{color:#54ed98}header strong{letter-spacing:.13em}h1{font-size:clamp(23px,6vw,32px);line-height:1.15;margin:24px 0 16px}
  a{color:inherit;text-decoration:none}a:focus-visible,a:hover{outline:2px solid #54ed98;outline-offset:-2px}
- nav{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}nav a,header a{font-size:14px;padding:10px 12px;border-radius:12px;background:#172b23}nav a[aria-current]{background:#54ed98;color:#07120f;font-weight:700}
+ nav{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+ body>nav:first-of-type,body>nav:nth-of-type(2){flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding:2px;white-space:nowrap}
+ nav a[aria-current]{order:-1}main nav{padding-bottom:8px}nav a,header a{font-size:14px;padding:10px 12px;border-radius:12px;background:#172b23}nav a[aria-current]{background:#54ed98;color:#07120f;font-weight:700}
  section{background:#0e201a;border-radius:16px;overflow:hidden}.item{padding:15px 14px;border-bottom:1px solid #243b32;overflow-wrap:anywhere}.item div{flex:1;min-width:0}b{max-width:43%;text-align:right}span{font-size:22px}
  small,footer,p{display:block;color:#aac0b6;margin-top:5px}footer{margin-top:22px;font-size:13px}
- </style><header><strong>VELDIO</strong><a href="">Vernieuwen ↻</a></header>
+ </style><header>${back?'<a href="'+escape(back)+'">‹ Terug</a>':''}<strong>VELDIO</strong><a href="">Vernieuwen ↻</a></header>
  ${chips(competitions)}${chips(links)}${chips(nav)}
  <main><h1>${escape(title)}</h1>${chips(tabs)}
  ${notice?'<p>'+escape(notice)+'</p>':''}
