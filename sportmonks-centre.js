@@ -1,5 +1,6 @@
 'use strict';
 // On-demand display only. Never return the provider envelope or use it for publication.
+const {transferTeams}=require('./sportmonks-scout139');
 const {LEAGUES}=require('./sportmonks-football');
 const {randomUUID}=require('node:crypto');
 const positive=n=>Number.isSafeInteger(n)&&n>0;
@@ -75,7 +76,7 @@ function createCentre(options){
   const ctx=(!expired&&entry?.ctx)||{key:query.get('league')||'eredivisie',view:'home'};
   const {key,view,season,team,player,fixture,home,away}=ctx;
   if(!Object.hasOwn(LEAGUES,key))throw Error();
-  const id=LEAGUES[key],rows=[],links=[],tabs=[];
+  const id=LEAGUES[key],rows=[],links=[],tabs=[],coverage={};
   const row=(title,detail,stat,next)=>{
    if(title)rows.push({title,detail,stat,href:next?route({...ctx,...next}):null});
   };
@@ -106,7 +107,10 @@ function createCentre(options){
    }
   }
   function trophies(t){
-   for(const x of arr(t.trophies))row(x.league?.name||x.name||x.trophy?.name,join(x.season?.name,x.type?.name),x.times??x.count);
+   for(const x of arr(t.trophies)){
+    const tournament=x.league?.name||x.name||x.trophy?.name||x.league_name||Object.entries(LEAGUES).map(([k,v])=>v===x.league_id?labels[k]:null).find(Boolean);
+    if(tournament)row(tournament,join(x.season?.name,x.type?.name,x.position?'Positie '+x.position:''),x.times??x.count);
+   }
   }
   if(view==='live'){
    const games=await read('livescores/inplay','participants;scores;state',45);
@@ -115,7 +119,7 @@ function createCentre(options){
    if(!rows.length)notice='Geen livewedstrijd gemeld in deze competitie.';
   }else if(view==='home'){
    const schedule=await read('schedules/seasons/'+sid,'',600);
-   if(!schedule)throw Error();
+   if(!schedule)notice='Het programma is tijdelijk niet beschikbaar. De andere onderdelen blijven bereikbaar.';
    const all=[];
    for(const stage of arr(schedule)){
     for(const r of [...arr(stage.rounds),stage])for(const f of arr(r.fixtures))
@@ -173,18 +177,23 @@ function createCentre(options){
     }
    }else if(view==='moves'){
     const list=await read('transfers/teams/'+team,'player;fromTeam;toTeam;type',1800,{order:'desc',per_page:50});
-    for(const x of arr(list))if(x.completed===true&&[x.from_team_id,x.to_team_id].includes(team)&&x.player?.id===x.player_id&&x.fromTeam?.id===x.from_team_id&&x.toTeam?.id===x.to_team_id)
+    coverage.received=arr(list).length;
+    coverage.completed=arr(list).filter(x=>x.completed===true).length;
+    for(const x of arr(list).map(transferTeams))if(x.completed===true&&x.from_team_id!==x.to_team_id&&positive(x.player_id)&&positive(x.from_team_id)&&positive(x.to_team_id)&&name(x.fromTeam)&&name(x.toTeam)&&[x.from_team_id,x.to_team_id].includes(team)&&x.player?.id===x.player_id&&x.fromTeam?.id===x.from_team_id&&x.toTeam?.id===x.to_team_id)
      row(name(x.player),join(x.fromTeam.name+' → '+x.toTeam.name,x.type?.name),x.date,profile(x.player_id));
    }else if(view==='squad'){
     const list=await read('squads/seasons/'+sid+'/teams/'+team,'player;position',3600);
     for(const x of arr(list))if(x.team_id===team&&x.player?.id===x.player_id)row(name(x.player),x.position?.name,x.jersey_number,profile(x.player_id));
    }else{
-    const t=await read('teams/'+team,view==='rank'?'trophies.league;rankings':'venue;coaches;statistics.details.type',3600)||await read('teams/'+team,view==='rank'?'rankings':'venue;coaches',3600);
+    const t=await read('teams/'+team,view==='rank'?'trophies.league;rankings':'venue;coaches;statistics.details.type',3600)||await read('teams/'+team,view==='rank'?'trophies;rankings':'venue;coaches',3600);
     if(t?.id===team){
      title=t.name;
      if(view==='rank'){
+      coverage.trophies=arr(t.trophies).length;
+      coverage.rankings=arr(t.rankings).length;
       trophies(t);
-      for(const r of arr(t.rankings))row(r.name||'Clubranking',join(r.date,r.points),r.rank??r.position);
+      const rankings=arr(t.rankings).length?arr(t.rankings):arr([t.rankings]);
+      for(const r of rankings.slice(0,30))if(r.rank??r.position)row(r.name||'Clubranking',join(r.date,r.points??r.score),r.rank??r.position);
      }else{
       row(t.name,t.founded?'Opgericht in '+t.founded:'',t.short_code);
       row(t.venue?.name,join(t.venue?.city_name,t.venue?.surface),t.venue?.capacity);
@@ -195,7 +204,7 @@ function createCentre(options){
    }
   }else if(view==='playerMoves'&&positive(player)){
    const list=await read('transfers/players/'+player,'fromTeam;toTeam;type',3600,{order:'desc'});
-   for(const x of arr(list))if(x.player_id===player&&x.completed===true&&x.fromTeam?.id===x.from_team_id&&x.toTeam?.id===x.to_team_id&&name(x.fromTeam)&&name(x.toTeam))
+   for(const x of arr(list).map(transferTeams))if(x.player_id===player&&x.completed===true&&x.fromTeam?.id===x.from_team_id&&x.toTeam?.id===x.to_team_id&&name(x.fromTeam)&&name(x.toTeam))
     row(x.fromTeam.name+' → '+x.toTeam.name,x.type?.name,x.date);
   }else if(view==='profile'&&positive(player)){
    tab('Loopbaan',{view:'playerMoves'});
@@ -206,14 +215,14 @@ function createCentre(options){
     stats(p.statistics);trophies(p);
    }
   }else if(positive(fixture)){
-   const includes={game:'participants;scores;events.type;venue;state;round',lineup:'participants;lineups;formations',details:'participants;statistics.type;trends.type',people:'participants;coaches;referees.referee;sidelined.player;sidelined.sideline',media:'tvStations.tvstation;weatherReport;venue',play:'comments;periods',facts:'matchfacts',expected:'predictedLineups.player',ball:'ballCoordinates'};
+   const includes={game:'participants;scores;events.type;venue;state;round',lineup:'participants;lineups;formations',details:'participants;statistics.type;trends.type',people:'participants;coaches;referees.referee;sidelined.player;sidelined.sideline',media:'tvStations.tvstation;weatherReport;venue',play:'comments;periods',facts:'matchfacts.type;participants',expected:'predictedLineups;participants',ball:'ballCoordinates'};
    for(const v of Object.keys(includes))tab(titles[v],{view:v});
    if(positive(home)&&positive(away))tab(titles.h2h,{view:'h2h'});
    if(view==='h2h'&&positive(home)&&positive(away)){
     const list=await read('fixtures/head-to-head/'+home+'/'+away,'participants;scores',1800);
     for(const f of arr(list))if(f.league_id===id&&seasons.some(s=>s.id===f.season_id)&&[5,7,8].includes(f.state_id)&&[home,away].every(n=>arr(f.participants).some(t=>t.id===n)))row(f.name,date(f.starting_at),score(f));
    }else{
-    const fallback={media:'weatherReport;venue',expected:'predictedLineups',details:'participants;statistics.type',people:'participants;coaches;referees.referee',game:'participants;scores;events;venue'};
+    const fallback={media:'weatherReport;venue',expected:'predictedLineups',facts:'matchfacts',details:'participants;statistics.type',people:'participants;coaches;referees.referee',game:'participants;scores;events;venue'};
     const f=await read('fixtures/'+fixture,includes[view],60)||(fallback[view]&&await read('fixtures/'+fixture,fallback[view],120));
     if(f?.id===fixture&&scoped(f)){
      title=f.name;
@@ -223,11 +232,20 @@ function createCentre(options){
       for(const t of teams)row(t.name,'Clubprofiel','›',club(t.id));
       for(const e of arr(f.events).sort((a,b)=>a.sort_order-b.sort_order))row(e.type?.name||e.info,join(side(e.participant_id),e.player_name,e.related_player_name),e.minute!=null?e.minute+(e.extra_minute?'+'+e.extra_minute:'')+'′':'');
      }else if(view==='facts'){
-      for(const x of arr(f.matchfacts||f.matchFacts))row(x.fact||x.text||x.description||x.content,x.type?.name);
+      const facts=arr(f.matchfacts||f.matchFacts||f.match_facts);
+      coverage.facts=facts.length;
+      for(const x of facts){
+       if(x.fixture_id!==fixture)continue;
+       const team=teams.find(t=>t.meta?.location===x.participant);
+       const label=(typeof x.natural_language==='string'?x.natural_language:null)||x.type?.name||x.fact||x.text;
+       if(typeof label!=='string')continue;
+       const data=x.data?.all??x.data;
+       row(label,join(name(team),x.basis==='h2h'?'Onderlinge duels':''),value(data));
+      }
      }else if(view==='expected'){
       notice='Prognose van Sportmonks. De officiële opstelling kan afwijken.';
       for(const p of arr(f.predictedlineups||f.predictedLineups||f.predicted_lineups))
-       row(name(p.player)||p.player_name,name(p.team)||p.position?.name,p.jersey_number,profile(p.player_id));
+       if(p.fixture_id===fixture)row(name(p.player)||p.player_name,side(p.team_id)||name(p.team)||p.position?.name,p.jersey_number,profile(p.player_id));
      }else if(view==='ball'){
       const bins=[0,0,0];
       for(const x of arr(f.ballcoordinates||f.ballCoordinates||f.ball_coordinates)){
@@ -242,7 +260,12 @@ function createCentre(options){
       }
      }else if(view==='details'){
       for(const x of arr(f.statistics))row(x.type?.name,side(x.participant_id),value(x.data?.value));
-      for(const x of arr(f.trends))row(x.type?.name,join(side(x.participant_id),x.minute!=null?x.minute+'′':''),value(x.value??x.data?.value));
+      const latest=new Map();
+      for(const x of arr(f.trends)){
+       const k=x.type_id+':'+x.participant_id;
+       if(!latest.has(k)||Number(latest.get(k).minute)<Number(x.minute))latest.set(k,x);
+      }
+      for(const x of latest.values())row(x.type?.name,join(side(x.participant_id),x.minute!=null?x.minute+'′':''),value(x.value??x.data?.value));
      }else if(view==='people'){
       for(const c of arr(f.coaches))row(name(c.coach)||name(c),join('Trainer',side(c.meta?.participant_id)));
       for(const r of arr(f.referees))row(name(r.referee)||name(r),'Arbitrage');
@@ -252,7 +275,8 @@ function createCentre(options){
       const w=f.weatherreport||f.weatherReport;
       if(w)row('Weer',w.description,w.temperature?.day!=null?w.temperature.day+' °C':'');
       const stations=f.tvstations||f.tvStations||await read('tv-stations/fixtures/'+fixture,'',3600);
-      for(const x of arr(stations))row(name(x.tvstation)||name(x.tvStation)||name(x),'TV');
+      const unique=new Set(arr(stations).map(x=>name(x.tvstation)||name(x.tvStation)||name(x)).filter(Boolean));
+      for(const channel of [...unique].sort((a,b)=>Number(/ESPN|Viaplay|Ziggo|NOS/i.test(b))-Number(/ESPN|Viaplay|Ziggo|NOS/i.test(a))))row(channel,'TV · internationaal');
      }else{
       for(const x of arr(f.periods))if(x.minutes)row(x.description||'Periode','',x.minutes+' min');
       for(const c of arr(f.comments))row(c.comment,'',c.minute!=null?c.minute+'′':'');
@@ -260,9 +284,9 @@ function createCentre(options){
     }
    }
   }
-  const nav=Object.keys(menu).filter(v=>v!=='week'||current.is_current).map(v=>({label:menu[v],active:view===v,href:route({key,season:sid,view:v})}));
+  const nav=Object.keys(menu).filter(v=>(v!=='week'||current.is_current)&&(v!=='cup'||['knvbbeker','eredivisieplayoffs'].includes(key))).map(v=>({label:menu[v],active:view===v,href:route({key,season:sid,view:v})}));
   if(current.is_current)nav.unshift({label:titles.live,href:route({key,season:sid,view:'live'}),active:view==='live'});
-  return {key,title,view,links,tabs,nav,rows,notice};
+  return {key,title,view,links,tabs,nav,rows,notice,coverage};
  }
  return page;
 }

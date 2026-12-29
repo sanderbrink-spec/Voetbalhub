@@ -33,7 +33,11 @@ function absenceFacts(f){
   return [PREFIX+a.player+' van '+club+' stond bij deze wedstrijd als afwezig geregistreerd wegens '+(a.kind==='injury'?'een blessure':'een schorsing')+'.'];
  });
 }
+function transferTeams(row){
+ return {...row,fromTeam:row?.fromTeam??row?.fromteam??row?.from_team,toTeam:row?.toTeam??row?.toteam??row?.to_team};
+}
 function parseTransfer(row,now){
+ row=transferTeams(row);
  if(row?.sport_id!==1||row.completed!==true||row.career_ended===true||
     ![row.id,row.player_id,row.from_team_id,row.to_team_id,row.type_id].every(positive)||row.from_team_id===row.to_team_id||
     !date(row.date)||Date.parse(row.date)<now-3*DAY||Date.parse(row.date)>now||
@@ -72,4 +76,4 @@ async function cachedTransfers(options){
  pending=fetchTransfers(options).then(value=>{cache={value,expires:Date.now()+60*60000};return value;}).finally(()=>pending=null);
  return pending;
 }
-module.exports={absenceContext,absenceFacts,isAbsenceFact,parseTransfer,safeSignals,fetchTransfers,cachedTransfers};
+module.exports={transferTeams,absenceContext,absenceFacts,isAbsenceFact,parseTransfer,safeSignals,fetchTransfers,cachedTransfers};

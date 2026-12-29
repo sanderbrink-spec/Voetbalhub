@@ -23,7 +23,7 @@ test('season to game to club to confirmed transfer, with league isolation',async
   if(p==='teams/1')return {id:1,name:'A'};
   if(p==='transfers/teams/1'){
    const t={completed:true,from_team_id:1,to_team_id:2,fromTeam:{id:1,name:'A'},toTeam:{id:2,name:'B'},player_id:3,player:{id:3,name:'P'}};
-   return [t,{...t,completed:false}];
+   return [{...t,fromteam:t.fromTeam,toteam:t.toTeam,fromTeam:null,toTeam:null},{...t,completed:false}];
   }
   return fixtureData[p];
  }));
@@ -74,4 +74,23 @@ test('empty live window is distinct from an outage',async()=>{
  const start=await page(query());
  const live=await page(query(start.nav.find(x=>x.label==='Nu live').href));
  assert.match(live.notice,/Geen livewedstrijd/);
+});
+test('separates forecast, structured facts and observed ball positions',async()=>{
+ const page=createCentre(opts(p=>p==='fixtures/77'?{...game,
+  matchfacts:[{fixture_id:77,type:{name:'Reeks'},participant:'away',data:{all:{streak:3,matches:6}}}],
+  predictedlineups:[{fixture_id:77,team_id:1,player_name:'P',player_id:3},{fixture_id:78,team_id:1,player_name:'Q'}],
+  ballcoordinates:[{fixture_id:77,x:'0.29'},{fixture_id:77,x:'0.35'},{fixture_id:78,x:'0.7'}]
+ }:fixtureData[p]));
+ const main=await page(query());
+ const match=await page(query(main.rows[0].href));
+ const visit=label=>page(query(match.tabs.find(t=>t.label===label).href));
+ const forecast=await visit('Verwachte opstelling');
+ assert.match(forecast.notice,/Prognose/);
+ assert.equal(forecast.rows.length,1);
+ assert.equal(forecast.rows[0].detail,'A');
+ const facts=await visit('Wedstrijdfeiten');
+ assert.equal(facts.rows[0].detail,'B');
+ assert.match(facts.rows[0].stat,/streak 3/);
+ const ball=await visit('Balposities');
+ assert.deepEqual(ball.rows.map(x=>x.stat),['50%','50%','0%']);
 });
