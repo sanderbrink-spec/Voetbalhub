@@ -25,3 +25,17 @@ test('quota reserve stops additional calls',async()=>{
  let calls=0;const result=await inspect({token:'x',fetcher:async()=>{calls++;return response([{name:'Access transfers'}],{rate_limit:{requested_entity:'Resource',remaining:20}});}});
  assert.equal(calls,1);assert.equal(result.stop,'quota_reserve');
 });
+
+test('reads subsequent resource pages without following external links',async()=>{
+ const report=await inspect({token:'x',fetcher:async raw=>{
+  const u=new URL(raw);
+  if(u.pathname.endsWith('/my/resources')){
+   if(u.searchParams.get('page')==='2')return response([{description:'All Teams'}]);
+   return response([{description:'All Players'}],{pagination:{has_more:true}});
+  }
+  return response([{name:'Live'}]);
+ }});
+ assert.equal(report.inventoryComplete,true);
+ assert.equal(report.capabilities.teams.listed,true);
+ assert.equal(report.requests,15);
+});

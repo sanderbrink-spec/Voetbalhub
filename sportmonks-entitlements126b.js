@@ -14,7 +14,7 @@ const probes=[
  ['transferRumours','football/transfer-rumours',{per_page:1},'All Transfer Rumours']
 ];
 const clean=s=>typeof s==='string'?s.replace(/[\x00-\x1f]/g,'').slice(0,160):'';
-async function inspect({token,fetcher=fetch,sourceBody=async r=>r.text(),maxCalls=16}={}){
+async function inspect({token,fetcher=fetch,sourceBody=async r=>r.text(),maxCalls=20}={}){
  if(!token)return {status:'not_configured',requests:0};
  let requests=0,stop=null;
  const start=Date.now(),budget=Math.min(20,Math.max(3,Number.isInteger(maxCalls)?maxCalls:16)),quotas={};
@@ -40,7 +40,18 @@ async function inspect({token,fetcher=fetch,sourceBody=async r=>r.text(),maxCall
    return {status:body.data.length?'available':'empty',data:body.data,hasMore:body.pagination?.has_more===true};
   }catch{return {status:'unavailable'};}
  }
- const features=await read('my/enrichments'),resources=await read('my/resources'),usage=await read('my/usage');
+ // Preserve room for usage and the endpoint checks on paginated plans.
+ async function inventory(path){
+  const first=await read(path);
+  for(let page=2;first.hasMore && requests<budget-probes.length-1 && page<=4;page++){
+   const next=await read(path,{page});
+   if(!next.data?.length)break;
+   first.data.push(...next.data);
+   first.hasMore=next.hasMore;
+  }
+  return first;
+ }
+ const features=await inventory('my/enrichments'),resources=await inventory('my/resources'),usage=await read('my/usage');
  const featureNames=[...new Set((features.data||[]).map(x=>clean(x.name)).filter(Boolean))];
  const resourceNames=[...new Set((resources.data||[]).map(x=>clean(x.description||x.name)).filter(Boolean))];
  const use=(usage.data||[]).slice(0,200).map(x=>({entity:clean(x.entity),count:Number.isFinite(x.count)?x.count:null,remaining:Number.isFinite(x.remaining_requests)?x.remaining_requests:null})).filter(x=>x.entity);
