@@ -1,9 +1,142 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-26T19:01:12.708Z",
-  "count": 48,
-  "sha256": "91aeec1dbea9f72057496c33d2974300f3387d71c51faac18926dc1c6368d5bd",
+  "generatedAt": "2026-12-29T22:31:08.223Z",
+  "count": 49,
+  "sha256": "883f0cecd6a320bb76ae67eaaedee52b4398e56162a5bff084d228da7bec9e9b",
   "articles": [
+    {
+      "compactVerified": true,
+      "id": "1d073671-c195-5851-a7f5-0d598944eabc",
+      "matchId": "sm-19722030",
+      "articleKind": "score_update",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Everton en Manchester City blijven steken op 0-0 in Premier League",
+      "standfirst": "In speelronde 18 van de Premier League eindigde Everton tegen Manchester City in een doelpuntloos gelijkspel, met een ongewijzigde ruststand.",
+      "body": [
+        "De wedstrijd tussen Everton en Manchester City kende weinig hoogtepunten en bleef zonder doelpunten, ook bij rust stond het 0-0. Beide teams begonnen met een 4-2-3-1 formatie, maar wisten elkaar niet te passeren op het veld.",
+        "Met deze uitslag behoudt Everton de dertiende plaats met 19 punten, terwijl Manchester City tweede blijft met 35 punten in de Premier League. Eerder dit seizoen eindigde hun ontmoeting in een spectaculaire 3-3 gelijkspel."
+      ],
+      "why_it_matters": "",
+      "category": "Premier League",
+      "publishedAt": "2026-12-29T22:31:05.301Z",
+      "match": {
+        "homeTeam": "Everton",
+        "awayTeam": "Manchester City",
+        "homeScore": 0,
+        "awayScore": 0,
+        "playedAt": "2026-12-29",
+        "date": "2026-12-29T20:15:00.000Z",
+        "status": "FT",
+        "venue": {
+          "id": 343762,
+          "name": "Hill Dickinson Stadium",
+          "latitude": 53.42499,
+          "longitude": -3.00275
+        },
+        "venueId": 343762,
+        "venueName": "Hill Dickinson Stadium"
+      },
+      "verifiedFacts": [
+        "Everton – Manchester City eindigde in 0-0.",
+        "Premier League, speelronde 18, gespeeld op 2026-12-29.",
+        "Ruststand 0-0.",
+        "Sportmonks registreerde voor Everton 11 en voor Manchester City 9 bij schoten.",
+        "Sportmonks registreerde voor Everton 3 en voor Manchester City 1 bij schoten op doel.",
+        "Sportmonks registreerde voor Everton 4 en voor Manchester City 4 bij hoekschoppen.",
+        "Sportmonks registreerde voor Everton 42% en voor Manchester City 58% bij balbezit.",
+        "Volgens de Sportmonks-contextregistratie: Everton staat in de ranglijst van speelronde 18 van de Premier League op plaats 13 met 19 punten.",
+        "Volgens de Sportmonks-contextregistratie: Manchester City staat in de ranglijst van speelronde 18 van de Premier League op plaats 2 met 35 punten.",
+        "Volgens de Sportmonks-contextregistratie: De geregistreerde beginformaties waren 4-2-3-1 voor Everton en 4-2-3-1 voor Manchester City. Dit bewijst geen tactische oorzaak of wedstrijdverloop.",
+        "Volgens de Sportmonks-analysegegevens: Op 2026-05-04 eindigde een eerdere ontmoeting tussen Everton en Manchester City in 3-3 in de Premier League."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "fb0b94ec8a60095694b14281b10c6fb4a4ed2b6cd2d90034cb70af0a5b52d1df",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "a967df298f4f245cdd803d2bd7dad3f19924dcd27ab230655a3328f752bb0877",
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "fb0b94ec8a60095694b14281b10c6fb4a4ed2b6cd2d90034cb70af0a5b52d1df",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Everton",
+            "Manchester City"
+          ],
+          "fixtureId": "sm-19722030",
+          "competition": "Premier League",
+          "fixtureStatus": "FT",
+          "lighting": "night",
+          "daypart": "night",
+          "venueName": "Hill Dickinson Stadium",
+          "venueId": 343762,
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "venue:343762",
+          "imageIdentity": "fb0b94ec8a60095694b14281b10c6fb4a4ed2b6cd2d90034cb70af0a5b52d1df"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
     {
       "compactVerified": true,
       "id": "4b598851-2bc8-5850-a751-2455e6db0057",
