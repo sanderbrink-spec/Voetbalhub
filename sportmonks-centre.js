@@ -1,5 +1,6 @@
 'use strict';
 // On-demand display only. Never return the provider envelope or use it for publication.
+const {simulation,honours}=require('./sportmonks-season145');
 const {transferTeams}=require('./sportmonks-scout139');
 const {LEAGUES,verifiedTeamStatistics}=require('./sportmonks-football');
 const {randomUUID}=require('node:crypto');
@@ -89,7 +90,7 @@ function createCentre(options){
   if(!current||season&&season!==current.id)throw Error();
   const sid=ctx.season=current.id;
   for(const s of seasons)links.push({label:s.name,active:s.id===sid,href:route({key,season:s.id,view:'home'})});
-  const menu={home:'Programma',stand:'Stand',clubs:'Clubs',goals:'Topscorers',week:'Team van de week',cup:'Bekerschema',season:'Seizoen',officials:'Scheidsrechters',grounds:'Stadions'};
+  const menu={home:'Programma',stand:'Stand',clubs:'Clubs',goals:'Topscorers',week:'Team van de week',forecast:'Seizoensprognose',cup:'Bekerschema',season:'Seizoen',officials:'Scheidsrechters',grounds:'Stadions'};
   const titles={...menu,live:'Nu live',game:'Wedstrijd',details:'Statistieken',lineup:'Opstellingen',people:'Staf en afwezigen',media:'TV en weer',play:'Minuut voor minuut',h2h:'Onderlinge duels',club:'Clubprofiel',squad:'Selectie',moves:'Transfers',profile:'Speler',rank:'Prijzen en ranglijst',facts:'Wedstrijdfeiten',expected:'Verwachte opstelling',ball:'Balposities',corrections:'Correcties',liveTable:'Livestand',rivals:'Rivalen en kanalen',playerMoves:'Loopbaan'};
   let title=titles[view],notice=expired?'De pagina is verlopen. Kies de wedstrijd opnieuw.':'';
   const scoped=f=>f.league_id===id&&f.season_id===sid;
@@ -106,14 +107,21 @@ function createCentre(options){
     for(const d of arr(s.details))row(d.type?.name||d.name,s.type?.name,value(d.value??d.data?.value));
    }
   }
-  function trophies(t){
-   for(const x of arr(t.trophies)){
-    const tournament=x.league?.name||x.league?.short_code||x.competition?.name||x.tournament?.name||x.title||x.trophy_name||x.name||x.trophy?.name||x.league_name||Object.entries(LEAGUES).map(([k,v])=>v===x.league_id?labels[k]:null).find(Boolean);
-    const year=x.season?.name||x.season_name||x.year;
-    if(tournament||year)row(tournament||'Erelijst',join(year,x.type?.name,x.position?'Positie '+x.position:''),x.times??x.count??x.total);
-   }
+  async function trophies(t){
+   const records=await honours(t,read,[[id,{...league,name:labels[key]}]]);
+   for(const item of records)row(item.title,item.detail,item.stat);
   }
-  if(view==='live'){
+  if(view==='forecast'){
+   const data=await read('season-simulations/seasons/'+sid,'',3600);
+   const clubs=await read('teams/seasons/'+sid,'venue',3600);
+   const result=simulation(data,clubs,id,sid);
+   if(result.length){
+    const stamp=String(data.simulated_on||'').slice(0,10);
+    const day=/^\d{4}-\d{2}-\d{2}$/.test(stamp)?' van '+stamp:'';
+    notice='Sportmonks-prognose'+day+'. De gemiddelde eindpositie is berekend uit de kansen per plek. Dit is geen officiële stand.';
+    for(const x of result)row(x.name,x.detail,x.stat,club(x.team));
+   }else notice='Voor deze competitie is nog geen bruikbare seizoensprognose beschikbaar.';
+  }else if(view==='live'){
    const games=await read('livescores/inplay','participants;scores;state',45);
    if(!games)throw Error();
    for(const f of arr(games))match(f);
@@ -197,7 +205,9 @@ function createCentre(options){
      row(name(x.player),join(x.fromTeam.name+' → '+x.toTeam.name,x.type?.name),x.date,profile(x.player_id));
    }else if(view==='squad'){
     const list=await read('squads/seasons/'+sid+'/teams/'+team,'player;position',3600);
-    for(const x of arr(list))if(x.team_id===team&&x.player?.id===x.player_id)row(name(x.player),x.position?.name,x.jersey_number,profile(x.player_id));
+    const squad=arr(list).filter(x=>x.team_id===team&&positive(x.player_id)&&x.player?.id===x.player_id);
+    coverage.numbers=squad.filter(x=>positive(x.jersey_number)).length;
+    for(const x of squad.sort((a,b)=>(a.jersey_number||999)-(b.jersey_number||999)))row(name(x.player),x.position?.name,x.jersey_number,profile(x.player_id));
    }else{
     const t=await read('teams/'+team,view==='rank'?'trophies.league;rankings':'venue;coaches;statistics.details.type',3600)||await read('teams/'+team,view==='rank'?'trophies;rankings':'venue;coaches',3600);
     if(t?.id===team){
@@ -214,9 +224,12 @@ function createCentre(options){
       const best=rankings[0];
       if(best)row('Sportmonks-clubranking',join(best.date,Number.isFinite(best.scaled_score)?'Score '+best.scaled_score+'/100':''),'Nr. '+best.current_rank);
       const before=rows.length;
-      trophies(t);
+      await trophies(t);
       coverage.named=rows.length-before;
-      if(!coverage.named&&coverage.trophies)row('Erelijst','Sportmonks vermeldt geen namen bij deze registraties.',coverage.trophies+' registraties');
+      if(coverage.trophies){
+       const unlabelled=arr(t.trophies).filter(x=>!x.participant_id||x.participant_id===team).length;
+       if(unlabelled)row('Erelijst · totaal','Alle vermeldingen, inclusief ontbrekende seizoensnamen',unlabelled);
+      }
      }else{
       row(t.name,t.founded?'Opgericht in '+t.founded:'',t.short_code);
       row(t.venue?.name,join(t.venue?.city_name,t.venue?.surface),t.venue?.capacity);
@@ -235,7 +248,7 @@ function createCentre(options){
    if(p?.id===player){
     title=name(p);
     row(p.name,join(p.position?.name,p.nationality?.name,p.date_of_birth),p.height?p.height+' cm':'');
-    stats(p.statistics);trophies(p);
+    stats(p.statistics);await trophies(p);
    }
   }else if(positive(fixture)){
    const includes={game:'participants;scores;events.type;venue;state;round',lineup:'participants;lineups;formations',details:'participants;statistics.type;trends.type',people:'participants;coaches;referees.referee;sidelined.player;sidelined.sideline',media:'tvStations.tvstation;weatherReport;venue',play:'comments;periods',facts:'matchfacts.type;participants',expected:'predictedLineups;participants',ball:'ballCoordinates'};
@@ -320,7 +333,7 @@ function createCentre(options){
     }
    }
   }
-  const nav=Object.keys(menu).filter(v=>(v!=='week'||current.is_current)&&(v!=='cup'||['knvbbeker','eredivisieplayoffs'].includes(key))).map(v=>({label:menu[v],active:view===v,href:route({key,season:sid,view:v})}));
+  const nav=Object.keys(menu).filter(v=>(!['week','forecast'].includes(v)||current.is_current)&&(v!=='forecast'||![78,1353].includes(id))&&(v!=='cup'||['knvbbeker','eredivisieplayoffs'].includes(key))).map(v=>({label:menu[v],active:view===v,href:route({key,season:sid,view:v})}));
   if(current.is_current)nav.unshift({label:titles.live,href:route({key,season:sid,view:'live'}),active:view==='live'});
   return {key,title,view,links,tabs,nav,rows,notice,coverage,back:ctx.back};
  }
