@@ -88,7 +88,7 @@ async function cachedAudit(options){
  if(!options?.token)return {status:'not_configured',requests:0};
  if(cached&&Date.now()<cached.expires)return cached.report;
  if(pending)return pending;
- pending=audit(options).then(report=>{cached={report,expires:Date.now()+15*60000};return report;}).finally(()=>{pending=null;});
+ pending=audit(options).then(async report=>{if(!options.fetcher&&process.env.RENDER_SERVICE_ID&&report.requests<=5)await require('./football-centre-page').inspectCentre(report).catch(()=>{});cached={report,expires:Date.now()+15*60000};return report;}).finally(()=>{pending=null;});
  return pending;
 }
 module.exports={audit,cachedAudit};
