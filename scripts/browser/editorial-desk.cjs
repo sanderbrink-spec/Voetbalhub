@@ -108,5 +108,16 @@ assert.equal(posted.length,1); // Only the earlier explicitly approved mock arti
 assert.deepEqual(errors,[]);
 assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth),false);
 console.log('49-loaded/0-visible regression passed: startup recovery, archive labels, explicit filters, reset and no automatic publication.');
+// The same server-rendered centre is used in the Android viewer.
+const centre=require('../../football-centre-page');
+for(const width of [320,390,1280]){
+ const mobile=await browser.newPage({viewport:{width,height:800}});
+ await mobile.setContent(centre.render({title:'Programma',key:'eredivisie',nav:['Nu live','Programma','Stand','Clubs','Topscorers','Team van de week','Bekerschema','Seizoen','Scheidsrechters','Stadions'].map(label=>({label,href:'?ref=abc',active:label==='Programma'})),rows:[{title:'FC Groningen – Go Ahead Eagles',detail:'Ronde 12',stat:'2 – 0',href:'?ref=abc'}]}));
+ assert.equal(await mobile.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+ assert.equal(await mobile.locator('.item b').textContent(),'2 – 0');
+ assert.equal(await mobile.locator('.item').getAttribute('href'),'?ref=abc');
+ await mobile.close();
+}
+console.log('Voetbalcentrum passed at 320, 390 and 1280 pixels');
 await browser.close();await new Promise(r=>server.close(r));console.log('Mobile browser checks passed: queue, search, recovery, checkbox reset, image reset, preview, one explicit publish, no overflow or JS errors.');
 })().catch(e=>{console.error(e);process.exit(1)});

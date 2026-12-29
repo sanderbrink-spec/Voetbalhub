@@ -9,7 +9,7 @@ function render({title,key,view,links=[],nav=[],tabs=[],rows=[],notice}){
   return href?'<a class="item" href="'+escape(href)+'">'+body+'<span>›</span></a>':'<div class="item">'+body+'</div>';
  }).join('');
  return `<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
- <title>${escape(title)} | Veldio</title><style>
+ ${view==="live"&&!notice?'<meta http-equiv="refresh" content="60">':""}<title>${escape(title)} | Veldio</title><style>
  *{box-sizing:border-box}body{background:#07120f;color:#f1faf6;margin:auto;padding:20px 16px 40px;max-width:760px;font:16px/1.45 system-ui,sans-serif}
  header,.item{display:flex;align-items:center;gap:12px}header{justify-content:space-between}
  header strong,b,span{color:#54ed98}header strong{letter-spacing:.13em}h1{font-size:clamp(23px,6vw,32px);line-height:1.15;margin:24px 0 16px}
@@ -47,11 +47,16 @@ async function inspectCentre(report){
    try{
     const model=await page(new URLSearchParams(href));
     counts[name]=model.rows.length;
+    if(Object.keys(model.coverage).length)counts[name+' bron']=model.coverage;
     return model;
    }catch{counts[name]='unavailable';}
   }
   const main=await visit('schedule','?league='+key);
-  if(!main||key!=='premierleague')continue;
+  if(!main)continue;
+  if(key!=='premierleague'){
+   await visit('Bekerschema',main.nav.find(x=>x.label==='Bekerschema')?.href);
+   continue;
+  }
   for(const item of main.nav)await visit(item.label,item.href);
   const game=await visit('game',main.rows[0]?.href);
   for(const item of game?.tabs||[])await visit(item.label,item.href);
