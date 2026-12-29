@@ -64,6 +64,10 @@ function archiveAndReplace(client,key,history,previous,next) {
 }
 
 async function apply(client, getFixtures, logger = console) {
+ if(client.isReady===true){
+  try{await require('./editorial-draw146').apply(client,archiveAndReplace);}
+  catch(error){logger.warn('Correctie Everton-City niet toegepast:',error.message);}
+ }
  await correctVikingScore(client, logger);
  await correctPhase137Audit(client, logger);
  await correctMeilinkContract(client, logger);
