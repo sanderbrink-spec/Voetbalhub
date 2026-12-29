@@ -75,6 +75,14 @@ async function audit({token,fetcher=fetch,sourceBody=async r=>r.text(),now=Date.
     seen.add(row.id);
     const league=catalogue.get(row.league_id);
     league.fixtures++;
+    // Count only verified final figures, not provisional live scores or raw events.
+    if(row.state_id===5&&Array.isArray(row.participants)){
+     try{
+      const fixture=require('./sportmonks-football').parseFixture(row,'audit',now,row.league_id);
+      if(fixture.status==='FT'&&fixture.goals.home===0&&fixture.goals.away===0)
+       (league.scorelessReports??=[]).push({matchId:fixture.id,home:fixture.home.name,away:fixture.away.name,stats:fixture.verifiedStats||{}});
+     }catch{ /* A missing final score is not a draw. */ }
+    }
     if([5,7,8].includes(Number(row.state_id)))league.finals++;
     for(const f of fields){
      const value=row[f];
