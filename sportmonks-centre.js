@@ -1,7 +1,7 @@
 'use strict';
 // On-demand display only. Never return the provider envelope or use it for publication.
 const {transferTeams}=require('./sportmonks-scout139');
-const {LEAGUES}=require('./sportmonks-football');
+const {LEAGUES,verifiedTeamStatistics}=require('./sportmonks-football');
 const {randomUUID}=require('node:crypto');
 const positive=n=>Number.isSafeInteger(n)&&n>0;
 const arr=v=>Array.isArray(v)?v.filter(x=>x&&typeof x==='object'):[];
@@ -108,8 +108,9 @@ function createCentre(options){
   }
   function trophies(t){
    for(const x of arr(t.trophies)){
-    const tournament=x.league?.name||x.name||x.trophy?.name||x.league_name||Object.entries(LEAGUES).map(([k,v])=>v===x.league_id?labels[k]:null).find(Boolean);
-    if(tournament)row(tournament,join(x.season?.name,x.type?.name,x.position?'Positie '+x.position:''),x.times??x.count);
+    const tournament=x.league?.name||x.league?.short_code||x.competition?.name||x.tournament?.name||x.title||x.trophy_name||x.name||x.trophy?.name||x.league_name||Object.entries(LEAGUES).map(([k,v])=>v===x.league_id?labels[k]:null).find(Boolean);
+    const year=x.season?.name||x.season_name||x.year;
+    if(tournament||year)row(tournament||'Erelijst',join(year,x.type?.name,x.position?'Positie '+x.position:''),x.times??x.count??x.total);
    }
   }
   if(view==='live'){
@@ -159,6 +160,19 @@ function createCentre(options){
   }else if(view==='cup'){
    const data=await read('seasons/'+sid+'/brackets','',1800);
    for(const stage of arr(data?.stages))for(const f of arr(stage.fixtures))match(f,stage.stage_name);
+   coverage.bracket=rows.length;
+   if(!rows.length){
+    const stages=await read('schedules/seasons/'+sid,'',600);
+    const seen=new Set();
+    for(const stage of arr(stages))for(const r of [...arr(stage.rounds),stage]){
+     for(const f of arr(r.fixtures)){
+      if(!scoped(f)||seen.has(f.id))continue;
+      seen.add(f.id);
+      match(f,join(stage.name,r===stage?'':r.name));
+     }
+    }
+    if(rows.length)notice='Programma per ronde. Er is nog geen volledig knock-outschema beschikbaar.';
+   }
   }else if(view==='season'){
    row(current.name,join(current.starting_at,current.ending_at));
    const s=await read('seasons/'+sid,'statistics.type;stages;rounds',3600);
@@ -190,8 +204,14 @@ function createCentre(options){
      title=t.name;
      if(view==='rank'){
       coverage.trophies=arr(t.trophies).length;
+      const standings=await read('standings/seasons/'+sid,'participant',900);
+      const place=arr(standings).find(x=>scoped(x)&&x.participant_id===team);
+      if(place&&positive(place.position))row(labels[key],join(current.name,place.points!=null?place.points+' punten':''),'Nr. '+place.position);
       coverage.rankings=arr(t.rankings).length;
+      const before=rows.length;
       trophies(t);
+      coverage.named=rows.length-before;
+      if(!coverage.named&&coverage.trophies)row('Erelijst','Sportmonks vermeldt geen namen bij deze registraties.',coverage.trophies+' registraties');
       const rankings=arr(t.rankings).length?arr(t.rankings):arr([t.rankings]);
       for(const r of rankings.slice(0,30))if(r.rank??r.position)row(r.name||'Clubranking',join(r.date,r.points??r.score),r.rank??r.position);
      }else{
@@ -241,6 +261,19 @@ function createCentre(options){
        if(typeof label!=='string')continue;
        const data=x.data?.all??x.data;
        row(label,join(name(team),x.basis==='h2h'?'Onderlinge duels':''),value(data));
+      }
+      if(!rows.length){
+       const g=await read('fixtures/'+fixture,'participants;statistics',120);
+       if(g?.id===fixture&&scoped(g)&&[5,7,8].includes(g.state_id)){
+        const teamAt=loc=>arr(g.participants).find(t=>t.meta?.location===loc);
+        const a=teamAt('home'),b=teamAt('away');
+        if(a&&b&&positive(a.id)&&positive(b.id)&&a.id!==b.id){
+         const stats=verifiedTeamStatistics(g,a.id,b.id);
+         const names={shots:'Schoten',shotsOnTarget:'Op doel',possession:'Balbezit (%)',corners:'Hoekschoppen'};
+         for(const [key,pair] of Object.entries(stats))row(names[key],a.name+' – '+b.name,pair.home+' – '+pair.away);
+         if(rows.length)notice='Gecontroleerde eindstatistieken. Sportmonks levert voor deze wedstrijd geen afzonderlijke feiten.';
+        }
+       }
       }
      }else if(view==='expected'){
       notice='Prognose van Sportmonks. De officiële opstelling kan afwijken.';

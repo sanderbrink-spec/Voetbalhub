@@ -94,3 +94,25 @@ test('separates forecast, structured facts and observed ball positions',async()=
  const ball=await visit('Balposities');
  assert.deepEqual(ball.rows.map(x=>x.stat),['50%','50%','0%']);
 });
+test('cup fallback shows only scheduled games, never invents progression',async()=>{
+ const page=createCentre(opts(p=>{
+  if(p==='leagues/78')return {id:78,seasons:[{id:4,league_id:78,is_current:true}]};
+  if(p==='schedules/seasons/4')return [{fixtures:[game,{...game,league_id:78,id:78}]}];
+  return [];
+ }));
+ const start=await page(query('league=knvbbeker'));
+ const cup=await page(query(start.nav.find(x=>x.label==='Bekerschema').href));
+ assert.equal(cup.rows.length,1);
+ assert.equal(cup.coverage.bracket,0);
+ assert.match(cup.notice,/per ronde/);
+});
+test('derived facts only show verified numeric pairs for a finished game',async()=>{
+ for(const state_id of [2,5]){
+  const page=createCentre(opts(p=>p==='fixtures/77'?{...game,state_id,statistics:[1,2].map(n=>({participant_id:n,type_id:42,fixture_id:77,data:{value:n}}))}:fixtureData[p]));
+  const start=await page(query());
+  const match=await page(query(start.rows[0].href));
+  const facts=await page(query(match.tabs.find(x=>x.label==='Wedstrijdfeiten').href));
+  assert.equal(facts.rows.length,state_id===5?1:0);
+  if(state_id===5)assert.equal(facts.rows[0].stat,'1 – 2');
+ }
+});
