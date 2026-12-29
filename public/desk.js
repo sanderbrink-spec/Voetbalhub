@@ -106,8 +106,61 @@ function readMatch(){
  return {...values,homeScore:/^\d{1,2}$/.test(values.homeScore)?Number(values.homeScore):null,awayScore:/^\d{1,2}$/.test(values.awayScore)?Number(values.awayScore):null};
 }
 function sourceLinks(){return [...new Set([$ ('source1').value,$ ('source2').value,...$('extraSources').value.split(/\n+/)].map(s=>s.trim()).filter(Boolean))].slice(0,10);}
+let transferCase=null;
+function setTransfer(p){
+ transferCase=p?.articleKind==='transfer_news'?p:null;
+ $('transferReview').hidden=!transferCase;
+ if(!transferCase)return;
+ const t=p.transfer;
+ $('transferTitle').textContent=t.player+' · '+t.club;
+ $('transferDecision').value=p.transferStatus;
+ $('transferDecision').disabled=!t.previousDraft;
+ $('transferPicture').value=t.cover;
+ $('transferWriting').value=p.journalismScore??'';
+ $('transferTrust').value=p.reliabilityScore??'';
+ $('transferScore').value=p.editorialScore??'';
+ showTransferSources(t.sourceChecks);
+}
+function showTransferSources(checks=[]){
+ if(!transferCase)return;
+ const previous=new Map(transferChecks().map(s=>[s.url,s]));
+ for(const s of checks)previous.set(s.url,s);
+ $('transferSources').replaceChildren();
+ for(const url of sourceLinks()){
+  const prior=previous.get(url)||{};
+  const row=document.createElement('fieldset');
+  row.dataset.link=url;
+  row.innerHTML='<legend></legend><label>Publicatietijd met tijdzone<input type="text" placeholder="2026-12-26T14:00:00+01:00"></label><label>Oorspronkelijke link<input type="url"></label><label>Onderwerp<select><option value="mysterie">Algemeen</option><option value="radar">Interesse</option><option value="gesprekken">Gesprekken</option><option value="vertrek">Reis</option></select></label><label><input type="checkbox"> Bron ondersteunt deze status</label>';
+  row.querySelector('legend').textContent=url;
+  const [stamp,origin,support]=row.querySelectorAll('input');
+  stamp.value=prior.publishedAt||'';
+  origin.value=prior.original||'';
+  support.checked=prior.supports===true;
+  row.querySelector('select').value=prior.subject||'mysterie';
+  $('transferSources').append(row);
+ }
+}
+function transferChecks(){
+ return [...$('transferSources').children].map(row=>{
+  const [stamp,origin,support]=row.querySelectorAll('input');
+  return {url:row.dataset.link,original:origin.value.trim(),publishedAt:stamp.value.trim(),
+   supports:support.checked,subject:row.querySelector('select').value};
+ });
+}
+function transferFields(){
+ if(!transferCase)return {};
+ return {articleKind:'transfer_news',transferStatus:$('transferDecision').value,
+  transfer:{...transferCase.transfer,cover:$('transferPicture').value,sourceChecks:transferChecks()},
+  journalismScore:Number($('transferWriting').value),editorialScore:Number($('transferScore').value),
+  reliabilityScore:Number($('transferTrust').value)};
+}
+for(const id of ['source1','source2','extraSources'])$(id).addEventListener('change',()=>showTransferSources());
+$('transferReview').addEventListener('input',()=>{
+ if(!transferCase)return;
+ resetChecks();updatePreflight();saveDraft();
+});
 function payload() {
-  return {approved:true,reviewNotes:$('reviewNotes').value.trim(),match:readMatch(),factChecks:Object.fromEntries(factCheckIds.map(id=>[id,$(id).checked])), category:$('category').value.trim()||'Voetbal',draft:{headline:$('headline').value.trim(),standfirst:$('standfirst').value.trim(),body:$('body').value.split(/\n\s*\n/).map(s=>s.trim()).filter(Boolean),why_it_matters:''},verifiedFacts:checkedFacts(),sources:sourceLinks().map(url=>({url})),imageUrl:$('imageUrl').value.trim(),imageSource:$('imageSource').value.trim(),imageCredit:$('imageCredit').value.trim(),imageRights:$('imageRights').value,imageReview:{kitVerified:$('kitCheck').checked,playerIdentityVerified:$('identityCheck').checked,aiDisclosureVerified:$('aiDisclosure').checked},editorialChecks:{originalSourceReviewed:$('sourceCheck').checked,claimsIndependentlyChecked:$('factCheck').checked,duplicateChecked:$('duplicateCheck').checked,languageChecked:$('languageCheck').checked}};
+  return {...transferFields(),approved:true,reviewNotes:$('reviewNotes').value.trim(),match:readMatch(),factChecks:Object.fromEntries(factCheckIds.map(id=>[id,$(id).checked])), category:$('category').value.trim()||'Voetbal',draft:{headline:$('headline').value.trim(),standfirst:$('standfirst').value.trim(),body:$('body').value.split(/\n\s*\n/).map(s=>s.trim()).filter(Boolean),why_it_matters:''},verifiedFacts:checkedFacts(),sources:sourceLinks().map(url=>({url})),imageUrl:$('imageUrl').value.trim(),imageSource:$('imageSource').value.trim(),imageCredit:$('imageCredit').value.trim(),imageRights:$('imageRights').value,imageReview:{kitVerified:$('kitCheck').checked,playerIdentityVerified:$('identityCheck').checked,aiDisclosureVerified:$('aiDisclosure').checked},editorialChecks:{originalSourceReviewed:$('sourceCheck').checked,claimsIndependentlyChecked:$('factCheck').checked,duplicateChecked:$('duplicateCheck').checked,languageChecked:$('languageCheck').checked}};
 }
 function preview() {
   const d=payload().draft;
@@ -119,7 +172,7 @@ function updatePreflight() {
   $('publish').disabled=published||publishing||saving||issues.length>0||!approvalCurrent();
   $('approveServerDraft').disabled=published||publishing||saving;
   $('saveServerDraft').disabled=published||publishing||saving;
-  $('generateDraft').disabled=published||publishing||saving||generating;
+  $('generateDraft').disabled=!!transferCase||published||publishing||saving||generating;
   for(const id of [...fields,...textChecks,...imageChecks,'generationFactCheck'])$(id).disabled=published||publishing||saving||generating;
   if(savedRecord?.status==='approved'&&!approvalCurrent())$('reviewStatus').textContent='De tekst of controles zijn gewijzigd. Keur deze versie opnieuw goed.';
   preview();
@@ -128,7 +181,7 @@ function saveDraft() {
   if ($('editor').hidden || published) return;
   const values=Object.fromEntries(fields.map(id=>[id,$(id).value]));
   try {
-    sessionStorage.setItem(draftKey,JSON.stringify({values,id:selected?.id||null,savedRecord:savedRecord?{id:savedRecord.id,revision:savedRecord.revision,status:savedRecord.status}:null,savedAt:new Date().toISOString()}));
+    sessionStorage.setItem(draftKey,JSON.stringify({values,transferCase:transferCase?{...transferFields(),transfer:{...transferFields().transfer,sourceChecks:transferChecks().map(s=>({...s,supports:false}))}}:null,id:selected?.id||null,savedRecord:savedRecord?{id:savedRecord.id,revision:savedRecord.revision,status:savedRecord.status}:null,savedAt:new Date().toISOString()}));
     $('draftSaveStatus').textContent='Bewerking tijdelijk bewaard in dit browsertabblad. Sleutel en goedkeuringsvinkjes worden niet bewaard.';
     $('restoreDraft').hidden=false;
   } catch { $('draftSaveStatus').textContent='Bewerking kon niet worden bewaard. Houd deze pagina open totdat je klaar bent.'; }
@@ -136,7 +189,7 @@ function saveDraft() {
 function openItem(item, restoring=false) {
   if (publishing || generating || saving) return false;
   if (!$('editor').hidden && !published && !confirm('Open een ander concept? De huidige bewerking wordt vervangen.')) return false;
-  selected=item; published=false;savedRecord=null;lastSavedSnapshot='';
+  setTransfer(null);selected=item; published=false;savedRecord=null;lastSavedSnapshot='';
   fields.forEach(id=>$(id).value=''); $('imageRights').value='not_needed';resetChecks();
   $('category').value=item.category||'Voetbal';$('headline').value=item.headline||'';$('standfirst').value=item.standfirst||'';$('body').value=M.paragraphs(item).join('\n\n');
   $('source1').value=safeLink(item.source?.url||item.sourceUrl||'');
@@ -151,7 +204,7 @@ $('restoreDraft').onclick=()=>{
     const d=JSON.parse(sessionStorage.getItem(draftKey)||'null');if(!d?.values)return;
     if(!openItem({id:d.id},true))return;
     for (const id of fields) if(typeof d.values[id]==='string')$(id).value=d.values[id];
-    savedRecord=d.savedRecord||null;lastSavedSnapshot='';resetChecks();published=false;updatePreflight();$('publishStatus').textContent='Bewerking hersteld. Voer de controles opnieuw uit vóór publicatie.';
+    setTransfer(d.transferCase);savedRecord=d.savedRecord||null;lastSavedSnapshot='';resetChecks();published=false;updatePreflight();$('publishStatus').textContent='Bewerking hersteld. Voer de controles opnieuw uit vóór publicatie.';
   } catch { $('draftSaveStatus').textContent='Geen herstelbare bewerking gevonden.'; }
 };
 try { $('restoreDraft').hidden=!sessionStorage.getItem(draftKey); } catch {}
@@ -237,8 +290,15 @@ function renderOwnDrafts(){
  $('ownDraftQueue').innerHTML=ownRecords.map((r,i)=>{
   const p=r.payload||{},d=p.draft||{};
   const label=r.status==='published'?'Gepubliceerd':r.status==='approved'?(M.factAuditIssues(p).length?'Aanvullende feitencontrole nodig':'Goedgekeurd voor de app'):'Inhoudelijk beoordelen';
-  return `<article class="card"><span class="badge">${esc(label)}</span><h3>${esc(d.headline)}</h3><p>${esc(d.standfirst)}</p>${editorialScoreLine(p)}<details><summary>Volledige tekst lezen</summary><div class="article-text">${(d.body||[]).map(t=>'<p>'+esc(t)+'</p>').join('')}</div></details>${r.status==='published'?'<p class="muted">Dit artikel is beschikbaar voor de app.</p>':`<button data-own-open="${i}">Lees en beoordeel</button>`}</article>`;
+  return `<article class="card"><span class="badge">${esc(label)}</span><h3>${esc(d.headline)}</h3><p>${esc(d.standfirst)}</p>${editorialScoreLine(p)}<details><summary>Volledige tekst lezen</summary><div class="article-text">${(d.body||[]).map(t=>'<p>'+esc(t)+'</p>').join('')}</div></details>${r.status==='published'?'<p class="muted">Dit artikel is beschikbaar voor de app.</p>'+ (p.articleKind==='transfer_news'&&p.transferStatus==='rumour'?'<button data-transfer-update="'+i+'">Clubreactie verwerken</button>':'')+'':`<button data-own-open="${i}">Lees en beoordeel</button>`}</article>`;
  }).join('');
+ document.querySelectorAll('[data-transfer-update]').forEach(b=>b.onclick=()=>{
+  const record=ownRecords[Number(b.dataset.transferUpdate)],original=record.payload;
+  if(!openItem({category:'Transfers'},true))return;
+  setTransfer({articleKind:'transfer_news',transferStatus:'denied',transfer:{
+   player:original.transfer.player,club:original.transfer.club,cover:'radar',previousDraft:record.id,sourceChecks:[]}});
+  updatePreflight();saveDraft();
+ });
  document.querySelectorAll('[data-own-open]').forEach(b=>b.onclick=()=>openOwnRecord(ownRecords[Number(b.dataset.ownOpen)]));
 }
 function openOwnRecord(record){
@@ -251,6 +311,7 @@ function openOwnRecord(record){
  for(const id of ['homeTeam','awayTeam','homeScore','awayScore','playedAt'])$(id).value=p.match?.[id]??'';
  $('matchFields').open=M.needsMatch(d);
  for(const id of ['imageUrl','imageSource','imageCredit','imageRights'])if(typeof p[id]==='string')$(id).value=p[id];
+ setTransfer(p);
  if(record.status==='approved'){
   const mapping={sourceCheck:'originalSourceReviewed',factCheck:'claimsIndependentlyChecked',duplicateCheck:'duplicateChecked',languageCheck:'languageChecked'};
   factCheckIds.forEach(id=>$(id).checked=p.factChecks?.[id]===true);
@@ -265,13 +326,14 @@ async function persistReviewedDraft(approve){
  if(saving||publishing||generating||published)return;
  const key=$('secret').value.trim(),p=payload();
  if(!key){$('reviewStatus').textContent='Vul eerst de redactiesleutel in.';return;}
+ if(approve&&p.transfer)p.transfer.reviewedAt=new Date().toISOString();
  const issues=approve?M.publicationIssues(p):[];
  if(issues.length){$('reviewStatus').textContent='Goedkeuren geblokkeerd: '+issues.join(' ');return;}
  if(approve&&!confirm('Heb je de volledige tekst en feiten gecontroleerd en keur je deze versie goed voor publicatie in de app?'))return;
  saving=true;const controls=[...$('editor').querySelectorAll('input,textarea,select,button')];controls.forEach(e=>e.disabled=true);
  try{
   const d=await request('/editorial-drafts',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+key},body:JSON.stringify({id:savedRecord?.id,expectedRevision:savedRecord?.revision,payload:p,approve})});
-  savedRecord=d.record;lastSavedSnapshot=JSON.stringify(payload());upsertOwnRecord(savedRecord);saveDraft();
+  savedRecord=d.record;if(transferCase)setTransfer(savedRecord.payload);lastSavedSnapshot=JSON.stringify(payload());upsertOwnRecord(savedRecord);saveDraft();
   $('reviewStatus').textContent=approve?'Deze versie is inhoudelijk goedgekeurd en op de server bewaard. Kies Publiceer in de app om haar live te zetten.':'Concept op de server opgeslagen. Je kunt dit artikel later opnieuw openen en beoordelen.';
  }catch(e){$('reviewStatus').textContent=e.message;}
  finally{saving=false;controls.forEach(e=>e.disabled=false);updatePreflight();}

@@ -89,6 +89,7 @@ function assetFields(asset, context) {
 }
 
 function resolve(article, {rows} = {}) {
+  if(article.articleKind==='transfer_news'&&article.transfer)return require('./transfer-desk143').artwork(article);
   const ctx = context(article);
   const options = eligible(article, rows, ctx);
   const reason = options.length ? (ctx.clubs.length ? (selection116.approvedNeutral(options[0]) ? 'approved-neutral-football' : 'ordered-fixture') : 'exact-topic') :

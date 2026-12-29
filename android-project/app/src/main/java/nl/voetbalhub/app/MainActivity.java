@@ -190,7 +190,7 @@ public class MainActivity extends AppCompatActivity {
     private void buildChips() {
         chips.removeAllViews();
         String[][] tabs={{"Topnieuws","Voor jou"},{"Laatste","Laatste nieuws"},
-                {"Eredivisie","Eredivisie"},{"Transfers","Transfers"},
+                {"Eredivisie","Eredivisie"},{"Transfers","Transfers"},{"Geruchten","Geruchten"},
                 {"Europa","Buitenland"},{"Video","Video"}};
         for(String[] tab:tabs){
             String label=tab[0],target=tab[1];
@@ -551,6 +551,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private List<Article> filterArticles(String category) {
+        if ("Geruchten".equals(category)) return new ArrayList<>();
         List<Article> base = new ArrayList<>(articles);
         Collections.sort(base, (a, b) -> Long.compare(articleTimestamp(b.date), articleTimestamp(a.date)));
         if (category.equals("Transfers")) return filter(base, "transfer|transferv|deal|akkoord|vertrekt|tekent|contract");
@@ -1153,7 +1154,11 @@ private void showScores() {
         if (isColumnReader) {
             LinearLayout.LayoutParams banner = new LinearLayout.LayoutParams(-1, dp(190));banner.bottomMargin=dp(16);page.addView(new ColumnBannerView(this, this::showColumn, false),banner);
         } else {
-            page.addView(VeldioEditorial.category(this, article.optString("category", "VOETBAL").toUpperCase(java.util.Locale.ROOT)));
+            String label=FeedPanel.transferLabel(article);
+            page.addView(VeldioEditorial.category(this, (label.isEmpty()?article.optString("category", "VOETBAL"):label).toUpperCase(java.util.Locale.ROOT)));
+            if("rumour".equals(article.optString("transferStatus"))){
+                page.addView(tv("Een mogelijke overstap. De transfer is nog niet bevestigd.",13,C.MUTED,false));
+            }
         }
         int titleSize = getResources().getConfiguration().screenWidthDp < 360 ? 26 : 29;
         TextView title = tv(article.optString("headline", "Voetbalnieuws"), titleSize, VeldioEditorial.SILVER, true);
@@ -1216,7 +1221,7 @@ private void showScores() {
         page.addView(line, lineLp);
         TextView sources = EditorialPhotos.sources(this, article);
         if (sources != null) {
-            TextView sourcesHeading = tv("BRONNEN", 11, C.GREEN, true);
+            TextView sourcesHeading = tv("rumour".equals(article.optString("transferStatus"))?"MEDIA DIE DIT MELDEN":"BRONNEN", 11, C.GREEN, true);
             sourcesHeading.setLetterSpacing(0.08f);
             sourcesHeading.setPadding(0, dp(8), 0, dp(6));
             page.addView(sourcesHeading);

@@ -112,3 +112,56 @@ out = Path(".android-smoke")
 out.mkdir(exist_ok=True)
 (out / "match-events-api36.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
 print("PASS: packaged Android 16 WebView timeline, round label and expand/collapse")
+
+# Isolated debug emulator. No fixture is sent to the server or packaged in the app.
+from xml.sax.saxutils import escape
+adb("shell","am","force-stop",package)
+adb("shell","pm","clear",package)
+# Stop a fast live refresh overwriting the synthetic cache on emulator ethernet.
+adb("shell","settings","put","global","http_proxy","127.0.0.1:1")
+adb("shell","cmd","connectivity","airplane-mode","enable")
+adb("shell","svc","wifi","disable")
+adb("shell","svc","data","disable")
+try:
+    time.sleep(3)
+    now_ms=int(adb("shell","date","+%s").strip())*1000
+    def fixture(status):
+        return dict(id="fixture-"+status, status="published", transferStatus=status,
+            headline="Proefbericht "+status, category="Transfers", body=["Proeftekst."]*3,
+            publishedAt="2026-12-26T14:00:00Z", standfirst="Dit is een test.",
+            imageRotation={"method":"approved-article-v69"},
+            imageUrl="https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+            imageVariants=[{"id":"test"}],sources=[{"url":"https://example.org/test"}])
+    data=dict(imagePolicyVersion=69,rightsPolicyVersion=26,rightsExpiresAt=now_ms+3600000,
+              articles=[fixture(status) for status in ("rumour","denied","confirmed")])
+    xml='<map><string name="approved_article_snapshot">'+escape(json.dumps(data))+'</string><long name="approved_article_snapshot_at" value="'+str(now_ms)+'" /></map>'
+    adb("shell","run-as",package,"mkdir","-p","shared_prefs")
+    subprocess.run(["adb","shell","run-as",package,"tee","shared_prefs/voetbalhub_editorial.xml"],
+                   input=xml,text=True,stdout=subprocess.DEVNULL,check=True,timeout=15)
+    assert "Proefbericht rumour" in adb("shell","run-as",package,"cat","shared_prefs/voetbalhub_editorial.xml")
+    adb("shell","am","start","-W","-n",package+"/nl.voetbalhub.app.MainActivity")
+    assert device(descriptionContains="Proefbericht rumour").wait(timeout=20),device.dump_hierarchy()
+    tab=device(textMatches="(?i)geruchten")
+    if not tab.exists or tab.info["bounds"]["right"]>1040:
+        bar=device(className="android.widget.HorizontalScrollView",instance=0)
+        device.swipe(950,bar.center()[1],100,bar.center()[1],0.35)
+    assert tab.wait(timeout=5),device.dump_hierarchy()
+    tab.click()
+    assert tab.exists
+    time.sleep(1)
+    assert not device(descriptionContains="Proefbericht denied").exists
+    assert not device(descriptionContains="Proefbericht confirmed").exists
+    device(descriptionContains="Proefbericht rumour").click()
+    assert device(textContains="De transfer is nog niet bevestigd").wait(timeout=8),device.dump_hierarchy()
+    for _ in range(4):
+        if device(textContains="example.org").exists: break
+        device.swipe_ext("up",scale=0.55)
+    assert device(textContains="example.org").exists,device.dump_hierarchy()
+    print("PASS: rumour filter, unconfirmed status and source in Android reader")
+finally:
+    adb("shell","am","force-stop",package)
+    adb("shell","pm","clear",package)
+    adb("shell","settings","put","global","http_proxy",":0")
+    adb("shell","cmd","connectivity","airplane-mode","disable")
+    adb("shell","svc","data","enable")
+    adb("shell","svc","wifi","enable")
