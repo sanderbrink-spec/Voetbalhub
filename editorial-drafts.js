@@ -74,6 +74,9 @@ function cleanPayload(value={}){
   factChecks:Object.fromEntries(['resultVerified','namesVerified','dateVerified','timelineVerified'].map(k=>[k,value.factChecks?.[k]===true])),
   reviewNotes:String(value.reviewNotes||'').trim().slice(0,3000),
   category:String(value.category||'Voetbal').slice(0,80),
+  ...(Array.isArray(value.factSourceIndexes)&&value.factSourceIndexes.length===value.verifiedFacts?.length&&value.factSourceIndexes.length<=20&&
+    value.factSourceIndexes.every(row=>Array.isArray(row)&&row.length&&row.length<=10&&row.every(i=>Number.isInteger(i)&&i>=0&&i<Math.min(value.sources?.length,10)))
+    ?{factSourceIndexes:value.factSourceIndexes}:{}),
   verifiedFacts:Array.isArray(value.verifiedFacts)?value.verifiedFacts.filter(x=>typeof x==='string').map(x=>x.trim().slice(0,5000)).filter(Boolean).slice(0,20):[],
   sources:Array.isArray(value.sources)?value.sources.filter(x=>x&&typeof x.url==='string').map(x=>({url:x.url.trim().slice(0,1500)})).slice(0,10):[],
   editorialChecks:Object.fromEntries(['originalSourceReviewed','claimsIndependentlyChecked','duplicateChecked','languageChecked'].map(k=>[k,value.editorialChecks?.[k]===true])),

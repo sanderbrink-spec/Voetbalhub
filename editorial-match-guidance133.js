@@ -219,6 +219,13 @@ function compactNewsAssignment(record={}){
  const stakes=cards.filter(c=>/^Volgens de (?:volledige Sportmonks-seizoensregistratie|Sportmonks-contextregistratie|Sportmonks-analysegegevens):/.test(c.text)&&/wedstrijden op rij|ranglijst van speelronde|topscorerslijst/.test(c.text)).slice(0,2);
  const comparison=cards.find(c=>c.text.includes('eerdere ontmoeting tussen ')&&!c.text.includes(' in 0-0 '));
  const angle=shotAngle(record,cards);
+ const moments=cards.filter(c=>/^Volgens het aanvullende wedstrijdverslag /.test(c.text));
+ if(moments.length&&!goal&&!incident.length&&match?.homeScore===0&&match?.awayScore===0){
+  return {angle:'houtwerk_zonder_doelpunt',leadFactIds:['F1',...(angle?[angle.card.id]:[])],
+   bodySections:[{factIds:moments.map(c=>c.id),role:'Beschrijf concreet wie paal of lat raakte. Verzin geen minuut, volgorde, club of reactie.'},
+    ...[comparison||stakes[0]].filter(Boolean).map(c=>({factIds:[c.id],role:'Plaats de uitslag in context.'}))],
+   mandatoryIncidentIds:[],goalFactId:null,rules:[narrativeBrief,'Gebruik eigen bewoordingen.']};
+ }
  if(match?.homeScore===0&&match.awayScore===0&&!incident.length&&(angle||comparison)){
   const leadFactIds=['F1',angle?angle.card.id:comparison.id,...(angle?.possession?[angle.possession.id]:[])];
   const bodySections=[];
@@ -228,7 +235,7 @@ function compactNewsAssignment(record={}){
    mandatoryIncidentIds:[],goalFactId:null,rules:[narrativeBrief,'Zonder zelfstandige vervolgfeiten: skip.']};
  }
  const lead=['F1',...(stakes.length?[stakes[0].id]:contrast?[shots.id]:[])];
- const first=[goal,...incident,...stakes,context,half,...(!contrast&&(goal||incident.length||stakes.length)?[shots]:[])].filter(Boolean).map(c=>c.id).filter(id=>!lead.includes(id));
+ const first=[goal,...incident,...moments,...stakes,context,half,...(!contrast&&(goal||incident.length||stakes.length)?[shots]:[])].filter(Boolean).map(c=>c.id).filter(id=>!lead.includes(id));
  return {angle:stakes.length?'geverifieerd_sportief_belang':contrast?'uitslag_tegen_schotverhouding':goal?'beslissend_doelpunt':'uitslag_met_gecontroleerde_context',
   leadFactIds:lead,bodySections:[{factIds:first,role:'beslissend moment of sportieve inzet; hoogstens één cijferzin ter ondersteuning, nooit als aparte alinea'}],
   mandatoryIncidentIds:incident.map(c=>c.id),goalFactId:goal?.id||null,
