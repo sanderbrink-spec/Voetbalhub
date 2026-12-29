@@ -36,8 +36,51 @@ def capture(device, label):
         raise AssertionError("Blank or truncated screenshot: " + label)
 
 
-def article_reader(device, suffix):
-    headline = "Meerveld schiet Heerenveen met hattrick langs Feyenoord"
+def live_articles():
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen("https://voetbalhub-redactie.onrender.com/articles", timeout=50) as response:
+                rows = json.load(response)["articles"]
+            if rows:
+                break
+        except (OSError, ValueError):
+            if attempt == 2:
+                raise
+        time.sleep(3)
+    result, ids, titles = [], set(), set()
+    for row in sorted(rows, key=lambda x: x.get("publishedAt") or "", reverse=True):
+        title = row["headline"].strip().lower()
+        if row["id"] in ids or title in titles:
+            continue
+        result.append(row)
+        ids.add(row["id"])
+        titles.add(title)
+    if not result:
+        raise AssertionError("Production feed empty")
+    return result
+
+
+def column(row):
+    return row.get("type") == "column" or row.get("category", "").lower() in ("column", "de derde helft")
+
+
+def centre(device):
+    if not device(text="Meer").wait(timeout=35):
+        raise AssertionError("Meer ontbreekt")
+    device(text="Meer").click()
+    device(text="Voetbalcentrum").click(timeout=15)
+    for label in ("Programma", "Eredivisie"):
+        if not device(textContains=label).wait(timeout=65):
+            capture(device, "centre-error")
+            raise AssertionError("Voetbalcentrum mist " + label)
+    capture(device, "centre-live")
+    device.press("back")
+    if not device(text="Nieuws").wait(timeout=15):
+        raise AssertionError("Navigatie na Voetbalcentrum ontbreekt")
+
+
+def article_reader(device, suffix, article):
+    headline = article["headline"]
     if not device(text="Nieuws").wait(timeout=25):
         raise AssertionError("News navigation missing")
     device(text="Nieuws").click()
@@ -46,7 +89,7 @@ def article_reader(device, suffix):
     refresh = device(textMatches="(?i)ververs(?:en)?")
     if refresh.wait(timeout=12):
         refresh.click()
-    card = device(text=headline)
+    card = device(description=headline)
     # A 160% system font displays substantially fewer rows per screen.
     # Do not scroll past an empty/slow-loading feed while Render restarts.
     # Both font sizes must still find the exact verified article.
@@ -62,7 +105,7 @@ def article_reader(device, suffix):
         capture(device, "news-article-missing-" + suffix)
         (OUT / ("news-article-missing-" + suffix + ".txt")).write_text(
             "Article: " + headline + "\\n" + device.dump_hierarchy(), encoding="utf-8")
-        raise AssertionError("Corrected live article not visible in Android news at " + suffix +
+        raise AssertionError("Current live article not visible in Android news at " + suffix +
                              " font size after 32 bounded scans")
     capture(device, "news-" + suffix)
     card.click()
@@ -74,15 +117,19 @@ def article_reader(device, suffix):
         raise AssertionError("Headline overlaps the fixed back control")
     capture(device, "reader-top-" + suffix)
 
-    paragraphs = device(textStartsWith="Na rust maakte Levi Smans in de 47e minuut gelijk.")
-    for _ in range(10):
+    # Compare against actual production copy at both font scales.
+    expected = next(line.strip() for line in article["body"] if line.strip())
+    if headline == "Meerveld schiet Heerenveen met hattrick langs Feyenoord":
+        expected = "Na rust maakte Levi Smans in de 47e minuut gelijk."
+    paragraphs = device(textStartsWith=expected[:70])
+    for _ in range(26):
         if paragraphs.exists and paragraphs.info["bounds"]["top"] >= back.info["bounds"]["bottom"]:
             break
         device.swipe_ext("up", scale=0.50)
     else:
-        raise AssertionError("Verified halftime transition not visible below the reader header")
+        raise AssertionError("Verified body paragraph not visible below the reader header")
     capture(device, "reader-middle-" + suffix)
-    for _ in range(10):
+    for _ in range(26):
         if device(textStartsWith="VELDIO  /").exists:
             break
         device.swipe_ext("up", scale=0.68)
@@ -92,20 +139,21 @@ def article_reader(device, suffix):
     back.click()
 
 
-def artwork_rotation(device):
-    headline = "Van Mieghem beslist duel met Sparta voor ADO"
+def artwork_rotation(device, article):
+    headline = article["headline"]
+    marker = article["id"] + " "
     device(text="Nieuws").click()
-    card = device(text=headline)
-    for _ in range(8):
-        if card.wait(timeout=5):
+    card = device(description=headline)
+    for _ in range(36):
+        if card.wait(timeout=2):
             break
         device.swipe_ext("up", scale=0.55)
     else:
-        raise AssertionError("ADO–Sparta ontbreekt in het nieuws")
+        raise AssertionError("Actueel artikel ontbreekt in het nieuws")
     hierarchy = device.dump_hierarchy()
     if "Nieuwe Veldio wedstrijdbeelden" in hierarchy or "BEKIJK ALLE 10" in hierarchy:
         raise AssertionError("De losse beeldgalerij is nog zichtbaar")
-    capture(device, "ado-sparta-kaart")
+    capture(device, "rotation-kaart")
     observed = []
     for i in range(3):
         if i == 2:
@@ -126,32 +174,26 @@ def artwork_rotation(device):
                     break
                 device.swipe_ext("up", scale=0.55)
             else:
-                capture(device, "ado-sparta-restart-not-found")
-                raise AssertionError("ADO–Sparta ontbreekt na herstart en opnieuw openen van Nieuws")
+                capture(device, "rotation-restart-not-found")
+                raise AssertionError("Actueel artikel ontbreekt na herstart en opnieuw openen van Nieuws")
         card.click()
-        cover = device(description="AI-illustratie bij " + headline)
+        cover = device(descriptionMatches="(?:AI-illustratie|Afbeelding) bij " + re.escape(headline))
         if not cover.wait(timeout=10):
-            raise AssertionError("Goedgekeurd ADO–Sparta-beeld ontbreekt")
-        capture(device, "ado-sparta-artikel-" + str(i + 1))
+            raise AssertionError("Goedgekeurd Actueel artikel-beeld ontbreekt")
+        capture(device, "rotation-artikel-" + str(i + 1))
         entries = [line for line in adb("logcat", "-d", "-s", "VeldioArtwork:I").splitlines()
-                   if "2cb1e3f7-fa9c-5615-a76d-65a1b0f2eb07" in line]
+                   if marker in line]
         if not entries:
             raise AssertionError("Geen artikelbeeldselectie gelogd")
-        observed.append(entries[-1].split("2cb1e3f7-fa9c-5615-a76d-65a1b0f2eb07 ", 1)[1].split()[0])
+        observed.append(entries[-1].split(marker, 1)[1].split()[0])
         device(description="Terug naar de vorige pagina").click()
     # The editorial policy permits fewer than six assets until individually approved.
     # A single approved illustration cannot rotate. Two approved images rotate A/B/A.
     # Assert genuine rotation only when at least two eligible images exist.
-    with urllib.request.urlopen("https://voetbalhub-redactie.onrender.com/articles", timeout=25) as response:
-        articles = json.load(response)["articles"]
-    article = next((row for row in articles
-                    if row.get("id") == "2cb1e3f7-fa9c-5615-a76d-65a1b0f2eb07"), None)
-    if article is None:
-        raise AssertionError("ADO–Sparta ontbreekt in de productie-API")
     available = [variant["id"] for variant in article.get("imageVariants", [])
                  if isinstance(variant, dict) and variant.get("id")]
     if not available:
-        raise AssertionError("Geen goedgekeurde ADO–Sparta-beeldvarianten in productie-API")
+        raise AssertionError("Geen goedgekeurde Actueel artikel-beeldvarianten in productie-API")
     if any(asset not in available for asset in observed):
         raise AssertionError("Android kiest een niet-goedgekeurd artikelbeeld: " + str(observed))
     if len(available) > 1 and any(left == right for left, right in zip(observed, observed[1:])):
@@ -160,30 +202,33 @@ def artwork_rotation(device):
 
 
 def news_cover_inventory(device):
-    url = "https://voetbalhub-redactie.onrender.com/articles"
-    with urllib.request.urlopen(url, timeout=25) as response:
-        articles = json.load(response)["articles"]
+    articles = live_articles()
     def cover_descriptions(rows):
-        return {("AI-illustratie bij " if row["imageReview"].get("generated") else "Afbeelding bij ")
+        return {("AI-illustratie bij " if (row.get("imageReview") or {}).get("generated") else "Afbeelding bij ")
                 + row["headline"] for row in rows}
 
     def verify_visible(required):
         observed = set()
-        for _ in range(24):
+        for _ in range(max(24, len(required) * 3)):
             tree = ET.fromstring(device.dump_hierarchy())
+            if any(n.get("content-desc") == "Afbeelding wordt geladen" for n in tree.iter("node")):
+                device(description="Afbeelding wordt geladen").wait_gone(timeout=12)
+                tree = ET.fromstring(device.dump_hierarchy())
             observed.update(node.get("content-desc") for node in tree.iter("node"))
             if required <= observed:
                 return
             device.swipe_ext("up", scale=0.56)
         raise AssertionError("Published articles missing rendered Android images: " + repr(required - observed))
 
-    news = cover_descriptions(row for row in articles if row.get("type") != "column")
-    columns = cover_descriptions(row for row in articles if row.get("type") == "column")
+    news = cover_descriptions(row for row in articles if not column(row))
+    columns = cover_descriptions(row for row in articles if column(row))
     if not news:
         raise AssertionError("No published news to verify on Android")
     device(text="Nieuws").click()
+    device(text="Laatste").click(timeout=10)
     verify_visible(news)
     if columns:
+        device(text="Meer").click(timeout=10)
         column_entry = device(text="De Derde Helft")
         for _ in range(8):
             if column_entry.wait(timeout=1):
@@ -259,19 +304,25 @@ try:
         raise AssertionError("Android screenshot blank or truncated")
     checks.append("Rendered activity UI and saved real emulator screenshot")
 
-    article_reader(device, "normal")
-    checks.append("Live corrected report, reader header, body and footer at standard font size")
+    centre(device)
+    checks.append("Live Voetbalcentrum reached via Meer and closed")
+    live = [r for r in live_articles() if not column(r)]
+    reader = next(r for r in live if any(str(line).strip() for line in r.get("body", [])))
+    rotation = next(r for r in live if r.get("imageVariants") and
+                    (r.get("imageRotation") or {}).get("method") == "approved-article-v69")
+    article_reader(device, "normal", reader)
+    checks.append("Live report, reader header, body and footer at standard font size")
     adb("shell", "settings", "put", "system", "font_scale", "1.60")
     try:
         adb("shell", "am", "force-stop", PACKAGE)
         adb("shell", "am", "start", "-W", "-n", PACKAGE + "/" + ACTIVITY)
-        article_reader(device, "large")
+        article_reader(device, "large", reader)
         checks.append("Live article reader and scroll at 160% system font size")
     finally:
         adb("shell", "settings", "put", "system", "font_scale", "1.0")
 
-    variants, available = artwork_rotation(device)
-    checks.append(f"ADO–Sparta reader screenshots; {available} approved variant(s), correct rotation on reopen and restart")
+    variants, available = artwork_rotation(device, rotation)
+    checks.append(f"Actueel artikel reader screenshots; {available} approved variant(s), correct rotation on reopen and restart")
     rendered_news = news_cover_inventory(device)
     checks.append(f"Rendered Android covers for all {rendered_news} current articles and columns")
 
@@ -287,12 +338,12 @@ try:
         "version": "4.72",
         "androidApi": 36,
         "checks": checks,
-        "adoVariants": variants,
-        "adoApprovedVariantCount": available,
+        "articleVariants": variants,
+        "approvedVariantCount": available,
         "renderedNewsCovers": rendered_news,
         "limits": [
             "Android emulator, not a physical Samsung S23",
-            "Reader coverage includes Heerenveen–Feyenoord and ADO–Sparta",
+            "Reader article: " + reader["id"] + ", rotation: " + rotation["id"],
             "Legacy differently signed app cannot be updated in place",
         ],
     }
