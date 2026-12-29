@@ -23,9 +23,8 @@ async function audit({token,fetcher=fetch,sourceBody=async r=>r.text(),now=Date.
    if(!response.ok){
     if(response.status===422&&path.endsWith('/jerseys')){
      const reply=JSON.parse(await sourceBody(response));
-     const fields=Object.keys(reply.errors||{}).filter(x=>/^[a-zA-Z_]{1,24}$/.test(x));
-     const terms=String(reply.message||'').match(/(?:season|team|filter|date|type|colour|color|format|style|player|jersey|fixture|size|parameter|include|league|year|round|stage|id|missing|required|mandatory)[a-z_]{0,14}/ig);
-     return {error:'http_422',fields,terms};
+     const reason=String(reply.message||'').trim();
+     return {error:'http_422',reason:/^jerseys[ a-zA-Z.,'-]{1,115}league[ a-zA-Z.,'-]*$/i.test(reason)?reason:'not_available'};
     }
     try{await response.body?.cancel();}catch{}
     if([401,429].includes(response.status))stop='http_'+response.status;
@@ -50,7 +49,7 @@ async function audit({token,fetcher=fetch,sourceBody=async r=>r.text(),now=Date.
   catalogue.set(row.id,{id:row.id,name:row.name.trim().slice(0,120),configured:Object.values(EDITORIAL_LEAGUES).includes(row.id),fixtures:0,finals:0,coverage:Object.fromEntries(fields.map(f=>[f,0])),windowComplete:false});
  }
  const ids=[...catalogue.keys()];
- let activeSeason;
+
  const seen=new Set();
  const from=day(now-3*86400000),to=day(now+2*86400000);
  for(let offset=0;offset<ids.length&&!stop;offset+=10){
@@ -73,7 +72,7 @@ async function audit({token,fetcher=fetch,sourceBody=async r=>r.text(),now=Date.
     errors.push({leagueIds:group,reason:'invalid_fixture_page'});break;
    }
    for(const row of result.data){
-    if(row.league_id===8)activeSeason=row.season_id;seen.add(row.id);
+    seen.add(row.id);
     const league=catalogue.get(row.league_id);
     league.fixtures++;
     if([5,7,8].includes(Number(row.state_id)))league.finals++;
@@ -89,33 +88,13 @@ async function audit({token,fetcher=fetch,sourceBody=async r=>r.text(),now=Date.
   if(complete)for(const id of group)catalogue.get(id).windowComplete=true;
  }
  const leagues=[...catalogue.values()];
- // Only aggregate contract metadata and field names, never player or account records.
- if(!stop&&!errors.length&&catalogue.has(8)&&fetcher===globalThis.fetch&&process.env.RENDER_SERVICE_ID){
-  const diag=catalogue.get(8).formats={};
-  const shape=(v,d=0)=>{
-   if(Array.isArray(v))return [v.length,shape(v[0],d)];
-   if(!v||typeof v!=='object'||d>=3)return typeof v;
-   return Object.fromEntries(Object.keys(v).filter(k=>/^[a-zA-Z0-9_]{1,36}$/.test(k)).slice(0,40).map(k=>[k,shape(v[k],d+1)]));
-  };
-  const season=!activeSeason&&(await request('football/seasons',{filters:'seasonLeagues:8',order:'desc',per_page:10}))?.data?.find(s=>s.league_id===8&&s.is_current);
-  const sid=activeSeason||season?.id;
-  if(Number.isSafeInteger(sid)){
-   const teams=await request('football/teams/seasons/'+sid,{include:'trophies;rankings',per_page:5});
-   const team=teams?.data?.find(t=>t.trophies?.length);
-   const sample=team?.trophies[0];
-   if(sample){
-    const record=await request('football/seasons/'+sample.season_id,{include:'league'},true);
-    diag.trophy={league:sample.league_id,trophy:sample.trophy_id,seasonLookup:record?.error||!!record?.data?.league?.name};
-   }
-   const forecast=await request('football/season-simulations/seasons/'+sid,{},true);
-   const item=forecast?.data?.teams?.[0];
-   diag.simulation=shape(item);
-   diag.probabilitySum=Object.values(item?.position_probs||{}).reduce((a,b)=>a+Number(b),0);
-   for(const params of [{season_id:sid},{season:sid},{filters:'seasonId:'+sid}]){
-    const shirts=await request('football/leagues/8/jerseys',params,true);
-    diag[Object.keys(params)[0]]=shirts?.error?shirts:shape(shirts?.data);
-    if(shirts?.data)break;
-   }
+ // The league catalogue can list a resource with no coverage in a chosen league.
+ if(!stop&&!errors.length&&fetcher===globalThis.fetch&&process.env.RENDER_SERVICE_ID){
+  for(const league of leagues.filter(l=>l.configured)){
+   if(stop||requests>=limit)break;
+   const shirts=await request('football/leagues/'+league.id+'/jerseys',{},true);
+   league.jerseys=shirts?.error||(!shirts?'unavailable':Array.isArray(shirts.data)?shirts.data.length:'available');
+   if(shirts?.reason)league.jerseyReason=shirts.reason;
   }
  }
  return {status:!stop&&!errors.length&&leagues.every(l=>l.windowComplete)?'complete':'partial',from,to,requests,stop,quotas,errors,subscribed:leagues.length,configured:leagues.filter(l=>l.configured).length,fixtures:seen.size,leagues};

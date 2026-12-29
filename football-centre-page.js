@@ -5,7 +5,8 @@ function render({title,key,view,back,links=[],nav=[],tabs=[],rows=[],notice}){
  const chips=items=>items.length?'<nav>'+items.map(x=>'<a '+(x.active?'aria-current="page" ':'')+'href="'+escape(x.href)+'">'+escape(x.label)+'</a>').join('')+'</nav>':'';
  const competitions=Object.entries(labels).map(([k,label])=>({href:'?league='+k,label,active:key===k}));
  const cards=rows.map(({title,detail,stat,href})=>{
-  const body='<div><strong>'+escape(title)+'</strong><small>'+escape(detail)+'</small></div><b>'+escape(stat)+'</b>';
+  const shirt=['squad','lineup','expected'].includes(view)&&Number.isSafeInteger(stat)&&stat>0&&stat<=999;
+  const body='<div><strong>'+escape(title)+'</strong><small>'+escape(detail)+'</small></div><b'+(shirt?' class="shirt" aria-label="Rugnummer '+stat+'"':'')+'>'+escape(stat)+'</b>';
   return href?'<a class="item" href="'+escape(href)+'">'+body+'<span>›</span></a>':'<div class="item">'+body+'</div>';
  }).join('');
  return `<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -18,6 +19,7 @@ function render({title,key,view,back,links=[],nav=[],tabs=[],rows=[],notice}){
  body>nav:first-of-type,body>nav:nth-of-type(2){flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding:2px;white-space:nowrap}
  nav a[aria-current]{order:-1}main nav{padding-bottom:8px}nav a,header a{font-size:14px;padding:10px 12px;border-radius:12px;background:#172b23}nav a[aria-current]{background:#54ed98;color:#07120f;font-weight:700}
  section{background:#0e201a;border-radius:16px;overflow:hidden}.item{padding:15px 14px;border-bottom:1px solid #243b32;overflow-wrap:anywhere}.item div{flex:1;min-width:0}b{max-width:43%;text-align:right}span{font-size:22px}
+ .shirt{width:46px;height:42px;display:grid;place-items:center;clip-path:polygon(32% 0,42% 9%,58% 9%,68% 0,100% 18%,91% 43%,78% 39%,78% 100%,22% 100%,22% 39%,9% 43%,0 18%);background:#54ed98;color:#07120f;font-size:13px;font-weight:800}
  small,footer,p{display:block;color:#aac0b6;margin-top:5px}footer{margin-top:22px;font-size:13px}
  </style><header>${back?'<a href="'+escape(back)+'">‹ Terug</a>':''}<strong>VELDIO</strong><a href="">Vernieuwen ↻</a></header>
  ${chips(competitions)}${chips(links)}${chips(nav)}
@@ -42,10 +44,10 @@ async function inspectCentre(report){
  const start=Date.now();
  for(const league of report.leagues){
   const key=Object.keys(labels).find(k=>require('./sportmonks-football').LEAGUES[k]===league.id);
-  if(!key||Date.now()-start>16000)continue;
+  if(!key||Date.now()-start>23000)continue;
   const counts=league.centre={};
   async function visit(name,href){
-   if(!href||Date.now()-start>16000)return;
+   if(!href||Date.now()-start>23000)return;
    try{
     const model=await page(new URLSearchParams(href));
     counts[name]=model.rows.length;
@@ -56,6 +58,7 @@ async function inspectCentre(report){
   const main=await visit('schedule','?league='+key);
   if(!main)continue;
   if(key!=='premierleague'){
+   await visit('Seizoensprognose',main.nav.find(x=>x.label==='Seizoensprognose')?.href);
    await visit('Bekerschema',main.nav.find(x=>x.label==='Bekerschema')?.href);
    continue;
   }
