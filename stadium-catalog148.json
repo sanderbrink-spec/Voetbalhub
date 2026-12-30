@@ -1,0 +1,154 @@
+{
+  "assets": [
+    {
+      "id": "stadium116-hull-report-night",
+      "file": "public/stadium116/stadium116-hull-report-night.webp",
+      "sha256": "adae8898bf8aca1685232de42050e28f22b529bc14bee0645d863990abb7c4bc",
+      "categories": [
+        "report"
+      ],
+      "clubs": [
+        "Hull City",
+        "*"
+      ],
+      "competitions": [],
+      "keywords": [],
+      "questionIds": [],
+      "imageKind": "report",
+      "stadiumOccupancy": "full",
+      "daypart": "night",
+      "sceneDaypart": "night",
+      "stadiumIdentity": "home:hullcity",
+      "homeClubReusable": true,
+      "homeVenueAliases": [
+        "MKM Stadium"
+      ],
+      "subject": "MKM Stadium",
+      "variant": "report-night",
+      "origin": "Veldio / ChatGPT ImageGen",
+      "rights": "original-ai",
+      "rightsEvidence": "Original Veldio ImageGen output SHA-256 39afae4931b1e8205687cd645dac45b883820046686a9daf9576d1dae8499a0b",
+      "caption": "AI-illustratie van MKM Stadium voor Veldio.",
+      "lastUsed": null,
+      "approval": "approved",
+      "reviewer": "Veldio AI-beeldcontrole 148",
+      "approvedAt": "2026-12-30",
+      "provenance": {
+        "generation": "ChatGPT ImageGen",
+        "sourceSha256": "39afae4931b1e8205687cd645dac45b883820046686a9daf9576d1dae8499a0b",
+        "nativeDimensions": [
+          1672,
+          941
+        ],
+        "encodedDimensions": [
+          1672,
+          941
+        ],
+        "architectureReference": "https://www.tothe92.co.uk/groundguide/hullcity.html"
+      },
+      "visualReview": {
+        "assetSha256": "adae8898bf8aca1685232de42050e28f22b529bc14bee0645d863990abb7c4bc",
+        "reviewer": "Veldio AI-beeldcontrole 148",
+        "reviewedAt": "2026-12-30",
+        "score": 8.8,
+        "observations": "Lage tribunes en een hogere westzijde met golvende daklijn, amberkleurig publiek en verlichte grasmat.",
+        "style": "photorealistic",
+        "clubScope": "home-only",
+        "scopeHome": "hullcity",
+        "reviewedStadiumIdentity": "home:hullcity",
+        "checked": {
+          "photorealism": true,
+          "clubNames": true,
+          "stadiumContext": true,
+          "rights": true,
+          "aiNotDocumentary": true
+        }
+      },
+      "brandingAudit115": {
+        "assetSha256": "adae8898bf8aca1685232de42050e28f22b529bc14bee0645d863990abb7c4bc",
+        "reviewer": "Veldio AI-beeldcontrole 148",
+        "reviewedAt": "2026-12-30",
+        "status": "passed",
+        "veldioOnly": true,
+        "noOtherText": true,
+        "noThirdPartyLogos": true,
+        "disclosureOutsideImage": true
+      }
+    },
+    {
+      "id": "stadium116-tottenham-report-night",
+      "file": "public/stadium116/stadium116-tottenham-report-night.webp",
+      "sha256": "e8e7ce6bcb91a8b8ca7ec704b71a1ca2b362bc83deb76ebfa0e314654eb6aa8c",
+      "categories": [
+        "report"
+      ],
+      "clubs": [
+        "Tottenham Hotspur",
+        "*"
+      ],
+      "competitions": [],
+      "keywords": [],
+      "questionIds": [],
+      "imageKind": "report",
+      "stadiumOccupancy": "full",
+      "daypart": "night",
+      "sceneDaypart": "night",
+      "stadiumIdentity": "home:tottenhamhotspur",
+      "homeClubReusable": true,
+      "homeVenueAliases": [
+        "Tottenham Hotspur Stadium"
+      ],
+      "subject": "Tottenham Hotspur Stadium",
+      "variant": "report-night",
+      "origin": "Veldio / ChatGPT ImageGen",
+      "rights": "original-ai",
+      "rightsEvidence": "Original Veldio ImageGen output SHA-256 c6ff2cb75e3b9f311011a442e930750553fd2a01a0d00b0d20f384970cc26357",
+      "caption": "AI-illustratie van Tottenham Hotspur Stadium voor Veldio.",
+      "lastUsed": null,
+      "approval": "approved",
+      "reviewer": "Veldio AI-beeldcontrole 148",
+      "approvedAt": "2026-12-30",
+      "provenance": {
+        "generation": "ChatGPT ImageGen",
+        "sourceSha256": "c6ff2cb75e3b9f311011a442e930750553fd2a01a0d00b0d20f384970cc26357",
+        "nativeDimensions": [
+          1672,
+          941
+        ],
+        "encodedDimensions": [
+          1672,
+          941
+        ],
+        "architectureReference": "https://www.tottenhamhotspur.com/the-stadium"
+      },
+      "visualReview": {
+        "assetSha256": "e8e7ce6bcb91a8b8ca7ec704b71a1ca2b362bc83deb76ebfa0e314654eb6aa8c",
+        "reviewer": "Veldio AI-beeldcontrole 148",
+        "reviewedAt": "2026-12-30",
+        "score": 8.8,
+        "observations": "Steile zuidtribune met doorlopend blauw-wit publiek, gebogen dakspanten, stadionlicht en open nachtelijke hemel.",
+        "style": "photorealistic",
+        "clubScope": "home-only",
+        "scopeHome": "tottenhamhotspur",
+        "reviewedStadiumIdentity": "home:tottenhamhotspur",
+        "checked": {
+          "photorealism": true,
+          "clubNames": true,
+          "stadiumContext": true,
+          "rights": true,
+          "aiNotDocumentary": true
+        }
+      },
+      "brandingAudit115": {
+        "assetSha256": "e8e7ce6bcb91a8b8ca7ec704b71a1ca2b362bc83deb76ebfa0e314654eb6aa8c",
+        "reviewer": "Veldio AI-beeldcontrole 148",
+        "reviewedAt": "2026-12-30",
+        "status": "passed",
+        "veldioOnly": true,
+        "noOtherText": true,
+        "noThirdPartyLogos": true,
+        "disclosureOutsideImage": true
+      }
+    }
+  ]
+}

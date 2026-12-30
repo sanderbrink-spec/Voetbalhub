@@ -152,6 +152,19 @@
   .filter(sentence=>number.test(sentence)&&[...sentence.matchAll(statPattern)].length);
  const types=new Set(statSentences.flatMap(s=>[...s.matchAll(statPattern)].map(m=>m[0].toLowerCase().replace(/^corners$/,'hoekschoppen').replace(/^doelpogingen/,'schoten'))));
  const issues=[];
+ const registered=Array.isArray(payload.verifiedFacts)?payload.verifiedFacts:[];
+ const shots=registered.map(f=>String(f).match(/^Sportmonks registreerde voor (.+) (\d+) en voor (.+) (\d+) bij schoten op doel\.$/)).find(m=>m&&m[1]===payload.match?.homeTeam&&m[3]===payload.match?.awayTeam);
+ if(shots){
+  const valid=new Set([Number(shots[2]),Number(shots[4])]);
+  const words='nul een twee drie vier vijf zes zeven acht negen tien elf twaalf dertien veertien vijftien zestien zeventien achttien negentien twintig'.split(' ');
+  for(const sentence of statSentences){
+   const parts=sentence.toLowerCase().replace(/é/g,'e').matchAll(/\b(\d+|[a-z]+)\s+(?:schoten|doelpogingen) op doel\b/g);
+   if([...parts].some(m=>{const n=/^\d+$/.test(m[1])?Number(m[1]):words.indexOf(m[1]);return n>=0&&!valid.has(n);}))
+    issues.push('Het aantal schoten op doel klopt niet met de registratie. Controleer het verschil met alle schoten.');
+  }
+ }
+ if(registered.length&&/\b(?:kopbal|kopte|koppen)\b/i.test(blocks.join(' '))&&!registered.some(f=>/\b(?:kopbal|kopte|header)\b/i.test(f)))
+  issues.push('De registratie bevestigt geen kopbal. Beschrijf alleen de bewezen treffer.');
  if(types.size>2||statSentences.length>2)issues.push('Statistiekenlijst in plaats van voetbaljournalistiek: kies hoogstens twee betekenisvolle statistische categorieën en maximaal twee cijferzinnen; schrap de rest.');
  // A short list is still a list. A paragraph containing measurements
  // needs a separate football moment or meaningful sporting context.

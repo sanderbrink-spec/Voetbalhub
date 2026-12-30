@@ -65,6 +65,7 @@ function archiveAndReplace(client,key,history,previous,next) {
 
 async function apply(client, getFixtures, logger = console) {
  if(client.isReady===true){
+  try{await require('./editorial-corrections148').apply(client,archiveAndReplace,logger);}catch(error){logger.warn('148 correctie uitgesteld',error.message);}
   try{await require('./editorial-draw146').apply(client,archiveAndReplace);}
   catch(error){logger.warn('Correctie Everton-City niet toegepast:',error.message);}
  }
