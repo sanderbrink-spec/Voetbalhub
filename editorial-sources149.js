@@ -99,6 +99,15 @@ function indexMetadata(index,html,canonical){
   const stamp=Number.isFinite(Date.parse(date))?new Date(date).toISOString():'';
   rows.set(url,rows.has(url)&&rows.get(url)!==stamp?'':stamp);
  }
+ if(index.url==='https://villarrealcf.es/en/actualidad/'){
+  // The English overview uses language-relative links. Only dated news
+  // entries with a matching article card are eligible, never the main menu.
+  const cards=new Set([...html.matchAll(/<a class="group flex h-full flex-col no-underline" href="\/([a-z0-9-]+)\/"/g)].map(m=>m[1]));
+  for(const [,slug,day] of html.replace(/\\"/g,'"').matchAll(/"slug":"([a-z0-9-]+)","title":.{1,450}?,"date":"(\d{4}-\d\d-\d\d)T/g)){
+   if(cards.has(slug))add('https://villarrealcf.es/en/'+slug+'/',day);
+  }
+  return rows;
+ }
  if(index.url==='https://www.cambuur.nl/nieuws/'){
   for(const [,dd,mm,yyyy,link] of html.matchAll(/<span class="a-date u-upper">(\d\d)-(\d\d)-(\d{4})<\/span>(?:<\/(?:span|div)>|\s)*<h3 class="m-article__title[^"]*">\s*<a href="([^"]+)"/gi)){
    const stamp=yyyy+'-'+mm+'-'+dd;
@@ -127,7 +136,49 @@ function indexMetadata(index,html,canonical){
  }
  return rows;
 }
+function richText149(raw){
+ if(!raw?.startsWith('{'))return '';
+ const at=raw.indexOf('body:{nodeType:"document",data:{},content:[');
+ if(at<0||at>1000)return '';
+ const input=raw.slice(at);
+ const start=input.indexOf('[');
+ let level=0,quote=false;
+ // Delimit just the document's content array, excluding the next card or tags.
+ for(let i=start;i<input.length;i++){
+  const ch=input[i];
+  if(quote&&ch==='\\'){i++;continue;}
+  if(ch==='"'){quote=!quote;continue;}
+  if(quote)continue;
+  if(ch==='[')level++;
+  if(ch===']'&&--level===0){
+   const lines=[];
+   for(const [,literal] of input.slice(start,i).matchAll(/\{nodeType:"text",value:("(?:[^"\\]|\\.)*")(?=[,}])/g)){
+    try{lines.push(JSON.parse(literal));}catch{return '';}
+   }
+   return lines.join(' ');
+  }
+ }
+ return '';
+}
 function article149(domain,html,url){
+ if(domain==='villarrealcf.es'){
+  const slug=new URL(url).pathname.split('/').filter(Boolean).at(-1);
+  const title=html.match(/<meta property="og:title" content="([^"]+)"/i)?.[1];
+  if(!title||!html.includes('property="og:url" content="https://villarrealcf.es/'+slug+'/"')||
+    !html.includes('property="article:published_time"'))return {body:''};
+  const page=html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1]||'';
+  const paragraphs=[...page.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map(m=>m[1]).join(' ');
+  if(paragraphs.replace(/<[^>]*>/g,'').trim().length>=300)return {title,body:paragraphs};
+  // Isolated markup payloads only. Do not execute code or merge related stories.
+  const bodies=[];
+  for(const [,literal] of html.matchAll(/self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)/g)){
+   try{
+    const body=JSON.parse(literal);
+    if(/^<(?:p|h2|h3)\b/i.test(body)&&/<\/p>/i.test(body))bodies.push(body);
+   }catch{}
+  }
+  return {title,body:bodies.length===1?bodies[0]:''};
+ }
  if(domain==='cambuur.nl'){
   const body=html.match(/<main\b[^>]*>[\s\S]*?<div class=["']m-text u-wysiwygLarge [^"']*["']>([\s\S]*?)<\/div>/i)?.[1];
   return {body:body||'',title:html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]};
@@ -146,6 +197,8 @@ function article149(domain,html,url){
    const item=html.slice(start,end<0?start+250000:Math.min(start+250000,end));
    if(!item.includes(id+'.mediaType="Article"'))continue;
    const literal=item.split(id+'.articleBody=')[1]?.match(/^("(?:[^"\\]|\\.)*")/)?.[1];
+   const rich=richText149(item.split(id+'.articleBody=')[1]);
+   if(rich)return {body:rich,title:html.match(/<meta property="og:title" content="([^"]+)"/i)?.[1]};
    if(literal)try{return {body:JSON.parse(literal),title:html.match(/<meta property="og:title" content="([^"]+)"/i)?.[1]};}catch{}
   }
  }

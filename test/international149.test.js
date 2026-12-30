@@ -1,10 +1,24 @@
+'use strict';
 const test=require('node:test');
-test('inspect official publication path and structured fields',async()=>{
-await Promise.allSettled(['en/actualidad/','en/noticias-primer-equipo/','es/noticias-primer-equipo/','es/actualidad/','en/ilyes-hamache-is-now-a-yellow/','en/ilyes-hamache-ya-es-groguet-26-27/','es/ilyes-hamache-ya-es-groguet-26-27/'].map(async url=>{
- const r=await fetch('https://villarrealcf.es/'+url,{headers:{'User-Agent':'VeldioEditorial/2.0'},redirect:'manual',signal:AbortSignal.timeout(10000)});
- const h=await r.text();
- const fields=[/ilyes-hamache-[a-z]/i,/\\?"slug\\?":\\?"fans-enjoy/,/property="og:url"/,/Villarreal CF have reached/,/canonical"/];
- const tags=fields.map(re=>h.search(re)).filter(i=>i>=0).map(i=>h.slice(Math.max(0,i-75),i+95).replace(/\s+/g,' '));
- console.log('META149',JSON.stringify({url,status:r.status,redirect:r.headers.get('location'),tags}));
-}));
+const assert=require('node:assert/strict');
+const {article149,indexMetadata}=require('../editorial-sources149');
+const {articleUrl}=require('../scripts/editorial-discovery53');
+const indexes=require('../automatic-editorial.json').newsIndexes;
+test('Villarreal matches dated entries to news cards, never menu destinations',()=>{
+ const index=indexes.find(x=>x.url.includes('villarrealcf.es'));
+ const menu='<a href="/en/estadio-de-la-ceramica/">stadium</a>';
+ const card='<a class="group flex h-full flex-col no-underline" href="/club-confirms-new-arrival/">';
+ const item='{"slug":"club-confirms-new-arrival","title":"New arrival","date":"2026-12-28T15:22:13"}';
+ assert.equal(indexMetadata(index,menu+item,articleUrl).size,0);
+ const [url]=indexMetadata(index,menu+card+item,articleUrl).keys();
+ assert.equal(url,'https://villarrealcf.es/en/club-confirms-new-arrival/');
+ const html='<meta property="og:title" content="Arrival"><meta property="og:url" content="https://villarrealcf.es/club-confirms-new-arrival/"><meta property="article:published_time" content="2026-12-28T15:22:13"><script>self.__next_f.push([1,"<p>First</p>"])</script>';
+ assert.equal(article149('villarrealcf.es',html,url).body,'<p>First</p>');
+ assert.equal(article149('villarrealcf.es',html,url.replace('arrival','player')).body,'');
+});
+test('Brighton rich text belongs only to the selected slug and stops before other stories',()=>{
+ const url='https://www.brightonandhovealbion.com/media-article/report';
+ const content='a.slug="report";a.mediaType="Article";a.articleBody={body:{nodeType:"document",data:{},content:[{nodeType:"paragraph",data:{},content:[{nodeType:"text",value:"Full time [1-1]",marks:[]}]}]}};';
+ assert.equal(article149('brightonandhovealbion.com',content+'{nodeType:"text",value:"Other story"}',url).body,'Full time [1-1]');
+ assert.equal(article149('brightonandhovealbion.com',content,url+'-other'),null);
 });
