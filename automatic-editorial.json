@@ -7,6 +7,9 @@
   "model": "openai/gpt-oss-120b",
   "mediaBranch": "editorial-media",
   "officialDomains": [
+    "sc-heerenveen.nl",
+    "fcutrecht.nl",
+    "nec-nijmegen.nl",
     "ajax.nl",
     "az.nl",
     "psv.nl",
@@ -35,6 +38,18 @@
     "ohleuven.com"
   ],
   "newsIndexes": [
+    {
+      "url": "https://www.sc-heerenveen.nl/nieuws",
+      "articlePath": "^/nieuws/[a-z0-9-]+/?$"
+    },
+    {
+      "url": "https://www.fcutrecht.nl/nieuws",
+      "articlePath": "^/nieuws/[0-9]{4}/[a-z]+/[a-z0-9-]+/?$"
+    },
+    {
+      "url": "https://www.nec-nijmegen.nl/nieuws/nieuws/",
+      "articlePath": "^/nieuws/nieuws/[a-zA-Z0-9.-]+\\.htm$"
+    },
     {
       "url": "https://www.uefa.com/uefachampionsleague/",
       "articlePath": "^/uefachampionsleague/news/02[a-z0-9-]+/?$"

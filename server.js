@@ -341,7 +341,8 @@ async function automaticEvidenceIssue(payload) {
       domestic: competition => football47.get(competition),
       recent: competition => football47.editorialRecent(competition)
     });
-    if (!registration.matchesRegistration(payload, fixtures, Date.now()))
+    const reports=await require('./editorial-multisource147').replay(payload,url=>require('./scripts/automatic-publication').officialPage(url));
+    if (!reports || !registration.matchesRegistration(payload, fixtures, Date.now(),reports))
       return 'De primaire wedstrijdregistratie bevestigt de aangeleverde feiten niet.';
     if (payload.sources[0].url === require('./editorial-match55').FD &&
         !payload.draft?.body?.some(p => typeof p === 'string' && p.includes(require('./football-results52').CREDIT)))
@@ -1035,7 +1036,7 @@ $('draft').onclick=async()=>{ $('draft').disabled=true;try{const r=await fetch('
     if (feedLifecycle?.kind === 'preview' && Date.parse(feedLifecycle.expiresAt) <= Date.now())
       return send(res,409,{error:"Voorbeschouwing verlopen: de aftrap is bereikt."});
     const now = new Date().toISOString();
-    const article = { ...(compactVerified ? {compactVerified:true} : {}), ...(feedLifecycle ? {feedLifecycle} : {}), id: reviewedDraft ? publicationId(reviewedDraft) : crypto.randomUUID(), ...(body.matchId ? {matchId:body.matchId} : {}), ...(body.articleKind ? {articleKind:body.articleKind} : {}), ...(body.imageCategory ? {imageCategory:body.imageCategory} : {}), status: "published", author: "Veldio Redactie", headline: d.headline.slice(0,200), standfirst: d.standfirst.slice(0,500), body: publishBody.slice(0,5), why_it_matters: String(d.why_it_matters || "").slice(0,1000), category: String(body.category || "Voetbal").slice(0,80), publishedAt: now, ...(body.match ? {match: body.match} : {}), ...(reviewedDraft && body.fixture ? {fixture:body.fixture} : {}), verifiedFacts: facts, sources, editorialChecks: requiredChecks.reduce((out, key) => (out[key] = true, out), {}), ...(imageUrl ? {imageUrl,imageSource,imageCredit,imageRights,imageReview:body.imageReview} : {imageRights}), autoPublish: false };
+    const article = { ...(compactVerified ? {compactVerified:true} : {}), ...(feedLifecycle ? {feedLifecycle} : {}), id: reviewedDraft ? publicationId(reviewedDraft) : crypto.randomUUID(), ...(body.matchId ? {matchId:body.matchId} : {}), ...(body.articleKind ? {articleKind:body.articleKind} : {}), ...(body.imageCategory ? {imageCategory:body.imageCategory} : {}), status: "published", author: "Veldio Redactie", headline: d.headline.slice(0,200), standfirst: d.standfirst.slice(0,500), body: publishBody.slice(0,5), why_it_matters: String(d.why_it_matters || "").slice(0,1000), category: String(body.category || "Voetbal").slice(0,80), publishedAt: now, ...(body.match ? {match: body.match} : {}), ...(reviewedDraft && body.fixture ? {fixture:body.fixture} : {}), verifiedFacts: facts, sources, ...(reviewedDraft && body.factSourceIndexes?.length===facts.length ? {factSourceIndexes:body.factSourceIndexes} : {}), editorialChecks: requiredChecks.reduce((out, key) => (out[key] = true, out), {}), ...(imageUrl ? {imageUrl,imageSource,imageCredit,imageRights,imageReview:body.imageReview} : {imageRights}), autoPublish: false };
     if (reviewedDraft) Object.assign(article,require('./editorial-recovery-desk').publicationExampleMetadata(article,reviewedDraft.payload));
     if (replacement) {
       Object.assign(article,{publishedAt:replacement.publishedAt,updatedAt:now,editorialDraftId:reviewedDraft.id});

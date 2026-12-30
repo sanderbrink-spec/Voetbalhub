@@ -136,7 +136,7 @@ function candidate(fixture, now) {
   publishedAt:fixture.date, factChecks:{resultVerified:true,namesVerified:true,dateVerified:true,timelineVerified:true}};
 }
 
-function matchesRegistration(payload, fixtures, now) {
+function matchesRegistration(payload, fixtures, now, reports=[]) {
  const fixture=fixtures.find(f => f.id === payload.matchId) || {};
  // Older drafts without optional context may remain valid. A draft which
  // includes any season-context fact must match the reconstructed facts exactly.
@@ -146,11 +146,12 @@ function matchesRegistration(payload, fixtures, now) {
  const hasAnalysis=Array.isArray(payload.verifiedFacts)&&payload.verifiedFacts.some(require('./sportmonks-analysis139').isAnalysisFact);
  const record = candidate({...fixture,...(!hasAnalysis?{verifiedAnalysis139:undefined}:{}),...(!hasAbsence?{verifiedAbsences139:undefined}:{}),...(!hasForm?{verifiedForm139:undefined}:{}),...(!hasContext?{verifiedRoundStanding139:undefined,verifiedLineups139:undefined}: {})}, now);
  if(!record)return false;
- const verified=payload.matchEvidence
+ let verified=payload.matchEvidence
   ? require('./editorial-match-evidence122').attach(record,{
      url:payload.matchEvidence.url,publishedAt:payload.matchEvidence.publishedAt,
      title:payload.matchEvidence.title,text:payload.matchEvidence.text
     },now):record;
+ if(verified&&reports.length)verified=require("./editorial-multisource147").enrich(verified,reports,now);
  return Boolean(verified&&['articleKind','category','match','verifiedFacts','sources'].every(key=>
   JSON.stringify(verified[key]) === JSON.stringify(payload[key])));
 }

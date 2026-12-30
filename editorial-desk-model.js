@@ -276,8 +276,12 @@
       typeof payload.matchEvidence?.text === 'string' && payload.matchEvidence.text.length >= 120 &&
       Number.isFinite(Date.parse(payload.matchEvidence?.publishedAt || '')) &&
       hosts[0] !== hosts[1];
+    const extras = sources.length-(payload.matchEvidence?2:1);
+    const additionalReports = /^sm-\d+$/.test(payload.matchId)&&extras>0&&extras<=2&&
+      new Set(hosts).size===sources.length&&hosts.every(Boolean)&&
+      Array.isArray(payload.verifiedFacts)&&payload.verifiedFacts.filter(f=>/^Volgens het aanvullende wedstrijdverslag /.test(f)).length===extras;
     const matchSource = registeredMatch && matchRegistry.includes(sources[0]?.url) &&
-      (sources.length === 1 || officialMatchEvidence);
+      (sources.length === 1 || officialMatchEvidence || additionalReports);
     if (!primary && !matchSource && (sources.length < 2 || hosts.some(h => !h) || new Set(hosts.filter(Boolean)).size < 2)) issues.push('Voeg twee geldige HTTPS-bronnen van verschillende websites toe.');
     if (!matchSource && !factAudit.hasOfficialPreviewResult(payload) && !factAudit.verifiedUefaCompetitionStatus(payload) && !officialInternationalFinal(payload) && requiresFlashscore(d) && !officialDisciplinaryCardNotice(payload) && !hosts.some(h => /^flashscore\.(?:nl|com|be|de|co\.uk)$/.test(h))) issues.push('Uitslagen, standen en statistieken: voeg de gecontroleerde Flashscore-link toe.');
     const missing = checks.filter(key => payload.editorialChecks?.[key] !== true);
