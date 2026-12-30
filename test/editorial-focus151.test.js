@@ -30,3 +30,30 @@ test('detects chained clauses without rejecting a short chronology',()=>{
  assert.equal(check('De spits scoorde.', 'Vlak voor rust breidde James Justin de voorsprong uit in de 37e minuut, gevolgd door een doelpunt van Nico Elvedi in de 40e minuut, waardoor Leeds United met 0-3 de rust in ging.').length,1);
  assert.deepEqual(check('De spits scoorde.', 'Justin maakte de 0-2, waarna Elvedi ook scoorde.'),[]);
 });
+test('Dutch naast needs an exact verified name and never proves other identities or scores',()=>{
+ const facts=require('../editorial-facts');
+ const audit=body=>facts.evidenceIssues({headline:'',standfirst:'',body:[body]},['Dick Schreuder tekent bij de club.']);
+ assert.deepEqual(audit('Naast Schreuder tekent ook zijn assistent.'),[]);
+ for(const name of ['Onbekend','Schreud','Schreuder-Jansen','Schreuder Jansen'])
+  assert.match(audit('Naast '+name+' tekent ook zijn assistent.').join(' '),/Controleer namen/);
+ assert.ok(audit('Naast Schreuder stond de uitslag 3-0.').length);
+ assert.match(guide({articleKind:'announcement',verifiedFacts:['The club appointed a new head coach.']}),/seizoensbalansen/);
+});
+test('rejects hollow career claims and malformed attribution from the validation draft',()=>{
+ const issues=copyIssues({draft:{body:['Deze stap markeert een belangrijke ontwikkeling in zijn carrière, aangezien hij vertrekt.','De manager gaf aan dat het vertrek van Hamache gemist zal worden.']}});
+ assert.equal(issues.length,2);
+ assert.deepEqual(copyIssues({draft:{body:['Volgens de manager zal de club Hamache missen.']}}),[]);
+});
+test('isolated proof compares exact fixtures and samples different article kinds without mutating production order',()=>{
+ const {sampleOrder,sameFixture}=require('../editorial-focus151');
+ const job=(title,articleKind)=>({group:Object.assign([{title}],articleKind?{matchRecord:{articleKind}}:{})});
+ const items=[job('Trainer'),job('Uitslag','score_update'),job('Verslag','match_report'),job('Recordtransfer')];
+ const order=sampleOrder(items);
+ assert.deepEqual(order,[items[2],items[3],items[1],items[0]]);
+ assert.equal(items[0].group[0].title,'Trainer');
+ const a={matchId:'abc',match:{playedAt:'2026-12-29',homeTeam:'A',awayTeam:'B'}};
+ assert.ok(sameFixture(a,{matchId:'abc'}));
+ assert.ok(sameFixture(a,{match:a.match}));
+ assert.ok(!sameFixture(a,{match:{...a.match,awayTeam:'C'}}));
+ assert.ok(!sameFixture({},{}));
+});
