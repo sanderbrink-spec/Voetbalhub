@@ -110,3 +110,16 @@ function practice(records,name){
  return 'Oefenpunt uit eerdere correcties: '+exercises[skill];
 }
 Object.assign(module.exports,{remember,practice});
+
+// The public site serves only the four bundled portraits. Never resolve a supplied file path.
+function portraitPath(id){
+ if(!Object.keys(profiles).some(n=>n.toLowerCase()===id))return null;
+ return require('node:path').join(__dirname,'android-project/app/src/main/res/drawable-nodpi','veldio_'+id+'.jpg');
+}
+function bylineHtml(item){
+ if(item.type==='column'||item.status!=='published')return '';
+ const name=Object.keys(profiles).find(n=>n.toLowerCase()===item.journalistId);
+ if(!name||item.author!==name+' · AI-journalist bij Veldio')return '';
+ return '<footer style="display:flex;align-items:center;gap:14px;border-top:1px solid #303a3f;padding-top:16px"><img loading="lazy" width="64" height="64" style="border-radius:50%" alt="" src="/redactie/'+name.toLowerCase()+'.jpg"><div><strong style="color:#a6ff00">'+name+' · AI-journalist</strong><br>'+profiles[name].beat+'</div></footer>';
+}
+Object.assign(module.exports,{portraitPath,bylineHtml});
