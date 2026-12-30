@@ -1,9 +1,317 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-29T23:03:50.975Z",
-  "count": 49,
-  "sha256": "515460c30c3412a2998fc100c245c5b6e386be5271698b5b678df7e56d84f2f2",
+  "generatedAt": "2026-12-30T10:05:10.855Z",
+  "count": 51,
+  "sha256": "2674573a6f202d7c28b384baf626fe6d61617d82eba57dfa6f610458a6b65dec",
   "articles": [
+    {
+      "id": "c2d25646-1946-42c4-b13f-cf310e2f5bfc",
+      "articleKind": "announcement",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "N.E.C. versterkt staf met André Kilian als assistent‑trainer",
+      "standfirst": "N.E.C. bevestigt de benoeming van Christian Titz als hoofdtrainer, met een contract tot zomer 2029.",
+      "body": [
+        "Volgens de officiële bekendmaking vult N.E.C. de technische staf aan onder leiding van hoofdtrainer Christian Titz. Als nieuw aangestelde assistent‑trainer treedt André Kilian toe, waarbij hij direct naast Titz zal opereren in de dagelijkse trainingsactiviteiten.",
+        "De officiële mededeling vermeldt dat Kilian sinds 2018 de rechterhand van Titz is geweest, een samenwerking die nu wordt voortgezet met een nieuw contract dat eveneens loopt tot 2029. Deze continuïteit onderstreept de lange termijnvisie van de club.",
+        "Technisch directeur Carlos Aalbers gaf aan dat de club een duidelijk profiel had opgesteld voor de nieuwe trainer en dat Titz hier perfect op aansluit, waardoor hij verwacht dat de speelstijl van N.E.C. verder wordt versterkt."
+      ],
+      "why_it_matters": "",
+      "category": "club",
+      "publishedAt": "2026-12-30T08:33:47.954Z",
+      "verifiedFacts": [
+        "Christian Titz is per direct de nieuwe hoofdtrainer van N.E.C.",
+        "De 55-jarige Duitser is de opvolger van trainer Dick Schreuder en tekent tot de zomer van 2029 in Nijmegen.",
+        "André Kilian versterkt de technische staf van N.E.C. als assistent‑trainer.",
+        "Kilian (links op de foto) is al sinds 2018 de rechterhand van Titz. De 39-jarige Duitser tekent eveneens tot 2029.",
+        "de wens de technische staf de komende weken verder in te vullen. Technisch directeur Carlos Aalbers: “We hebben een duidelijke profielschets gemaakt waaraan onze nieuwe hoofdtrainer moet voldoen. Daarbij hebben we als uitgangspunt gekeken naar een trainer die past bij onze manier van voetballen en de ingezette lijn kan doortrekken. Christian kwam in dat profiel uitstekend naar"
+      ],
+      "sources": [
+        {
+          "url": "https://www.nec-nijmegen.nl/nieuws/nieuws/christian-titz-nieuwe-hoofdtrainer-n.e.c..htm"
+        }
+      ],
+      "factSourceIndexes": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/article-art69/tactics-1.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "assetSha256": "0b17e38b0f52a961c1f9424a607a792c4c9911a8aae04a928e31dff15b2ec90b",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "454147b5529b6296d2ccc75aa7056062eb5d562c70f41cf7453585acc4d7fe39",
+      "imageAssetId": "veldio69-tactics-1",
+      "imageCaption": "Veldio · AI-illustratie bij trainers en tactiek.",
+      "imageVariants": [
+        {
+          "id": "veldio69-tactics-1",
+          "url": "https://voetbalhub-redactie.onrender.com/article-art69/tactics-1.webp",
+          "caption": "Veldio · AI-illustratie bij trainers en tactiek.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "assetSha256": "0b17e38b0f52a961c1f9424a607a792c4c9911a8aae04a928e31dff15b2ec90b",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "veldio69-tactics-1",
+        "context": {
+          "category": "tactics",
+          "clubs": [],
+          "fixtureId": "",
+          "competition": "club",
+          "lighting": "neutral",
+          "daypart": "neutral",
+          "venueName": ""
+        },
+        "reason": "exact-topic"
+      },
+      "feedState": "current"
+    },
+    {
+      "id": "2b026cf2-7312-5b18-ada3-e9112fea8970",
+      "matchId": "sm-19722024",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Tottenham en Brighton delen punten na vroege goals",
+      "standfirst": "Tottenham Hotspur en Brighton & Hove Albion speelden gelijk: 1-1. Omar Marmoush opende snel de score, Charalampos Kostoulas maakte gelijk.",
+      "body": [
+        "Omar Marmoush bracht Tottenham Hotspur al in de vierde minuut op voorsprong tegen Brighton & Hove Albion. Zijn vroege doelpunt zette de toon in een wedstrijd die uiteindelijk in een 1-1 gelijkspel eindigde.",
+        "In de 33e minuut zorgde Charalampos Kostoulas voor de gelijkmaker namens Brighton & Hove Albion. Dit doelpunt bleef de rest van de wedstrijd bepalend, want er vielen geen verdere treffers meer.",
+        "Tottenham Hotspur staat na deze wedstrijd op de elfde plaats in de Premier League met 24 punten, terwijl Brighton & Hove Albion derde blijft met 34 punten. Beide teams begonnen met een 4-2-3-1 formatie, maar Brighton moest het doen zonder de geblesseerde Kaoru Mitoma en Evan Ferguson."
+      ],
+      "why_it_matters": "",
+      "category": "Premier League",
+      "publishedAt": "2026-12-30T08:31:53.875Z",
+      "match": {
+        "homeTeam": "Tottenham Hotspur",
+        "awayTeam": "Brighton & Hove Albion",
+        "homeScore": 1,
+        "awayScore": 1,
+        "playedAt": "2026-12-29",
+        "date": "2026-12-29T19:30:00.000Z",
+        "status": "FT",
+        "venue": {
+          "id": 281313,
+          "name": "Tottenham Hotspur Stadium",
+          "latitude": 51.604444,
+          "longitude": -0.066389
+        },
+        "venueId": 281313,
+        "venueName": "Tottenham Hotspur Stadium"
+      },
+      "verifiedFacts": [
+        "Tottenham Hotspur – Brighton & Hove Albion eindigde in 1-1.",
+        "Premier League, speelronde 18, gespeeld op 2026-12-29.",
+        "Ruststand 1-1.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 4 een doelpunt van Omar Marmoush, waarna de stand 1-0 was. De Sportmonks-participantregistratie koppelt Omar Marmoush als doelpuntenmaker aan Tottenham Hotspur.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 33 een doelpunt van Charalampos Kostoulas, waarna de stand 1-1 was. De Sportmonks-participantregistratie koppelt Charalampos Kostoulas als doelpuntenmaker aan Brighton & Hove Albion.",
+        "Sportmonks registreerde voor Tottenham Hotspur 11 en voor Brighton & Hove Albion 15 bij schoten.",
+        "Sportmonks registreerde voor Tottenham Hotspur 3 en voor Brighton & Hove Albion 5 bij schoten op doel.",
+        "Sportmonks registreerde voor Tottenham Hotspur 3 en voor Brighton & Hove Albion 4 bij hoekschoppen.",
+        "Sportmonks registreerde voor Tottenham Hotspur 54% en voor Brighton & Hove Albion 46% bij balbezit.",
+        "Volgens de Sportmonks-contextregistratie: Tottenham Hotspur staat in de ranglijst van speelronde 18 van de Premier League op plaats 11 met 24 punten.",
+        "Volgens de Sportmonks-contextregistratie: Brighton & Hove Albion staat in de ranglijst van speelronde 18 van de Premier League op plaats 3 met 34 punten.",
+        "Volgens de Sportmonks-contextregistratie: De geregistreerde beginformaties waren 4-2-3-1 voor Tottenham Hotspur en 4-2-3-1 voor Brighton & Hove Albion. Dit bewijst geen tactische oorzaak of wedstrijdverloop.",
+        "Volgens de Sportmonks-afwezigheidsregistratie: Kaoru Mitoma van Brighton & Hove Albion stond bij deze wedstrijd als afwezig geregistreerd wegens een blessure.",
+        "Volgens de Sportmonks-afwezigheidsregistratie: Evan Ferguson van Brighton & Hove Albion stond bij deze wedstrijd als afwezig geregistreerd wegens een blessure."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "factSourceIndexes": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/stadium116-tottenham-report-night.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "assetSha256": "e8e7ce6bcb91a8b8ca7ec704b71a1ca2b362bc83deb76ebfa0e314654eb6aa8c",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [
+          "Tottenham Hotspur",
+          "*"
+        ],
+        "imageKind": "report",
+        "stadiumOccupancy": "full",
+        "stadiumIdentity": "home:tottenhamhotspur",
+        "homeClubReusable": true,
+        "imageIdentity": "e250472797763e0281b8ddaaa217884a39859c7f6bb83165414250aef8f0ba85",
+        "generated": true,
+        "qualityTier": "contextual-illustration",
+        "visualQualityScore": 8.8,
+        "visualQualityStatus": "premium-reviewed"
+      },
+      "autoPublish": false,
+      "journalismScore": 88,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "e20cb126d9086aaf96e25ca930ed21cef0ee4d792fa9ef183575e8729d76afa6",
+      "imageAssetId": "stadium116-tottenham-report-night",
+      "imageCaption": "AI-illustratie van Tottenham Hotspur Stadium voor Veldio.",
+      "imageVariants": [
+        {
+          "id": "stadium116-tottenham-report-night",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/stadium116-tottenham-report-night.webp",
+          "caption": "AI-illustratie van Tottenham Hotspur Stadium voor Veldio.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "assetSha256": "e8e7ce6bcb91a8b8ca7ec704b71a1ca2b362bc83deb76ebfa0e314654eb6aa8c",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [
+              "Tottenham Hotspur",
+              "*"
+            ],
+            "imageKind": "report",
+            "stadiumOccupancy": "full",
+            "stadiumIdentity": "home:tottenhamhotspur",
+            "homeClubReusable": true,
+            "imageIdentity": "e250472797763e0281b8ddaaa217884a39859c7f6bb83165414250aef8f0ba85",
+            "generated": true,
+            "qualityTier": "contextual-illustration",
+            "visualQualityScore": 8.8,
+            "visualQualityStatus": "premium-reviewed"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-tottenham-report-night",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Tottenham Hotspur",
+            "Brighton & Hove Albion"
+          ],
+          "fixtureId": "sm-19722024",
+          "competition": "Premier League",
+          "fixtureStatus": "FT",
+          "lighting": "night",
+          "daypart": "night",
+          "venueName": "Tottenham Hotspur Stadium",
+          "venueId": 281313,
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "venue:281313",
+          "imageIdentity": "e250472797763e0281b8ddaaa217884a39859c7f6bb83165414250aef8f0ba85"
+        },
+        "reason": "ordered-fixture"
+      },
+      "feedState": "current"
+    },
     {
       "compactVerified": true,
       "id": "1d073671-c195-5851-a7f5-0d598944eabc",
@@ -280,7 +588,7 @@
       "headline": "Ricardo Pepi beslist PSV‑overwinning op PEC Zwolle",
       "standfirst": "PSV behaalt 1-0 tegen PEC Zwolle dankzij een doelpunt van Ricardo Pepi in de tweede helft.",
       "body": [
-        "In de 52e minuut zette Ricardo Pepi PSV op voorsprong met een kopbal. De wedstrijd, onderdeel van de Eredivisie ronde 17 op 20 december 2026, bleef tot rust 0‑0. PSV schoot 26 keer, Zwolle drie."
+        "PSV schoot 26 keer, PEC Zwolle drie keer. Pas in de 52e minuut viel het enige doelpunt van de wedstrijd."
       ],
       "why_it_matters": "",
       "category": "Eredivisie",
@@ -345,6 +653,8 @@
       "journalismScore": 85,
       "reliabilityScore": 100,
       "exemplarReviewHash": "cf7852b20ea0874c6791e97145430ee0969fbcc02866789030c05e8144095b4f",
+      "updatedAt": "2026-12-30T08:30:31.832Z",
+      "correctionNote": "De beschrijving van de treffer als kopbal is niet bevestigd en is verwijderd.",
       "imageAssetId": "stadium116-neutral-football",
       "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
       "imageVariants": [
@@ -859,7 +1169,7 @@
         "duplicateChecked": true,
         "languageChecked": true
       },
-      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/stadium116-hull-report-night.webp",
       "imageSource": "Veldio · illustratie",
       "imageCredit": "Veldio",
       "imageRights": "cleared",
@@ -867,27 +1177,35 @@
         "method": "approved-library49",
         "mode": "approved-library",
         "pipelineVersion": 49,
-        "neutralFootballIllustration": true,
-        "imageIdentity": "8e56b0099844aecd2dfa7ff7a6717c3d499675692f2f58b1e23fe41238c62a11",
-        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "assetSha256": "adae8898bf8aca1685232de42050e28f22b529bc14bee0645d863990abb7c4bc",
         "kitVerified": true,
         "playerIdentityVerified": true,
         "aiDisclosureVerified": true,
-        "clubs": [],
+        "clubs": [
+          "Hull City",
+          "*"
+        ],
+        "imageKind": "report",
+        "stadiumOccupancy": "full",
+        "stadiumIdentity": "home:hullcity",
+        "homeClubReusable": true,
+        "imageIdentity": "8e56b0099844aecd2dfa7ff7a6717c3d499675692f2f58b1e23fe41238c62a11",
         "generated": true,
-        "qualityTier": "contextual-illustration"
+        "qualityTier": "contextual-illustration",
+        "visualQualityScore": 8.8,
+        "visualQualityStatus": "premium-reviewed"
       },
       "autoPublish": false,
       "journalismScore": 85,
       "reliabilityScore": 100,
       "exemplarReviewHash": "c1a5f8f07e2d381fb09f362276e4b2b2108259dc9072136148727fb5bbd895ad",
-      "imageAssetId": "stadium116-neutral-football",
-      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageAssetId": "stadium116-hull-report-night",
+      "imageCaption": "AI-illustratie van MKM Stadium voor Veldio.",
       "imageVariants": [
         {
-          "id": "stadium116-neutral-football",
-          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
-          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "id": "stadium116-hull-report-night",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/stadium116-hull-report-night.webp",
+          "caption": "AI-illustratie van MKM Stadium voor Veldio.",
           "credit": "Veldio",
           "source": "Veldio · illustratie",
           "rights": "cleared",
@@ -895,15 +1213,23 @@
             "method": "approved-library49",
             "mode": "approved-library",
             "pipelineVersion": 49,
-            "neutralFootballIllustration": true,
-            "imageIdentity": "8e56b0099844aecd2dfa7ff7a6717c3d499675692f2f58b1e23fe41238c62a11",
-            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "assetSha256": "adae8898bf8aca1685232de42050e28f22b529bc14bee0645d863990abb7c4bc",
             "kitVerified": true,
             "playerIdentityVerified": true,
             "aiDisclosureVerified": true,
-            "clubs": [],
+            "clubs": [
+              "Hull City",
+              "*"
+            ],
+            "imageKind": "report",
+            "stadiumOccupancy": "full",
+            "stadiumIdentity": "home:hullcity",
+            "homeClubReusable": true,
+            "imageIdentity": "8e56b0099844aecd2dfa7ff7a6717c3d499675692f2f58b1e23fe41238c62a11",
             "generated": true,
-            "qualityTier": "contextual-illustration"
+            "qualityTier": "contextual-illustration",
+            "visualQualityScore": 8.8,
+            "visualQualityStatus": "premium-reviewed"
           }
         }
       ],
@@ -911,7 +1237,7 @@
         "method": "approved-article-v69",
         "count": 1,
         "maximum": 6,
-        "selectedId": "stadium116-neutral-football",
+        "selectedId": "stadium116-hull-report-night",
         "context": {
           "category": "report",
           "clubs": [
@@ -930,7 +1256,7 @@
           "stadiumIdentity": "venue:199",
           "imageIdentity": "8e56b0099844aecd2dfa7ff7a6717c3d499675692f2f58b1e23fe41238c62a11"
         },
-        "reason": "approved-neutral-football"
+        "reason": "ordered-fixture"
       },
       "feedState": "current"
     },
@@ -1078,7 +1404,7 @@
       "headline": "Bryan Linssen beslist: NEC wint 0-1 van AZ",
       "standfirst": "NEC Nijmegen verslaat AZ Alkmaar met 0-1 dankzij een doelpunt van Bryan Linssen in de 32e minuut.",
       "body": [
-        "Het enige doelpunt werd gemaakt door Bryan Linssen, waardoor NEC al bij rust in de leiding kwam. In de wedstrijd, die in de Eredivisie speelronde 16 op 13 december 2026 plaatsvond, had NEC 15 schoten op doel tegenover 8 voor AZ Alkmaar."
+        "AZ kwam na de treffer van Linssen niet meer langszij. NEC had vijftien doelpogingen, AZ acht. Beide ploegen schoten vier keer op doel."
       ],
       "why_it_matters": "",
       "category": "Eredivisie",
@@ -1133,6 +1459,8 @@
       "journalismScore": 85,
       "reliabilityScore": 100,
       "exemplarReviewHash": "de1574e14cc0e6a22a01acebb45e7e4fd39ea825c9208f00d492969dd4facb7e",
+      "updatedAt": "2026-12-30T08:30:31.750Z",
+      "correctionNote": "De eerdere versie verwarde alle schoten met schoten op doel.",
       "imageAssetId": "stadium116-neutral-football",
       "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
       "imageVariants": [
@@ -4663,7 +4991,7 @@
         "duplicateChecked": true,
         "languageChecked": true
       },
-      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/stadium116-tottenham-report-night.webp",
       "imageSource": "Veldio · illustratie",
       "imageCredit": "Veldio",
       "imageRights": "cleared",
@@ -4671,27 +4999,35 @@
         "method": "approved-library49",
         "mode": "approved-library",
         "pipelineVersion": 49,
-        "neutralFootballIllustration": true,
-        "imageIdentity": "f10d60b45b00edd4e00d679bae8f18af131949d18ed65310d923e3fa9439ffa0",
-        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "assetSha256": "e8e7ce6bcb91a8b8ca7ec704b71a1ca2b362bc83deb76ebfa0e314654eb6aa8c",
         "kitVerified": true,
         "playerIdentityVerified": true,
         "aiDisclosureVerified": true,
-        "clubs": [],
+        "clubs": [
+          "Tottenham Hotspur",
+          "*"
+        ],
+        "imageKind": "report",
+        "stadiumOccupancy": "full",
+        "stadiumIdentity": "home:tottenhamhotspur",
+        "homeClubReusable": true,
+        "imageIdentity": "f10d60b45b00edd4e00d679bae8f18af131949d18ed65310d923e3fa9439ffa0",
         "generated": true,
-        "qualityTier": "contextual-illustration"
+        "qualityTier": "contextual-illustration",
+        "visualQualityScore": 8.8,
+        "visualQualityStatus": "premium-reviewed"
       },
       "autoPublish": false,
       "journalismScore": 85,
       "reliabilityScore": 100,
       "exemplarReviewHash": "2100050971023d7db9366a41ad8cc11f99b690b1689c6cd4791f339e6db08ef0",
-      "imageAssetId": "stadium116-neutral-football",
-      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageAssetId": "stadium116-tottenham-report-night",
+      "imageCaption": "AI-illustratie van Tottenham Hotspur Stadium voor Veldio.",
       "imageVariants": [
         {
-          "id": "stadium116-neutral-football",
-          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
-          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "id": "stadium116-tottenham-report-night",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/stadium116-tottenham-report-night.webp",
+          "caption": "AI-illustratie van Tottenham Hotspur Stadium voor Veldio.",
           "credit": "Veldio",
           "source": "Veldio · illustratie",
           "rights": "cleared",
@@ -4699,15 +5035,23 @@
             "method": "approved-library49",
             "mode": "approved-library",
             "pipelineVersion": 49,
-            "neutralFootballIllustration": true,
-            "imageIdentity": "f10d60b45b00edd4e00d679bae8f18af131949d18ed65310d923e3fa9439ffa0",
-            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "assetSha256": "e8e7ce6bcb91a8b8ca7ec704b71a1ca2b362bc83deb76ebfa0e314654eb6aa8c",
             "kitVerified": true,
             "playerIdentityVerified": true,
             "aiDisclosureVerified": true,
-            "clubs": [],
+            "clubs": [
+              "Tottenham Hotspur",
+              "*"
+            ],
+            "imageKind": "report",
+            "stadiumOccupancy": "full",
+            "stadiumIdentity": "home:tottenhamhotspur",
+            "homeClubReusable": true,
+            "imageIdentity": "f10d60b45b00edd4e00d679bae8f18af131949d18ed65310d923e3fa9439ffa0",
             "generated": true,
-            "qualityTier": "contextual-illustration"
+            "qualityTier": "contextual-illustration",
+            "visualQualityScore": 8.8,
+            "visualQualityStatus": "premium-reviewed"
           }
         }
       ],
@@ -4715,7 +5059,7 @@
         "method": "approved-article-v69",
         "count": 1,
         "maximum": 6,
-        "selectedId": "stadium116-neutral-football",
+        "selectedId": "stadium116-tottenham-report-night",
         "context": {
           "category": "report",
           "clubs": [
@@ -4734,7 +5078,7 @@
           "stadiumIdentity": "venue:281313",
           "imageIdentity": "f10d60b45b00edd4e00d679bae8f18af131949d18ed65310d923e3fa9439ffa0"
         },
-        "reason": "approved-neutral-football"
+        "reason": "ordered-fixture"
       },
       "feedState": "current"
     },
