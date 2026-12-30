@@ -240,6 +240,7 @@ async function sourceText(response){
  }
  return Buffer.concat(chunks,size).toString('utf8');
 }
+const journalists154=require('../editorial-journalists154');
 const capacity153=require('../editorial-capacity153');
 const media152=require('../editorial-media152');
 const sources149=require('../editorial-sources149');
@@ -1320,7 +1321,7 @@ function finalizeCheckedRevision(revised,payload,candidate,docs) {
  return corrected;
 }
 
-async function reviseDraft(payload,candidate,docs,reason,options,published=[],reviewFeedback=null,omitStats=false){
+async function reviseDraft(payload,candidate,docs,reason,options,published=[],reviewFeedback=null,omitStats=false,journalist=null){
  const drawBrief=payload.verifiedDrawBrief?drawWritingBrief(payload.verifiedFacts):null;
  if(payload.verifiedDrawBrief&&!drawBrief)return null;
  const structure=(M.briefEligible(payload)||(payload.matchId&&['match_report','score_update'].includes(payload.articleKind)&&!matchGuidance.isRichMatch(payload)))?M.compactStructure:M.standardStructure;
@@ -1348,7 +1349,7 @@ async function reviseDraft(payload,candidate,docs,reason,options,published=[],re
   reviewFeedback?.dimensions?.reliability>=production.MINIMUM_SCORES.reliability&&
   reviewFeedback.dimensions.journalism<production.MINIMUM_SCORES.journalism;
  const revised=await complete([
-  {role:'system',content:M.storyStyle+' '+(coachPlan?'':writing150.guide(matchPacket||{verifiedFacts:writerFacts,articleKind:candidate.kind},true))+' Pak eerst de tekortkomingen uit reviewFeedback.focus en reviewFeedback.findings aan. De scores zijn doelen voor de tekstkwaliteit; geef zelf geen score. '+(payload.matchId?matchGuidance.revisionPrompt(payload):
+  {role:'system',content:M.storyStyle+' '+(journalist&&!coachPlan?journalists154.brief(journalist,true)+' ':'')+(coachPlan?'':writing150.guide(matchPacket||{verifiedFacts:writerFacts,articleKind:candidate.kind},true))+' Pak eerst de tekortkomingen uit reviewFeedback.focus en reviewFeedback.findings aan. De scores zijn doelen voor de tekstkwaliteit; geef zelf geen score. '+(payload.matchId?matchGuidance.revisionPrompt(payload):
    candidate.kind==='preview'&&candidate.fixture?.competition==='eredivisie'&&payload.fixture?.id===candidate.fixture.id?
    'Herschrijf deze Eredivisie-voorbeschouwing vanuit UITSLUITEND verifiedFacts. De wedstrijd ligt in de toekomst: geen eindstand, wedstrijdverslag, doelpunten of fictieve wedstrijdminuten. Een eerdere winstreeks is historische context en geen uitslag van het aangekondigde duel. Laat een datum of jaartal weg tenzij die letterlijk als evenementdatum in verifiedFacts staat. Een bronpublicatiedatum is GEEN historische wedstrijddatum. Gebruik een zelfstandig journalistiek hoofdnieuws in kop en intro. Maak precies DRIE bodyalinea’s van 18-80 woorden, nooit vier. Alinea 1 behandelt de geverifieerde staf en beschikbare selectie; alinea 2 verbindt bewezen onderlinge historie en recente teamvorm; alinea 3 behandelt afzonderlijke spelerstatistieken en zo nodig de scheidsrechter. Gebruik alleen die thema’s waarvoor verifiedFacts rechtstreeks bewijs bevat. Verdeel alle feiten eenmaal, begin niet opnieuw met de intro. Vermijd voorspellingen en subjectieve vulwoorden als indrukwekkend, vertrouwen, goede lijn en historisch gezien. Begin alinea’s niet met Op 19 november of Op 20 november tenzij verifiedFacts die gebeurtenissen dateren. Neem geen reeks van acht aaneengesloten woorden uit een brontekst over. Maak geheel nieuwe zinsbouw en schrijf zonder prognoses, onbewijsbare gevolgen, uitgesproken zekerheid of ongefundeerde superlatieven. Houd elk feit aan de juiste club of persoon gekoppeld. Gebruik rejection en forbiddenPhrases alleen om eerdere fouten te voorkomen. Antwoord met JSON: headline 5-14 woorden, standfirst 8-35 woorden en '+M.previewStructure+'. Bij onvoldoende feiten geef {"skip":true}. Onafhankelijke 85/90-controle blijft verplicht.':
    candidate.kind==='preview'?
@@ -3522,12 +3523,12 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
    stage='quality';
    const previous=published.filter(a=>!validationOnly||!a.sources?.some(s=>pair.some(d=>d.url===s.url))).concat(report.validated.map(v=>v.article));
    if(duplicate(payload,previous))return hold('duplicate');
-   const issues=[...writing150.copyIssues(payload),...newsEvidenceIssues({...payload,articleKind:'announcement'}),...M.factAuditIssues(payload)];
+   const issues=[...journalists154.issues('Lisa',payload),...writing150.copyIssues(payload),...newsEvidenceIssues({...payload,articleKind:'announcement'}),...M.factAuditIssues(payload)];
    if(issues.length)return hold('copy_or_fact_check');
    const review=await made.review();
    if(!review)return hold('missing_block_evidence');
    const assessment=production.assess({review,docs:pair,now,threshold:config.qualityThreshold,copied:pair.some(d=>overlap(d.text,payload.draft))});
-   report.assessments.push({topic,revision:0,...assessment,findings:[]});
+   report.assessments.push({topic,revision:0,journalist:'Lisa',...assessment,findings:[]});
    if(!assessment.approved)return hold('independent_review');
    Object.assign(payload.editorialChecks,{claimsIndependentlyChecked:true,duplicateChecked:true,languageChecked:true});
    Object.assign(payload,{editorialScore:assessment.score,journalismScore:assessment.scores.journalism,reliabilityScore:assessment.scores.reliability,reviewNotes:'Mediabericht met toeschrijving. Twee bronnen en alle tekstblokken gecontroleerd.',imageRights:'not_needed'});
@@ -3698,7 +3699,9 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
    }
    if(['club_statistics_142d','writing150b'].includes(job.recoveryHistory?.at(-1)?.repair)&&matchRecord)checkpoint.omitStats=true;
    const writerInput150=matchRecord?matchGuidance.writerPacket({...matchRecord,verifiedFacts:facts},'',checkpoint.omitStats):{verifiedFacts:facts,articleKind:candidate.kind};
-   const writingLessons=[writing150.guide(writerInput150),
+   const assignment154=journalists154.assign(writerInput150);
+   let journalist=checkpoint.draft?(checkpoint.journalist154||null):assignment154;
+   const writingLessons=[journalists154.brief(assignment154),journalists154.practice(durable.queue.records,assignment154),writing150.guide(writerInput150),
     checkpoint.omitStats?'Laat alle statistieken weg. Schrijf uitsluitend aan de hand van doelpunten, de stand en bewezen gevolgen. Gebruik geen woorden als dominant, overwicht, oppermachtig, binnen of later bij doelpunten. Geef de geregistreerde minuten afzonderlijk.':research148.brief(matchRecord,writerInput150.verifiedFacts),recoveryDesk.instructions(durable.queue.records,candidate.kind,job),recoveryDesk.exemplarInstructions(comparison,candidate.kind)].filter(Boolean).join(' ');
    let draft=checkpoint.draft;
    if(!draft&&matchRecord){
@@ -3716,7 +3719,7 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
     draft=await createEditorialDraft({topic,category:candidate.category,facts,sourceUrls:sources.map(s=>s.url),recentHeadlines:comparison.slice(0,20).map(a=>a.headline),articleKind:candidate.kind,primaryAuthority:candidate.primaryAuthority,match:candidate.match||null,compact,officialFinal:Boolean(group.officialFinalCandidate),officialReaction:Boolean(group.officialReactionCandidate),automaticPublication:true,clubPreview:Boolean(group.clubPreview),drawBrief,writingLessons,rewrite:recoveryAction==='rewrite'},{apiKey:groqKey,model,fetcher:ai.fetcher,router,resume:checkpoint.generation,onProgress:generation=>checkpointStep({generation}),timeoutMs:180000});
     report.generationOrigin='production_ai';
    }
-   await checkpointStep({draft,generation:null});
+   await checkpointStep({draft,generation:null,journalist154:journalist});
    report.counts.generated++;route.generated++;
    stage='quality';
    const payload={draft,category:candidate.category,verifiedFacts:facts,sources,factSourceIndexes:multi147.provenance(matchRecord,candidate,sourceIndices),verifiedDrawBrief:Boolean(drawBrief),editorialChecks:Object.fromEntries(M.checks.map(k=>[k,true])),imageRights:'not_needed',topicTeams:candidate.teams,topicDate:candidate.eventDate,transferStatus:candidate.transferStatus,articleKind:candidate.kind,...(group.officialFinalCandidate?{match:candidate.match,officialFinalProof:group.officialFinalProof,factChecks:{resultVerified:true,namesVerified:true,dateVerified:true,timelineVerified:true}}:{}),...(matchRecord?{imageCategory:'report'}:{...(!group.internationalPreview&&candidate.kind==='announcement'&&sources[0]&&['onsoranje.nl','uefa.com'].includes(host(sources[0].url))?{imageCategory:'international'}:{})}),...(candidate.primaryAuthority?{primaryAuthority:candidate.primaryAuthority}:{}),...(matchRecord?{matchId:matchRecord.matchId,match:matchRecord.match,factChecks:matchRecord.factChecks,...(matchRecord.matchEvidence?{matchEvidence:matchRecord.matchEvidence}:{})}:{}),
@@ -3764,6 +3767,7 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
     if(nameRepaired!==draft){draft=nameRepaired;payload.draft=draft;}
     const issues=M.publicationIssues(payload);
     issues.push(...newsEvidenceIssues(payload),...writing150.copyIssues(payload));
+    if(journalist)issues.push(...journalists154.issues(journalist,payload));
     issues.push(...generationIssues(draft,facts,payload.match||null,matchGenerationIsCompact(matchRecord,compact),matchRecord?.sources?.[0]?.url===matches.SM?'Sportmonks Football API':matchRecord?.sources?.[0]?.url===matches.OPEN?'OpenFootball':matchRecord?.sources?.[0]?.url===matches.FD?'football-data.org':(candidate.primaryAuthority&&sources.length===1)||group.officialFinalCandidate?sources[0].url:'',candidate.kind));
     if(matchRecord)issues.push(...matchGuidance.paragraphChronologyIssues(matchRecord,draft));
     if(!matchRecord){
@@ -3783,26 +3787,28 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
      assessment=production.assess({review,docs:group,evidenceIssues,now,threshold:config.qualityThreshold,...(candidate.kind==='preview'?{eventDate:candidate.eventDate,eventKickoff:group.internationalPreview?.kickoff}:{})});
      const previous=report.assessments.findLast(item=>item.topic===topic&&item.scores);
      const change=previous?Object.fromEntries(Object.entries(assessment.scores).map(([key,score])=>[key,score-previous.scores[key]])):null;
-     report.assessments.push({topic,revision,...assessment,findings:reviewerFindings(review),change});
+     report.assessments.push({topic,revision,journalist,...assessment,findings:reviewerFindings(review),change});
      if(assessment.approved)break;
      rejection=independentReviewRejection(assessment,review);
     }catch(error){
      if(!/^Tweede feitencontrole: /.test(error.message))throw error;
      rejection=error.message;
     }
+    journalists154.remember(job,journalist,rejection);
     recoveryDesk.remember(job,candidate.kind,rejection);
     if(!assessment){
-     report.assessments.push({topic,revision,approved:false,score:null,reasons:[rejection],...((focusSourceUrl||validationOnly)?{draft:{headline:draft.headline,standfirst:draft.standfirst,body:draft.body}}:{})});
+     report.assessments.push({topic,revision,journalist,approved:false,score:null,reasons:[rejection],...((focusSourceUrl||validationOnly)?{draft:{headline:draft.headline,standfirst:draft.standfirst,body:draft.body}}:{})});
     }
     // Use the additional proof-run revision only for actionable review scores.
     if(revision===revisionLimit||(revision===2&&!assessment&&!candidate.verifiedOfficialFinal))
      throw Error('Kwaliteitscontrole na '+revision+' herschrijvingen: '+rejection);
     const omitStats=Boolean(matchRecord&&matchGuidance.omitStatistics(checkpoint.omitStats,rejection));
-    const revised=await reviseDraft(payload,candidate,group,rejection,ai,comparison,editorialRewriteFeedback(assessment,review),omitStats);
+    journalist=assignment154;
+    const revised=await reviseDraft(payload,candidate,group,rejection,ai,comparison,editorialRewriteFeedback(assessment,review),omitStats,journalist);
     if(!revised)throw Error('Onvoldoende feiten voor verantwoorde herschrijving.');
     payload.draft=revised;
     draft=revised;
-    await checkpointStep({draft,revisions:revision+1,omitStats});
+    await checkpointStep({draft,revisions:revision+1,omitStats,journalist154:journalist});
    }
    report.counts.approved++;
    if(validationOnly){
@@ -3921,6 +3927,7 @@ async function run(options={}){
   report.runMode={singlePublication:options.singlePublication===true,discoveryOnly:options.discoveryOnly===true,validationOnly:options.validationOnly===true};
   // These are observed operations of the existing central functions, not
   // additional independent models or proof of approval.
+  report.journalists154=journalists154.results(report.assessments);
   report.specialistOversight={
    'check-evidence':{verificationAttempts:report.counts.evidenceChecks,active:report.counts.evidenceChecks>0},
    'check-quality':{completedScoredReviews:report.assessments.filter(a=>a.scores&&Number.isFinite(a.score)).length,
@@ -3947,6 +3954,7 @@ async function run(options={}){
     'Verificatie: '+uniqueGroups+' groepen, '+queued+' klaar, '+attempted+' geprobeerd, '+selected+' geselecteerd.',
     'Artikelen: '+generated+' geschreven, '+approved+' goedgekeurd, '+stored+' opgeslagen, '+published+' gepubliceerd uit '+report.counts.publicationAttempts+' publicatiepogingen, '+report.skipped.length+' afgewezen.',
     'Per route: '+JSON.stringify(report.routes),
+    ...report.journalists154.filter(x=>x.attempts).map(x=>x.name+' · versies '+x.attempts+' · beoordeeld '+x.reviewed+' · goedgekeurd '+x.approved+' · journalistiek '+(x.journalism??'onbekend')+' · betrouwbaarheid '+(x.reliability??'onbekend')),
     ...(report.sources?.writerBudget153||[]).map(s=>'Beschikbaar voor schrijven bij mediaselectie ('+s.id+'): '+s.requestsLeft+' aanvragen en '+s.tokensLeft+' tokens na reservering.'),
     ...(report.sources?.brief152?['Mediabericht: '+report.sources.brief152.status]:[]),
      'Fase 98V trechter (links zijn geen concepten): '+JSON.stringify(report.funnel)+'.',
