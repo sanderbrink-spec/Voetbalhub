@@ -81,7 +81,7 @@ class EditorialProviderRouter{
   // for a different-family factual review. Any provider remains a fallback.
   let order=task==='review'||(this.preferOpenAIWriter&&['writing','revision'].includes(task))
    ?['openai','groq','gemini','openrouter']:['groq','openai','gemini','openrouter'];
-  if(task==='review'&&writer)order.sort((a,b)=>((a===writer.provider?2:(a==='gemini'?'gemini':a==='openai'?'openai':'gpt-oss')===writer.family?1:0)-(b===writer.provider?2:(b==='gemini'?'gemini':b==='openai'?'openai':'gpt-oss')===writer.family?1:0)));
+  if((task==='review'||(task==='revision'&&this.rotateRevisions150))&&writer)order.sort((a,b)=>((a===writer.provider?2:(a==='gemini'?'gemini':a==='openai'?'openai':'gpt-oss')===writer.family?1:0)-(b===writer.provider?2:(b==='gemini'?'gemini':b==='openai'?'openai':'gpt-oss')===writer.family?1:0)));
   if(freeOnly)order=order.filter(p=>p==='gemini'||p==='openrouter');
   for(const provider of order){
    if(signal?.aborted)throw signal.reason;
@@ -140,9 +140,13 @@ class EditorialProviderRouter{
     }catch(error){if(signal?.aborted)throw signal.reason;kind=['TimeoutError','AbortError'].includes(error?.name)?'timeout':'temporary';break;}
    }
    const record={provider,model:this.models[provider],family:provider==='gemini'?'gemini':provider==='openai'?'openai':'gpt-oss',task,outcome:kind,...(kind==='invalid_json'?{outputShape:outputShape||{parseableObject:false}}:{}),articleId,at:new Date(this.now()).toISOString()};
+   if(task==='revision'&&writer&&this.rotateRevisions150){
+    record.writerChanged=record.family!==writer.family;
+    record.previousWriter=writer.provider;
+   }
    this.trace.push(record);
    if(kind==='success'){
-    if(['writing','revision'].includes(task)&&result.skip!==true)this.lastWriter={provider,model:MODELS[provider],family:record.family};
+    if(['writing','revision'].includes(task)&&result.skip!==true)this.lastWriter={provider,model:this.models[provider],family:record.family};
     await this.onState(this.state);return result;
    }
    slot.blockedUntil=this.now()+delay;slot.blockReason=kind;await this.onState(this.state);attempts.push({provider,reason:kind});
