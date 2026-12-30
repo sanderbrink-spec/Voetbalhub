@@ -3460,10 +3460,29 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
  // One press brief within the existing provider, daily and round limits.
  // RSS evidence is ephemeral and never enters the public queue or article.
  async function pressBrief152(){
-  if(!pressPairs.length||report.published.length>=limit||report.validated.length>=limit)return;
+  if(!pressItems.length||sportmonksOnly||focusSourceUrl||report.published.length>=limit||report.validated.length>=limit)return;
   const pair=pressPairs.find(docs=>(validationOnly||!docs.some(d=>published.some(a=>a.sources?.some(s=>s.url===d.url))))&&
-   !durable.queue.records.some(j=>j.press152&&j.urls.includes(docs[0].url)&&!durable.queue.due(j,now)));
-  if(!pair)return;
+   !durable.queue.records.some(j=>j.press152&&!j.single152&&j.urls.includes(docs[0].url)&&(j.status==='retry'||j.urls.includes(docs[1].url))&&!durable.queue.due(j,now)));
+  if(!pair){
+   const item=media152.single(pressItems,now,published,durable.queue.records);
+   if(!item)return;
+   const pending=durable.queue.enqueue([item],now);
+   if(!durable.queue.due(pending,now))return;
+   Object.assign(pending,{press152:true,single152:true,medium:item.publisher});
+   router.articleId=pending.id;router.lastWriter=null;router.preferOpenAIWriter=false;
+   const status=report.sources.brief152={sources:[item.name],status:'awaiting_corroboration'};
+   try{
+    const copy=await media152.workingCopy(item,(messages,task)=>complete(messages,ai,task));
+    if(copy){report.draftSnapshots.push(copy);status.status='internal_draft_only';}
+   }catch(error){
+    status.status=error.availabilityCategory||'draft_unavailable';
+    durable.queue.fail(pending,error,now,{stage:'generation'});
+    await durable.save();return;
+   }
+   durable.queue.finish(pending,'review',now,{stage:'verification',reason:'awaiting_corroboration'});
+   await durable.save();
+   return;
+  }
   const job=durable.queue.enqueue(pair,now);
   if(!durable.queue.due(job,now))return;
   job.press152=true;
