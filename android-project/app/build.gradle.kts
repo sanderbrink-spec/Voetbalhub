@@ -14,8 +14,8 @@ android {
         manifestPlaceholders["appLabel"] = if (providers.gradleProperty("veldioPreview51").orNull == "true") "Veldio 71 Test" else "Veldio"
         minSdk = 24
         targetSdk = 36
-        versionCode = 112
-        versionName = "4.72"
+        versionCode = 113
+        versionName = "4.73"
 
     }
 

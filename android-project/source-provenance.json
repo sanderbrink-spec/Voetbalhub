@@ -263,7 +263,7 @@
     "build.gradle.kts": "7affc359fa871247e8f608f01aee79617629544e22697bdbdeb4e127a250d007",
     "gradle.properties": "fa078c27c9e4bde28a029d673875b028884505efa436b68cf60e1ac0be5b679b",
     "settings.gradle.kts": "4cf21d1bfd7d0a0ca19d852c34d941a00e0b45f816d8f6d0dea0efff79a1bb85",
-    "app/build.gradle.kts": "d8856e4d5c16e72406da7e35e16fd1e4bf4514c4b6afac2680e71fdacbf877de",
+    "app/build.gradle.kts": "38d6c9f793b69bda0bc0b0295ade798bf33491cfa21c697369035502ba631156",
     "app/src/main/AndroidManifest.xml": "b5aa97d317352e51090de7ba7cb0354227aec21f83633dd0b3e830cd72c581c8",
     "app/src/main/assets/youtube-seed.json": "aac0cf7f236633446516996ec5e7ee80912a9fc7efdcb9444ee580482c2700c1",
     "app/src/main/assets/clubquiz-ui.js": "2892377f08f4258241cceef1d12313e7caf7ca19df0ff786039b31c764b18533",
@@ -431,7 +431,7 @@
     "app/src/main/java/nl/voetbalhub/app/DestinationView39.java": "e01c21f2ca947cca3620d6849afc42f34f96ee771e9a047f0eb326f19ebf6147",
     "app/src/main/java/nl/voetbalhub/app/NewsNotifications39.java": "1749c5a6c82181396ef19aa38148dfc1bd3a2deeebd010f47706f2eaf44134f4",
     "app/src/main/java/nl/voetbalhub/app/AdSettings.java": "0964a64025995ba62260d842f13e61a43b6800c3eb67d91e5951bc1e95fdf4d0",
-    "app/src/main/java/nl/voetbalhub/app/MainActivity.java": "484a4b2be101f21f41b7823021198999c33eb1cc9e6e0904e5285fff13f1775d",
+    "app/src/main/java/nl/voetbalhub/app/MainActivity.java": "6d5b88714488f530fd11a1de4bf850e076d8acc7a7dce5d62506398312617441",
     "app/src/main/java/nl/voetbalhub/app/EditorialArtwork.java": "9352d38f4e5ac07343b491a4406502d2fb4e2f73684b93a4e3c609d556786e6f",
     "app/src/main/java/nl/voetbalhub/app/HomeMenu39.java": "9e36853d36ea84ca7debd43ed25a9122aab54a735c105a92f05471f86826a301",
     "app/src/main/java/nl/voetbalhub/app/ClubQuizView.java": "2d1b37aaf56e535f1466a398dd5aace66f41012439de556250e5d68824add5e0",
@@ -583,7 +583,17 @@
     "app/src/main/res/drawable-nodpi/veldio_lisa.jpg": "37a31a7a5f4caae644aa7f3a34bd576f7423b0de95fa4b931fbc849937876b09",
     "app/src/main/res/drawable-nodpi/veldio_mark.jpg": "130cc106216a9ebb091677e1ea8e0b89d4abd1f275ba9e16f5ecab4f5601e858",
     "app/src/main/res/drawable-nodpi/veldio_roy.jpg": "07f459acccf7bc476873d0f7123fad0387ba2d81597f1813e0fb87d19c6a4225",
-    "app/src/main/res/drawable-nodpi/veldio_thomas.jpg": "647b9012708c840c84a20aea49d03ee7e7f37b7a6f8f4dc7bb385b2c00e77d3c"
+    "app/src/main/res/drawable-nodpi/veldio_thomas.jpg": "647b9012708c840c84a20aea49d03ee7e7f37b7a6f8f4dc7bb385b2c00e77d3c",
+    "app/src/main/res/drawable-nodpi/veldio_bram.jpg": "f3296f35a721e1e1fe81efd0c740011b5ff38fe66798b73dd8cb7b8f6c448011",
+    "app/src/main/res/drawable-nodpi/veldio_yara.jpg": "2ef2a613c3d0b67b54431ed0f72f4f47fbd3b3ae19d7c15d1f7d6f87ef6fe5b4",
+    "app/src/main/res/drawable-nodpi/veldio_daan.jpg": "ce76c77edc311dcd5b7877307a4b68b127925acccf01702286efc31ef2e3a19f",
+    "app/src/main/res/drawable-nodpi/veldio_nadia.jpg": "0de19dfe8f54691d06072d252dba7e975eb59f0c4534e298c4ca552ee4fb1000",
+    "app/src/main/res/drawable-nodpi/veldio_koen.jpg": "f6fb5e43422052b6810c29349a65ef704bf920b74069e37fbc7820bad2ab763f",
+    "app/src/main/res/drawable-nodpi/veldio_feline.jpg": "2f94b57fd90646e2ad0c118baaab5c7267d9c1d689f27320e5230a8112ecf6b1",
+    "app/src/main/res/drawable-nodpi/veldio_imran.jpg": "e9bc7c42e69ab4b42292f4f644a5b4c59058c98f3dc74e693250ee09b63a3df7",
+    "app/src/main/res/drawable-nodpi/veldio_sophie.jpg": "936642ad061d2f5952f330616bca18ad2e9dbd390eaa11a7a1fb95cddabe393a",
+    "app/src/main/res/drawable-nodpi/veldio_ruben.jpg": "fb7e0491d2c5dc03ad71e5b92bf239cf24630200d2d4ce14c90f2267b1628924",
+    "app/src/main/res/drawable-nodpi/veldio_eva.jpg": "ed00a78d5aaed3eb0657272cbac28c56ffba4b466178a58bd360ef3ab699592a"
   },
   "backend_image_pipeline": "phase44 retained from main",
   "build_source": "android-project; no archive extraction or build-time UI patching",
@@ -1071,5 +1081,7 @@
     "assets/stadium116/neutral-football.webp": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb"
   },
   "phase140_candidate_version": "4.72",
-  "phase140_candidate_version_code": 112
+  "phase140_candidate_version_code": 112,
+  "phase156_candidate_version": "4.73",
+  "phase156_candidate_version_code": 113
 }
