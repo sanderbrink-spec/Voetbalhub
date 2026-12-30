@@ -57,3 +57,20 @@ test('isolated proof compares exact fixtures and samples different article kinds
  assert.ok(!sameFixture(a,{match:{...a.match,awayTeam:'C'}}));
  assert.ok(!sameFixture({},{}));
 });
+test('compares live score claims across sentences but excludes a previous meeting',()=>{
+ const assess=(...body)=>copyIssues({articleKind,match:{homeScore:1,awayScore:1},draft:{standfirst:'Het werd 1-1.',body}});
+ assert.ok(assess('De gelijkmaker betekende 1-1.','De rust viel met een stand van 1-1, die ook de einduitslag werd.').length>=2);
+ assert.deepEqual(assess('De ruststand was 1-1.', 'De vorige ontmoeting eindigde eveneens in 1-1.'),[]);
+ assert.deepEqual(assess('De ruststand was 1-1.', 'Ook een uitslag van 11-1 is denkbaar.'),[]);
+});
+test('recognises a repeated comparison and a transfer record across lead and body',()=>{
+ const repeated=copyIssues({articleKind:'score_update',match:{homeScore:0,awayScore:0},draft:{standfirst:'Meer schoten op doel ondanks minder balbezit.',body:['Drie keer een schot op doel ondanks het balbezit van City.']}});
+ assert.equal(repeated.length,1);
+ const news=body=>copyIssues({articleKind:'announcement',draft:{standfirst:'De speler vertrekt voor een recordbedrag.',body:[body]}});
+ assert.equal(news('Het is de hoogste uitgaande transfer ooit.').length,1);
+ assert.deepEqual(news('Het bedrag is niet bekendgemaakt.'),[]);
+});
+test('a compact 0-0 can develop one contrast without inventing attacking dominance',()=>{
+ const draft={headline:'Everton schiet vaker op doel dan Manchester City',standfirst:'Manchester City had 58 procent balbezit, maar Everton schoot vaker op doel. Het bleef 0-0.',body:['Bij hun eerdere ontmoeting op 4 mei speelden de twee ploegen met 3-3 gelijk.']};
+ assert.deepEqual(copyIssues({articleKind:'score_update',match:{homeScore:0,awayScore:0},draft}),[]);
+});

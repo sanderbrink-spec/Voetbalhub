@@ -16,6 +16,7 @@ function guide({articleKind,verifiedFacts=[],match},revision=false){
  return [
   revision?'Schrijf zelfstandig opnieuw. Kies een andere opening en vervang de zwakste alinea door een nieuw bewezen detail.':'Kies vooraf de belangrijkste ontwikkeling en het detail dat de lezer daarna wil weten.',
   desk151.focus({articleKind,verifiedFacts,match}),
+  match?'Gebruik de eindstand één keer in de intro. Laat de doelpunten zelf het verhaal vertellen. Een gelijkmaker hoeft geen uitleg. Staat het cijfercontrast in de intro, gebruik dan andere feiten in de tekst.':'Verdeel details over de tekst. Zet de belangrijkste ontwikkeling in de intro, bewaar looptijd en achtergrond voor de tekst. Begin de eerste alinea direct met het volgende feit.',
   angle(verifiedFacts,match),
   match?'Laat losse beginformaties weg. Leid uit een opstelling nooit af of deze invloed had. Beschrijf twee snelle treffers samen en gebruik korte actieve zinnen.':'Noem een transferrecord één keer in de hoofdtekst. Voeg bij een onbekende transfersom alleen toe wie dat bevestigt. Beschrijf verwachtingen uitsluitend met een expliciete bron.',
   match?'Toon het kantelpunt met de score vóór en na een bewezen gebeurtenis wanneer die bekend zijn. Maak van een ruststand geen aparte samenvatting.':
@@ -25,7 +26,7 @@ function guide({articleKind,verifiedFacts=[],match},revision=false){
 }
 const normal=s=>String(s||'').toLowerCase().replace(/[^\p{L}\d]+/gu,' ').trim();
 function copyIssues(payload){
- const d=payload.draft||{},seen=new Set(),issues=new Set(desk151.issues(payload));
+ const d=payload.draft||{},seen=new Set(),issues=new Set([...desk151.issues(payload),...desk151.progression(payload)]);
  const facts=(payload.verifiedFacts||[]).join(' ');
  for(const block of [d.standfirst,...(Array.isArray(d.body)?d.body:[])]){
   if(typeof block!=='string')continue;
