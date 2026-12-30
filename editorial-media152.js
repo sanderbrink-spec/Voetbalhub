@@ -163,3 +163,36 @@ async function discoverZone(fetcher,read,now,source){
  }catch{return {status:'unavailable',rows:[]};}
 }
 Object.assign(module.exports,{advertised,vzTips});
+
+// A single publisher supports a private lead only. This return type has no
+// publication payload, approval, editorial checks or verified fact fields.
+function single(items,now,published,records){
+ const retry=records.find(j=>j.single152&&j.status==='retry'&&j.nextAttemptAt<=now&&j.attempts<4&&
+   items.some(d=>d.url&&d.url===j.urls[0]&&d.text?.length>=180&&!risk.test(d.title+' '+d.text)&&
+    Date.parse(d.publishedAt)<=now&&now-Date.parse(d.publishedAt)<24*3600000&&!published.some(a=>a.sources?.some(s=>s.url===d.url))));
+ if(retry)return items.find(d=>d.url===retry.urls[0]);
+ const recent=records.filter(j=>j.single152&&now-j.createdAt<86400000);
+ if(recent.length>=3||recent.some(j=>now-j.createdAt<3600000))return;
+ const eligible=items.filter(d=>d.url&&d.text?.length>=180&&!risk.test(d.title+' '+d.text)&&
+   Date.parse(d.publishedAt)<=now&&now-Date.parse(d.publishedAt)<12*3600000&&
+   themes.some(t=>t.test(norm(d.text)))&&!published.some(a=>a.sources?.some(s=>s.url===d.url))&&
+   !records.some(j=>j.press152&&j.urls.includes(d.url)));
+ const rank=d=>recent.filter(j=>j.medium===d.publisher).length;
+ return eligible.sort((a,b)=>rank(a)-rank(b)||Date.parse(b.publishedAt)-Date.parse(a.publishedAt))[0];
+}
+async function workingCopy(item,complete){
+ if(!item?.url||!item.text||item.text.length<180)return null;
+ const result=await complete(ask('Schrijf voor intern gebruik een kort eigen Nederlands voetbalbericht. De enige bron is een openbare feedbeschrijving. Geef bij twijfel, een onduidelijke oorspronkelijke melder, conflict, beschuldigingen of te weinig informatie {"skip":true}. Geef anders {"headline":"eigen kop","standfirst":"wat het medium meldt","body":["één korte alinea met een ander concreet detail"],"proof":["letterlijke onderbouwing van intro","letterlijke onderbouwing van alinea"]}. Gebruik 30 tot 65 woorden in totaal. Noem de uitgever exact in de intro. Behoud elke onzekerheid, ook in de kop. Geen citaten in de eigen tekst, geen gefingeerde feiten of commentaar.',{publisher:item.name,description:item.text}),'writing');
+ if(result?.skip||!Array.isArray(result?.proof)||result.proof.length!==2||new Set(result.proof).size!==2||
+  !result.proof.every(s=>typeof s==='string'&&s.trim().length>=20&&item.text.includes(s))||
+  !Array.isArray(result.body)||result.body.length!==1)return null;
+ const {headline,standfirst,body}=result,blocks=[headline,standfirst,...body];
+ if(!blocks.every(b=>typeof b==='string'&&b.trim().length>10)||!standfirst.includes(item.name))return null;
+ const text=blocks.join(' '),length=text.split(/\s+/).length;
+ if(length<30||length>65||copied(text,[item])||norm(headline)===norm(item.title)||risk.test(text)||/[<>“”"]|https?:\/\//i.test(text))return null;
+ if((text.match(/\d+/g)||[]).some(n=>!(item.text.match(/\d+/g)||[]).includes(n)))return null;
+ const hedge=/\b(?:zou|zouden|lijkt|interesse|mogelijk|belangstelling|gerucht|in beeld|denkt aan|overweegt|wil)\b/i;
+ if(hedge.test(item.text)&&(!hedge.test(headline)||!hedge.test(standfirst)))return null;
+ return {route:'press_draft',status:'unverified_single_source',source:item.url,publisher:item.name,publishedAt:item.publishedAt,draft:{headline,standfirst,body}};
+}
+Object.assign(module.exports,{single,workingCopy});

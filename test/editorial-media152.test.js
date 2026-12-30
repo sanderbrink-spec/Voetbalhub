@@ -71,3 +71,26 @@ test('a replaced feed stays on the exact publisher origin and search tips cannot
  },r=>r.text(),now);
  assert.equal(result.stats[2].status,'discovery_only');
 });
+test('a single-source lead stays private, retains uncertainty, and never blocks corroboration',async()=>{
+ const item={...rows[0],text:rows[0].text+' Hij zou de functie deze zomer overnemen van de huidige trainer.'};
+ const candidate=desk.single([item],now,[],[]);
+ assert.equal(candidate,item);
+ assert.equal(desk.single([item],now,[],[{single152:true,createdAt:now}]),undefined);
+ const model={headline:'Visser zou overstap naar Ajax overwegen',standfirst:'Volgens Voetbal International zou Jan Visser komende zomer aan de slag gaan als trainer bij Ajax.',body:['Hij werkte eerder in de jeugd en de beoogde verbintenis eindigt in 2029.'],proof:[facts[0].proof,facts[1].proof]};
+ const copy=await desk.workingCopy(item,async()=>model);
+ assert.equal(copy.status,'unverified_single_source');
+ assert.ok(!copy.payload&&!copy.approved&&!copy.verifiedFacts&&!copy.proof);
+ assert.equal(await desk.workingCopy(item,async()=>({...model,headline:'Visser gaat naar Ajax'})),null);
+ assert.equal(await desk.workingCopy(item,async()=>({...model,body:['Het salaris bedraagt volgend jaar 100000 euro.']})),null);
+});
+test('a provider cooldown defers the private brief without consuming an attempt or accepting stale material',()=>{
+ const {EditorialQueue}=require('../editorial-production45');
+ const q=new EditorialQueue(),item={...rows[0],text:rows[0].text+' Deze extra zin geeft meer controleerbare feiten over de trainer.'};
+ const j=q.enqueue([item],now);Object.assign(j,{press152:true,single152:true});
+ q.fail(j,{code:'EDITORIAL_AI_UNAVAILABLE',availabilityCategory:'capacity',retryAfterSeconds:90},now,{stage:'generation'});
+ assert.equal(j.attempts,0);
+ assert.equal(desk.single([item],now+89000,[],q.records),undefined);
+ assert.equal(desk.single([item],now+91000,[],q.records),item);
+ assert.equal(desk.single([item],now+91000,[{sources:[item]}],q.records),undefined);
+ assert.equal(desk.single([item],now+86400000,[],q.records),undefined);
+});
