@@ -180,9 +180,12 @@ function single(items,now,published,records){
  const rank=d=>recent.filter(j=>j.medium===d.publisher).length;
  return eligible.sort((a,b)=>rank(a)-rank(b)||Date.parse(b.publishedAt)-Date.parse(a.publishedAt))[0];
 }
+function privateMessages(item){
+ return ask('Schrijf voor intern gebruik een kort eigen Nederlands voetbalbericht. De enige bron is een openbare feedbeschrijving. Geef bij twijfel, onduidelijke herkomst of te weinig informatie skip=true met lege velden en lijsten. Geef anders {"skip":false,"headline":"eigen kop","standfirst":"wat het medium meldt","body":["één korte alinea met een ander concreet detail"],"proof":["letterlijke onderbouwing van intro","letterlijke onderbouwing van alinea"]}. Gebruik 30 tot 65 woorden in totaal. Noem de uitgever exact in de intro. Behoud elke onzekerheid, ook in de kop. Geen citaten in de eigen tekst, geen gefingeerde feiten of commentaar.',{publisher:item.name,description:item.text});
+}
 async function workingCopy(item,complete){
  if(!item?.url||!item.text||item.text.length<180)return null;
- const result=await complete(ask('Schrijf voor intern gebruik een kort eigen Nederlands voetbalbericht. De enige bron is een openbare feedbeschrijving. Geef bij twijfel, een onduidelijke oorspronkelijke melder, conflict, beschuldigingen of te weinig informatie {"skip":true}. Geef anders {"headline":"eigen kop","standfirst":"wat het medium meldt","body":["één korte alinea met een ander concreet detail"],"proof":["letterlijke onderbouwing van intro","letterlijke onderbouwing van alinea"]}. Gebruik 30 tot 65 woorden in totaal. Noem de uitgever exact in de intro. Behoud elke onzekerheid, ook in de kop. Geen citaten in de eigen tekst, geen gefingeerde feiten of commentaar.',{publisher:item.name,description:item.text}),'writing');
+ const result=await complete(privateMessages(item),'writing',require('./editorial-capacity153').privateOptions);
  if(result?.skip||!Array.isArray(result?.proof)||result.proof.length!==2||new Set(result.proof).size!==2||
   !result.proof.every(s=>typeof s==='string'&&s.trim().length>=20&&item.text.includes(s))||
   !Array.isArray(result.body)||result.body.length!==1)return null;
@@ -195,4 +198,4 @@ async function workingCopy(item,complete){
  if(hedge.test(item.text)&&(!hedge.test(headline)||!hedge.test(standfirst)))return null;
  return {route:'press_draft',status:'unverified_single_source',source:item.url,publisher:item.name,publishedAt:item.publishedAt,draft:{headline,standfirst,body}};
 }
-Object.assign(module.exports,{single,workingCopy});
+Object.assign(module.exports,{single,workingCopy,privateMessages});

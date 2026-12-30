@@ -240,6 +240,7 @@ async function sourceText(response){
  }
  return Buffer.concat(chunks,size).toString('utf8');
 }
+const capacity153=require('../editorial-capacity153');
 const media152=require('../editorial-media152');
 const sources149=require('../editorial-sources149');
 const writing150=require('../editorial-writing150');
@@ -2482,6 +2483,7 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
   const durable=await production.openQueue({token:githubToken,branch:config.mediaBranch,fetcher,isolated:true});
   const router=providerRouter||createRouter({groqKey,fetcher,state:durable.capacity,intervalMs:groqIntervalMs??35000,
    onState:()=>durable.save(),onAttempt:()=>report.counts.aiRequests++});
+  if(!providerRouter)router.validationOnly=validationOnly===true;
   const accepted=await investigateScoutRegistration({githubToken,fetcher,now,router,report,published});
   if(accepted){
    const {topic,payload,assessment}=accepted;
@@ -3004,6 +3006,7 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
  }
  const router=providerRouter||createRouter({groqKey,fetcher,state:durable.capacity,
   intervalMs:groqIntervalMs??35000,onState:()=>durable.save(),onAttempt:()=>report.counts.aiRequests++});
+ if(!providerRouter)router.validationOnly=validationOnly===true;
  report.providers=router.configured();report.providerTrace=router.trace;
  if(!report.providers.some(p=>p.enabled))throw Error('GROQ_API_KEY of bevestigde gratis reserveprovider ontbreekt.');
  const ai={key:groqKey,fetcher,router,model:config.model};
@@ -3461,18 +3464,26 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
  // RSS evidence is ephemeral and never enters the public queue or article.
  async function pressBrief152(){
   if(!pressItems.length||sportmonksOnly||focusSourceUrl||report.published.length>=limit||report.validated.length>=limit)return;
-  const pair=pressPairs.find(docs=>(validationOnly||!docs.some(d=>published.some(a=>a.sources?.some(s=>s.url===d.url))))&&
+  const slots=capacity153.snapshot(router);
+  report.sources.writerBudget153=slots;
+  const canStartPair=!slots.length||slots.some(s=>s.requestsLeft>=2&&s.tokensLeft>=6000&&!s.blockedUntil);
+  const pair=canStartPair&&pressPairs.find(docs=>(validationOnly||!docs.some(d=>published.some(a=>a.sources?.some(s=>s.url===d.url))))&&
    !durable.queue.records.some(j=>j.press152&&!j.single152&&j.urls.includes(docs[0].url)&&(j.status==='retry'||j.urls.includes(docs[1].url))&&!durable.queue.due(j,now)));
   if(!pair){
    const item=media152.single(pressItems,now,published,durable.queue.records);
    if(!item)return;
+   if(!capacity153.fits(router,media152.privateMessages(item))){
+    report.sources.brief152={status:'waiting_for_capacity',sources:[item.name]};
+    report.signals.push({route:'news',outcome:'press_capacity_deferred'});
+    return;
+   }
    const pending=durable.queue.enqueue([item],now);
    if(!durable.queue.due(pending,now))return;
    Object.assign(pending,{press152:true,single152:true,medium:item.publisher});
    router.articleId=pending.id;router.lastWriter=null;router.preferOpenAIWriter=false;
    const status=report.sources.brief152={sources:[item.name],status:'awaiting_corroboration'};
    try{
-    const copy=await media152.workingCopy(item,(messages,task)=>complete(messages,ai,task));
+    const copy=await media152.workingCopy(item,(messages,task,requestOptions)=>router.complete(messages,{task,requestOptions}));
     if(copy){report.draftSnapshots.push(copy);status.status='internal_draft_only';}
    }catch(error){
     status.status=error.availabilityCategory||'draft_unavailable';
@@ -3497,7 +3508,7 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
   report.counts.queued++;report.counts.attempted++;report.counts.evidenceChecks++;
   let stage='generation';
   try{
-   const made=await media152.prepare(pair,(messages,task)=>complete(messages,ai,task));
+   const made=await media152.prepare(pair,(messages,task)=>router.complete(messages,{task,requestOptions:{max_completion_tokens:{extraction:1600,writing:1100,review:1700}[task]}}));
    if(!made.payload)return hold(made.reason);
    const payload=made.payload;
    report.counts.selected++;report.counts.generated++;route.selected++;route.generated++;

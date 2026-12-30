@@ -1,5 +1,6 @@
 'use strict';
 const crypto=require('node:crypto');
+const capacity153=require('./editorial-capacity153');
 const MODELS=Object.freeze({groq:'openai/gpt-oss-120b',openai:'gpt-4.1-mini',gemini:'gemini-2.5-pro',openrouter:'openai/gpt-oss-120b:free'});
 const TASKS=Object.freeze({extraction:{budget:2400,effort:'low'},writing:{budget:3600,effort:'medium'},revision:{budget:4200,effort:'high'},review:{budget:4200,effort:'high'}});
 const REVIEW_RESERVE=Object.freeze({openai:{requests:16,tokens:100000}});
@@ -64,8 +65,8 @@ class EditorialProviderRouter{
   // provider cooldowns, and no bypass of the independent factual review.
   return Object.entries(this.keys).some(([provider,key])=>{
    if(!key||(provider==='gemini'&&!this.geminiFreeTierConfirmed))return false;
-   const slot=this.slot(provider),limit=this.limits[provider];
-   const reserve=REVIEW_RESERVE[provider]||{requests:0,tokens:0};
+   const slot=this.slot(provider),limit=capacity153.limitFor(this.limits[provider],this.validationOnly);
+   const reserve=(!this.validationOnly&&REVIEW_RESERVE[provider])||{requests:0,tokens:0};
    return slot.blockedUntil<=this.now()&&slot.requests+1<=limit.requests+reserve.requests&&
     slot.tokens+estimatedTokens<=limit.tokens+reserve.tokens;
   });
@@ -76,7 +77,7 @@ class EditorialProviderRouter{
  }
  async _complete(messages,{task='extraction',requestOptions={},freeOnly=false,signal,writer=this.lastWriter,articleId=this.articleId||null}={}){
   const spec=TASKS[task];if(!spec)throw new RangeError('Onbekende redactietaak');
-  const attempts=[],estimate=Math.ceil(JSON.stringify(messages).length/3)+spec.budget;
+  const attempts=[],{budget,tokens:estimate}=capacity153.estimate(messages,requestOptions,spec.budget);
   // Prefer the existing stronger GPT-OSS writer; reserve OpenAI where possible
   // for a different-family factual review. Any provider remains a fallback.
   let order=task==='review'||(this.preferOpenAIWriter&&['writing','revision'].includes(task))
@@ -86,11 +87,11 @@ class EditorialProviderRouter{
   for(const provider of order){
    if(signal?.aborted)throw signal.reason;
    if(!this.keys[provider]||(provider==='gemini'&&!this.geminiFreeTierConfirmed))continue;
-   const slot=this.slot(provider),limit=this.limits[provider],reserve=task==='review'?0:2;
+   const slot=this.slot(provider),limit=capacity153.limitFor(this.limits[provider],this.validationOnly),reserve=task==='review'?0:2;
    // Previously a shared daily 80-request allowance was consumed before any
    // independent review could run. Keep normal writing/extraction budgets fixed
    // and allow ONLY review tasks a small, bounded reserve on existing OpenAI.
-   const reviewAllowance=task==='review'?(REVIEW_RESERVE[provider]||{requests:0,tokens:0}):{requests:0,tokens:0};
+   const reviewAllowance=task==='review'&&!this.validationOnly?(REVIEW_RESERVE[provider]||{requests:0,tokens:0}):{requests:0,tokens:0};
    const requestLimit=limit.requests+reviewAllowance.requests,tokenLimit=limit.tokens+reviewAllowance.tokens;
    if(slot.blockedUntil>this.now()){attempts.push({provider,reason:slot.blockReason||'cooldown'});continue;}
    if(slot.requests+1+reserve>requestLimit||slot.tokens+estimate+(task==='review'?0:10000)>tokenLimit){attempts.push({provider,reason:'capacity'});continue;}
@@ -102,7 +103,7 @@ class EditorialProviderRouter{
    let result,kind='temporary',delay=60000,outputShape;
    for(let jsonAttempt=0;jsonAttempt<2;jsonAttempt++){
     if(slot.requests+1+reserve>requestLimit||slot.tokens+estimate+(task==='review'?0:10000)>tokenLimit){kind='capacity';delay=3600000;break;}
-    const budget=Math.min(requestOptions.max_completion_tokens||spec.budget,spec.budget);
+
     let body,headers={'Content-Type':'application/json'};
     if(provider==='gemini'){
      headers['x-goog-api-key']=this.keys[provider];
