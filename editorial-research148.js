@@ -27,4 +27,4 @@ function brief(record,facts){
  if(pair&&(m.homeScore-m.awayScore)*(Number(pair[2])-Number(pair[4]))<0)return guide+' De verliezer schoot vaker. Gebruik dit contrast alleen als de schotcijfers in het schrijfpakket staan. Trek geen conclusie over de kwaliteit van de kansen.';
  return guide;
 }
-module.exports={related,tips,partners,brief};
+module.exports={names,related,tips,partners,brief};

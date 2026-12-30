@@ -22,3 +22,15 @@ test('Brighton rich text belongs only to the selected slug and stops before othe
  assert.equal(article149('brightonandhovealbion.com',content+'{nodeType:"text",value:"Other story"}',url).body,'Full time [1-1]');
  assert.equal(article149('brightonandhovealbion.com',content,url+'-other'),null);
 });
+test('full names from another club outrank generic matches and survive the two-day cutoff',()=>{
+ const now=Date.parse('2026-12-30T09:00:00Z');
+ const doc={url:'https://www.cambuur.nl/nieuws/recordtransfer-ilyes-hamache/',title:'Recordtransfer: Ilyes Hamache naar Spanje',publishedAt:'2026-12-28T00:00:00Z'};
+ const link='https://villarrealcf.es/en/ilyes-hamache-is-now-a-yellow/';
+ const index=indexes.find(x=>x.url.endsWith('/noticias-primer-equipo/'));
+ const items=indexMetadata(index,'{"slug":"ilyes-hamache-is-now-a-yellow","title":"Ilyes Hamache","date":"2026-12-28T16:43:09"}',articleUrl);
+ const reserve=require('../editorial-multisource147').reserve;
+ const owner=url=>new URL(url).hostname;
+ assert.deepEqual(reserve(items.keys(),new Set(),[],[doc],[],now,owner),[link]);
+ assert.deepEqual(reserve(items.keys(),new Set(),[],[doc],[],now+86400000,owner),[]);
+ assert.deepEqual(reserve(items.keys(),new Set([link]),[],[doc],[],now,owner),[]);
+});
