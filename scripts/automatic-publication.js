@@ -240,6 +240,7 @@ async function sourceText(response){
  }
  return Buffer.concat(chunks,size).toString('utf8');
 }
+const media152=require('../editorial-media152');
 const sources149=require('../editorial-sources149');
 const writing150=require('../editorial-writing150');
 const desk151=require('../editorial-focus151');
@@ -2633,7 +2634,7 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
   for(const doc of batch)if(doc&&!discovered.some(item=>item.url===doc.url))discovered.push(doc);
  }
  // Load existing scout state once and reuse for dossier research and discovery.
- let leads=[],researchNotes=[],externalTips=[];
+ let leads=[],researchNotes=[],externalTips=[],pressItems=[];
  if(!focusSourceUrl&&!fixtureFocus&&process.env.EDITORIAL_SPORTMONKS_ONLY!=='true'){
   try{const scoutState=(await require('./ten-agent-newsroom101').readState({token:githubToken,fetcher})).state;
    leads=Array.isArray(scoutState.leads)?scoutState.leads:[];
@@ -2641,11 +2642,13 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
   catch(error){report.sourceErrors.push({source:'Tien nieuwsagents',error:error.message});}
  }
  if(!focusSourceUrl&&!fixtureFocus&&process.env.EDITORIAL_SPORTMONKS_ONLY!=='true'){
-  const external=await sources149.scout(fetcher,sourceText,now);
+  const [external,press]=await Promise.all([sources149.scout(fetcher,sourceText,now),media152.scan(fetcher,sourceText,now)]);
+  pressItems=press.items;
+  report.sources.media152=press.stats;
   report.sources.tipFeeds149=external.stats;
   externalTips=external.leads;
  }
- const tipPool=[...externalTips,...leads];
+ const tipPool=[...externalTips,...leads,...pressItems.map(({title,publishedAt,publisher})=>({title,publishedAt,publisher}))];
  const multi=report.sources.multisource={leads:tipPool.length,attempted:0,additional:0,pairedNews:0,matchReports:0};
  if(!focusSourceUrl&&!fixtureFocus&&process.env.EDITORIAL_SPORTMONKS_ONLY!=='true'){
   const urls=multi147.reserve(indexReserve,links,tipPool,discovered,matchGroups.map(g=>g.matchRecord.match),now,owner);
