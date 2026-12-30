@@ -7,6 +7,7 @@
   'fcutrecht.nl':'FC Utrecht',
   'sc-heerenveen.nl':'sc Heerenveen',
   'heracles.nl':'Heracles Almelo',
+  'villarrealcf.es':'Villarreal CF',
   'nac.nl':'NAC Breda',
   'degraafschap.nl':'De Graafschap',
   'fcvolendam.nl':'FC Volendam',

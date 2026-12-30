@@ -143,7 +143,8 @@ function extractPage(html,url,responseDate){
   html.match(/<article\b[^>]*>([\s\S]*?)<\/article>/i)?.[1];
  const leuvenPost=domain==='ohleuven.com'&&articleUrl(url,config.newsIndexes);
  const leuvenTitle=leuvenPost&&html.match(/<h2\b[^>]*class=["'][^"']*\bhero__title\b[^"']*["'][^>]*>([\s\S]*?)<\/h2>/i)?.[1];
- const title=plain(leuvenTitle||((article||html).match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)||html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)||[])[1]||'');
+ const dedicated149=articleUrl(url,config.newsIndexes)&&sources149.article149(domain,html,url);
+ const title=plain(dedicated149?.title||leuvenTitle||((article||html).match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)||html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)||[])[1]||'');
  let publishedAt='';
  for(const match of html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)){
   try{const walk=x=>{if(!x||typeof x!=='object')return; if(typeof x.datePublished==='string'&&Number.isFinite(Date.parse(x.datePublished))&&!publishedAt)publishedAt=x.datePublished;for(const v of Object.values(x))if(typeof v==='object')if(Array.isArray(v))v.forEach(walk);else walk(v);};walk(JSON.parse(match[1]));}catch{}
@@ -158,6 +159,7 @@ function extractPage(html,url,responseDate){
  if(!publishedAt&&articleUrl(url,config.newsIndexes))publishedAt=sources149.published149(domain,html);
  const oranjeArticle=host(url)==='onsoranje.nl'&&/^\/nieuws\/nederlands-elftal-mannen\/\d+\//.test(new URL(url).pathname);
  let main=article||html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1];
+ if(dedicated149)main=dedicated149.body;
  if(leuvenPost){
   const intro=html.match(/<p\b[^>]*class=["']hero__intro["'][^>]*>([\s\S]*?)<\/p>/i)?.[1];
   const body=html.match(/<div\b[^>]*class=["']wysiwyg["'][^>]*>([\s\S]*?)<\/div>/i)?.[1];
@@ -204,7 +206,7 @@ function extractPage(html,url,responseDate){
   return /^(?:Netherlands|Portugal)$/.test(country)?' '+country+' ':block;
  }):main;
  const text=plain(mainWithTeamLabels).slice(0,sourceLimit);
- if(!publishedAt&&!oranjeArticle){
+ if(!publishedAt&&!oranjeArticle&& !['cambuur.nl','leedsunited.com','brightonandhovealbion.com','sportingkc.com'].includes(domain)){
   const time=main.match(/<time[^>]*datetime=["']([^"']+)["']/i);
   if(time&&Number.isFinite(Date.parse(time[1])))publishedAt=time[1];
   else {
@@ -394,12 +396,12 @@ function nationallyRelevant(doc,scoring=internationalScoring(doc)){
  if(allowedUrl(doc.url)&&host(doc.url)==='ussoccer.com'&&primaryAuthority(doc)==='association_decision'&&
     /\b(?:premier league|manchester united|champions league)\b/.test(body))return true;
  if(primaryAuthority(doc)==='club_decision'&&/\b(?:director of football|head coach|manager|aangesteld|benoemd|contractverlenging|verlengt|tekent|vertrekt)\b/.test(title))return true;
- const important=/\b(eredivisie|eerste divisie|keuken kampioen divisie|knvb|beker|bekeravontuur|bekerloting|bekerprogramma|champions league|europa league|conference league|europese|transfer|transfers|contract|trainer|hoofdtrainer|ontslag|vertrek|aangesteld|benoemd|schorsing|blessure|selectie|directeur|bestuur|overname|promotie|degradatie|kampioen|titelstrijd|topper|derby|ajax|psv|feyenoord|az|fc twente|fc utrecht|fc groningen|sc heerenveen|nec|sparta|go ahead eagles)\b/;
+ const important=/\b(eredivisie|eerste divisie|keuken kampioen divisie|knvb|beker|bekeravontuur|bekerloting|bekerprogramma|champions league|europa league|conference league|europese|recordtransfer|transfer|transfers|contract|trainer|hoofdtrainer|ontslag|vertrek|aangesteld|benoemd|schorsing|blessure|selectie|directeur|bestuur|overname|promotie|degradatie|kampioen|titelstrijd|topper|derby|ajax|psv|feyenoord|az|fc twente|fc utrecht|fc groningen|sc heerenveen|nec|sparta|go ahead eagles)\b/;
  if(!important.test(title)&&!important.test(body))return false;
  // A club name alone is insufficient: require a material football development.
- const development=/\b(transfer|transfers|contract|verlengt|verlengd|tekent|tekende|aangetrokken|vertrekt|vertrek|trainer|hoofdtrainer|ontslag|aangesteld|benoemd|schorsing|blessure|selectie|directeur|bestuur|overname|promotie|degradatie|kampioen|titelstrijd|beker|bekeravontuur|bekerloting|bekerprogramma|europa|eredivisie|competitie|wedstrijd|duel|speelt|treft|tegen)\b/;
+ const development=/\b(recordtransfer|transfer|transfers|contract|verlengt|verlengd|tekent|tekende|aangetrokken|vertrekt|vertrek|trainer|hoofdtrainer|ontslag|aangesteld|benoemd|schorsing|blessure|selectie|directeur|bestuur|overname|promotie|degradatie|kampioen|titelstrijd|beker|bekeravontuur|bekerloting|bekerprogramma|europa|eredivisie|competitie|wedstrijd|duel|speelt|treft|tegen)\b/;
  // Routine fixtures and ordinary club updates do not qualify as national headlines.
- const highImpact=/\b(transfer|transfers|contract|verlengt|verlengd|tekent|tekende|aangetrokken|vertrekt|vertrek|ontslag|aangesteld|benoemd|schorsing|blessure|directeur|bestuur|overname|promotie|degradatie|kampioen|titelstrijd|knvb|licentie|record|halve finale|finale|topper|derby)\b/;
+ const highImpact=/\b(recordtransfer|transfer|transfers|contract|verlengt|verlengd|tekent|tekende|aangetrokken|vertrekt|vertrek|ontslag|aangesteld|benoemd|schorsing|blessure|directeur|bestuur|overname|promotie|degradatie|kampioen|titelstrijd|knvb|licentie|record|halve finale|finale|topper|derby)\b/;
  const majorFixture=/\b(champions league|europa league|conference league|knvb beker|bekeravontuur|bekerloting|bekerprogramma|europese wedstrijd)\b/;
  const lead=title+' '+body.slice(0,500);
  if(/\b(trainingskamp|training camp)\b/.test(lead)&&/\b(klachten|blessure|injury)\b/.test(lead)&&/\b(psv|ajax|feyenoord|eredivisie)\b/.test(lead))return true;
