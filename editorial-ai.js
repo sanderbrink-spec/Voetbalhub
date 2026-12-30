@@ -516,6 +516,10 @@ async function createEditorialDraft({topic,category,facts,sourceUrls,recentHeadl
      if(mayDelegateLeadOverlap(issues,{automaticPublication,coachPlan}))return {...draft,qualityReview:{automatedTextChecksPassed:false,needsSpecialistRevision:true,attempts:attempt+1,factVerificationRequired:true,autoPublish:false}};
      const error=new DraftError(502,'Concept na herstel nog niet geschikt: '+issues.join(' '));error.issues=issues;error.rejectedDraft=draft;throw error;
     }
+    if(automaticPublication&&router?.rotateRevisions150&&!isOfficialFinal){
+      messages.push({role:'user',content:'Begin opnieuw met de aangeleverde feiten. Schrijf een zelfstandige versie met een andere opening. Controlepunten zijn geen feiten. '+issues.join(' ')});
+      continue;
+    }
     messages.push({role:'assistant',content:String(text).slice(0,12000)},{role:'user',content:isOfficialFinal?officialFinalWritingGuide+' Herbouw de tekst met de bestaande feiten en los deze controlepunten op door het onbewezen detail weg te laten of te vervangen door een ander bewezen feit: '+issues.join(' '):'Herstel uitsluitend de onderstaande problemen met dezelfde aangeleverde feiten. Voeg geen nieuwe feiten of cijfers toe. Als herstel meer feiten vereist, geef {"skip":true,"reason":"onvoldoende feiten"}. Controlepunten: '+issues.join(' ')});
   }
 }
