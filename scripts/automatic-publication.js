@@ -155,6 +155,7 @@ function extractPage(html,url,responseDate){
    if(Number.isFinite(Date.parse(date))) {publishedAt=date;break;}
   }
  }
+ if(!publishedAt&&articleUrl(url,config.newsIndexes))publishedAt=sources149.published149(domain,html);
  const oranjeArticle=host(url)==='onsoranje.nl'&&/^\/nieuws\/nederlands-elftal-mannen\/\d+\//.test(new URL(url).pathname);
  let main=article||html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1];
  if(leuvenPost){
@@ -2497,7 +2498,7 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
  const limit=validationOnly?3:Math.min(singlePublication?1:config.maxPerRun,Math.max(0,config.maxPerDay-todayCount));
  if(!limit&&!discoveryOnly){report.status='daily_limit';return report;}
  const durable=discoveryOnly?{queue:new production.EditorialQueue()}:await production.openQueue({token:githubToken,branch:config.mediaBranch,fetcher,isolated:validationOnly});
- const docs=new Map(), attempts=new Map();
+ const docs=new Map(), attempts=new Map(),indexDates149=new Map();
  async function load(url){
   if(!attempts.has(url))attempts.set(url,(async()=>{
    try{
@@ -2506,6 +2507,7 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
      report.sourceErrors.push({url,error:'Te weinig leesbare broninhoud.',code:'insufficient_content'});
      return null;
     }
+    if(!doc.publishedAt&&indexDates149.get(doc.url))doc.publishedAt=indexDates149.get(doc.url);
     docs.set(doc.url,doc);
     return doc;
    }catch(error){
@@ -2587,6 +2589,14 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
  const indexReserve=new Set();
  const indexResults=await scanOfficialIndexes(config.newsIndexes,async index=>{
   const page=await officialPage(index.url,fetcher);
+  const metadata=sources149.indexMetadata(index,page.html,articleUrl);
+  if(metadata.size){
+   for(const [url,date] of [...metadata].slice(0,24)){
+    indexReserve.add(url);
+    if(date)indexDates149.set(url,date);
+   }
+   return [...metadata.keys()].slice(0,4);
+  }
   discoverLinks(page.html,index,true).forEach(url=>indexReserve.add(url));
   return discoverLinks(page.html,index).map(url=>articleUrl(url,[index])).filter(Boolean);
  });
