@@ -3,6 +3,20 @@
  // Exact HTTPS host is independently checked provenance, not evidence for
  // the club's statements. It may support naming the official publisher only.
  const publisherHosts=Object.freeze({
+  'nec-nijmegen.nl':'N.E.C.',
+  'fcutrecht.nl':'FC Utrecht',
+  'sc-heerenveen.nl':'sc Heerenveen',
+  'heracles.nl':'Heracles Almelo',
+  'nac.nl':'NAC Breda',
+  'degraafschap.nl':'De Graafschap',
+  'fcvolendam.nl':'FC Volendam',
+  'cambuur.nl':'SC Cambuur',
+  'sparta-rotterdam.nl':'Sparta Rotterdam',
+  'fc-eindhoven.nl':'FC Eindhoven',
+  'sportingkc.com':'Sporting Kansas City',
+  'leedsunited.com':'Leeds United',
+  'tottenhamhotspur.com':'Tottenham Hotspur',
+  'brightonandhovealbion.com':'Brighton & Hove Albion',
   'peczwolle.nl':'PEC Zwolle','ajax.nl':'Ajax','psv.nl':'PSV',
   'feyenoord.com':'Feyenoord','fctwente.nl':'FC Twente','az.nl':'AZ',
   'fcgroningen.nl':'FC Groningen','fortunasittard.nl':'Fortuna Sittard',

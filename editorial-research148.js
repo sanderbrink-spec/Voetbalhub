@@ -1,6 +1,6 @@
 'use strict';
 const norm=s=>String(s||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
-const themes=[/\b(?:hoofdtrainer|trainer|head coach|manager|coach)\b/,/\b(?:transfer|tekent|versterkt|aangetrokken|signs|signed|huurt|verhuurt|overstap|vertrekt)\b/,/\b(?:contract|verlengt|verlenging|verlengt zijn|contractverlenging|extends)\b/,/\b(?:blessure|geblesseerd|injury|injured|uitgeschakeld)\b/,/\b(?:schorsing|geschorst|suspended|suspension)\b/];
+const themes=[/\b(?:hoofdtrainer|trainer|head coach|manager|coach|appoints|appointed)\b/,/\b(?:transfer|tekent|versterkt|aangetrokken|signs|signed|huurt|verhuurt|overstap|vertrekt|verlaat|joins|leaves|loan|overgang)\b/,/\b(?:contract|verlengt|verlenging|verlengt zijn|contractverlenging|extends)\b/,/\b(?:blessure|geblesseerd|injury|injured|uitgeschakeld)\b/,/\b(?:schorsing|geschorst|suspended|suspension)\b/];
 function names(doc){
  return [...String(doc.title||'').matchAll(/\b\p{Lu}[\p{Ll}’'-]{2,}(?: (?:van|de|den|der|ten|ter)){0,2} \p{Lu}[\p{Ll}’'-]{2,}/gu)].map(m=>norm(m[0])).filter(n=>!/\b(?:ajax|psv|telstar|nec|feyenoord|utrecht|groningen|manchester|city|united|premier|league|nieuw|nieuwe|oranje|jong|trainer|nederlands|voetbal|sport|champions|hull|hotspur|willem|eindhoven|twente|beker)\b/.test(n));
 }
@@ -11,7 +11,7 @@ function related(a,b){
 }
 // Publisher feeds only steer selection. No RSS passage is evidence or writer input.
 function tips(doc,leads,now){
- return new Set(leads.filter(l=>l&&['nos','vi','vp'].includes(l.publisher)&&now>=Date.parse(l.publishedAt)&&
+ return new Set(leads.filter(l=>l&&['nos','vi','vp','bbc','nu'].includes(l.publisher)&&now>=Date.parse(l.publishedAt)&&
   now-Date.parse(l.publishedAt)<36*36e5&&related(doc,{title:l.title})).map(l=>l.publisher)).size;
 }
 function partners(doc,docs,existing,owner){

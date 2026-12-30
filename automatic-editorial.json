@@ -35,7 +35,18 @@
     "uefa.com",
     "datencenter.dfb.de",
     "ussoccer.com",
-    "ohleuven.com"
+    "ohleuven.com",
+    "heracles.nl",
+    "nac.nl",
+    "degraafschap.nl",
+    "fcvolendam.nl",
+    "cambuur.nl",
+    "sparta-rotterdam.nl",
+    "fc-eindhoven.nl",
+    "sportingkc.com",
+    "leedsunited.com",
+    "tottenhamhotspur.com",
+    "brightonandhovealbion.com"
   ],
   "newsIndexes": [
     {
@@ -149,6 +160,71 @@
     {
       "url": "https://eredivisie.nl/nieuws/",
       "articlePath": "^/nieuws/[a-z0-9-]+/$"
+    },
+    {
+      "url": "https://www.heracles.nl/nieuws/",
+      "articlePath": "^/20[0-9]{2}/[01][0-9]/[0-3][0-9]/[a-z0-9-]+/$",
+      "expanded149": true
+    },
+    {
+      "url": "https://www.nac.nl/nieuws",
+      "articlePath": "^/nieuws/[a-z0-9-]+/?$",
+      "expanded149": true
+    },
+    {
+      "url": "https://www.degraafschap.nl/nieuws",
+      "articlePath": "^/nieuws/[a-z0-9-]+/?$",
+      "expanded149": true
+    },
+    {
+      "url": "https://fcvolendam.nl/nieuws/",
+      "articlePath": "^/nieuws/[a-z0-9-]+/?$",
+      "expanded149": true
+    },
+    {
+      "url": "https://cambuur.nl/nieuwsoverzicht/",
+      "articlePath": "^/nieuws/[a-z0-9-]+/?$",
+      "expanded149": true
+    },
+    {
+      "url": "https://www.sparta-rotterdam.nl/clubliefde/nieuws/",
+      "articlePath": "^/[a-z0-9]+(?:-[a-z0-9]+){3,}/$",
+      "expanded149": true
+    },
+    {
+      "url": "https://fcemmen.nl/category/nieuws/",
+      "articlePath": "^/[a-z0-9]+(?:-[a-z0-9]+){3,}/$",
+      "expanded149": true
+    },
+    {
+      "url": "https://www.fcdenbosch.nl/",
+      "articlePath": "^/[a-z0-9]+(?:-[a-z0-9]+){3,}/$",
+      "expanded149": true
+    },
+    {
+      "url": "https://fc-eindhoven.nl/nieuws/",
+      "articlePath": "^/[a-z0-9]+(?:-[a-z0-9]+){3,}/$",
+      "expanded149": true
+    },
+    {
+      "url": "https://www.sportingkc.com/news/",
+      "articlePath": "^/news/[a-z0-9-]+/?$",
+      "expanded149": true
+    },
+    {
+      "url": "https://www.leedsunited.com/en/news",
+      "articlePath": "^/en/news/[a-z0-9-]+/?$",
+      "expanded149": true
+    },
+    {
+      "url": "https://www.tottenhamhotspur.com/news/",
+      "articlePath": "^/news/[0-9]+/[a-z0-9-]+/?$",
+      "expanded149": true
+    },
+    {
+      "url": "https://www.brightonandhovealbion.com/latest-news-men",
+      "articlePath": "^/media-article/[a-z0-9-]+/?$",
+      "expanded149": true
     }
   ],
   "sourceGroups": [],
