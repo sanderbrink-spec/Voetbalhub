@@ -18,7 +18,8 @@ async function runs(fetcher,token,workflow){
  if(!Array.isArray(data?.workflow_runs)||data.workflow_runs.some(r=>!r||typeof r.status!=='string'))throw Error('Invalid workflow history');
  return data.workflow_runs;
 }
-export async function tick(env,{fetcher=fetch,now=Date.now(),scheduledTime}={}){
+export async function tick(env,{fetcher=fetch,now,scheduledTime,clock=now===undefined?Date.now:()=>now}={}){
+ now=clock();
  const token=env.GITHUB_HEARTBEAT_TOKEN;
  if(typeof token!=='string'||!token.trim())return {status:'missing_secret'};
  const slot=scheduledTime===undefined?undefined:watchdog.externalSlot142D(scheduledTime,now);
@@ -28,13 +29,29 @@ export async function tick(env,{fetcher=fetch,now=Date.now(),scheduledTime}={}){
  if(!decision.allowed)return {status:'skipped',reason:decision.reason};
  const monitors=await runs(fetcher,token,WATCHDOG);
  if(monitors.some(r=>r.status!=='completed'))return {status:'skipped',reason:'watchdog_active'};
+ let retryFailedSchedule=false;
  if(monitors.some(r=>{
   // A filtered workflow_run never entered the monitor job. It could not
   // have requested a writer and must not consume the external quarter.
   if(r.status==='completed'&&r.conclusion==='skipped')return false;
-  const age=now-Date.parse(r.created_at||'');
+  const created=Date.parse(r.created_at||'');
+  const age=now-created;
+  // A failed scheduled check may have dispatched before failing. Re-read
+  // production first. Never retry a dispatch or an ambiguous event.
+  if(slot!==undefined && r.event==='schedule' && r.conclusion==='failure' &&
+     created<slot && age<AGE_MS){
+   retryFailedSchedule=true;
+   return false;
+  }
   return Number.isFinite(age)&&age>=0&&age<AGE_MS;
  }))return {status:'skipped',reason:'watchdog_recent'};
+ if(retryFailedSchedule){
+  const fresh=await runs(fetcher,token,PRODUCTION);
+  const retry=watchdog.publicationOpportunity117(fresh,clock(),slot);
+  if(!retry.allowed)return {status:'skipped',reason:retry.reason};
+ }
+ if(slot!==undefined && watchdog.externalSlot142D(slot,clock())===null)
+  return {status:'skipped',reason:'invalid_external_slot'};
  // Start only the existing guarded watchdog, never a writer or publisher.
  // Default is observation only. No public HTTP endpoint accepts dispatches.
  if(env.ENABLE_DISPATCH!=='true')return {status:'dry_run',reason:decision.reason};
