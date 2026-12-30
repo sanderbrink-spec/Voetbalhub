@@ -74,3 +74,30 @@ function sameFixture(article,record){
 }
 module.exports.sampleOrder=sampleOrder;
 module.exports.sameFixture=sameFixture;
+
+// Compare meanings across paragraphs, including different formulations of one result.
+// Keep historical scores and explicitly attributed quotes separate.
+function progression({articleKind,draft,match}){
+ if(!draft||!Array.isArray(draft.body))return [];
+ const lead=String(draft.standfirst||''),body=draft.body.filter(s=>typeof s==='string');
+ const findings=[];
+ if(['match_report','score_update'].includes(articleKind)&&Number.isInteger(match?.homeScore)&&Number.isInteger(match.awayScore)){
+  const score=new RegExp('(?:^|[^0-9])'+match.homeScore+'\\s*[-–:]\\s*'+match.awayScore+'(?![0-9])','u');
+  const current=[lead,...body].flatMap(b=>b.split(/(?<=[.!?])\s+/)).filter(s=>!/(?:eerder|vorig|destijds|vorige|onderlinge ontmoeting|heenwedstrijd|“|”)/i.test(s));
+  if(current.filter(s=>score.test(s)).length>=3)
+   findings.push('De eindstand staat in minstens drie zinnen. Noem de uitslag in de intro. Vertel daarna wie het verschil maakte en wat de stand op de ranglijst is, alleen indien bewezen.');
+  if(/\bschot(?:en)? op doel\b/i.test(lead)&&body.some(p=>/\bschot(?:en)? op doel\b/i.test(p)&&/\bbalbezit\b/i.test(p))&&/\bbalbezit\b/i.test(lead))
+   findings.push('De intro en de tekst herhalen hetzelfde schot- en balbezitcontrast. Bewaar de cijfers voor de intro. Gebruik in de tekst alleen de bewezen eerdere ontmoeting of de ranglijst.');
+  if(current.some(s=>/\bongewijzigd in doelpunten\b|\bde rust viel met een stand\b|\bleverden geen aanwijzingen voor het wedstrijdverloop\b|\bopende de score\b[^.!?]*waardoor [^.!?]*op voorsprong kwam/i.test(s)))
+   findings.push('Schrap de omslachtige uitleg van de stand. Maak van de scorer het onderwerp en laat de volgende zin een ander moment beschrijven.');
+ }
+ if(articleKind==='announcement'){
+  const record=/\b(?:recordtransfer|transferrecord|hoogste uitgaande transfer|duurste uitgaande transfer|recordbedrag)\b/i;
+  if(record.test(lead)&&body.some(p=>record.test(p)))
+   findings.push('Het verkooprecord is al in de intro uitgelegd. Noem in de tekst alleen nieuwe details zoals de looptijd, de onbekende transfersom of een toegeschreven reactie.');
+  if(body.some(p=>/\binvesteert (?:hiermee |daarmee )?in de toekomst\b/i.test(p)))
+   findings.push('Schrap de algemene formulering over investeren in de toekomst. Kies een concrete uitspraak met bron of laat de zin weg.');
+ }
+ return findings;
+}
+module.exports.progression=progression;
