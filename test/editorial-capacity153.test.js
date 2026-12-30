@@ -37,3 +37,7 @@ test('invalid caps cannot evade accounting; full or blocked writers never fit',(
  const state=fresh();state.openai.blockedUntil=now()+60000;
  assert.equal(cap.fits(router(state,()=>{}),desk.privateMessages(item)),false);
 });
+test('two post-match interviews do not become evidence of a coaching move',()=>{
+ assert.equal(desk.shared({text:'Trainer Jan Visser uit kritiek op zijn aanvaller.'},{text:'Coach Jan Visser discusses the game after the draw.'}),false);
+ assert.equal(desk.shared({text:'Jan Visser wordt trainer bij de club.'},{text:'Jan Visser appointed as head coach.'}),true);
+});

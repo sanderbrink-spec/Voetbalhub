@@ -43,7 +43,9 @@ const themes=[/\b(?:trainer|coach|hoofdtrainer|technische staf|assistent|benoemd
 const risk=/\b(?:gokken|casino|bookmaker|advertentie|misbruik|arrestatie|verdacht|aangifte|mishandeling|verkrachting|overleden|strafzaak|rechtbank|priv[eé]leven|zelfmoord|zelfdoding|matchfixing|moord|gedetineerd|liveblog|prijsvraag|kortingscode|bettingspecial)\b/i;
 function shared(a,b){
  const left=' '+norm(a.text)+' ',right=' '+norm(b.text)+' ';
- if(!themes.some(t=>t.test(left)&&t.test(right)))return false;
+ // A coach mentioned in two interviews is not a shared coaching change.
+ const staffMove=/\b(?:benoemd|aangesteld|aanstelling|tekent|contract|nieuwe|wordt|vertrekt|opvolger|ontslagen|verlaat|appointed|appoints|new head coach|leaves|sacked|signed|joins)\b/;
+ if(!themes.some((t,i)=>t.test(left)&&t.test(right)&&(i!==0||(staffMove.test(left)&&staffMove.test(right)))))return false;
  const names=[a,b].flatMap(d=>[...d.text.matchAll(/\b\p{Lu}[\p{Ll}’'-]{1,}(?: (?:van|de|den|der|ten|ter)){0,2} \p{Lu}[\p{Ll}’'-]{2,}/gu)].map(m=>norm(m[0])));
  return names.some(n=>!(/\b(?:de|het|bij|met|voor|volgens|na|in|op|van|uit|ajax|feyenoord|league|voetbal|international|united|city|real|eredivisie|oranje|madrid|manchester|nederlandse|jong|trainer|zomer|club)\b/.test(n.split(' ')[0])||/\b(?:league|united|city|madrid|international)\b/.test(n))&&left.includes(' '+n+' ')&&right.includes(' '+n+' '));
 }

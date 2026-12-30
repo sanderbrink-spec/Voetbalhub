@@ -3466,7 +3466,7 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
   if(!pressItems.length||sportmonksOnly||focusSourceUrl||report.published.length>=limit||report.validated.length>=limit)return;
   const slots=capacity153.snapshot(router);
   report.sources.writerBudget153=slots;
-  const canStartPair=!slots.length||slots.some(s=>s.requestsLeft>=2&&s.tokensLeft>=6000&&!s.blockedUntil);
+  const canStartPair=!slots.length||(slots.some(s=>s.requestsLeft>=2&&s.tokensLeft>=6500&&!s.blockedUntil)&&router.hasReviewCapacity(8500));
   const pair=canStartPair&&pressPairs.find(docs=>(validationOnly||!docs.some(d=>published.some(a=>a.sources?.some(s=>s.url===d.url))))&&
    !durable.queue.records.some(j=>j.press152&&!j.single152&&j.urls.includes(docs[0].url)&&(j.status==='retry'||j.urls.includes(docs[1].url))&&!durable.queue.due(j,now)));
   if(!pair){
@@ -3940,6 +3940,8 @@ async function run(options={}){
     'Verificatie: '+uniqueGroups+' groepen, '+queued+' klaar, '+attempted+' geprobeerd, '+selected+' geselecteerd.',
     'Artikelen: '+generated+' geschreven, '+approved+' goedgekeurd, '+stored+' opgeslagen, '+published+' gepubliceerd uit '+report.counts.publicationAttempts+' publicatiepogingen, '+report.skipped.length+' afgewezen.',
     'Per route: '+JSON.stringify(report.routes),
+    ...(report.sources?.writerBudget153||[]).map(s=>'Beschikbaar voor schrijven bij mediaselectie ('+s.id+'): '+s.requestsLeft+' aanvragen en '+s.tokensLeft+' tokens na reservering.'),
+    ...(report.sources?.brief152?['Mediabericht: '+report.sources.brief152.status]:[]),
      'Fase 98V trechter (links zijn geen concepten): '+JSON.stringify(report.funnel)+'.',
      'Publicatiemodus: '+JSON.stringify(report.runMode)+'.',
     'Bronstatus per koppeling: '+JSON.stringify(report.sources),
