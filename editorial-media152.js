@@ -169,12 +169,18 @@ Object.assign(module.exports,{advertised,vzTips});
 // A single publisher supports a private lead only. This return type has no
 // publication payload, approval, editorial checks or verified fact fields.
 function single(items,now,published,records){
+ // Historical local-capacity refusals had zero provider calls. They still
+ // keep their own retry deadline and do not consume another story's slot.
+ const charged=records.filter(j=>j.single152).map(j=>j.lastCall153||
+  (j.status==='retry'&&j.reason==='provider_daily_limit'&&j.attempts===0?0:j.createdAt))
+  .filter(t=>t&&now-t<86400000);
+ if(charged.length>=3||charged.some(t=>now-t<3600000))return;
  const retry=records.find(j=>j.single152&&j.status==='retry'&&j.nextAttemptAt<=now&&j.attempts<4&&
    items.some(d=>d.url&&d.url===j.urls[0]&&d.text?.length>=180&&!risk.test(d.title+' '+d.text)&&
     Date.parse(d.publishedAt)<=now&&now-Date.parse(d.publishedAt)<24*3600000&&!published.some(a=>a.sources?.some(s=>s.url===d.url))));
  if(retry)return items.find(d=>d.url===retry.urls[0]);
  const recent=records.filter(j=>j.single152&&now-j.createdAt<86400000);
- if(recent.length>=3||recent.some(j=>now-j.createdAt<3600000))return;
+
  const eligible=items.filter(d=>d.url&&d.text?.length>=180&&!risk.test(d.title+' '+d.text)&&
    Date.parse(d.publishedAt)<=now&&now-Date.parse(d.publishedAt)<12*3600000&&
    themes.some(t=>t.test(norm(d.text)))&&!published.some(a=>a.sources?.some(s=>s.url===d.url))&&
