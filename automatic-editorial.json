@@ -182,7 +182,7 @@
       "expanded149": true
     },
     {
-      "url": "https://cambuur.nl/nieuwsoverzicht/",
+      "url": "https://www.cambuur.nl/nieuws/",
       "articlePath": "^/nieuws/[a-z0-9-]+/?$",
       "expanded149": true
     },
@@ -197,7 +197,7 @@
       "expanded149": true
     },
     {
-      "url": "https://www.fcdenbosch.nl/",
+      "url": "https://www.fcdenbosch.nl/feed/",
       "articlePath": "^/[a-z0-9]+(?:-[a-z0-9]+){3,}/$",
       "expanded149": true
     },
@@ -217,7 +217,7 @@
       "expanded149": true
     },
     {
-      "url": "https://www.tottenhamhotspur.com/news/",
+      "url": "https://www.tottenhamhotspur.com/",
       "articlePath": "^/news/[0-9]+/[a-z0-9-]+/?$",
       "expanded149": true
     },

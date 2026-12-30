@@ -53,4 +53,67 @@ function spread(urls){
  while(lists.size)for(const [host,list] of lists){result.push(list.shift());if(!list.length)lists.delete(host);}
  return result;
 }
-module.exports={feeds,parse,scout,coverage,spread};
+function published149(domain,html){
+ const iso=s=>/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{3})?Z$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString().slice(0,19)===s.slice(0,19)?s:'';
+ if(domain==='sportingkc.com'){
+  const stamp=html.match(/<p\b[^>]*data-datetime=["'](\d\d)\/(\d\d)\/(\d{4}) (\d\d:\d\d:\d\d)["'][^>]*js-date-time-to-convert/i);
+  if(!stamp)return '';
+  const utc=iso(stamp[3]+'-'+stamp[1]+'-'+stamp[2]+'T'+stamp[4]+'Z');
+  return utc&&html.includes('"datePublished":"'+utc+'"')?utc:'';
+ }
+ if(domain==='leedsunited.com'){
+  const values=[...html.replace(/\\"/g,'"').matchAll(/"publishDate":\{"date":"([^"]+)"/g)].map(m=>m[1]);
+  return new Set(values).size===1?iso(values[0]):'';
+ }
+ const labels={
+  'fcvolendam.nl':/<span class=["']subtitle orange["']>([^<]{1,50})<\/span>/i,
+  'nac.nl':/<div class=["']page-header__date["']>([\s\S]{1,240}?)<\/div>/i,
+  'sparta-rotterdam.nl':/<p class=["']datetime["']>([^<]{1,70})<\/p>/i
+ };
+ if(!Object.hasOwn(labels,domain))return '';
+ const label=html.match(labels[domain])?.[1]?.replace(/<[^>]+>/g,' ').trim();
+ const m=label?.match(/^(\d\d?)\s+([a-z]+)\.?\s+(\d{4})(?: - (\d\d):(\d\d))?$/i);
+ if(!m)return '';
+ const month='januari februari maart april mei juni juli augustus september oktober november december'.split(' ').findIndex(t=>t===m[2].toLowerCase()||t.slice(0,3)===m[2].toLowerCase())+1;
+ if(!month)return '';
+ const date=m[3]+'-'+String(month).padStart(2,'0')+'-'+m[1].padStart(2,'0');
+ if(!iso(date+'T00:00:00Z'))return '';
+ if(!m[4])return date;
+ const wall=date+'T'+m[4]+':'+m[5]+':00';
+ const formatter=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Amsterdam',dateStyle:'short',timeStyle:'medium'});
+ const times=['+01:00','+02:00'].map(offset=>Date.parse(wall+offset)).filter(t=>Number.isFinite(t)&&formatter.format(t).replace(' ','T')===wall);
+ return times.length===1?new Date(times[0]).toISOString():'';
+}
+// Treat first-party feed dates as metadata only for the exact canonical item.
+// Never evaluate inline application code or use an index date for a different URL.
+function indexMetadata(index,html,canonical){
+ const rows=new Map();
+ function add(raw,date){
+  const url=canonical(raw,[index]);
+  if(!url)return;
+  const stamp=Number.isFinite(Date.parse(date))?new Date(date).toISOString():'';
+  rows.set(url,rows.has(url)&&rows.get(url)!==stamp?'':stamp);
+ }
+ if(index.url==='https://www.fcdenbosch.nl/feed/'){
+  for(const [,item] of html.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)){
+   const link=item.match(/<link>\s*([^<>]+?)\s*<\/link>/i)?.[1];
+   const date=item.match(/<pubDate>\s*([^<>]+?)\s*<\/pubDate>/i)?.[1];
+   if(link&&date)add(link,date);
+  }
+ }
+ if(index.url==='https://www.brightonandhovealbion.com/latest-news-men'){
+  const groups=new Map();
+  for(const [,id,field,value] of html.matchAll(/\b([a-zA-Z0-9_$]{1,12})\.(slug|mediaType|publishDateTime)="([^"\\]{1,220})"/g)){
+   const row=groups.get(id)||{};
+   if(row[field]&&row[field]!==value)row.conflict=true;
+   row[field]=value;groups.set(id,row);
+  }
+  for(const row of groups.values())if(!row.conflict&&row.mediaType==='Article'&&/^[a-z0-9-]+$/.test(row.slug||''))
+   add('https://www.brightonandhovealbion.com/media-article/'+row.slug,row.publishDateTime);
+ }
+ if(index.url==='https://fcvolendam.nl/nieuws/'){
+  for(const [,slug] of html.matchAll(/<a\s+href=(\/nieuws\/[a-z0-9-]+\/)(?=\s|>)/gi))add('https://fcvolendam.nl'+slug,'');
+ }
+ return rows;
+}
+module.exports={indexMetadata,published149,feeds,parse,scout,coverage,spread};
