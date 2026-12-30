@@ -2592,7 +2592,7 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
  const indexResults=await scanOfficialIndexes(config.newsIndexes,async index=>{
   const page=await officialPage(index.url,fetcher);
   const metadata=sources149.indexMetadata(index,page.html,articleUrl);
-  if(metadata.size||index.url==='https://villarrealcf.es/en/actualidad/'){
+  if(metadata.size||host(index.url)==='villarrealcf.es'){
    for(const [url,date] of [...metadata].slice(0,24)){
     indexReserve.add(url);
     if(date)indexDates149.set(url,date);

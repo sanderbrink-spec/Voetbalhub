@@ -9,6 +9,12 @@ function reserve(index,seen,leads,docs,matches,now,owner){
   const age=now-Date.parse(d?.publishedAt);
   return age>=0&&age<=48*36e5;
  }).map(d=>tokens(d.title));
+ // Prioritize exact names from recent official articles across publishers.
+ const people=docs.flatMap(doc=>{
+  const age=now-Date.parse(doc.publishedAt);
+  if(!(age>=0&&age<=72*36e5)||!articleUrl(doc.url,newsIndexes))return [];
+  return require('./editorial-research148').names(doc).map(name=>({name:clean(name),publisher:owner(doc.url)}));
+ });
  const hits=[];
  for(const raw of index){
   const url=articleUrl(raw,newsIndexes);
@@ -16,7 +22,8 @@ function reserve(index,seen,leads,docs,matches,now,owner){
   const slug=clean(new URL(url).pathname.split('/').filter(Boolean).pop());
   const words=tokens(slug);
   const fixture=matches.some(m=>m&&[m.homeTeam,m.awayTeam].every(t=>t&&slug.includes(club(t))));
-  const score=fixture?10:Math.max(0,...topics.map(t=>[...t].filter(w=>words.has(w)).length));
+  const person=people.some(p=>slug.includes(p.name)&&p.publisher!==owner(url));
+  const score=person?12:fixture?10:Math.max(0,...topics.map(t=>[...t].filter(w=>words.has(w)).length));
   if(score>=2)hits.push({url,score});
  }
  const counts=new Map();

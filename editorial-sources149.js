@@ -34,7 +34,7 @@ async function scout(fetcher,read,now){
  return {leads:reports.flatMap(x=>x.items),stats:reports.map(({id,status,items})=>({id,status,signals:items.length}))};
 }
 function coverage(indexes,docs,now){
- return indexes.filter(x=>x.expanded149).map(index=>{
+ return indexes.filter((x,i)=>x.expanded149&&!indexes.slice(0,i).some(y=>new URL(y.url).origin===new URL(x.url).origin)).map(index=>{
   const domain=new URL(index.url).hostname.replace(/^www\./,'');
   const pages=docs.filter(d=>new URL(d.url).hostname.replace(/^www\./,'')===domain);
   return {domain,readable:pages.length,dated:pages.filter(d=>Number.isFinite(Date.parse(d.publishedAt))).length,
@@ -99,12 +99,13 @@ function indexMetadata(index,html,canonical){
   const stamp=Number.isFinite(Date.parse(date))?new Date(date).toISOString():'';
   rows.set(url,rows.has(url)&&rows.get(url)!==stamp?'':stamp);
  }
- if(index.url==='https://villarrealcf.es/en/actualidad/'){
+ const teamIndex=index.url==='https://villarrealcf.es/en/noticias-primer-equipo/';
+ if(teamIndex||index.url==='https://villarrealcf.es/en/actualidad/'){
   // The English overview uses language-relative links. Only dated news
   // entries with a matching article card are eligible, never the main menu.
   const cards=new Set([...html.matchAll(/<a class="group flex h-full flex-col no-underline" href="\/([a-z0-9-]+)\/"/g)].map(m=>m[1]));
   for(const [,slug,day] of html.replace(/\\"/g,'"').matchAll(/"slug":"([a-z0-9-]+)","title":.{1,450}?,"date":"(\d{4}-\d\d-\d\d)T/g)){
-   if(cards.has(slug))add('https://villarrealcf.es/en/'+slug+'/',day);
+   if(teamIndex||cards.has(slug))add('https://villarrealcf.es/en/'+slug+'/',day);
   }
   return rows;
  }
