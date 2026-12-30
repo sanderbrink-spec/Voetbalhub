@@ -27,6 +27,7 @@ function guide({articleKind,verifiedFacts=[],match},revision=false){
   revision?'Schrijf zelfstandig opnieuw. Kies een andere opening en vervang de zwakste alinea door een nieuw bewezen detail.':'Kies vooraf de belangrijkste ontwikkeling en het detail dat de lezer daarna wil weten.',
   'Stijlvoorbeeld, fictief en nooit bewijs. Neem geen voorbeeldwoorden of gebeurtenissen over.',styles[key],
   angle(verifiedFacts,match),
+  match?'Laat losse beginformaties weg. Leid uit een opstelling nooit af of deze invloed had. Beschrijf twee snelle treffers samen en gebruik korte actieve zinnen.':'Noem een transferrecord één keer in de hoofdtekst. Voeg bij een onbekende transfersom alleen toe wie dat bevestigt. Beschrijf verwachtingen uitsluitend met een expliciete bron.',
   match?'Toon het kantelpunt met de score vóór en na een bewezen gebeurtenis wanneer die bekend zijn. Maak van een ruststand geen aparte samenvatting.':
   'Laat kop en intro over dezelfde hoofdzaak gaan. Verbind de gevolgen voor de betrokken clubs. Geef voorwaarden bij de eerste vermelding. Laat trainings- en presentatietijden weg. Vermeld geen relatieve dagen. Gebruik namen als onderwerp in plaats van "de officiële mededeling".',
   'Eindredactie: laat elke zin iets toevoegen. Schrap lege duiding, passieve formuleringen en een samenvattend slot. Vertel geen gedachten, oorzaken of sfeer die de bronnen niet aantonen. De opgegeven structuur en feiten blijven leidend.'
@@ -43,6 +44,10 @@ function copyIssues(payload){
    if(key.split(' ').length>=7&&seen.has(key))issues.add('Herhaling van een volledige zin. Gebruik een ander bewezen detail of laat de zin weg.');
    seen.add(key);
   }
+  if(/\b(?:formatie|opstelling|systeem|\d-\d-\d)\w*/i.test(block)&&/\b(?:zonder dat|geen|niet)\b[^.!?]{0,55}\binvloed (?:had|op|liet)\b/i.test(block))
+   issues.add('Laat de conclusie over het ontbreken van tactische invloed weg. De beginformatie volstaat daarvoor niet.');
+  if(/\b(?:hoogste|duurste|grootste) (?:uitgaande )?(?:transfer|verkoop)\b[^.!?]*[.!?]\s+(?:daarmee|zo|hiermee)\b[^.!?]{0,70}\b(?:een |het )?(?:club|transfer)?record (?:neer|gevestigd)\b/i.test(block))
+   issues.add('Het transferrecord staat twee keer in dezelfde alinea. Schrap de herformulering.');
   if(/\b(?:zette de toon in een wedstrijd|bleef de rest van de wedstrijd bepalend|geen verdere treffers meer|wat aangeeft dat|de volle winst pakte)\b/i.test(block))
    issues.add('Opvulling zonder nieuw wedstrijdfeit. Vervang de standaardzin door een concreet moment.');
   if(/\b(?:onderstreept|bevestigt|illustreert) (?:de |een )?lange ?termijnvisie\b/i.test(block)&&!/\b(?:lange ?termijnvisie|long.term vision)\b/i.test(facts))

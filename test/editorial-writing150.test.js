@@ -57,3 +57,10 @@ test('a disputed shot count is omitted from the next writing packet',()=>{
  const packet=guide.writerPacket({articleKind:'score_update',match:{homeTeam:'A',awayTeam:'B',homeScore:1,awayScore:0},verifiedFacts:['A – B eindigde in 1-0.','Sportmonks registreerde voor A 5 en voor B 2 bij schoten op doel.']},'Het aantal schoten op doel klopt niet met de registratie.');
  assert.deepEqual(packet.verifiedFacts,['A – B eindigde in 1-0.']);
 });
+test('copy desk flags a repeated fee record and an unsupported tactical conclusion',()=>{
+ const check=text=>desk.copyIssues({draft:{body:[text]}});
+ assert.equal(check('De hoogste uitgaande transfer van de club. Daarmee zet de club een record neer.').length,1);
+ assert.equal(check('De beginformaties waren 4-2-3-1 en 3-4-2-1, zonder dat dit een directe invloed op het wedstrijdverloop liet zien.').length,1);
+ assert.deepEqual(check('Het is de hoogste uitgaande transfer van de club. De transfersom blijft geheim.'),[]);
+ assert.deepEqual(check('De ploeg begon in een 4-3-3-formatie. Na rust werd het 0-3.'),[]);
+});
