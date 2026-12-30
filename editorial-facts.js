@@ -198,7 +198,14 @@
      !/^[\p{L}\p{N}'’-]/u.test(phrase.slice(team.length))&&
      facts.some(f=>typeof f==='string'&&(' '+normalize(f)+' ').includes(' '+normalize(team)+' '));
    });
-  const missingNames=[...new Set(nameOccurrences.filter(entry=>{const name=entry.name;return !verifiedClubOpening(entry)&&!verifiedCompetitionOpening(entry)&&!grammaticalStatusName(name)&&!verifiedUefaCompetitionLabel(name)&&!verifiedUefaLeagueOpening(name)&&!verifiedStadiumArticle(name)&&!verifiedLeagueAbbreviation(name)&&!competitionPhrasing.test(name)&&!verifiedCompetitionCompound(name)&&!verifiedLeagueCompound(name)&&!verifiedGeographicArticle(name)&&!sentenceStarters.has(name.split(' ')[0])&&!verifiedUefaStatusGrammar(name)&&!verifiedClubDemonym(name)&&!verifiedMatchClubAlias(name)&&!known.includes(normalize(name));}).map(entry=>entry.name))];
+  // The Dutch preposition is not part of a name. Require a literal, complete
+  // token in a verified fact, never a partial surname or a new compound.
+  const verifiedNaast=({name,suffix})=>{
+   const m=/^Naast ([A-ZÀ-Ý][\p{L}’'-]+)$/u.exec(name);
+   if(!m||/^\s+(?:[A-ZÀ-Ý]|(?:van|de|der|den|ten|ter)\s+[A-ZÀ-Ý])/u.test(suffix))return false;
+   return facts.some(f=>typeof f==='string'&&f.split(/[^\p{L}’'-]+/u).includes(m[1]));
+  };
+  const missingNames=[...new Set(nameOccurrences.filter(entry=>{const name=entry.name;return !verifiedNaast(entry)&&!verifiedClubOpening(entry)&&!verifiedCompetitionOpening(entry)&&!grammaticalStatusName(name)&&!verifiedUefaCompetitionLabel(name)&&!verifiedUefaLeagueOpening(name)&&!verifiedStadiumArticle(name)&&!verifiedLeagueAbbreviation(name)&&!competitionPhrasing.test(name)&&!verifiedCompetitionCompound(name)&&!verifiedLeagueCompound(name)&&!verifiedGeographicArticle(name)&&!sentenceStarters.has(name.split(' ')[0])&&!verifiedUefaStatusGrammar(name)&&!verifiedClubDemonym(name)&&!verifiedMatchClubAlias(name)&&!known.includes(normalize(name));}).map(entry=>entry.name))];
   if(missingNames.length)issues.push('Controleer namen die niet in de aangeleverde feiten staan: '+missingNames.join(', ')+'.');
   const quotations=[...article.matchAll(/[“"]([^”"\n]{10,})[”"]/g)].map(m=>m[1]);
   if(quotations.some(q=>!normalize(evidence).includes(normalize(q))))issues.push('Citaat ontbreekt letterlijk in de gecontroleerde feiten. Controleer de uitspraak en de spreker.');
@@ -326,4 +333,3 @@
  }
  return {audit,evidenceIssues,needsMatch,hasOfficialPreviewResult,verifiedClubPreviewHistory,officialPublisherName,verifiedUefaCompetitionStatus};
 });
-
