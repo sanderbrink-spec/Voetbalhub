@@ -41,3 +41,11 @@ test('two post-match interviews do not become evidence of a coaching move',()=>{
  assert.equal(desk.shared({text:'Trainer Jan Visser uit kritiek op zijn aanvaller.'},{text:'Coach Jan Visser discusses the game after the draw.'}),false);
  assert.equal(desk.shared({text:'Jan Visser wordt trainer bij de club.'},{text:'Jan Visser appointed as head coach.'}),true);
 });
+test('a deferred zero-call item keeps its retry time without blocking other publishers',()=>{
+ const time=now(),old={single152:true,press152:true,urls:['https://www.voetbalprimeur.nl/nieuws/wacht'],createdAt:time-1800000,attempts:0,status:'retry',reason:'provider_daily_limit',nextAttemptAt:time+3600000};
+ const fresh={...item,publishedAt:new Date(time).toISOString(),publisher:'vi',title:'Nieuwe trainer'};
+ assert.equal(desk.single([fresh],time,[],[old]),fresh);
+ assert.equal(desk.single([{...fresh,url:old.urls[0]}],time,[],[old]),undefined);
+ assert.equal(desk.single([fresh],time,[],[{...old,lastCall153:time-30000}]),undefined);
+ assert.equal(old.nextAttemptAt,time+3600000);
+});

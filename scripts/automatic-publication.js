@@ -3471,7 +3471,10 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
    !durable.queue.records.some(j=>j.press152&&!j.single152&&j.urls.includes(docs[0].url)&&(j.status==='retry'||j.urls.includes(docs[1].url))&&!durable.queue.due(j,now)));
   if(!pair){
    const item=media152.single(pressItems,now,published,durable.queue.records);
-   if(!item)return;
+   if(!item){
+    report.sources.brief152={status:pressPairs.length&&!canStartPair?'waiting_for_capacity':'no_eligible_private_draft'};
+    return;
+   }
    if(!capacity153.fits(router,media152.privateMessages(item))){
     report.sources.brief152={status:'waiting_for_capacity',sources:[item.name]};
     report.signals.push({route:'news',outcome:'press_capacity_deferred'});
@@ -3481,11 +3484,15 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
    if(!durable.queue.due(pending,now))return;
    Object.assign(pending,{press152:true,single152:true,medium:item.publisher});
    router.articleId=pending.id;router.lastWriter=null;router.preferOpenAIWriter=false;
+   const initialRequests=report.counts.aiRequests;
    const status=report.sources.brief152={sources:[item.name],status:'awaiting_corroboration'};
    try{
     const copy=await media152.workingCopy(item,(messages,task,requestOptions)=>router.complete(messages,{task,requestOptions}));
+    if(report.counts.aiRequests>initialRequests)pending.lastCall153=now;
     if(copy){report.draftSnapshots.push(copy);status.status='internal_draft_only';}
+    else status.status='insufficient_single_source_evidence';
    }catch(error){
+    if(report.counts.aiRequests>initialRequests)pending.lastCall153=now;
     status.status=error.availabilityCategory||'draft_unavailable';
     durable.queue.fail(pending,error,now,{stage:'generation'});
     await durable.save();return;
