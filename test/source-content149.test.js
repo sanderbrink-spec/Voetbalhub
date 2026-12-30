@@ -1,17 +1,26 @@
+'use strict';
 const test=require('node:test');
-test('inspect date and body attribute names',async()=>{
-const pages=[
-'https://www.cambuur.nl/nieuws/recordtransfer-ilyes-hamache-maakt-overstap-naar-villarreal-cf/',
-'https://villarrealcf.es/en/ilyes-hamache-ya-es-groguet-26-27/',
-'https://www.brightonandhovealbion.com/media-article/spurs-1-albion-1-premier-league-match-report-december-2026',
-'https://www.leedsunited.com/en/news/farke-declares-perfect-night-after-five-star-performance'];
-await Promise.allSettled(pages.map(async url=>{
- const r=await fetch(url,{headers:{'User-Agent':'VeldioEditorial/2.0'},redirect:'manual',signal:AbortSignal.timeout(10000)});
- const h=await r.text();
- const tags=[...h.matchAll(/<[^<>]{0,80}(?:time|date|publish|2026|article|og:title)[^<>]{0,130}>/gi)].map(m=>m[0]).filter(t=>/datetime|publish|og:title|date |article:|date"|date'|post-date/.test(t)).slice(0,8);
- const fields=[...new Set([...h.matchAll(/\ba\.([a-zA-Z0-9]+)=/g)].map(m=>m[1]))].slice(0,60);
- const markers=[/28 dec/i,/28.12.2026/i,/article:published/i,/published_time/i,/hamache is now a yellow/i,/\\u003cp\\u003e/i,/\.body=/,/\.content=/,/\.slug=/,/\\?"publishDate\\?":/];
- const dates=markers.map(re=>h.search(re)).filter(i=>i>=0).map(i=>h.slice(Math.max(0,i-60),i+65).replace(/\s+/g,' '));
- console.log('META149',JSON.stringify({url:url.split('/')[2],tags,fields,dates}));
-}));
+const assert=require('node:assert/strict');
+const {article149,indexMetadata,published149}=require('../editorial-sources149');
+const {articleUrl}=require('../scripts/editorial-discovery53');
+const indexes=require('../automatic-editorial.json').newsIndexes;
+test('skip sidebar cards and read the actual Dutch article',()=>{
+ const extra='<article>Other news</article>';
+ assert.equal(article149('cambuur.nl','<main><div class="m-text u-wysiwygLarge u-containerSmall"><p>Main</p></div>'+extra).body,'<p>Main</p>');
+ assert.equal(article149('fcvolendam.nl','<div class="col-md-9 col-sm-12"><h1>Title</h1><p>Main</p></div>'+extra).body,'<h1>Title</h1><p>Main</p>');
+ const link='https://www.cambuur.nl/nieuws/transfer/';
+ const index=indexes.find(x=>x.url.includes('cambuur.nl'));
+ assert.equal(indexMetadata(index,'<span class="a-date u-upper">28-12-2026</span></span></div><h3 class="m-article__title u-heading"><a href="'+link+'">',articleUrl).get(link),'2026-12-28T00:00:00.000Z');
+});
+test('read only the exact Brighton article literal, never expressions',()=>{
+ const url='https://www.brightonandhovealbion.com/media-article/news-item';
+ const html='a.slug="news-item";a.mediaType="Article";a.articleBody=';
+ assert.equal(article149('brightonandhovealbion.com',html+'"Main"',url).body,'Main');
+ assert.equal(article149('brightonandhovealbion.com',html+'compute()',url),null);
+ assert.equal(article149('brightonandhovealbion.com',html+'"Other"',url+'-other'),null);
+});
+test('Leeds date must agree with the byline rather than related news',()=>{
+ const html='<div data-testid="publish-date"><span>29 Dec 26</span></div>{"publishDate":{"date":"2026-12-29T23:59:00.000Z"}}';
+ assert.equal(published149('leedsunited.com',html),'2026-12-29T23:59:00.000Z');
+ assert.equal(published149('leedsunited.com',html.replace('29 Dec','28 Dec')),'');
 });

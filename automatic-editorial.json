@@ -46,7 +46,8 @@
     "sportingkc.com",
     "leedsunited.com",
     "tottenhamhotspur.com",
-    "brightonandhovealbion.com"
+    "brightonandhovealbion.com",
+    "villarrealcf.es"
   ],
   "newsIndexes": [
     {
@@ -224,6 +225,11 @@
     {
       "url": "https://www.brightonandhovealbion.com/latest-news-men",
       "articlePath": "^/media-article/[a-z0-9-]+/?$",
+      "expanded149": true
+    },
+    {
+      "url": "https://villarrealcf.es/en/noticias-primer-equipo/",
+      "articlePath": "^/en/[a-z0-9]+(?:-[a-z0-9]+){3,}/$",
       "expanded149": true
     }
   ],

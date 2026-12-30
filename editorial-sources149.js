@@ -63,7 +63,12 @@ function published149(domain,html){
  }
  if(domain==='leedsunited.com'){
   const values=[...html.replace(/\\"/g,'"').matchAll(/"publishDate":\{"date":"([^"]+)"/g)].map(m=>m[1]);
-  return new Set(values).size===1?iso(values[0]):'';
+  const heading=html.split('articleCard_')[0].match(/data-testid="publish-date"[^>]*>[\s\S]{0,250}?>(\d\d?) ([A-Za-z]{3}) (\d\d)<\/span>/);
+  if(!heading)return new Set(values).size===1?iso(values[0]):'';
+  const day=heading[1].padStart(2,'0')+' '+heading[2]+' '+heading[3];
+  const fmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',day:'2-digit',month:'short',year:'2-digit'});
+  return iso(values[0])&&fmt.format(new Date(values[0])).replace('Sept','Sep')===day?values[0]:'';
+
  }
  const labels={
   'fcvolendam.nl':/<span class=["']subtitle orange["']>([^<]{1,50})<\/span>/i,
@@ -94,6 +99,12 @@ function indexMetadata(index,html,canonical){
   const stamp=Number.isFinite(Date.parse(date))?new Date(date).toISOString():'';
   rows.set(url,rows.has(url)&&rows.get(url)!==stamp?'':stamp);
  }
+ if(index.url==='https://www.cambuur.nl/nieuws/'){
+  for(const [,dd,mm,yyyy,link] of html.matchAll(/<span class="a-date u-upper">(\d\d)-(\d\d)-(\d{4})<\/span>(?:<\/(?:span|div)>|\s)*<h3 class="m-article__title[^"]*">\s*<a href="([^"]+)"/gi)){
+   const stamp=yyyy+'-'+mm+'-'+dd;
+   if(Number.isFinite(Date.parse(stamp))&&new Date(stamp).toISOString().startsWith(stamp))add(link,stamp);
+  }
+ }
  if(index.url==='https://www.fcdenbosch.nl/feed/'){
   for(const [,item] of html.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)){
    const link=item.match(/<link>\s*([^<>]+?)\s*<\/link>/i)?.[1];
@@ -116,4 +127,28 @@ function indexMetadata(index,html,canonical){
  }
  return rows;
 }
-module.exports={indexMetadata,published149,feeds,parse,scout,coverage,spread};
+function article149(domain,html,url){
+ if(domain==='cambuur.nl'){
+  const body=html.match(/<main\b[^>]*>[\s\S]*?<div class=["']m-text u-wysiwygLarge [^"']*["']>([\s\S]*?)<\/div>/i)?.[1];
+  return {body:body||'',title:html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]};
+ }
+ if(domain==='fcvolendam.nl'){
+  const body=html.match(/<div class=["']col-md-9 col-sm-12["']>\s*(<h1>[\s\S]*?)<\/div>/i)?.[1];
+  return {body:body||''};
+ }
+ if(domain==='brightonandhovealbion.com'){
+  const slug=new URL(url).pathname.split('/').filter(Boolean).at(-1);
+  // Read a string literal only. Do not execute scripts or follow embedded references.
+  for(const [,id,value] of html.matchAll(/\b([a-zA-Z0-9_$]{1,12})\.slug="([a-z0-9-]+)"/g)){
+   if(value!==slug)continue;
+   const start=html.indexOf(id+'.slug="'+slug+'"');
+   const end=html.indexOf(id+'.slug=',start+12);
+   const item=html.slice(start,end<0?start+250000:Math.min(start+250000,end));
+   if(!item.includes(id+'.mediaType="Article"'))continue;
+   const literal=item.split(id+'.articleBody=')[1]?.match(/^("(?:[^"\\]|\\.)*")/)?.[1];
+   if(literal)try{return {body:JSON.parse(literal),title:html.match(/<meta property="og:title" content="([^"]+)"/i)?.[1]};}catch{}
+  }
+ }
+ return null;
+}
+module.exports={article149,indexMetadata,published149,feeds,parse,scout,coverage,spread};
