@@ -228,7 +228,7 @@
       "expanded149": true
     },
     {
-      "url": "https://villarrealcf.es/en/noticias-primer-equipo/",
+      "url": "https://villarrealcf.es/en/actualidad/",
       "articlePath": "^/en/[a-z0-9]+(?:-[a-z0-9]+){3,}/$",
       "expanded149": true
     }
