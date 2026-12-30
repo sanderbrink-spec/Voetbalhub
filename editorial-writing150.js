@@ -1,12 +1,5 @@
 'use strict';
-// Style examples are fictional and never added to evidence or saved facts.
-const styles={
- score:'Kort bericht. Voorbeeld van ritme: "De thuisploeg schoot vaker. De enige treffer viel aan de overkant."',
- match:'Wedstrijdverhaal. Voorbeeld van opbouw: "Bij rust leek het duel beslist. Na de aansluitingstreffer was de marge nog maar één doelpunt."',
- decision:'Clubnieuws. Voorbeeld van focus: "De club heeft een opvolger voor de vertrokken trainer. Zijn vaste assistent verhuist mee."',
- transfer:'Transfernieuws. Voorbeeld van precisie: "De clubs zijn akkoord. De spits moet nog medisch worden gekeurd."',
- preview:'Voorbeschouwing. Voorbeeld van relevantie: "Na de schorsing van de aanvoerder moet de trainer zijn middenveld aanpassen."'
-};
+const desk151=require('./editorial-focus151');
 function angle(facts,match){
  if(!match)return '';
  const result=match.homeScore-match.awayScore;
@@ -20,12 +13,9 @@ function angle(facts,match){
  return best.id+' toont meer '+best.m[5]+' voor de '+side+'. '+(gap*result<0?'De ploeg met minder pogingen in die categorie won.':result===0?'Het verschil leverde geen winnaar op.':'')+' Gebruik dat alleen als het de uitslag verduidelijkt. Meer schoten bewijzen geen betere kansen.';
 }
 function guide({articleKind,verifiedFacts=[],match},revision=false){
- const text=verifiedFacts.join(' ');
- const key=articleKind==='score_update'?'score':articleKind==='match_report'?'match':articleKind==='preview'?'preview':
-  /\b(?:transfer|overstap|transfersom|on loan)\b/i.test(text)?'transfer':'decision';
  return [
   revision?'Schrijf zelfstandig opnieuw. Kies een andere opening en vervang de zwakste alinea door een nieuw bewezen detail.':'Kies vooraf de belangrijkste ontwikkeling en het detail dat de lezer daarna wil weten.',
-  'Stijlvoorbeeld, fictief en nooit bewijs. Neem geen voorbeeldwoorden of gebeurtenissen over.',styles[key],
+  desk151.focus({articleKind,verifiedFacts,match}),
   angle(verifiedFacts,match),
   match?'Laat losse beginformaties weg. Leid uit een opstelling nooit af of deze invloed had. Beschrijf twee snelle treffers samen en gebruik korte actieve zinnen.':'Noem een transferrecord één keer in de hoofdtekst. Voeg bij een onbekende transfersom alleen toe wie dat bevestigt. Beschrijf verwachtingen uitsluitend met een expliciete bron.',
   match?'Toon het kantelpunt met de score vóór en na een bewezen gebeurtenis wanneer die bekend zijn. Maak van een ruststand geen aparte samenvatting.':
@@ -35,7 +25,7 @@ function guide({articleKind,verifiedFacts=[],match},revision=false){
 }
 const normal=s=>String(s||'').toLowerCase().replace(/[^\p{L}\d]+/gu,' ').trim();
 function copyIssues(payload){
- const d=payload.draft||{},seen=new Set(),issues=new Set();
+ const d=payload.draft||{},seen=new Set(),issues=new Set(desk151.issues(payload));
  const facts=(payload.verifiedFacts||[]).join(' ');
  for(const block of [d.standfirst,...(Array.isArray(d.body)?d.body:[])]){
   if(typeof block!=='string')continue;
