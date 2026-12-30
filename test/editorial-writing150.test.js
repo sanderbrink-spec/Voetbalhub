@@ -48,3 +48,12 @@ test('a different writer takes the rewrite and independent review switches back'
  assert.deepEqual(router.trace.map(t=>t.provider),['groq','openai','groq']);
  assert.ok(router.trace[1].writerChanged);
 });
+test('skip ancillary schedules, retain contract terms and visa conditions',()=>{
+ const rows=desk.passages({text:'The club has signed a player until June 2032. The open training session is at 6pm. His presentation is at 1.00 pm. The transfer is subject to a work permit.'});
+ assert.deepEqual(rows,['The club has signed a player until June 2032.','The transfer is subject to a work permit.']);
+});
+test('a disputed shot count is omitted from the next writing packet',()=>{
+ const guide=require('../editorial-match-guidance133');
+ const packet=guide.writerPacket({articleKind:'score_update',match:{homeTeam:'A',awayTeam:'B',homeScore:1,awayScore:0},verifiedFacts:['A – B eindigde in 1-0.','Sportmonks registreerde voor A 5 en voor B 2 bij schoten op doel.']},'Het aantal schoten op doel klopt niet met de registratie.');
+ assert.deepEqual(packet.verifiedFacts,['A – B eindigde in 1-0.']);
+});

@@ -83,7 +83,7 @@ function verifiedScoreContext(record={}){
 }
 // The writer gets a bounded evidence packet; reviewers retain the original record.
 function omitStatistics(previous,reason){
- return previous===true||/statistiekenlijst/i.test(String(reason));
+ return previous===true||/statistiekenlijst|schoten op doel klopt niet|overwicht of dominantie/i.test(String(reason));
 }
 // Distinguish attempts from attempts on target. Never reinterpret either as chance quality.
 function shotAngle(record,cards){
