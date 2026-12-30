@@ -204,6 +204,46 @@ public class MainActivity extends AppCompatActivity {
                 name="Mark"; image=R.drawable.veldio_mark;
                 bio="Nieuwsgierig en precies. Mark zoekt de cijfers die een eerste indruk onderuithalen.";
                 break;
+            case "bram":
+                name="Bram"; image=R.drawable.veldio_bram;
+                bio="Nuchter en scherp. Bram volgt de strijd om basisplaatsen in de Euroborg.";
+                break;
+            case "yara":
+                name="Yara"; image=R.drawable.veldio_yara;
+                bio="Gedreven en analytisch. Yara volgt hoe PSV de krachten verdeelt tussen Nederland en Europa.";
+                break;
+            case "daan":
+                name="Daan"; image=R.drawable.veldio_daan;
+                bio="Nieuwsgierig en kritisch. Daan volgt de stap van de jeugd naar Ajax 1.";
+                break;
+            case "nadia":
+                name="Nadia"; image=R.drawable.veldio_nadia;
+                bio="Direct en precies. Nadia toetst de plannen van de trainer aan de opstelling in De Kuip.";
+                break;
+            case "koen":
+                name="Koen"; image=R.drawable.veldio_koen;
+                bio="Geduldig en opmerkzaam. Koen volgt talenten in Alkmaar en Enschede.";
+                break;
+            case "feline":
+                name="Feline"; image=R.drawable.veldio_feline;
+                bio="Helder en praktisch. Feline rekent uit wat een uitslag betekent voor de ranglijst.";
+                break;
+            case "imran":
+                name="Imran"; image=R.drawable.veldio_imran;
+                bio="Bedachtzaam en precies. Imran volgt de keuzes van de bondscoach.";
+                break;
+            case "sophie":
+                name="Sophie"; image=R.drawable.veldio_sophie;
+                bio="Vasthoudend en zakelijk. Sophie volgt een transfer van bod tot handtekening.";
+                break;
+            case "ruben":
+                name="Ruben"; image=R.drawable.veldio_ruben;
+                bio="Sceptisch en zorgvuldig. Ruben zoekt uit wie een gerucht als eerste meldde.";
+                break;
+            case "eva":
+                name="Eva"; image=R.drawable.veldio_eva;
+                bio="Onderzoekend en precies. Eva plaatst records in hun historische context.";
+                break;
             case "thomas":
                 name="Thomas"; image=R.drawable.veldio_thomas;
                 bio="Thomas weegt beide kanten. Dan zegt hij in gewone taal wat een beslissing voor een speler betekent.";

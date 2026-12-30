@@ -21,16 +21,16 @@ const FEEDS=Object.freeze([
 // Ten independent beat editors inspect each scan. Only novel promising leads
 // reach the existing free/budget-capped AI model, one specialist at a time.
 const AGENTS=Object.freeze([
- {id:'groningen',name:'FC Groningen-watcher',beat:'FC Groningen, selectie en derby',pattern:/\b(fc\s*groningen|groningers|lukkien|euroborg)\b/i},
- {id:'psv',name:'PSV-watcher',beat:'PSV, selectie en Europa',pattern:/\b(psv|eindhoven|bosz)\b/i},
- {id:'ajax',name:'Ajax-watcher',beat:'Ajax, spelers en trainer',pattern:/\b(ajax|ajacied|amsterdam)\b/i},
- {id:'feyenoord',name:'Feyenoord-watcher',beat:'Feyenoord, spelers en trainer',pattern:/\b(feyenoord|rotterdam|kuip)\b/i},
- {id:'aztwente',name:'AZ en Twente-watcher',beat:'AZ, FC Twente en Europees voetbal',pattern:/\b(az|alkmaar|fc\s*twente|tukkers|enschede)\b/i},
- {id:'eredivisie',name:'Eredivisie-watcher',beat:'Overige Eredivisie-clubs en competitieontwikkelingen',pattern:/\b(eredivisie|heerenveen|utrecht|nec|zwolle|sparta|heracles|telstar|beker|degradatie|promotie)\b/i},
- {id:'internationals',name:'Interland-watcher',beat:'Oranje, Nations League en Europees internationaal voetbal',pattern:/\b(oranje|nederlands elftal|nations league|knvb|uefa|interland|bondscoach|wk|ek)\b/i},
- {id:'transfers',name:'Transfer-watcher',beat:'Transfers, biedingen, interesse en contracten',pattern:/\b(transfer|transfervrij|bod|bieding|contract|vertrek|overstap|aankoop|aanwinst|interesse|belangstelling|gesprek|bruyne|romano)\b/i},
- {id:'geruchten',name:'Geruchten-verificateur',beat:'Herkomst, onafhankelijke bevestiging en tegenstrijdigheden',pattern:/\b(gerucht|zou|zouden|mogelijk|volgens|interesse|bieding|bod|contact|gesprek|meldt|ontkent|ontkracht|bruyne|transfer)\b/i},
- {id:'achtergrond',name:'Onderzoeks-watcher',beat:'Historie, records, duiding en volgende wedstrijden',pattern:/\b(record|eerder|historisch|reeks|terugkeer|terugkeert|terug in|hereniging|voorbeschouwing|komende|statistieken|topscorer|kwartfinale|blessure)\b/i}
+ {id:'groningen',name:'Bram · FC Groningen-watcher',beat:'FC Groningen, selectie en derby',pattern:/\b(fc\s*groningen|groningers|lukkien|euroborg)\b/i},
+ {id:'psv',name:'Yara · PSV-watcher',beat:'PSV, selectie en Europa',pattern:/\b(psv|eindhoven|bosz)\b/i},
+ {id:'ajax',name:'Daan · Ajax-watcher',beat:'Ajax, spelers en trainer',pattern:/\b(ajax|ajacied|amsterdam)\b/i},
+ {id:'feyenoord',name:'Nadia · Feyenoord-watcher',beat:'Feyenoord, spelers en trainer',pattern:/\b(feyenoord|rotterdam|kuip)\b/i},
+ {id:'aztwente',name:'Koen · AZ en Twente-watcher',beat:'AZ, FC Twente en Europees voetbal',pattern:/\b(az|alkmaar|fc\s*twente|tukkers|enschede)\b/i},
+ {id:'eredivisie',name:'Feline · Eredivisie-watcher',beat:'Overige Eredivisie-clubs en competitieontwikkelingen',pattern:/\b(eredivisie|heerenveen|utrecht|nec|zwolle|sparta|heracles|telstar|beker|degradatie|promotie)\b/i},
+ {id:'internationals',name:'Imran · Interland-watcher',beat:'Oranje, Nations League en Europees internationaal voetbal',pattern:/\b(oranje|nederlands elftal|nations league|knvb|uefa|interland|bondscoach|wk|ek)\b/i},
+ {id:'transfers',name:'Sophie · Transfer-watcher',beat:'Transfers, biedingen, interesse en contracten',pattern:/\b(transfer|transfervrij|bod|bieding|contract|vertrek|overstap|aankoop|aanwinst|interesse|belangstelling|gesprek|bruyne|romano)\b/i},
+ {id:'geruchten',name:'Ruben · Geruchten-verificateur',beat:'Herkomst, onafhankelijke bevestiging en tegenstrijdigheden',pattern:/\b(gerucht|zou|zouden|mogelijk|volgens|interesse|bieding|bod|contact|gesprek|meldt|ontkent|ontkracht|bruyne|transfer)\b/i},
+ {id:'achtergrond',name:'Eva · Onderzoeks-watcher',beat:'Historie, records, duiding en volgende wedstrijden',pattern:/\b(record|eerder|historisch|reeks|terugkeer|terugkeert|terug in|hereniging|voorbeschouwing|komende|statistieken|topscorer|kwartfinale|blessure)\b/i}
 ]);
 const normalize=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
  .toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
