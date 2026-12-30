@@ -1,9 +1,587 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-30T10:05:10.855Z",
-  "count": 51,
-  "sha256": "2674573a6f202d7c28b384baf626fe6d61617d82eba57dfa6f610458a6b65dec",
+  "generatedAt": "2026-12-30T13:33:07.839Z",
+  "count": 55,
+  "sha256": "d3957741f14a930713990491f30f724502fdd210330a1e7f40d1365f0ecddaf9",
   "articles": [
+    {
+      "id": "00096b81-6dfc-4c61-9217-a1aa59d0c67b",
+      "articleKind": "announcement",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Ilyes Hamache tekent lang contract bij Villarreal CF",
+      "standfirst": "Villarreal CF heeft Ilyes Hamache overgenomen van SC Cambuur en vastgelegd tot medio 2032, waarmee de club investeert in jong talent.",
+      "body": [
+        "Villarreal CF heeft een akkoord bereikt met SC Cambuur over de transfer van Ilyes Hamache. De Frans-Algerijnse vleugelaanvaller heeft een contract getekend dat loopt tot juni 2032. Hiermee verbindt hij zich voor vijf en een half jaar aan de Spaanse club, die momenteel zevende staat in La Liga.",
+        "SC Cambuur meldt dat de transfersom niet openbaar wordt gemaakt, maar bevestigt dat het de hoogste uitgaande transfer ooit is voor de club. Technisch manager Lars Lambooij geeft aan dat het geen voorkeur heeft om spelers in de winterstop te verkopen, maar dat het aanbod van een topclub uit La Liga een bijzondere kans biedt.",
+        "Villarreal benadrukt dat zij met de komst van Hamache investeren in een jonge speler met veel potentie. De vleugelaanvaller moet de creativiteit en aanvallende opties van de club versterken en verder doorgroeien binnen het team, dat bekendstaat als de Yellow Submarine. SC Cambuur zal de transfer financieel benutten voor de clubontwikkeling."
+      ],
+      "why_it_matters": "",
+      "category": "club",
+      "publishedAt": "2026-12-30T13:33:05.190Z",
+      "verifiedFacts": [
+        "De beide clubs hebben overeenstemming bereikt over de directe overgang van de Frans-Algerijnse vleugelaanvaller naar de huidige nummer zeven van La Liga.",
+        "Over de exacte hoogte van de transfersom worden geen mededelingen gedaan, wel is het de hoogste uitgaande transfer ooit voor SC Cambuur.",
+        "“We gaan hem zeker missen, maar dit is een mooie stap voor alle partijen”, zo reageert technisch manager Lars Lambooij desgevraagd.",
+        "“Het heeft nooit onze voorkeur om spelers te verkopen in de winterstop, maar als een club uit de Champions League en top van La Liga zich meldt dan zegt dat veel.",
+        "Villarreal CF have reached an agreement with SC Cambuur for the transfer of Ilyes Hamache, who has signed a five-and-a-half-year contract with the Yellows, keeping him at the club until June 2032.",
+        "With this signing, Villarreal have invested in a young, talented player with great potential for development, who joins the club to continue growing and provide creativity and additional attacking options for the Yellow Submarine."
+      ],
+      "sources": [
+        {
+          "url": "https://www.cambuur.nl/nieuws/recordtransfer-ilyes-hamache-maakt-overstap-naar-villarreal-cf/"
+        },
+        {
+          "url": "https://villarrealcf.es/en/ilyes-hamache-is-now-a-yellow/"
+        }
+      ],
+      "factSourceIndexes": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/article-art69/youth-1.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "assetSha256": "067457f67b66cf0a841bbadeb31ec9dbcde4076390fea95bf3a110ee869326a6",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "3b000ca1162c01439f2b1c8ad709e0630262790381c9946f74c672b2454fab4b",
+      "imageAssetId": "veldio69-youth-1",
+      "imageCaption": "Veldio · AI-illustratie bij jeugdvoetbal.",
+      "imageVariants": [
+        {
+          "id": "veldio69-youth-1",
+          "url": "https://voetbalhub-redactie.onrender.com/article-art69/youth-1.webp",
+          "caption": "Veldio · AI-illustratie bij jeugdvoetbal.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "assetSha256": "067457f67b66cf0a841bbadeb31ec9dbcde4076390fea95bf3a110ee869326a6",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "veldio69-youth-1",
+        "context": {
+          "category": "youth",
+          "clubs": [],
+          "fixtureId": "",
+          "competition": "club",
+          "lighting": "neutral",
+          "daypart": "neutral",
+          "venueName": ""
+        },
+        "reason": "exact-topic"
+      },
+      "feedState": "current"
+    },
+    {
+      "id": "12eb6bd8-1479-4083-b470-87d37a25528a",
+      "articleKind": "announcement",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Dick Schreuder nieuwe hoofdtrainer Sporting Kansas City onder voorbehoud",
+      "standfirst": "Sporting Kansas City stelt Dick Schreuder aan als hoofdcoach, met assistentie van Nick van der Velden en Ahmed Abdulla, onder voorbehoud van P1-visa.",
+      "body": [
+        "Sporting Kansas City heeft Dick Schreuder benoemd tot hoofdtrainer, mits zijn P1-visum wordt toegekend. De 55-jarige coach tekende een contract dat loopt tot 30 juni 2030 en zal begin januari in Kansas City arriveren.",
+        "Naast Schreuder zullen ook Nick van der Velden en Ahmed Abdulla, beiden afkomstig van N.E.C., als assistent-trainers aan de staf worden toegevoegd, eveneens onder voorbehoud van hun P1-visa.",
+        "N.E.C. bevestigt dat Schreuder, die nog een contract had tot de zomer van 2028, de overstap maakt naar de Verenigde Staten. Technisch directeur Carlos Aalbers gaf aan dat het vertrek van Schreuder werd toegestaan vanwege zijn uitgesproken wens om naar Amerika te verhuizen.",
+        "De overgang van Schreuder en zijn assistenten naar Sporting Kansas City is het resultaat van een akkoord tussen beide clubs. Dit betekent een belangrijke personele wijziging voor N.E.C., dat nu op zoek moet naar vervangers voor de vertrekkende stafleden."
+      ],
+      "why_it_matters": "",
+      "category": "club",
+      "publishedAt": "2026-12-30T13:30:46.385Z",
+      "verifiedFacts": [
+        "Patrik Bergabo Copy URL Share on Facebook Share on X Sporting Kansas City announced today that Dick Schreuder has been appointed as the club’s head coach, pending receipt of his P1 visa.",
+        "Schreuder has signed a three-and-a-half-year contract with the club through June 30, 2030 and will arrive in Kansas City in early January.",
+        "In addition, Nick van der Velden and Ahmed Abdulla will accompany Schreuder from N.E.C. as assistant coaches at Sporting KC, pending receipt of their P1 visas.",
+        "N.E.C. en Sporting Kansas City hebben overeenstemming bereikt over de overgang van hoofdtrainer Dick Schreuder.",
+        "De 55-jarige oefenmeester had in Nijmegen nog een contract tot de zomer van 2028.",
+        "Ook assistent-trainers Nick van der Velden en Ahmed Abdulla maken de overstap naar de Verenigde Staten.",
+        "Technisch directeur Carlos Aalbers: “Toen Dick aangaf de stap naar Amerika te willen maken en zijn wens om te vertrekken zo nadrukkelijk aanwezig was, kwam er een moment waarop wij als directie een besluit moesten nemen in het belang van de club, de spelers en de staf.",
+        "Daarom hebben we besloten deze overgang mogelijk te maken."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportingkc.com/news/sporting-kc-appoints-dick-schreuder-as-head-coach"
+        },
+        {
+          "url": "https://www.nec-nijmegen.nl/nieuws/nieuws/dick-schreuder-verlaat-n.e.c..htm"
+        }
+      ],
+      "factSourceIndexes": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/article-art69/tactics-1.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "assetSha256": "0b17e38b0f52a961c1f9424a607a792c4c9911a8aae04a928e31dff15b2ec90b",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "914333f8ff456b3751554ffd4318327159b2cd3c2229a5e84a59ac1b33d5aca1",
+      "imageAssetId": "veldio69-tactics-1",
+      "imageCaption": "Veldio · AI-illustratie bij trainers en tactiek.",
+      "imageVariants": [
+        {
+          "id": "veldio69-tactics-1",
+          "url": "https://voetbalhub-redactie.onrender.com/article-art69/tactics-1.webp",
+          "caption": "Veldio · AI-illustratie bij trainers en tactiek.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "assetSha256": "0b17e38b0f52a961c1f9424a607a792c4c9911a8aae04a928e31dff15b2ec90b",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "veldio69-tactics-1",
+        "context": {
+          "category": "tactics",
+          "clubs": [],
+          "fixtureId": "",
+          "competition": "club",
+          "lighting": "neutral",
+          "daypart": "neutral",
+          "venueName": ""
+        },
+        "reason": "exact-topic"
+      },
+      "feedState": "current"
+    },
+    {
+      "id": "0359e45c-6df1-4340-ba90-29b28ed6dd23",
+      "articleKind": "announcement",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Ilyes Hamache maakt recordtransfer naar Villarreal CF",
+      "standfirst": "Villarreal CF heeft Ilyes Hamache overgenomen van SC Cambuur en vastgelegd tot medio 2032, waarmee Cambuur haar hoogste uitgaande transfer ooit realiseert.",
+      "body": [
+        "Villarreal CF en SC Cambuur hebben een akkoord bereikt over de directe transfer van Ilyes Hamache. De Frans-Algerijnse vleugelaanvaller tekende een contract voor vijf en een half jaar bij de Spaanse club, waardoor hij tot juni 2032 aan Villarreal verbonden is.",
+        "Met de komst van Hamache investeert Villarreal in een jonge speler met veel potentie. De club verwacht dat hij zich verder zal ontwikkelen en extra creativiteit en aanvallende opties zal bieden aan het team, dat momenteel zevende staat in La Liga.",
+        "SC Cambuur maakte bekend dat de transfersom niet openbaar wordt gemaakt, maar bevestigde dat het de hoogste uitgaande transfer in de clubgeschiedenis betreft. Daarmee zet Cambuur een record neer met deze overgang van Hamache naar Villarreal."
+      ],
+      "why_it_matters": "",
+      "category": "club",
+      "publishedAt": "2026-12-30T12:30:39.563Z",
+      "verifiedFacts": [
+        "Villarreal CF have reached an agreement with SC Cambuur for the transfer of Ilyes Hamache, who has signed a five-and-a-half-year contract with the Yellows, keeping him at the club until June 2032.",
+        "With this signing, Villarreal have invested in a young, talented player with great potential for development, who joins the club to continue growing and provide creativity and additional attacking options for the Yellow Submarine.",
+        "De beide clubs hebben overeenstemming bereikt over de directe overgang van de Frans-Algerijnse vleugelaanvaller naar de huidige nummer zeven van La Liga.",
+        "Over de exacte hoogte van de transfersom worden geen mededelingen gedaan, wel is het de hoogste uitgaande transfer ooit voor SC Cambuur."
+      ],
+      "sources": [
+        {
+          "url": "https://villarrealcf.es/en/ilyes-hamache-is-now-a-yellow/"
+        },
+        {
+          "url": "https://www.cambuur.nl/nieuws/recordtransfer-ilyes-hamache-maakt-overstap-naar-villarreal-cf/"
+        }
+      ],
+      "factSourceIndexes": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/article-art69/transfer-1.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "assetSha256": "ffc83c5d1f0c426685ab97476d826d619a4f0dfc4d0a75fc479fc62be314052f",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "89ed288089aa4a25cc4161ed1514b5c37440f19c9da95e8e9e63933c8c266dd2",
+      "imageAssetId": "veldio69-transfer-1",
+      "imageCaption": "Veldio · AI-illustratie bij transfernieuws.",
+      "imageVariants": [
+        {
+          "id": "veldio69-transfer-1",
+          "url": "https://voetbalhub-redactie.onrender.com/article-art69/transfer-1.webp",
+          "caption": "Veldio · AI-illustratie bij transfernieuws.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "assetSha256": "ffc83c5d1f0c426685ab97476d826d619a4f0dfc4d0a75fc479fc62be314052f",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        },
+        {
+          "id": "veldio69-transfer-2",
+          "url": "https://voetbalhub-redactie.onrender.com/article-art69/transfer-2.webp",
+          "caption": "Veldio · AI-illustratie bij transfernieuws.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "assetSha256": "aaa862062a0d41e3d88f15bb22d5ed7ff2e6a72cd4fd4d3fc0cb4d0b8385a7cc",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 2,
+        "maximum": 6,
+        "selectedId": "veldio69-transfer-1",
+        "context": {
+          "category": "transfer",
+          "clubs": [],
+          "fixtureId": "",
+          "competition": "club",
+          "lighting": "neutral",
+          "daypart": "neutral",
+          "venueName": ""
+        },
+        "reason": "exact-topic"
+      },
+      "feedState": "current"
+    },
+    {
+      "id": "59efa8ce-5fe6-5134-abbd-7d50721ffcd3",
+      "matchId": "sm-19722028",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Leeds United wint overtuigend bij Hull City met 0-5",
+      "standfirst": "In de Premier League-speelronde 18 versloeg Leeds United Hull City met 0-5, mede dankzij een vroege strafschop van Dominic Calvert-Lewin.",
+      "body": [
+        "Dominic Calvert-Lewin opende de score voor Leeds United al in de vijfde minuut via een benutte strafschop, waarmee hij de 0-1 op het bord zette. Vlak voor rust breidde James Justin de voorsprong uit in de 37e minuut, gevolgd door een doelpunt van Nico Elvedi in de 40e minuut, waardoor Leeds United met 0-3 de rust in ging.",
+        "In de tweede helft maakte Anton Stach het verschil nog groter door twee doelpunten te scoren, eerst in de 80e minuut en vervolgens in de 87e minuut, waarmee hij de eindstand op 0-5 bracht.",
+        "Hull City staat na deze wedstrijd op de tiende plaats in de Premier League met 25 punten, terwijl Leeds United zich handhaaft op de vierde plek met 30 punten. De beginformaties waren 4-2-3-1 voor Hull City en 3-4-2-1 voor Leeds United, zonder dat dit een directe invloed op het wedstrijdverloop liet zien."
+      ],
+      "why_it_matters": "",
+      "category": "Premier League",
+      "publishedAt": "2026-12-30T12:28:21.405Z",
+      "match": {
+        "homeTeam": "Hull City",
+        "awayTeam": "Leeds United",
+        "homeScore": 0,
+        "awayScore": 5,
+        "playedAt": "2026-12-29",
+        "date": "2026-12-29T19:30:00.000Z",
+        "status": "FT",
+        "venue": {
+          "id": 199,
+          "name": "MKM Stadium",
+          "latitude": 53.74592,
+          "longitude": -0.36806
+        },
+        "venueId": 199,
+        "venueName": "MKM Stadium"
+      },
+      "verifiedFacts": [
+        "Hull City – Leeds United eindigde in 0-5.",
+        "Premier League, speelronde 18, gespeeld op 2026-12-29.",
+        "Ruststand 0-3.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 5 een benutte strafschop van Dominic Calvert-Lewin, waarna de stand 0-1 was. De Sportmonks-participantregistratie koppelt Dominic Calvert-Lewin als doelpuntenmaker aan Leeds United.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 37 een doelpunt van James Justin, waarna de stand 0-2 was. De Sportmonks-participantregistratie koppelt James Justin als doelpuntenmaker aan Leeds United.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 40 een doelpunt van Nico Elvedi, waarna de stand 0-3 was. De Sportmonks-participantregistratie koppelt Nico Elvedi als doelpuntenmaker aan Leeds United.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 80 een doelpunt van Anton Stach, waarna de stand 0-4 was. De Sportmonks-participantregistratie koppelt Anton Stach als doelpuntenmaker aan Leeds United.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 87 een doelpunt van Anton Stach, waarna de stand 0-5 was. De Sportmonks-participantregistratie koppelt Anton Stach als doelpuntenmaker aan Leeds United.",
+        "Sportmonks registreerde voor Hull City 2 en voor Leeds United 15 bij schoten.",
+        "Sportmonks registreerde voor Hull City 2 en voor Leeds United 6 bij schoten op doel.",
+        "Sportmonks registreerde voor Hull City 2 en voor Leeds United 7 bij hoekschoppen.",
+        "Sportmonks registreerde voor Hull City 29% en voor Leeds United 71% bij balbezit.",
+        "Volgens de Sportmonks-contextregistratie: Hull City staat in de ranglijst van speelronde 18 van de Premier League op plaats 10 met 25 punten.",
+        "Volgens de Sportmonks-contextregistratie: Leeds United staat in de ranglijst van speelronde 18 van de Premier League op plaats 4 met 30 punten.",
+        "Volgens de Sportmonks-contextregistratie: De geregistreerde beginformaties waren 4-2-3-1 voor Hull City en 3-4-2-1 voor Leeds United. Dit bewijst geen tactische oorzaak of wedstrijdverloop."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "factSourceIndexes": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/stadium116-hull-report-night.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "assetSha256": "adae8898bf8aca1685232de42050e28f22b529bc14bee0645d863990abb7c4bc",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [
+          "Hull City",
+          "*"
+        ],
+        "imageKind": "report",
+        "stadiumOccupancy": "full",
+        "stadiumIdentity": "home:hullcity",
+        "homeClubReusable": true,
+        "imageIdentity": "e8d9a7c7b479e86e530089381abe2c08ebf4bc8c89b03d715c0993b9850bcf24",
+        "generated": true,
+        "qualityTier": "contextual-illustration",
+        "visualQualityScore": 8.8,
+        "visualQualityStatus": "premium-reviewed"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "f3a9a825abbefa1f31e2fab319d5294120e71155cdf8d5eb5be3bc9d38ce5425",
+      "imageAssetId": "stadium116-hull-report-night",
+      "imageCaption": "AI-illustratie van MKM Stadium voor Veldio.",
+      "imageVariants": [
+        {
+          "id": "stadium116-hull-report-night",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/stadium116-hull-report-night.webp",
+          "caption": "AI-illustratie van MKM Stadium voor Veldio.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "assetSha256": "adae8898bf8aca1685232de42050e28f22b529bc14bee0645d863990abb7c4bc",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [
+              "Hull City",
+              "*"
+            ],
+            "imageKind": "report",
+            "stadiumOccupancy": "full",
+            "stadiumIdentity": "home:hullcity",
+            "homeClubReusable": true,
+            "imageIdentity": "e8d9a7c7b479e86e530089381abe2c08ebf4bc8c89b03d715c0993b9850bcf24",
+            "generated": true,
+            "qualityTier": "contextual-illustration",
+            "visualQualityScore": 8.8,
+            "visualQualityStatus": "premium-reviewed"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-hull-report-night",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Hull City",
+            "Leeds United"
+          ],
+          "fixtureId": "sm-19722028",
+          "competition": "Premier League",
+          "fixtureStatus": "FT",
+          "lighting": "night",
+          "daypart": "night",
+          "venueName": "MKM Stadium",
+          "venueId": 199,
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "venue:199",
+          "imageIdentity": "e8d9a7c7b479e86e530089381abe2c08ebf4bc8c89b03d715c0993b9850bcf24"
+        },
+        "reason": "ordered-fixture"
+      },
+      "feedState": "current"
+    },
     {
       "id": "c2d25646-1946-42c4-b13f-cf310e2f5bfc",
       "articleKind": "announcement",
