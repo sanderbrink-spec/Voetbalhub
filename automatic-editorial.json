@@ -47,7 +47,7 @@
       "articlePath": "^/nieuws/[0-9]{4}/[a-z]+/[a-z0-9-]+/?$"
     },
     {
-      "url": "https://www.nec-nijmegen.nl/nieuws/nieuws/",
+      "url": "https://www.nec-nijmegen.nl/nieuws.htm",
       "articlePath": "^/nieuws/nieuws/[a-zA-Z0-9.-]+\\.htm$"
     },
     {
