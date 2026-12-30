@@ -3024,17 +3024,18 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
     ageHours:(now-publishedAt)/3600000,maxAgeHours:record?48:config.maxAgeHours,
     evidence,alternateWriter:alternateWriterAvailable136,remaining:2-recoveryStarts,now});
    let {action,started,previousReason}=recovery;
+   const targeted150=writing150.repair(job,record,group);
    if(!started&&recoveryStarts<2&&['exhausted','await_new_evidence'].includes(action)&&
-      !job.recoveryHistory?.some(h=>h.repair==='writing150')&&now>=publishedAt&&
+      (targeted150||!job.recoveryHistory?.some(h=>h.repair==='writing150'))&&now>=publishedAt&&
       now-publishedAt<=(record?48:config.maxAgeHours)*3600000){
-    const paired=!record&&job.reason==='claim_evidence_mismatch'&&writing150.suitable(group)&&
+    const paired=!record&&(targeted150||job.reason==='claim_evidence_mismatch')&&writing150.suitable(group)&&
      group.every(d=>articleUrl(d.url,config.newsIndexes)&&now>=Date.parse(d.publishedAt)&&now-Date.parse(d.publishedAt)<=config.maxAgeHours*3600000);
     const match=record&&job.matchId===record.matchId&&record.articleKind==='match_report'&&
      job.failureCategory==='journalistic_rejection'&&job.editorLessons?.ids?.includes('structure')&&
      matchGuidance.isRichMatch(record)&&alternateWriterAvailable136&&preflightArtwork(group,{},record.topic).approved;
     if(paired||match){
      started=recoveryDesk.reopen(job,paired?'research':'alternate_writer',evidence,now);
-     if(started){job.recoveryHistory.at(-1).repair='writing150';action=paired?'recheck_original_sentences_150':'new_match_angle_150';}
+     if(started){job.recoveryHistory.at(-1).repair=targeted150?'writing150b':'writing150';action=paired?'recheck_original_sentences_150':'new_match_angle_150';}
     }
    }
    report.signals.push({route:record?'match':'news',topic:group[0].title,
@@ -3592,15 +3593,16 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
     report.signals.push({route:matchRecord?'match':'news',topic,outcome:'awaiting_reviewer_capacity'});
     throw new ProviderUnavailable([{provider:'independent_review',reason:'capacity'}],3600);
    }
-   const writingLessons=[writing150.guide(matchRecord?matchGuidance.writerPacket({...matchRecord,verifiedFacts:facts},'',checkpoint.omitStats):{verifiedFacts:facts,articleKind:candidate.kind}),
-    research148.brief(matchRecord,facts),recoveryDesk.instructions(durable.queue.records,candidate.kind,job),recoveryDesk.exemplarInstructions(comparison,candidate.kind)].filter(Boolean).join(' ');
-   if(job.recoveryHistory?.at(-1)?.repair==='club_statistics_142d')checkpoint.omitStats=true;
+   if(['club_statistics_142d','writing150b'].includes(job.recoveryHistory?.at(-1)?.repair)&&matchRecord)checkpoint.omitStats=true;
+   const writerInput150=matchRecord?matchGuidance.writerPacket({...matchRecord,verifiedFacts:facts},'',checkpoint.omitStats):{verifiedFacts:facts,articleKind:candidate.kind};
+   const writingLessons=[writing150.guide(writerInput150),
+    checkpoint.omitStats?'Laat alle statistieken weg. Schrijf uitsluitend aan de hand van doelpunten, de stand en bewezen gevolgen. Gebruik geen woorden als dominant, overwicht, oppermachtig, binnen of later bij doelpunten. Geef de geregistreerde minuten afzonderlijk.':research148.brief(matchRecord,writerInput150.verifiedFacts),recoveryDesk.instructions(durable.queue.records,candidate.kind,job),recoveryDesk.exemplarInstructions(comparison,candidate.kind)].filter(Boolean).join(' ');
    let draft=checkpoint.draft;
    if(!draft&&matchRecord){
     draft=await complete([
       {role:'system',content:M.storyStyle+' '+matchGuidance.writingPrompt(matchRecord)+' '+writingLessons+(recoveryAction==='rewrite'?' '+recoveryDesk.rewriteBrief:'')},
       {role:'user',content:JSON.stringify({
-       ...matchGuidance.writerPacket({...matchRecord,verifiedFacts:facts},'',checkpoint.omitStats),
+       ...writerInput150,
        sourceName:sources[0].url===matches.FD?CREDIT:sources[0].url===matches.SM?'Sportmonks Football API':'OpenFootball',
        sourceUrls:sources.map(s=>s.url)
       })}
