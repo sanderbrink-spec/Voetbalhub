@@ -2583,7 +2583,7 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
  }
  for(const job of durable.queue.records.filter(j=>j.clubPreviewId&&j.previewKickoff<=now&&
   ['pending','retry'].includes(j.status)))durable.queue.finish(job,'skipped',now,{reason:'fixture_started',stage:'selection'});
- for(const job of durable.queue.records.filter(j=>!j.matchId&&!j.clubPreviewId&&durable.queue.due(j,now))){const group=(await Promise.all(job.urls.map(load))).filter(Boolean);if(group.length===job.urls.length){if(durable.queue.enqueue(group,now).id!==job.id)durable.queue.finish(job,'superseded',now);groups.push(group);}else{durable.queue.fail(job,Error('Primaire bron tijdelijk onbereikbaar'),now);}}
+ for(const job of durable.queue.records.filter(j=>!j.press152&&!j.matchId&&!j.clubPreviewId&&durable.queue.due(j,now))){const group=(await Promise.all(job.urls.map(load))).filter(Boolean);if(group.length===job.urls.length){if(durable.queue.enqueue(group,now).id!==job.id)durable.queue.finish(job,'superseded',now);groups.push(group);}else{durable.queue.fail(job,Error('Primaire bron tijdelijk onbereikbaar'),now);}}
  for(const urls of config.sourceGroups){
   const prepared=bootstrap.find(p=>JSON.stringify(p.sourceUrls)===JSON.stringify(urls));
   if(prepared?.candidate.kind==='preview'&&prepared.candidate.eventDate<=today)continue;
@@ -2969,6 +2969,9 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
   for(let i=groups.length-1;i>=0;i--)if(investigated.has(groups[i][0].url))groups.splice(i,1);
   groups.unshift(...research.groups);
  }
+ const pressPairs=!focusSourceUrl&&!sportmonksOnly&&pressItems.length?
+  media152.pairs(pressItems,discovered.filter(d=>articleUrl(d.url,config.newsIndexes)&&allowedUrl(d.url)),now,validationOnly?[]:published):[];
+ if(pressItems.length)report.sources.pressPairs152=pressPairs.length;
  const scheduled=scheduleEditorialGroups(groups,matchGroups,{sportmonksOnly});
  report.selectionMix=selectionMix(scheduled);
  if(sportmonksOnly){
@@ -3454,6 +3457,65 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
  }
  await durable.save();
  report.queue=editorialRecovery136.summarizeQueue105A(durable.queue.records,now,focusSourceUrl);
+ // One press brief within the existing provider, daily and round limits.
+ // RSS evidence is ephemeral and never enters the public queue or article.
+ async function pressBrief152(){
+  if(!pressPairs.length||report.published.length>=limit||report.validated.length>=limit)return;
+  const pair=pressPairs.find(docs=>(validationOnly||!docs.some(d=>published.some(a=>a.sources?.some(s=>s.url===d.url))))&&
+   !durable.queue.records.some(j=>j.press152&&j.urls.includes(docs[0].url)&&!durable.queue.due(j,now)));
+  if(!pair)return;
+  const job=durable.queue.enqueue(pair,now);
+  if(!durable.queue.due(job,now))return;
+  job.press152=true;
+  const topic='Mediabericht via '+pair[0].name,route=report.routes.news;
+  const note=report.sources.brief152={sources:pair.map(d=>d.name),status:'selection'};
+  const hold=(reason)=>{
+   note.status=reason;route.rejected++;
+   durable.queue.finish(job,'review',now,{stage:'quality',reason:'press_review_required',category:'journalistic_rejection'});
+   report.skipped.push({topic,stage:'quality',reason});
+  };
+  router.articleId=job.id;router.lastWriter=null;router.preferOpenAIWriter=false;
+  report.counts.queued++;report.counts.attempted++;report.counts.evidenceChecks++;
+  let stage='generation';
+  try{
+   const made=await media152.prepare(pair,(messages,task)=>complete(messages,ai,task));
+   if(!made.payload)return hold(made.reason);
+   const payload=made.payload;
+   report.counts.selected++;report.counts.generated++;route.selected++;route.generated++;
+   stage='quality';
+   const previous=published.filter(a=>!validationOnly||!a.sources?.some(s=>pair.some(d=>d.url===s.url))).concat(report.validated.map(v=>v.article));
+   if(duplicate(payload,previous))return hold('duplicate');
+   const issues=[...writing150.copyIssues(payload),...newsEvidenceIssues({...payload,articleKind:'announcement'}),...M.factAuditIssues(payload)];
+   if(issues.length)return hold('copy_or_fact_check');
+   const review=await made.review();
+   if(!review)return hold('missing_block_evidence');
+   const assessment=production.assess({review,docs:pair,now,threshold:config.qualityThreshold,copied:pair.some(d=>overlap(d.text,payload.draft))});
+   report.assessments.push({topic,revision:0,...assessment,findings:[]});
+   if(!assessment.approved)return hold('independent_review');
+   Object.assign(payload.editorialChecks,{claimsIndependentlyChecked:true,duplicateChecked:true,languageChecked:true});
+   Object.assign(payload,{editorialScore:assessment.score,journalismScore:assessment.scores.journalism,reliabilityScore:assessment.scores.reliability,reviewNotes:'Mediabericht met toeschrijving. Twee bronnen en alle tekstblokken gecontroleerd.',imageRights:'not_needed'});
+   if(M.publicationIssues(payload).length)return hold('publication_preflight');
+   report.counts.approved++;
+   if(validationOnly){
+    report.validated.push({topic,route:'news',articleKind:'background',score:assessment.score,scores:assessment.scores,sources:payload.sources,verifiedFacts:payload.verifiedFacts,article:{...payload.draft,sources:payload.sources}});
+    note.status='validated';durable.queue.finish(job,'approved',now);return;
+   }
+   stage='artwork';
+   Object.assign(payload,await uploadCover(payload));
+   if(M.publicationIssues(payload).length)return hold('artwork_preflight');
+   stage='publication';
+   published=(await api('/articles?view=all')).articles;
+   if(duplicate(payload,published)||published.some(a=>a.sources?.some(s=>pair.some(d=>s.url===d.url))))return hold('duplicate');
+   if(published.filter(a=>Number.isFinite(Date.parse(a.publishedAt))&&new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Amsterdam'}).format(new Date(a.publishedAt))===today).length>=config.maxPerDay){note.status='daily_limit';return;}
+   published.push(await storeReviewedArticle(payload,assessment,'news',v=>{stage=v;}));
+   note.status='published';durable.queue.finish(job,'published',now);
+  }catch(error){
+   durable.queue.fail(job,error,now,{stage});
+   note.status=job.failureCategory||'technical_error';
+   report.processingErrors.push({topic,stage,reason:note.status});
+  }finally{await durable.save();}
+ }
+ if(validationOnly||!jobs.size)await pressBrief152();
  if(!jobs.size)return report;
  const model=config.model;
  report.model=model;
@@ -3751,6 +3813,7 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
    (technical?report.processingErrors:report.skipped).push({topic,stage,reason:e.message,...(e.attempts?{providerFailures:e.attempts}:{}),...(e.issues?{issues:e.issues}:{}),...(e.rejectedDraft?{rejectedDraft:e.rejectedDraft}:{})});console.log('Controle houdt onderwerp tegen:',topic,'-',e.message);if(['GROQ_DAILY_QUOTA','EDITORIAL_AI_UNAVAILABLE'].includes(e.code)){report.status=e.code==='GROQ_DAILY_QUOTA'?'provider_daily_limit':'providers_unavailable';break;}}
   finally{await durable.save();}
  }
+ if(!validationOnly&&jobs.size&&processingSlots<8)await pressBrief152();
  report.queue=editorialRecovery136.summarizeQueue105A(durable.queue.records,now,focusSourceUrl);
  return report;
 }
