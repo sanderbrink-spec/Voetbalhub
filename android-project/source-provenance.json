@@ -431,7 +431,7 @@
     "app/src/main/java/nl/voetbalhub/app/DestinationView39.java": "e01c21f2ca947cca3620d6849afc42f34f96ee771e9a047f0eb326f19ebf6147",
     "app/src/main/java/nl/voetbalhub/app/NewsNotifications39.java": "1749c5a6c82181396ef19aa38148dfc1bd3a2deeebd010f47706f2eaf44134f4",
     "app/src/main/java/nl/voetbalhub/app/AdSettings.java": "0964a64025995ba62260d842f13e61a43b6800c3eb67d91e5951bc1e95fdf4d0",
-    "app/src/main/java/nl/voetbalhub/app/MainActivity.java": "abce4edcd475193e610b01173ca0d7be81ef2dca631f3b279ffc8db4c25cf368",
+    "app/src/main/java/nl/voetbalhub/app/MainActivity.java": "484a4b2be101f21f41b7823021198999c33eb1cc9e6e0904e5285fff13f1775d",
     "app/src/main/java/nl/voetbalhub/app/EditorialArtwork.java": "9352d38f4e5ac07343b491a4406502d2fb4e2f73684b93a4e3c609d556786e6f",
     "app/src/main/java/nl/voetbalhub/app/HomeMenu39.java": "9e36853d36ea84ca7debd43ed25a9122aab54a735c105a92f05471f86826a301",
     "app/src/main/java/nl/voetbalhub/app/ClubQuizView.java": "2d1b37aaf56e535f1466a398dd5aace66f41012439de556250e5d68824add5e0",
@@ -579,7 +579,11 @@
     "app/src/main/assets/shirts-premium/JAJ.svg": "b219e2b70bbdc456b2c7cb1ce5b5b580eaf26f484b6ec761eb30f59980a318e1",
     "app/src/main/assets/shirts-premium/JPS.svg": "8c47080465a16ab20c8c2d79a5e0a769f008d886a39e11f45f80736e457d2411",
     "app/src/main/assets/shirts-premium/JAZ.svg": "abac4c2bba97f3780905253556f972f4c555d89302d5a72548f2bde4760d141a",
-    "app/src/main/assets/shirts-premium/JUT.svg": "d6435b6c4b6dc827227e06d0648fb116e80fea9745d40a01eea9b4873f5779a1"
+    "app/src/main/assets/shirts-premium/JUT.svg": "d6435b6c4b6dc827227e06d0648fb116e80fea9745d40a01eea9b4873f5779a1",
+    "app/src/main/res/drawable-nodpi/veldio_lisa.jpg": "37a31a7a5f4caae644aa7f3a34bd576f7423b0de95fa4b931fbc849937876b09",
+    "app/src/main/res/drawable-nodpi/veldio_mark.jpg": "130cc106216a9ebb091677e1ea8e0b89d4abd1f275ba9e16f5ecab4f5601e858",
+    "app/src/main/res/drawable-nodpi/veldio_roy.jpg": "07f459acccf7bc476873d0f7123fad0387ba2d81597f1813e0fb87d19c6a4225",
+    "app/src/main/res/drawable-nodpi/veldio_thomas.jpg": "647b9012708c840c84a20aea49d03ee7e7f37b7a6f8f4dc7bb385b2c00e77d3c"
   },
   "backend_image_pipeline": "phase44 retained from main",
   "build_source": "android-project; no archive extraction or build-time UI patching",

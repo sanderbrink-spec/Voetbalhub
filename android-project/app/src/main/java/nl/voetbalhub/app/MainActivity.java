@@ -187,6 +187,68 @@ public class MainActivity extends AppCompatActivity {
         return t;
     }
 
+    private void addJournalistCard(LinearLayout page, JSONObject article) {
+        if ("column".equals(article.optString("type")) || !"published".equals(article.optString("status"))) return;
+        String name, bio;
+        int image;
+        switch (article.optString("journalistId")) {
+            case "roy":
+                name="Roy"; image=R.drawable.veldio_roy;
+                bio="Eigenzinnig en stellig. Roy zoekt de loopactie of wissel die een wedstrijd kantelt.";
+                break;
+            case "lisa":
+                name="Lisa"; image=R.drawable.veldio_lisa;
+                bio="Geestig en vasthoudend. Lisa legt uitspraken van bestuurders naast hun besluiten.";
+                break;
+            case "mark":
+                name="Mark"; image=R.drawable.veldio_mark;
+                bio="Nieuwsgierig en precies. Mark zoekt de cijfers die een eerste indruk onderuithalen.";
+                break;
+            case "thomas":
+                name="Thomas"; image=R.drawable.veldio_thomas;
+                bio="Thomas weegt beide kanten. Dan zegt hij in gewone taal wat een beslissing voor een speler betekent.";
+                break;
+            default: return;
+        }
+        if (!(name+" · AI-journalist bij Veldio").equals(article.optString("author"))) return;
+        LinearLayout card=new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setPadding(dp(16),dp(16),dp(16),dp(16));
+        android.graphics.drawable.GradientDrawable surface=new android.graphics.drawable.GradientDrawable();
+        surface.setCornerRadius(dp(18)); surface.setColor(C.CARD); surface.setStroke(dp(1),C.BORDER);
+        card.setBackground(surface);
+        LinearLayout top=new LinearLayout(this);
+        top.setGravity(Gravity.CENTER_VERTICAL);
+        ImageView photo=new ImageView(this);
+        photo.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        photo.setImageResource(image);
+        photo.setOutlineProvider(new android.view.ViewOutlineProvider(){
+            @Override public void getOutline(View view,android.graphics.Outline outline){
+                outline.setOval(0,0,view.getWidth(),view.getHeight());
+            }
+        });
+        photo.setClipToOutline(true);
+        photo.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        top.addView(photo,new LinearLayout.LayoutParams(dp(64),dp(64)));
+        LinearLayout info=new LinearLayout(this);
+        info.setOrientation(LinearLayout.VERTICAL);
+        info.setPadding(dp(14),0,0,0);
+        info.addView(tv("Geschreven door",12,C.MUTED,false));
+        TextView title=tv(name+" · AI-journalist",17,C.GREEN,true);
+        title.setPadding(0,dp(3),0,dp(3));
+        info.addView(title);
+        info.addView(tv(article.optString("specialism"),14,C.TEXT,true));
+        top.addView(info,new LinearLayout.LayoutParams(0,-2,1));
+        card.addView(top);
+        TextView detail=tv(bio,14,C.TEXT,false);
+        detail.setPadding(0,dp(12),0,0);
+        detail.setLineSpacing(dp(2),1);
+        card.addView(detail);
+        LinearLayout.LayoutParams params=new LinearLayout.LayoutParams(-1,-2);
+        params.setMargins(0,dp(12),0,dp(18));
+        page.addView(card,params);
+    }
+
     private void buildChips() {
         chips.removeAllViews();
         String[][] tabs={{"Topnieuws","Voor jou"},{"Laatste","Laatste nieuws"},
@@ -1214,6 +1276,7 @@ private void showScores() {
         LinearLayout.LayoutParams lineLp = new LinearLayout.LayoutParams(-1, dp(1));
         lineLp.setMargins(0, dp(8), 0, dp(12));
         page.addView(line, lineLp);
+        addJournalistCard(page,article);
         TextView sources = EditorialPhotos.sources(this, article);
         if (sources != null) {
             TextView sourcesHeading = tv("BRONNEN", 11, C.GREEN, true);
