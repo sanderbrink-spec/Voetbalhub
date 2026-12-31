@@ -45,3 +45,20 @@ function decision(domain,publisher,title,lead){
  return '';
 }
 module.exports.decision=decision;
+
+// Selection by index only. No generated name, number, quote or paraphrase
+// enters the primary evidence packet. Regular validation runs on the packet.
+function sentences(doc){
+ const body=doc.title&&doc.text.startsWith(doc.title)?doc.text.slice(doc.title.length).trim():doc.text;
+ return [...new Set(body.split(/(?<=[.!?])\s+/u).map(s=>s.trim())
+  .filter(s=>s.length>=25&&s.length<=480&&s.endsWith('.')&&!/https?:\/\//i.test(s)))].slice(0,20);
+}
+function select(doc,authority,rows,pick){
+ const ids=pick?.sentenceIds;
+ if(pick?.skip||!Array.isArray(ids)||!ids.length||ids.length>8||new Set(ids).size!==ids.length||
+   !ids.every(n=>Number.isInteger(n)&&n>=0&&n<rows.length&&doc.text.includes(rows[n])))return null;
+ return {kind:'announcement',topic:doc.title,category:'Nieuws',primaryAuthority:authority,
+  eventDate:'',teams:[],sharedEventEvidence:[],facts:ids.map(n=>({text:rows[n],evidence:[{source:0,quote:rows[n]}]}))};
+}
+module.exports.sentences=sentences;
+module.exports.select=select;

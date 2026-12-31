@@ -38,3 +38,12 @@ test('name in headline can link two reports, never substitute for body evidence'
  assert.equal(media.pairs(docs,[],now).length,1);
  assert.equal((await media.prepare(docs,async()=>({skip:true}))).reason,'insufficient_distinct_evidence');
 });
+test('source indices preserve full sentences, polarity and terms and reject invented references',()=>{
+ const doc={title:'Benoeming',text:'Benoeming De club heeft de trainer niet voor drie jaar vastgelegd. De overeenkomst geldt tot juni, mits de bond instemt.'};
+ const rows=mix.sentences(doc);
+ const select=sentenceIds=>mix.select(doc,'club_decision',rows,{sentenceIds,text:'verzonnen',facts:[]});
+ assert.equal(rows.length,2);
+ assert.equal(select([1]).facts[0].text,'De overeenkomst geldt tot juni, mits de bond instemt.');
+ assert.equal(select([0]).facts[0].evidence[0].quote,rows[0]);
+ for(const x of [[-1],[0,0],[2],['0'],[],null])assert.equal(select(x),null);
+});
