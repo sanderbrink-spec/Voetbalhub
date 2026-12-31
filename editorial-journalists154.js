@@ -120,7 +120,7 @@ function assign({articleKind,verifiedFacts=[],match}={}){
     (transfer && (articleKind==='media'||/\b(zou|zouden|mogelijk|volgens bronnen|ontkent)\b/i.test(text))))return 'Ruben';
  if(transfer)return 'Sophie';
  if(/\b(Oranje|Nederlands elftal|bondscoach|Nations League|interland)\b/i.test(text))return 'Imran';
- if(/\b(clubrecord|record|historisch|historie|aller tijden)\b/i.test(text))return 'Eva';
+ if(/\b(clubrecord|record|historisch|historie|aller tijden|oeuvre award|oeuvreprijs|postuum)\b/i.test(text))return 'Eva';
  if(/\b(datagedreven|data-analyse|op basis van data|data-driven)\b/i.test(text))return 'Mark';
  if(/\b(omschakeling|formatiewijziging|drukzetten|tactische wissel|hoge druk|schakelde over)\b/i.test(text))return 'Roy';
  if(/\b(rentree|debuut|terugkeer na|comeback na)\b/i.test(text))return 'Thomas';

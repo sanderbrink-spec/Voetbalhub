@@ -58,11 +58,13 @@ function pairs(items,official,now,published=[]){
  const confirmations=official.filter(usable).map(d=>({url:d.url,publishedAt:d.publishedAt,title:d.title,name:new URL(d.url).hostname.replace(/^www\./,''),text:d.text.slice(0,2000),official:true}));
  const result=[];
  for(const a of publishers){
+  let options=0;
   for(const b of [...confirmations,...publishers]){
    if(a.owner===b.owner||a.url===b.url||!shared(a,b)||norm(a.text)===norm(b.text))continue;
    if(!b.official&&([a,b].some(d=>/\b(?:volgens|naar verluidt|aldus|meldt|berichtte|zo schrijft|zo weet|overgenomen van|via|bronnen van|naar aanleiding van)\b/i.test(d.text))))continue;
    if(result.some(p=>p[0]===b&&p[1]===a))continue;
-   result.push([a,b]);break;
+   result.push([a,b]);
+   if(++options>=3)break;
   }
  }
  return result;
@@ -96,14 +98,16 @@ async function prepare(docs,complete){
     !facts.every(f=>f&&[0,1].includes(f.source)&&typeof f.proof==='string'&&f.proof.trim().length>=20&&sources[f.source].text.includes(f.proof)&&typeof f.detail==='string'&&f.detail.trim().length>=15&&f.detail.length<=230&&!copied(f.detail,docs)&&!risk.test(f.detail))||
     new Set(facts.map(f=>f.source)).size!==2||new Set(facts.map(f=>norm(f.detail))).size!==facts.length)return {reason:'insufficient_distinct_evidence'};
  const verifiedFacts=facts.map(f=>sources[f.source].name+': '+f.detail);
- const result=await complete(ask(require('./editorial-journalists154').brief('Lisa')+' Schrijf een kort oorspronkelijk Veldio-nieuwsbericht. Gebruik alleen de feitenkaart. Geen citaten of verzonnen context. Geef {"headline":"5 tot 14 woorden","standfirst":"12 tot 23 woorden","body":["alinea","alinea","alinea"]}. Maximaal 115 woorden totaal. Noem de eerste uitgever exact in kop en intro. Meld concreet wie wat meldt. Vermeld de tweede bron in de tekst. Bij een gerucht duidelijk onzeker in kop, intro en tekst. Geef elke alinea één nieuwe ontwikkeling in 18 tot 24 woorden, minimaal 70 tekens per alinea. Behoud elke voorwaarde. Geen samenvattend slot. Geef {"skip":true} bij onvoldoende informatie.',{facts:facts.map(f=>({detail:f.detail,source:sources[f.source].name})),first:sources[0].name,second:sources[1].name,rumour:selection.rumour}),'writing');
+ const desk=require('./editorial-journalists154');
+ const writer=selection.rumour?'Ruben':desk.assign({articleKind:'background',verifiedFacts:facts.map(f=>f.detail)});
+ const result=await complete(ask(desk.brief(writer)+' Schrijf een kort oorspronkelijk Veldio-nieuwsbericht. Gebruik alleen de feitenkaart. Geen citaten of verzonnen context. Geef {"headline":"5 tot 14 woorden","standfirst":"12 tot 23 woorden","body":["alinea","alinea","alinea"]}. Maximaal 115 woorden totaal. Noem de eerste uitgever exact in kop en intro. Meld concreet wie wat meldt. Vermeld de tweede bron in de tekst. Bij een gerucht duidelijk onzeker in kop, intro en tekst. Geef elke alinea één nieuwe ontwikkeling in 18 tot 24 woorden, minimaal 70 tekens per alinea. Behoud elke voorwaarde. Geen samenvattend slot. Geef {"skip":true} bij onvoldoende informatie.',{facts:facts.map(f=>({detail:f.detail,source:sources[f.source].name})),first:sources[0].name,second:sources[1].name,rumour:selection.rumour}),'writing');
  if(!result||result.skip||typeof result.headline!=='string'||typeof result.standfirst!=='string'||!Array.isArray(result.body)||!result.body.every(p=>typeof p==='string'))return {reason:'insufficient_copy'};
  const draft={headline:result.headline,standfirst:result.standfirst,body:result.body};
  const faults=auditCopy(draft,docs);
  const uncertain=/\b(?:zou|zouden|mogelijk|interesse|belangstelling|gerucht|overweegt|lijkt|in beeld|wil|denkt aan)\b/i;
  if(selection.rumour&&![draft.headline,draft.standfirst].every(b=>uncertain.test(b)))faults.push('missing_uncertainty');
  if(faults.length)return {reason:faults.join(',')};
- const payload={articleKind:'background',category:selection.rumour?'Geruchten':'Nieuws',draft,
+ const payload={writer155:writer,articleKind:'background',category:selection.rumour?'Geruchten':'Nieuws',draft,
   sources:docs.map(d=>({url:d.url})),verifiedFacts,transferStatus:selection.rumour?'rumour':null,
   editorialChecks:{originalSourceReviewed:true,claimsIndependentlyChecked:false,duplicateChecked:false,languageChecked:false}};
  return {payload,review:async()=>{

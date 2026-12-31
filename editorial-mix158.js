@@ -20,7 +20,7 @@ function due(articles,now){
 }
 function suitable(facts){
  const text=facts.join(' ');
- return facts.length>=4 && /\b(?:contract\w*|verleng\w*|benoemd|aanstelling|aangesteld|selectie|opgeroepen|huur\w*|appointed|signed|extension|loan|squad)\b/i.test(text)
+ return facts.length>=4 && /\b(?:contract\w*|verleng\w*|benoemd|aanstelling|aangesteld|selectie|opgeroepen|huur\w*|appointed|signed|extension|loan|squad|oeuvre award)\b/i.test(text)
   && !/\b(?:blessure\w*|ziek\w*|overleden|strafzaak|schorsing|gerucht\w*|injury|suspension)\b/i.test(text);
 }
 const brief='Schrijf een opiniestuk over dit besluit. Begin de kop exact met “Opinie | ” binnen de woordlimiet. Open met het controleerbare nieuws en schrijf de feiten en bronvermelding vóór het oordeel. Begin uitsluitend de laatste alinea met “Oordeel |” en neem daarin als auteur een duidelijk standpunt in. Weeg twee concrete bewezen details tegen elkaar af. Leg uit welke afweging zwaarder weegt en waarom. Geen voorspelling, verzonnen motief of nieuwe feitelijke claim. Bij onvoldoende basis schrijf je een gewoon nieuwsbericht zonder beide labels.';
@@ -62,3 +62,43 @@ function select(doc,authority,rows,pick){
 }
 module.exports.sentences=sentences;
 module.exports.select=select;
+
+// A transfer signal is a search key only. It never supplies a fact, a URL,
+// a second publisher, a confirmation or a publication date to the writer.
+const words159=s=>String(s||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+function transferTips(signals,now){
+ const found=new Map();
+ for(const s of signals){
+  const at=Date.parse(s.date);
+  const player=words159(s.player);
+  if(!(at<=now&&now-at<=48*36e5)||player.length<5||!player.includes(' ')||found.has(player))continue;
+  const clubs=[s.from,s.to].filter(c=>c&&!/^(?:TBC|unknown|n\/a)$/i.test(c));
+  if(!clubs.length)continue;
+  found.set(player,{title:[s.player,...clubs].join(' '),player,publishedAt:new Date(at).toISOString()});
+ }
+ return [...found.values()].slice(0,100);
+}
+function extraResearch(index,seen,first,tips,now,canonical,owner){
+ const skip=new Set([...seen,...first]),hits=[];
+ for(const raw of index){
+  const url=canonical(raw);
+  if(!url||skip.has(url))continue;
+  skip.add(url);
+  const slug=' '+words159(new URL(url).pathname.split('/').filter(Boolean).at(-1))+' ';
+  if(/\b(?:academy|jeugd|tickets|kaartverkoop|highlights|samenvatting|women|vrouwen|liveblog|o1[0-9])\b/.test(slug))continue;
+  const player=tips.some(t=>slug.includes(' '+t.player+' '));
+  if(player||/\b(?:verlengt|verlenging|tekent|contract\w*|aangesteld|benoemd|vertrekt|neemt afscheid|keeperstrainer|huur\w*|opgeroepen|selectie|nieuwe trainer|signs|appointment|appointed|extension|joins|on loan|new deal)\b/.test(slug))
+   hits.push({url,player});
+ }
+ const offset=Math.floor(now/900000)%Math.max(1,hits.length);
+ const ranked=hits.slice(offset).concat(hits.slice(0,offset)).sort((a,b)=>Number(b.player)-Number(a.player));
+ const counts=new Map();
+ for(const url of first)counts.set(owner(url),(counts.get(owner(url))||0)+1);
+ return ranked.filter(({url})=>{
+  const key=owner(url),n=counts.get(key)||0;
+  if(n>=3)return false;
+  counts.set(key,n+1);
+  return true;
+ }).slice(0,8).map(hit=>hit.url);
+}
+Object.assign(module.exports,{transferTips,extraResearch});

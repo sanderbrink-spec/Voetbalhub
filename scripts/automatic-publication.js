@@ -2593,12 +2593,14 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
  }
  report.sources.match={status:['eredivisie','premierleague','knvbbeker','eredivisieplayoffs','kkd','championsleague','europaleague','conferenceleague'].some(key=>report.sources[key].status==='ok')?'ok':'unavailable'};
 
+ const transferLeads159=[];
  // Separate research-only signal stream; do not treat database entries as club announcements.
  if(process.env.EDITORIAL_SPORTMONKS_ONLY!=='true'&&!focusSourceUrl&&!validationOnly){
   try{
    const transfers=await api('/editorial-sportmonks-transfer-signals');
    const signals=require('../sportmonks-scout139').safeSignals(transfers,now);
    report.sources.sportmonksTransfers={status:transfers.status,signals:signals.length,complete:transfers.complete===true};
+   transferLeads159.push(...mix158.transferTips(signals,now));
    for(const signal of signals)report.signals.push({route:'news',outcome:'sportmonks_transfer_research_only',
      transferId:signal.id,player:signal.player,from:signal.from,to:signal.to,transferDate:signal.date,
      verified:false,publicationAllowed:false});
@@ -2674,7 +2676,12 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
  const tipPool=[...externalTips,...leads,...pressItems.map(({title,publishedAt,publisher})=>({title,publishedAt,publisher}))];
  const multi=report.sources.multisource={leads:tipPool.length,attempted:0,additional:0,pairedNews:0,matchReports:0};
  if(!focusSourceUrl&&!fixtureFocus&&process.env.EDITORIAL_SPORTMONKS_ONLY!=='true'){
-  const urls=multi147.reserve(indexReserve,links,tipPool,discovered,matchGroups.map(g=>g.matchRecord.match),now,owner);
+  const urls=multi147.reserve(indexReserve,links,[...tipPool,...transferLeads159],discovered,matchGroups.map(g=>g.matchRecord.match),now,owner);
+  const extra=mix158.extraResearch(indexReserve,links,urls,transferLeads159,now,
+   url=>articleUrl(url,config.newsIndexes),owner);
+  multi.transferSearchTips=transferLeads159.length;
+  multi.additionalResearch=extra.length;
+  urls.push(...extra);
   multi.attempted=urls.length;
   for(let i=0;i<urls.length;i+=4){
    const batch=urls.slice(i,i+4);
@@ -3063,6 +3070,15 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
       mix158.sentences(group[0]).length>=2){
     started=recoveryDesk.reopen(job,'research',evidence,now);
     if(started){job.recoveryHistory.at(-1).repair='sentenceIds158';action='select_source_sentences_158';}
+   }
+   // One fresh pass after the name parser correction. No saved draft is reused.
+   if(!started&&recoveryStarts<2&&!record&&group.length===1&&job.failureStage==='generation'&&
+      job.errorHash===sha('Concept na herstel nog niet geschikt: Controleer namen die niet in de aangeleverde feiten staan: Eredivisie Cruijff, Johan Cruijffs.')&&
+      primaryAuthority(group[0])==='association_decision'&&host(group[0].url)==='eredivisie.nl'&&
+      now>=publishedAt&&now-publishedAt<=config.maxAgeHours*3600000&&
+      !job.recoveryHistory?.some(h=>h.repair==='awardGrammar159')){
+    started=recoveryDesk.reopen(job,'research',evidence,now);
+    if(started){job.recoveryHistory.at(-1).repair='awardGrammar159';action='award_grammar_159';}
    }
    const targeted150=writing150.repair(job,record,group);
    if(!started&&recoveryStarts<2&&['exhausted','await_new_evidence'].includes(action)&&
@@ -3551,17 +3567,17 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
    const made=await media152.prepare(pair,(messages,task)=>router.complete(messages,{task,requestOptions:{max_completion_tokens:{extraction:1600,writing:1100,review:1700}[task]}}));
    if(!made.payload)return hold(made.reason);
    const payload=made.payload;
-   payload.writer155='Lisa';
+   const pressWriter=payload.writer155;
    report.counts.selected++;report.counts.generated++;route.selected++;route.generated++;
    stage='quality';
    const previous=published.filter(a=>!validationOnly||!a.sources?.some(s=>pair.some(d=>d.url===s.url))).concat(report.validated.map(v=>v.article));
    if(duplicate(payload,previous))return hold('duplicate');
-   const issues=[...journalists154.issues('Lisa',payload),...writing150.copyIssues(payload),...newsEvidenceIssues({...payload,articleKind:'announcement'}),...M.factAuditIssues(payload)];
+   const issues=[...journalists154.issues(pressWriter,payload),...writing150.copyIssues(payload),...newsEvidenceIssues({...payload,articleKind:'announcement'}),...M.factAuditIssues(payload)];
    if(issues.length)return hold('copy_or_fact_check');
    const review=await made.review();
    if(!review)return hold('missing_block_evidence');
    const assessment=production.assess({review,docs:pair,now,threshold:config.qualityThreshold,copied:pair.some(d=>overlap(d.text,payload.draft))});
-   report.assessments.push({topic,revision:0,journalist:'Lisa',...assessment,findings:[]});
+   report.assessments.push({topic,revision:0,journalist:pressWriter,...assessment,findings:[]});
    if(!assessment.approved)return hold('independent_review');
    Object.assign(payload.editorialChecks,{claimsIndependentlyChecked:true,duplicateChecked:true,languageChecked:true});
    Object.assign(payload,{editorialScore:assessment.score,journalismScore:assessment.scores.journalism,reliabilityScore:assessment.scores.reliability,reviewNotes:'Mediabericht met toeschrijving. Twee bronnen en alle tekstblokken gecontroleerd.',imageRights:'not_needed'});
@@ -3605,7 +3621,11 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
  if(validationOnly)matchDraftFirstRemaining=0;
  let validationCopyProbeRemaining=2;
  for(const {group,job} of runnable){
-  if(processingSlots>=8)break;
+  // Two reserve slots only for non-match news when the normal desk is full.
+  if(processingSlots>=8){
+   if(validationOnly||singlePublication||focusSourceUrl||fixtureFocus||sportmonksOnly||processingSlots>=10)break;
+   if(group.matchRecord||group.clubPreview||group.internationalPreview||group.officialFinalCandidate)continue;
+  }
   if((validationOnly?report.counts.approved:report.published.length)>=limit)break;
   const matchRecord=group.matchRecord;
   const route=matchRecord?report.routes.match:report.routes.news;
@@ -3736,10 +3756,12 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
    const writerInput150=matchRecord?matchGuidance.writerPacket({...matchRecord,verifiedFacts:facts},'',checkpoint.omitStats):{verifiedFacts:facts,articleKind:candidate.kind};
    const assignment154=journalists154.assign(writerInput150);
    let journalist=checkpoint.draft?(checkpoint.journalist154||null):assignment154;
-   const opinion158=candidate.kind==='announcement'&&candidate.primaryAuthority==='club_decision'&&
+   const opinion158=candidate.kind==='announcement'&&(candidate.primaryAuthority==='club_decision'||candidate.primaryAuthority==='association_decision'&&/\b(?:oeuvre award|selectie|opgeroepen)\b/i.test(topic))&&
     !candidate.transferStatus&&!matchRecord&&!focusSourceUrl&&!group.officialFinalCandidate&&!group.officialReactionCandidate&&
     mix158.suitable(facts)&&mix158.due(published,now);
-   const writingLessons=[opinion158?mix158.brief:'',journalists154.brief(assignment154),journalists154.practice(durable.queue.records,assignment154),writing150.guide(writerInput150),
+   report.signals.push({route:matchRecord?'match':'news',topic,outcome:'writer_assignment_159',
+    journalist,opinionRequested:opinion158,resumed:Boolean(checkpoint.draft)});
+   const writingLessons=[candidate.kind==='announcement'?'Gebruik de volledige naam zoals die in de feiten staat. Vermijd een bezits-s achter een persoonsnaam. Schrijf bijvoorbeeld de zoon van, en plaats een werkwoord tussen de naam van de organisatie en de ontvanger.':'',opinion158?mix158.brief:'',journalists154.brief(assignment154),journalists154.practice(durable.queue.records,assignment154),writing150.guide(writerInput150),
     checkpoint.omitStats?'Laat alle statistieken weg. Schrijf uitsluitend aan de hand van doelpunten, de stand en bewezen gevolgen. Gebruik geen woorden als dominant, overwicht, oppermachtig, binnen of later bij doelpunten. Geef de geregistreerde minuten afzonderlijk.':research148.brief(matchRecord,writerInput150.verifiedFacts),recoveryDesk.instructions(durable.queue.records,candidate.kind,job),recoveryDesk.exemplarInstructions(comparison,candidate.kind)].filter(Boolean).join(' ');
    let draft=checkpoint.draft;
    if(!draft&&matchRecord){
@@ -4070,5 +4092,5 @@ function publicationFocus(env=process.env){
  if(pushCommitMessage(env).includes('[scout-registrations]'))return 'scout:registrations';
  return env.FOCUS_SOURCE_URL||pushCommitMessage(env).match(/^Editorial-Source: (https:\/\/\S+)$/m)?.[1];
 }
-if(require.main===module)focusedProductionRun({secret:process.env.HUB_API_SECRET,groqKey:process.env.GROQ_API_KEY,githubToken:process.env.GITHUB_TOKEN,focusSourceUrl:publicationFocus(),singlePublication:pushCommitMessage(process.env).includes('[publish-one]'),discoveryOnly:process.env.EDITORIAL_DISCOVERY_ONLY==='true',validationOnly:process.env.EDITORIAL_VALIDATION_ONLY==='true'}).then(r=>{console.log(JSON.stringify({status:r.status,outcome:r.outcome,model:r.model,modelPolicy:r.modelPolicy,providers:r.providers,providerTrace:r.providerTrace,scoutResearch:r.scoutResearch?{mediaFeeds:r.scoutResearch.mediaFeeds,revision:r.scoutResearch.revision?.afterReview,assessment:r.scoutResearch.review?.assessment}:undefined,queue:r.queue,counts:r.counts,routes:r.routes,multisource:r.sources?.multisource,expansion149:r.sources?.expansion149,tipFeeds149:r.sources?.tipFeeds149,press158:{pairs:r.sources?.pressPairs152,brief:r.sources?.brief152},officialCoverage:{nationsLeague:r.sources?.nationsLeagueNews||null,oranje:r.sources?.officialOranjeNews||null},skipped:r.skipped,sourceErrors:r.sourceErrors,processingErrors:r.processingErrors,signals:r.signals,assessments:r.assessments,focusFacts:r.focusFacts,repeatedProcessing:r.repeatedProcessing,validated:r.validated.map(({topic,score,scores,article})=>({topic,score,scores,headline:article.headline})),published:r.published}));process.exitCode=runExitCode(r);}).catch(e=>{console.error(e.message);process.exitCode=1;});
+if(require.main===module)focusedProductionRun({secret:process.env.HUB_API_SECRET,groqKey:process.env.GROQ_API_KEY,githubToken:process.env.GITHUB_TOKEN,focusSourceUrl:publicationFocus(),singlePublication:pushCommitMessage(process.env).includes('[publish-one]'),discoveryOnly:process.env.EDITORIAL_DISCOVERY_ONLY==='true',validationOnly:process.env.EDITORIAL_VALIDATION_ONLY==='true'}).then(r=>{console.log(JSON.stringify({status:r.status,outcome:r.outcome,model:r.model,modelPolicy:r.modelPolicy,providers:r.providers,providerTrace:r.providerTrace,scoutResearch:r.scoutResearch?{mediaFeeds:r.scoutResearch.mediaFeeds,revision:r.scoutResearch.revision?.afterReview,assessment:r.scoutResearch.review?.assessment}:undefined,queue:r.queue,counts:r.counts,routes:r.routes,multisource:r.sources?.multisource,expansion149:r.sources?.expansion149,tipFeeds149:r.sources?.tipFeeds149,feeds159:r.sources?.media152,press158:{pairs:r.sources?.pressPairs152,brief:r.sources?.brief152},officialCoverage:{nationsLeague:r.sources?.nationsLeagueNews||null,oranje:r.sources?.officialOranjeNews||null},skipped:r.skipped,sourceErrors:r.sourceErrors,processingErrors:r.processingErrors,signals:r.signals,assessments:r.assessments,focusFacts:r.focusFacts,repeatedProcessing:r.repeatedProcessing,validated:r.validated.map(({topic,score,scores,article})=>({topic,score,scores,headline:article.headline})),published:r.published}));process.exitCode=runExitCode(r);}).catch(e=>{console.error(e.message);process.exitCode=1;});
 module.exports={repairPrimarySentenceBoundaries,reopenPrimaryEvidence136,reopenWithAlternateWriter136,europeanDeskPriority,reopenAvailableArtwork117,reopenFreshVerifiedMatchDraft106B,shouldDraftVerifiedMatchBeforeArtwork,shouldValidateMatchCopyWithoutArtwork,matchArtworkPreflight105A,reopenVerifiedDrawTitleholder105B,reopenVerifiedDrawDepth345,reopenVerifiedDrawName344,reopenVerifiedDrawContext343,reopenVerifiedDrawConditional342,reopenVerifiedDrawPlan341,reopenVerifiedDrawCopy339,reopenUefaCompetitionTitle99C5,independentReviewEvidenceLedger,reopenFreshPrimaryStoryAfterFormat99C4,promotionFromRoundup,reopenVerifiedOfficialFinalWriter,reopenTransientOfficialFinal98Y,reopenOfficialFinalQuality98Y,editorialMatchSnapshot,preflightArtwork,shouldDraftBeforeArtwork,reopenVerifiedPreviewArtwork104B,reopenReviewedClubPreview104C,reopenApprovedClubPreviewArtwork104D,reopenVerifiedClubPreviewStyle104E,reopenVerifiedCoachName104F,reopenVerifiedClubDemonym104G,reopenClubPreviewCopyAndRole104H,reopenPreviewStorageFixture104I,reopenVerifiedSourceSentences104J,repairVerifiedClubPreviewForm,deferArtwork,confirmedUefaQualification,retryUefaQualificationExtraction,reopenCompactOranjeReaction98V,reopenInterviewFeedback98V,confirmedFederationCoachReaction,reopenUefaStatusAttributionV98O,reopenUefaNarrativeV98P,scheduleEditorialGroups,retryFederationStorageFailure,reopenReviewedMatchArtworkV71,selectPublicationFixtures,finalizeCheckedRevision,reopenVerifiedHateboerDateV71,reopenUnsupportedDecisionTimeV71,repairUnsupportedDecisionTimestamp,reusableCheckpointPriority,independentReviewRejection,reconcileDeferredPublications,summarizeEditorialFunnel98V,matchGenerationIsCompact,confirmedTrainingCampDeparture,confirmedFederationCoachDeparture,reopenRichSportmonksV132,reopenObservedMatchCopyFailure,preservedOfficialPecEvidence,oneOffVerifiedEditorialDraft,reopenVerifiedManuscriptV109,reopenPolishedManuscriptV110,reopenDuplicateLeadForSpecialistV108,reopenPrematureSkipV107,reopenVerifiedJsonFailureV100,strictRevisionFormat,providerErrorDetails,complete,repairUniqueVerifiedNameTypo,editorialRewriteFeedback,recoverCompleteBodyV91,editorialSourceLinks,recoverCoachCoverageV89,recoverOfficialStatementsV88,recoverVerifiedPhraseRewriteV74,reframeVerifiedClubDecision,recoverIndependentOriginalityV73,recoverFullStoryOverlap,recoverCoachStoryline,verifiedOfficialCoachDecision,verifiedOfficialDisciplinaryDecision,recoverOfficialCoachDecision,recoverLiteralEvidenceRejection,alignPrimaryLiteralFacts,recoverRichVerifiedContext,recoverVerifiedNameRewrite,overlapPhrases,reframeVerifiedStaffPair:(draft,facts,docs)=>reframeVerifiedStaffPair(draft,facts,docs,overlapPhrases),publicationFocus,recoverGeneration,recoverEditorialBrief,recoverMisclassifiedOverlap,reviseDraft,verifyDraft,editorialPriority,nationallyRelevant,primaryAuthority,partnerDocuments,officialPage,sourceText,runExitCode,uploadCover,allowedUrl,plain,extractPage,discoverLinks,validateEvidence,duplicate,overlap,compactSource,pacedGroq,selectModel,evidenceFragments,hydrateEvidence,extractCandidate,run};

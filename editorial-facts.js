@@ -205,7 +205,24 @@
    if(!m||/^\s+(?:[A-ZÀ-Ý]|(?:van|de|der|den|ten|ter)\s+[A-ZÀ-Ý])/u.test(suffix))return false;
    return facts.some(f=>typeof f==='string'&&f.split(/[^\p{L}’'-]+/u).includes(m[1]));
   };
-  const missingNames=[...new Set(nameOccurrences.filter(entry=>{const name=entry.name;return !verifiedNaast(entry)&&!verifiedClubOpening(entry)&&!verifiedCompetitionOpening(entry)&&!grammaticalStatusName(name)&&!verifiedUefaCompetitionLabel(name)&&!verifiedUefaLeagueOpening(name)&&!verifiedStadiumArticle(name)&&!verifiedLeagueAbbreviation(name)&&!competitionPhrasing.test(name)&&!verifiedCompetitionCompound(name)&&!verifiedLeagueCompound(name)&&!verifiedGeographicArticle(name)&&!sentenceStarters.has(name.split(' ')[0])&&!verifiedUefaStatusGrammar(name)&&!verifiedClubDemonym(name)&&!verifiedMatchClubAlias(name)&&!known.includes(normalize(name));}).map(entry=>entry.name))];
+  // Check a Dutch possessive only in a family construction and against a
+  // complete name in one fact. Never strip a final s from a name generally.
+  const verifiedPossessive=({name,suffix})=>{
+   if(!/s$/.test(name)||!/^\s+(?:zoon|dochter|vader|moeder|broer|zus)\b/u.test(suffix))return false;
+   const base=name.slice(0,-1);
+   return facts.some(f=>typeof f==='string'&&(' '+normalize(f)+' ').includes(' '+normalize(base)+' '));
+  };
+  // In an award notice "kent Eredivisie <surname> ... toe" is a verb,
+  // publisher and recipient. Require both the full identity and the award.
+  const verifiedAwardRecipient=({name,suffix})=>{
+   if(publisher!=='Eredivisie'||!/^Eredivisie [A-ZÀ-Ý][\p{Ll}’-]+$/u.test(name)||
+      !/^\s+(?:postuum )?de Eredivisie (?:Oeuvre )?Award toe\b/.test(suffix))return false;
+   const surname=name.slice('Eredivisie '.length);
+   return facts.some(f=>typeof f==='string'&&/\bEredivisie (?:Oeuvre )?Award\b/i.test(f)&&
+    [...f.matchAll(/\b([A-ZÀ-Ý][\p{Ll}’-]+) ([A-ZÀ-Ý][\p{Ll}’-]+)\b/gu)].some(m=>
+     m[2]===surname&&m[1]!=='Eredivisie'&&article.includes(m[0])));
+  };
+  const missingNames=[...new Set(nameOccurrences.filter(entry=>{const name=entry.name;return !verifiedPossessive(entry)&&!verifiedAwardRecipient(entry)&&!verifiedNaast(entry)&&!verifiedClubOpening(entry)&&!verifiedCompetitionOpening(entry)&&!grammaticalStatusName(name)&&!verifiedUefaCompetitionLabel(name)&&!verifiedUefaLeagueOpening(name)&&!verifiedStadiumArticle(name)&&!verifiedLeagueAbbreviation(name)&&!competitionPhrasing.test(name)&&!verifiedCompetitionCompound(name)&&!verifiedLeagueCompound(name)&&!verifiedGeographicArticle(name)&&!sentenceStarters.has(name.split(' ')[0])&&!verifiedUefaStatusGrammar(name)&&!verifiedClubDemonym(name)&&!verifiedMatchClubAlias(name)&&!known.includes(normalize(name));}).map(entry=>entry.name))];
   if(missingNames.length)issues.push('Controleer namen die niet in de aangeleverde feiten staan: '+missingNames.join(', ')+'.');
   const quotations=[...article.matchAll(/[“"]([^”"\n]{10,})[”"]/g)].map(m=>m[1]);
   if(quotations.some(q=>!normalize(evidence).includes(normalize(q))))issues.push('Citaat ontbreekt letterlijk in de gecontroleerde feiten. Controleer de uitspraak en de spreker.');
