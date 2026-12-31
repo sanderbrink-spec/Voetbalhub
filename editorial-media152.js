@@ -39,14 +39,16 @@ async function scan(fetcher,read,now){
 module.exports={feeds,parse,scan};
 
 const norm=s=>String(s||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
-const themes=[/\b(?:trainer|coach|hoofdtrainer|technische staf|assistent|benoemd|head coach|manager|appointed)\b/,/\b(?:transfer|overstap|vertrek|verlaat|vertrekt|tekent|contract|interesse|belangstelling|bieding|bod|versterkt|aangetrokken|huurt|overgenomen|signs|signed|joins|leaves|loan)\b/,/\b(?:blessure|geblesseerd|uitgeschakeld|geblesseerde|injury|herstel)\b/,/\b(?:schorsing|geschorst|suspension)\b/,/\b(?:selectie|opgeroepen|debutant|geselecteerd|opgenomen|squad)\b/];
+const themes=[/\b(?:trainer|coach|hoofdtrainer|keeperstrainer|technisch directeur|technische staf|assistent|benoemd|head coach|manager|appointed)\b/,/\b(?:transfer|overstap|contractverlenging|verlengt|overname|vertrek|verlaat|vertrekt|tekent|contract|interesse|belangstelling|bieding|bod|versterkt|aangetrokken|huurt|overgenomen|signs|signed|joins|leaves|loan)\b/,/\b(?:blessure|geblesseerd|uitgeschakeld|geblesseerde|injury|herstel)\b/,/\b(?:schorsing|geschorst|suspension)\b/,/\b(?:selectie|opgeroepen|debutant|geselecteerd|opgenomen|squad|called up)\b/];
 const risk=/\b(?:gokken|casino|bookmaker|advertentie|misbruik|arrestatie|verdacht|aangifte|mishandeling|verkrachting|overleden|strafzaak|rechtbank|priv[eé]leven|zelfmoord|zelfdoding|matchfixing|moord|gedetineerd|liveblog|prijsvraag|kortingscode|bettingspecial)\b/i;
 function shared(a,b){
- const left=' '+norm(a.text)+' ',right=' '+norm(b.text)+' ';
+ // Titles help find candidates only. prepare() still demands proof in each body.
+ const lead=d=>[d.title,d.text].filter(Boolean).join('. ');
+ const left=' '+norm(lead(a))+' ',right=' '+norm(lead(b))+' ';
  // A coach mentioned in two interviews is not a shared coaching change.
  const staffMove=/\b(?:benoemd|aangesteld|aanstelling|tekent|contract|nieuwe|wordt|vertrekt|opvolger|ontslagen|verlaat|appointed|appoints|new head coach|leaves|sacked|signed|joins)\b/;
  if(!themes.some((t,i)=>t.test(left)&&t.test(right)&&(i!==0||(staffMove.test(left)&&staffMove.test(right)))))return false;
- const names=[a,b].flatMap(d=>[...d.text.matchAll(/\b\p{Lu}[\p{Ll}’'-]{1,}(?: (?:van|de|den|der|ten|ter)){0,2} \p{Lu}[\p{Ll}’'-]{2,}/gu)].map(m=>norm(m[0])));
+ const names=[a,b].flatMap(d=>[...lead(d).matchAll(/\b\p{Lu}[\p{Ll}’'-]{1,}(?: (?:van|de|den|der|ten|ter)){0,2} \p{Lu}[\p{Ll}’'-]{2,}/gu)].map(m=>norm(m[0])));
  return names.some(n=>!(/\b(?:de|het|bij|met|voor|volgens|na|in|op|van|uit|ajax|feyenoord|league|voetbal|international|united|city|real|eredivisie|oranje|madrid|manchester|nederlandse|jong|trainer|zomer|club)\b/.test(n.split(' ')[0])||/\b(?:league|united|city|madrid|international)\b/.test(n))&&left.includes(' '+n+' ')&&right.includes(' '+n+' '));
 }
 function pairs(items,official,now,published=[]){
