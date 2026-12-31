@@ -1,9 +1,623 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-30T13:33:07.839Z",
-  "count": 55,
-  "sha256": "d3957741f14a930713990491f30f724502fdd210330a1e7f40d1365f0ecddaf9",
+  "generatedAt": "2026-12-31T21:03:40.446Z",
+  "count": 58,
+  "sha256": "8081ed5a6aba6cebab89b16e7c41ac9a9164dcf9bc0ee15ad6a80bc14bb9aa42",
   "articles": [
+    {
+      "id": "157e4abd-71ef-5a41-a921-462393e55e67",
+      "matchId": "sm-19722027",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Feline · AI-journalist bij Veldio",
+      "journalistId": "feline",
+      "specialism": "Eredivisie",
+      "headline": "Chelsea wint overtuigend bij Ipswich en klimt naar zevende plaats",
+      "standfirst": "Chelsea verslaat Ipswich Town met 0-4 in de Premier League en verstevigt zo de zevende plek in de ranglijst.",
+      "body": [
+        "Moisés Caicedo opende de score voor Chelsea in de 37e minuut, waarmee hij de ruststand op 0-1 bracht tegen Ipswich Town.",
+        "Vijf minuten na rust verdubbelde Moisés Caicedo zijn doelpuntentotaal met een treffer in de 50e minuut. Morgan Rogers maakte in de 78e minuut de 0-3 en João Pedro sloot de wedstrijd af met een doelpunt in de 83e minuut.",
+        "Ipswich Town staat na deze nederlaag op de laatste plaats in de Premier League met 13 punten uit 18 wedstrijden. Chelsea klimt naar de zevende positie met 29 punten. Een eerdere ontmoeting tussen beide clubs eindigde in een 2-2 gelijkspel. Emanuel Esseh Emegha ontbrak bij Chelsea vanwege een blessure."
+      ],
+      "why_it_matters": "",
+      "category": "Premier League",
+      "publishedAt": "2026-12-31T21:03:37.766Z",
+      "match": {
+        "homeTeam": "Ipswich Town",
+        "awayTeam": "Chelsea",
+        "homeScore": 0,
+        "awayScore": 4,
+        "playedAt": "2026-12-30",
+        "date": "2026-12-30T20:15:00.000Z",
+        "status": "FT",
+        "venue": {
+          "id": 504,
+          "name": "Portman Road Stadium",
+          "latitude": 52.05498,
+          "longitude": 1.14507
+        },
+        "venueId": 504,
+        "venueName": "Portman Road Stadium"
+      },
+      "verifiedFacts": [
+        "Ipswich Town – Chelsea eindigde in 0-4.",
+        "Premier League, speelronde 18, gespeeld op 2026-12-30.",
+        "Ruststand 0-1.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 37 een doelpunt van Moisés Caicedo, waarna de stand 0-1 was. De Sportmonks-participantregistratie koppelt Moisés Caicedo als doelpuntenmaker aan Chelsea.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 50 een doelpunt van Moisés Caicedo, waarna de stand 0-2 was. De Sportmonks-participantregistratie koppelt Moisés Caicedo als doelpuntenmaker aan Chelsea.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 78 een doelpunt van Morgan Rogers, waarna de stand 0-3 was. De Sportmonks-participantregistratie koppelt Morgan Rogers als doelpuntenmaker aan Chelsea.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 83 een doelpunt van João Pedro, waarna de stand 0-4 was. De Sportmonks-participantregistratie koppelt João Pedro als doelpuntenmaker aan Chelsea.",
+        "Sportmonks registreerde voor Ipswich Town 4 en voor Chelsea 22 bij schoten.",
+        "Sportmonks registreerde voor Ipswich Town 1 en voor Chelsea 13 bij schoten op doel.",
+        "Sportmonks registreerde voor Ipswich Town 1 en voor Chelsea 8 bij hoekschoppen.",
+        "Sportmonks registreerde voor Ipswich Town 35% en voor Chelsea 65% bij balbezit.",
+        "Volgens de Sportmonks-contextregistratie: Ipswich Town staat in de ranglijst van speelronde 18 van de Premier League op plaats 20 met 13 punten.",
+        "Volgens de Sportmonks-contextregistratie: Chelsea staat in de ranglijst van speelronde 18 van de Premier League op plaats 7 met 29 punten.",
+        "Volgens de Sportmonks-contextregistratie: De geregistreerde beginformaties waren 4-2-3-1 voor Ipswich Town en 4-2-3-1 voor Chelsea. Dit bewijst geen tactische oorzaak of wedstrijdverloop.",
+        "Volgens de Sportmonks-analysegegevens: Op 2025-04-13 eindigde een eerdere ontmoeting tussen Chelsea en Ipswich Town in 2-2 in de Premier League.",
+        "Volgens de Sportmonks-afwezigheidsregistratie: Emanuel Esseh Emegha van Chelsea stond bij deze wedstrijd als afwezig geregistreerd wegens een blessure."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "factSourceIndexes": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/stadium116-ipswich-report-night.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "assetSha256": "475791e8e8d38f137cb0d8fb7e579d65c0027ff05a0e3056b9d22c097f333f88",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [
+          "Ipswich Town",
+          "*"
+        ],
+        "imageKind": "report",
+        "stadiumOccupancy": "full",
+        "stadiumIdentity": "home:ipswichtown",
+        "homeClubReusable": true,
+        "imageIdentity": "3af31a74644731524ad3757e115da1cabab8341d405023756bd782cada2092a5",
+        "generated": true,
+        "qualityTier": "contextual-illustration",
+        "visualQualityScore": 8.8,
+        "visualQualityStatus": "premium-reviewed"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "a7a2c338efe9ccb7b20faa317c84c3f5178498a403e6d923f28fefba23338c1e",
+      "imageAssetId": "stadium116-ipswich-report-night",
+      "imageCaption": "AI-illustratie van Portman Road voor Veldio.",
+      "imageVariants": [
+        {
+          "id": "stadium116-ipswich-report-night",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/stadium116-ipswich-report-night.webp",
+          "caption": "AI-illustratie van Portman Road voor Veldio.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "assetSha256": "475791e8e8d38f137cb0d8fb7e579d65c0027ff05a0e3056b9d22c097f333f88",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [
+              "Ipswich Town",
+              "*"
+            ],
+            "imageKind": "report",
+            "stadiumOccupancy": "full",
+            "stadiumIdentity": "home:ipswichtown",
+            "homeClubReusable": true,
+            "imageIdentity": "3af31a74644731524ad3757e115da1cabab8341d405023756bd782cada2092a5",
+            "generated": true,
+            "qualityTier": "contextual-illustration",
+            "visualQualityScore": 8.8,
+            "visualQualityStatus": "premium-reviewed"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-ipswich-report-night",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Ipswich Town",
+            "Chelsea"
+          ],
+          "fixtureId": "sm-19722027",
+          "competition": "Premier League",
+          "fixtureStatus": "FT",
+          "lighting": "night",
+          "daypart": "night",
+          "venueName": "Portman Road Stadium",
+          "venueId": 504,
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "venue:504",
+          "imageIdentity": "3af31a74644731524ad3757e115da1cabab8341d405023756bd782cada2092a5"
+        },
+        "reason": "ordered-fixture"
+      },
+      "feedState": "current"
+    },
+    {
+      "id": "7462038c-5605-553f-a640-13604dbfc14c",
+      "matchId": "sm-19722026",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Feline · AI-journalist bij Veldio",
+      "journalistId": "feline",
+      "specialism": "Eredivisie",
+      "headline": "Rashford en Fernandes bezorgen Manchester United zege op Sunderland",
+      "standfirst": "Manchester United verslaat Sunderland met 2-0 dankzij vroege en late doelpunten van Marcus Rashford en Bruno Fernandes in speelronde 18 van de Premier League.",
+      "body": [
+        "Marcus Rashford opende al in de tweede minuut de score voor Manchester United met een doelpunt dat de toon zette voor de rest van de wedstrijd. Manchester United behield de voorsprong tot de rust en stond daarmee op 1-0 tegen Sunderland.",
+        "Bruno Fernandes miste een strafschop in de 25e minuut, maar maakte dat goed met een doelpunt in de 67e minuut dat de eindstand op 2-0 bracht. Dit doelpunt gaf Manchester United meer zekerheid in de wedstrijd.",
+        "Manchester United staat na deze zege op de 15e plaats in de Premier League met 17 punten, terwijl Sunderland op de 16e plaats blijft staan met eveneens 17 punten. Omar Federico Alderete Fernández ontbrak bij Sunderland vanwege een blessure."
+      ],
+      "why_it_matters": "",
+      "category": "Premier League",
+      "publishedAt": "2026-12-31T19:52:19.194Z",
+      "match": {
+        "homeTeam": "Manchester United",
+        "awayTeam": "Sunderland",
+        "homeScore": 2,
+        "awayScore": 0,
+        "playedAt": "2026-12-30",
+        "date": "2026-12-30T19:30:00.000Z",
+        "status": "FT",
+        "venue": {
+          "id": 206,
+          "name": "Old Trafford",
+          "latitude": 53.463056,
+          "longitude": -2.291389
+        },
+        "venueId": 206,
+        "venueName": "Old Trafford"
+      },
+      "verifiedFacts": [
+        "Manchester United – Sunderland eindigde in 2-0.",
+        "Premier League, speelronde 18, gespeeld op 2026-12-30.",
+        "Ruststand 1-0.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 2 een doelpunt van Marcus Rashford, waarna de stand 1-0 was. De Sportmonks-participantregistratie koppelt Marcus Rashford als doelpuntenmaker aan Manchester United.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 67 een doelpunt van Bruno Fernandes, waarna de stand 2-0 was. De Sportmonks-participantregistratie koppelt Bruno Fernandes als doelpuntenmaker aan Manchester United.",
+        "Volgens de Sportmonks-wedstrijdregistratie miste Bruno Fernandes een strafschop in minuut 25.",
+        "Sportmonks registreerde voor Manchester United 9 en voor Sunderland 6 bij schoten.",
+        "Sportmonks registreerde voor Manchester United 4 en voor Sunderland 0 bij schoten op doel.",
+        "Sportmonks registreerde voor Manchester United 1 en voor Sunderland 5 bij hoekschoppen.",
+        "Sportmonks registreerde voor Manchester United 59% en voor Sunderland 41% bij balbezit.",
+        "Volgens de Sportmonks-contextregistratie: Manchester United staat in de ranglijst van speelronde 18 van de Premier League op plaats 15 met 17 punten.",
+        "Volgens de Sportmonks-contextregistratie: Sunderland staat in de ranglijst van speelronde 18 van de Premier League op plaats 16 met 17 punten.",
+        "Volgens de Sportmonks-contextregistratie: De geregistreerde beginformaties waren 4-2-3-1 voor Manchester United en 3-4-2-1 voor Sunderland. Dit bewijst geen tactische oorzaak of wedstrijdverloop.",
+        "Volgens de Sportmonks-afwezigheidsregistratie: Omar Federico Alderete Fernández van Sunderland stond bij deze wedstrijd als afwezig geregistreerd wegens een blessure."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "factSourceIndexes": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/stadium116-manunited-report-night.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "assetSha256": "8daad16fce4ae5d786cbf9dbd89f440b27e1e215b92e9853bca4f90bb98d3a97",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [
+          "Manchester United",
+          "*"
+        ],
+        "imageKind": "report",
+        "stadiumOccupancy": "full",
+        "stadiumIdentity": "home:manchesterunited",
+        "homeClubReusable": true,
+        "imageIdentity": "8a60a20d6b5c2ae3bdd4f439b0c39893b47bc5e1196be4511c803e1345a7b3f4",
+        "generated": true,
+        "qualityTier": "contextual-illustration",
+        "visualQualityScore": 8.9,
+        "visualQualityStatus": "premium-reviewed"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "9603cab76d00dc3d3f0537e0e205d54b3c71e84fe936098f4055e2904c76dd68",
+      "imageAssetId": "stadium116-manunited-report-night",
+      "imageCaption": "AI-illustratie van Old Trafford voor Veldio.",
+      "imageVariants": [
+        {
+          "id": "stadium116-manunited-report-night",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/stadium116-manunited-report-night.webp",
+          "caption": "AI-illustratie van Old Trafford voor Veldio.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "assetSha256": "8daad16fce4ae5d786cbf9dbd89f440b27e1e215b92e9853bca4f90bb98d3a97",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [
+              "Manchester United",
+              "*"
+            ],
+            "imageKind": "report",
+            "stadiumOccupancy": "full",
+            "stadiumIdentity": "home:manchesterunited",
+            "homeClubReusable": true,
+            "imageIdentity": "8a60a20d6b5c2ae3bdd4f439b0c39893b47bc5e1196be4511c803e1345a7b3f4",
+            "generated": true,
+            "qualityTier": "contextual-illustration",
+            "visualQualityScore": 8.9,
+            "visualQualityStatus": "premium-reviewed"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-manunited-report-night",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Manchester United",
+            "Sunderland"
+          ],
+          "fixtureId": "sm-19722026",
+          "competition": "Premier League",
+          "fixtureStatus": "FT",
+          "lighting": "night",
+          "daypart": "night",
+          "venueName": "Old Trafford",
+          "venueId": 206,
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "venue:206",
+          "imageIdentity": "8a60a20d6b5c2ae3bdd4f439b0c39893b47bc5e1196be4511c803e1345a7b3f4"
+        },
+        "reason": "ordered-fixture"
+      },
+      "feedState": "current"
+    },
+    {
+      "id": "27f74996-9269-5572-a3be-66fd55308e62",
+      "matchId": "sm-19722032",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Feline · AI-journalist bij Veldio",
+      "journalistId": "feline",
+      "specialism": "Eredivisie",
+      "headline": "Brentford wint bij Coventry en verstevigt zesde plaats",
+      "standfirst": "Brentford verslaat Coventry City met 1-3 in de Premier League en behoudt zo de zesde plek in de ranglijst na speelronde 18.",
+      "body": [
+        "Jaidon Anthony opende de score voor Brentford al in de vijfde minuut, waarmee de bezoekers vroeg op voorsprong kwamen. Coventry City reageerde in de 27e minuut via Jack Rudoni met de gelijkmaker. Nog voor de rust zette Igor Thiago Brentford met een benutte strafschop weer op voorsprong, waardoor het 1-2 stond bij de pauze.",
+        "In de tweede helft kreeg Brentford een numeriek voordeel toen Frank Onyeka van Coventry City in de 66e minuut zijn tweede gele kaart ontving en moest vertrekken. Fábio Carvalho maakte in de 87e minuut het derde doelpunt voor Brentford, waarmee de eindstand op 1-3 kwam.",
+        "Coventry City blijft met 16 punten op de zeventiende plaats staan, terwijl Brentford met 29 punten op de zesde plek blijft. Beide teams misten een belangrijke speler door blessures: Taiwo Michael Awoniyi bij Coventry en Aaron Hickey bij Brentford. De beginformaties waren voor beide teams 4-2-3-1."
+      ],
+      "why_it_matters": "",
+      "category": "Premier League",
+      "publishedAt": "2026-12-31T19:50:34.169Z",
+      "match": {
+        "homeTeam": "Coventry City",
+        "awayTeam": "Brentford",
+        "homeScore": 1,
+        "awayScore": 3,
+        "playedAt": "2026-12-30",
+        "date": "2026-12-30T19:30:00.000Z",
+        "status": "FT",
+        "venue": {
+          "id": 270,
+          "name": "The Coventry Building Society Arena",
+          "latitude": 52.44836,
+          "longitude": -1.49664
+        },
+        "venueId": 270,
+        "venueName": "The Coventry Building Society Arena"
+      },
+      "verifiedFacts": [
+        "Coventry City – Brentford eindigde in 1-3.",
+        "Premier League, speelronde 18, gespeeld op 2026-12-30.",
+        "Ruststand 1-2.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 5 een doelpunt van Jaidon Anthony, waarna de stand 0-1 was. De Sportmonks-participantregistratie koppelt Jaidon Anthony als doelpuntenmaker aan Brentford.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 27 een doelpunt van Jack Rudoni, waarna de stand 1-1 was. De Sportmonks-participantregistratie koppelt Jack Rudoni als doelpuntenmaker aan Coventry City.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 45 een benutte strafschop van Igor Thiago, waarna de stand 1-2 was. De Sportmonks-participantregistratie koppelt Igor Thiago als doelpuntenmaker aan Brentford.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 87 een doelpunt van Fábio Carvalho, waarna de stand 1-3 was. De Sportmonks-participantregistratie koppelt Fábio Carvalho als doelpuntenmaker aan Brentford.",
+        "Volgens de Sportmonks-wedstrijdregistratie kreeg Frank Onyeka een tweede gele kaart in minuut 66.",
+        "Sportmonks registreerde voor Coventry City 14 en voor Brentford 17 bij schoten.",
+        "Sportmonks registreerde voor Coventry City 5 en voor Brentford 8 bij schoten op doel.",
+        "Sportmonks registreerde voor Coventry City 2 en voor Brentford 9 bij hoekschoppen.",
+        "Sportmonks registreerde voor Coventry City 29% en voor Brentford 71% bij balbezit.",
+        "Volgens de Sportmonks-contextregistratie: Coventry City staat in de ranglijst van speelronde 18 van de Premier League op plaats 17 met 16 punten.",
+        "Volgens de Sportmonks-contextregistratie: Brentford staat in de ranglijst van speelronde 18 van de Premier League op plaats 6 met 29 punten.",
+        "Volgens de Sportmonks-contextregistratie: De geregistreerde beginformaties waren 4-2-3-1 voor Coventry City en 4-2-3-1 voor Brentford. Dit bewijst geen tactische oorzaak of wedstrijdverloop.",
+        "Volgens de Sportmonks-afwezigheidsregistratie: Taiwo Michael Awoniyi van Coventry City stond bij deze wedstrijd als afwezig geregistreerd wegens een blessure.",
+        "Volgens de Sportmonks-afwezigheidsregistratie: Aaron Hickey van Brentford stond bij deze wedstrijd als afwezig geregistreerd wegens een blessure."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "factSourceIndexes": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/stadium116-coventry-report-night.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "assetSha256": "249f9ba8861034c182dc92980f5c1ae5780bb77a0d9fda4addcdea744d07c29a",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [
+          "Coventry City",
+          "*"
+        ],
+        "imageKind": "report",
+        "stadiumOccupancy": "full",
+        "stadiumIdentity": "home:coventrycity",
+        "homeClubReusable": true,
+        "imageIdentity": "c2fa799bd2f076ac89e3e173a2d24e04f037569d1d2a480f659aa7d3917da40e",
+        "generated": true,
+        "qualityTier": "contextual-illustration",
+        "visualQualityScore": 8.9,
+        "visualQualityStatus": "premium-reviewed"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "87ca768352d7a6658be7db3a68d8128cf427375b337757738e761ea025a3b4ce",
+      "imageAssetId": "stadium116-coventry-report-night",
+      "imageCaption": "AI-illustratie van Coventry Building Society Arena voor Veldio.",
+      "imageVariants": [
+        {
+          "id": "stadium116-coventry-report-night",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/stadium116-coventry-report-night.webp",
+          "caption": "AI-illustratie van Coventry Building Society Arena voor Veldio.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "assetSha256": "249f9ba8861034c182dc92980f5c1ae5780bb77a0d9fda4addcdea744d07c29a",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [
+              "Coventry City",
+              "*"
+            ],
+            "imageKind": "report",
+            "stadiumOccupancy": "full",
+            "stadiumIdentity": "home:coventrycity",
+            "homeClubReusable": true,
+            "imageIdentity": "c2fa799bd2f076ac89e3e173a2d24e04f037569d1d2a480f659aa7d3917da40e",
+            "generated": true,
+            "qualityTier": "contextual-illustration",
+            "visualQualityScore": 8.9,
+            "visualQualityStatus": "premium-reviewed"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-coventry-report-night",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Coventry City",
+            "Brentford"
+          ],
+          "fixtureId": "sm-19722032",
+          "competition": "Premier League",
+          "fixtureStatus": "FT",
+          "lighting": "night",
+          "daypart": "night",
+          "venueName": "The Coventry Building Society Arena",
+          "venueId": 270,
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "venue:270",
+          "imageIdentity": "c2fa799bd2f076ac89e3e173a2d24e04f037569d1d2a480f659aa7d3917da40e"
+        },
+        "reason": "ordered-fixture"
+      },
+      "feedState": "current"
+    },
     {
       "id": "00096b81-6dfc-4c61-9217-a1aa59d0c67b",
       "articleKind": "announcement",
@@ -2283,7 +2897,7 @@
         "duplicateChecked": true,
         "languageChecked": true
       },
-      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/stadium116-coventry-report-night.webp",
       "imageSource": "Veldio · illustratie",
       "imageCredit": "Veldio",
       "imageRights": "cleared",
@@ -2291,27 +2905,35 @@
         "method": "approved-library49",
         "mode": "approved-library",
         "pipelineVersion": 49,
-        "neutralFootballIllustration": true,
-        "imageIdentity": "e70a295fc30dcf6518caab035e239a1dda0d333d75a47eccc4583096d1167a8b",
-        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "assetSha256": "249f9ba8861034c182dc92980f5c1ae5780bb77a0d9fda4addcdea744d07c29a",
         "kitVerified": true,
         "playerIdentityVerified": true,
         "aiDisclosureVerified": true,
-        "clubs": [],
+        "clubs": [
+          "Coventry City",
+          "*"
+        ],
+        "imageKind": "report",
+        "stadiumOccupancy": "full",
+        "stadiumIdentity": "home:coventrycity",
+        "homeClubReusable": true,
+        "imageIdentity": "e70a295fc30dcf6518caab035e239a1dda0d333d75a47eccc4583096d1167a8b",
         "generated": true,
-        "qualityTier": "contextual-illustration"
+        "qualityTier": "contextual-illustration",
+        "visualQualityScore": 8.9,
+        "visualQualityStatus": "premium-reviewed"
       },
       "autoPublish": false,
       "journalismScore": 85,
       "reliabilityScore": 100,
       "exemplarReviewHash": "4c6eff4dbe00d33efbd852ef7a65bf714384a997636c79d36d04df223870223f",
-      "imageAssetId": "stadium116-neutral-football",
-      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageAssetId": "stadium116-coventry-report-night",
+      "imageCaption": "AI-illustratie van Coventry Building Society Arena voor Veldio.",
       "imageVariants": [
         {
-          "id": "stadium116-neutral-football",
-          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
-          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "id": "stadium116-coventry-report-night",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/stadium116-coventry-report-night.webp",
+          "caption": "AI-illustratie van Coventry Building Society Arena voor Veldio.",
           "credit": "Veldio",
           "source": "Veldio · illustratie",
           "rights": "cleared",
@@ -2319,15 +2941,23 @@
             "method": "approved-library49",
             "mode": "approved-library",
             "pipelineVersion": 49,
-            "neutralFootballIllustration": true,
-            "imageIdentity": "e70a295fc30dcf6518caab035e239a1dda0d333d75a47eccc4583096d1167a8b",
-            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "assetSha256": "249f9ba8861034c182dc92980f5c1ae5780bb77a0d9fda4addcdea744d07c29a",
             "kitVerified": true,
             "playerIdentityVerified": true,
             "aiDisclosureVerified": true,
-            "clubs": [],
+            "clubs": [
+              "Coventry City",
+              "*"
+            ],
+            "imageKind": "report",
+            "stadiumOccupancy": "full",
+            "stadiumIdentity": "home:coventrycity",
+            "homeClubReusable": true,
+            "imageIdentity": "e70a295fc30dcf6518caab035e239a1dda0d333d75a47eccc4583096d1167a8b",
             "generated": true,
-            "qualityTier": "contextual-illustration"
+            "qualityTier": "contextual-illustration",
+            "visualQualityScore": 8.9,
+            "visualQualityStatus": "premium-reviewed"
           }
         }
       ],
@@ -2335,7 +2965,7 @@
         "method": "approved-article-v69",
         "count": 1,
         "maximum": 6,
-        "selectedId": "stadium116-neutral-football",
+        "selectedId": "stadium116-coventry-report-night",
         "context": {
           "category": "report",
           "clubs": [
@@ -2354,7 +2984,7 @@
           "stadiumIdentity": "venue:270",
           "imageIdentity": "e70a295fc30dcf6518caab035e239a1dda0d333d75a47eccc4583096d1167a8b"
         },
-        "reason": "approved-neutral-football"
+        "reason": "ordered-fixture"
       },
       "feedState": "current"
     },
