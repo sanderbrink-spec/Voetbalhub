@@ -4,7 +4,7 @@
 const feeds=[
  {id:'bbc',url:'https://feeds.bbci.co.uk/sport/football/rss.xml',host:/^(?:www\.)?bbc\.(?:co\.uk|com)$/,path:/^\/sport\/football\/(?:articles\/[a-z0-9]+|\d+)\/?$/},
  {id:'nu',url:'https://www.nu.nl/rss/Voetbal',host:/^(?:www\.)?nu\.nl$/,path:/^\/(?:voetbal|sport|sport-overig)\/\d+\/[^/]+\.html$/},
- {id:'nos',url:'https://feeds.nos.nl/nosvoetbal',host:/^(?:www\.)?nos\.nl$/,path:/^\/(?:sport\/)?artikel\/\d+-[^/]+\/?$/},
+ {id:'nos',url:'https://feeds.nos.nl/nosvoetbal',host:/^(?:www\.)?nos\.nl$/,path:/^\/(?:(?:sport\/)?artikel\/\d+(?:-[^/]+)?|l\/\d+)\/?$/},
  {id:'guardian',url:'https://www.theguardian.com/football/rss',host:/^www\.theguardian\.com$/,path:/^\/football\/\d{4}\/[a-z]{3}\/\d{2}\/[^/]+\/?$/},
  {id:'sky',url:'https://www.skysports.com/rss/12040',host:/^www\.skysports\.com$/,path:/^\/football\/news\/\d+\/\d+\/[^/]+\/?$/}
 ];

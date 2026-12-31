@@ -352,7 +352,7 @@ function addScoringSource(groups,doc,event){
 function nationallyRelevant(doc,scoring=internationalScoring(doc)){
  const title=normalize(doc.title||'');
  const body=normalize((doc.text||'').slice(0,1600));
- if(!title||!body)return false;
+ if(!title||!body||mix158.gallery(doc.title))return false;
  if(confirmedLeagueRescheduling(doc))return true;
  // KKD is exceptional coverage only, never routine previews or match listings.
  if(/\b(kkd|keuken kampioen divisie|eerste divisie)\b/.test(title)&&!/\b(promotie|degradatie|kampioen|kampioenschap|titel|ontslag|hoofdtrainer|trainerswissel|fraude|faillissement|knvb|licentie|record)\b/.test(title))return false;
@@ -3002,7 +3002,16 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
  const pressPairs=!focusSourceUrl&&!sportmonksOnly&&pressItems.length?
   media152.pairs(pressItems,discovered.filter(d=>articleUrl(d.url,config.newsIndexes)&&allowedUrl(d.url)),now,validationOnly?[]:published):[];
  if(pressItems.length)report.sources.pressPairs152=pressPairs.length;
+ // Also screen material reloaded directly from the durable queue.
+ for(let i=groups.length-1;i>=0;i--){
+  const g=groups[i];
+  if(!g.matchRecord&&!g.clubPreview&&!g.internationalPreview&&mix158.gallery(g[0]?.title)){
+   groups.splice(i,1);
+   report.signals.push({route:'news',topic:g[0].title,outcome:'gallery_excluded_159'});
+  }
+ }
  const scheduled=scheduleEditorialGroups(groups,matchGroups,{sportmonksOnly});
+ report.sources.research159=mix158.research(scheduled,journalists154.assign);
  report.selectionMix=selectionMix(scheduled);
  if(sportmonksOnly){
   report.testScope='verified_sportmonks_match_reports_only';
@@ -3603,7 +3612,12 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
   }finally{await durable.save();}
  }
  if(validationOnly||!jobs.size)await pressBrief152();
- else if(pressPairs.length&&!singlePublication)await pressBrief152(true);
+ else if(pressPairs.length&&!singlePublication){
+  // A pair costs two calls before review. Protect finishable stories first.
+  const budget=capacity153.snapshot(router);
+  const room=!budget.length||budget.some(s=>!s.blockedUntil&&s.tokensLeft>=18000&&s.requestsLeft>=5);
+  if(room&&!Array.from(jobs.values()).some(({group,job})=>reusableCheckpointPriority(job,group,secret,now)))await pressBrief152(true);
+ }
  if(!jobs.size)return report;
  const model=config.model;
  report.model=model;
@@ -3616,6 +3630,16 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
  const desk=validationOnly||sportmonksOnly||focusSourceUrl||fixtureFocus?plan158:mix158.balance(plan158);
  report.autonomousDesk={version:120,decisions:desk.decisions};
  const runnable=validationOnly===true?desk151.sampleOrder(desk.runnable):desk.runnable;
+ if(!validationOnly&&!focusSourceUrl&&!sportmonksOnly&&!fixtureFocus){
+  const decisions=new Map(runnable.map(({job},i)=>[job,desk.decisions[i]]));
+  const rank=new Map(runnable.map(({job,group},i)=>[job,desk.decisions[i]?.reason==='imminent_verified_preview'?6:
+    reusableCheckpointPriority(job,group,secret,now)*2+(group.matchRecord?0:1)]));
+  // Stable within each priority. Keep the existing mix for all fresh jobs.
+  const weight=item=>rank.get(item.job)>1?rank.get(item.job):0;
+  runnable.sort((a,b)=>weight(b)-weight(a));
+  report.autonomousDesk.decisions=runnable.slice(0,20).map(({job})=>decisions.get(job)).filter(Boolean);
+  report.sources.writerBudget159=capacity153.snapshot(router);
+ }
  let processingSlots=0;
  let matchDraftFirstRemaining=2;
  if(validationOnly)matchDraftFirstRemaining=0;
@@ -4092,5 +4116,5 @@ function publicationFocus(env=process.env){
  if(pushCommitMessage(env).includes('[scout-registrations]'))return 'scout:registrations';
  return env.FOCUS_SOURCE_URL||pushCommitMessage(env).match(/^Editorial-Source: (https:\/\/\S+)$/m)?.[1];
 }
-if(require.main===module)focusedProductionRun({secret:process.env.HUB_API_SECRET,groqKey:process.env.GROQ_API_KEY,githubToken:process.env.GITHUB_TOKEN,focusSourceUrl:publicationFocus(),singlePublication:pushCommitMessage(process.env).includes('[publish-one]'),discoveryOnly:process.env.EDITORIAL_DISCOVERY_ONLY==='true',validationOnly:process.env.EDITORIAL_VALIDATION_ONLY==='true'}).then(r=>{console.log(JSON.stringify({status:r.status,outcome:r.outcome,model:r.model,modelPolicy:r.modelPolicy,providers:r.providers,providerTrace:r.providerTrace,scoutResearch:r.scoutResearch?{mediaFeeds:r.scoutResearch.mediaFeeds,revision:r.scoutResearch.revision?.afterReview,assessment:r.scoutResearch.review?.assessment}:undefined,queue:r.queue,counts:r.counts,routes:r.routes,multisource:r.sources?.multisource,expansion149:r.sources?.expansion149,tipFeeds149:r.sources?.tipFeeds149,feeds159:r.sources?.media152,press158:{pairs:r.sources?.pressPairs152,brief:r.sources?.brief152},officialCoverage:{nationsLeague:r.sources?.nationsLeagueNews||null,oranje:r.sources?.officialOranjeNews||null},skipped:r.skipped,sourceErrors:r.sourceErrors,processingErrors:r.processingErrors,signals:r.signals,assessments:r.assessments,focusFacts:r.focusFacts,repeatedProcessing:r.repeatedProcessing,validated:r.validated.map(({topic,score,scores,article})=>({topic,score,scores,headline:article.headline})),published:r.published}));process.exitCode=runExitCode(r);}).catch(e=>{console.error(e.message);process.exitCode=1;});
+if(require.main===module)focusedProductionRun({secret:process.env.HUB_API_SECRET,groqKey:process.env.GROQ_API_KEY,githubToken:process.env.GITHUB_TOKEN,focusSourceUrl:publicationFocus(),singlePublication:pushCommitMessage(process.env).includes('[publish-one]'),discoveryOnly:process.env.EDITORIAL_DISCOVERY_ONLY==='true',validationOnly:process.env.EDITORIAL_VALIDATION_ONLY==='true'}).then(r=>{console.log(JSON.stringify({status:r.status,outcome:r.outcome,model:r.model,modelPolicy:r.modelPolicy,providers:r.providers,providerTrace:r.providerTrace,scoutResearch:r.scoutResearch?{mediaFeeds:r.scoutResearch.mediaFeeds,revision:r.scoutResearch.revision?.afterReview,assessment:r.scoutResearch.review?.assessment}:undefined,queue:r.queue,counts:r.counts,routes:r.routes,multisource:r.sources?.multisource,expansion149:r.sources?.expansion149,tipFeeds149:r.sources?.tipFeeds149,feeds159:r.sources?.media152,research159:r.sources?.research159,budget159:r.sources?.writerBudget159,press158:{pairs:r.sources?.pressPairs152,brief:r.sources?.brief152},officialCoverage:{nationsLeague:r.sources?.nationsLeagueNews||null,oranje:r.sources?.officialOranjeNews||null},skipped:r.skipped,sourceErrors:r.sourceErrors,processingErrors:r.processingErrors,signals:r.signals,assessments:r.assessments,focusFacts:r.focusFacts,repeatedProcessing:r.repeatedProcessing,validated:r.validated.map(({topic,score,scores,article})=>({topic,score,scores,headline:article.headline})),published:r.published}));process.exitCode=runExitCode(r);}).catch(e=>{console.error(e.message);process.exitCode=1;});
 module.exports={repairPrimarySentenceBoundaries,reopenPrimaryEvidence136,reopenWithAlternateWriter136,europeanDeskPriority,reopenAvailableArtwork117,reopenFreshVerifiedMatchDraft106B,shouldDraftVerifiedMatchBeforeArtwork,shouldValidateMatchCopyWithoutArtwork,matchArtworkPreflight105A,reopenVerifiedDrawTitleholder105B,reopenVerifiedDrawDepth345,reopenVerifiedDrawName344,reopenVerifiedDrawContext343,reopenVerifiedDrawConditional342,reopenVerifiedDrawPlan341,reopenVerifiedDrawCopy339,reopenUefaCompetitionTitle99C5,independentReviewEvidenceLedger,reopenFreshPrimaryStoryAfterFormat99C4,promotionFromRoundup,reopenVerifiedOfficialFinalWriter,reopenTransientOfficialFinal98Y,reopenOfficialFinalQuality98Y,editorialMatchSnapshot,preflightArtwork,shouldDraftBeforeArtwork,reopenVerifiedPreviewArtwork104B,reopenReviewedClubPreview104C,reopenApprovedClubPreviewArtwork104D,reopenVerifiedClubPreviewStyle104E,reopenVerifiedCoachName104F,reopenVerifiedClubDemonym104G,reopenClubPreviewCopyAndRole104H,reopenPreviewStorageFixture104I,reopenVerifiedSourceSentences104J,repairVerifiedClubPreviewForm,deferArtwork,confirmedUefaQualification,retryUefaQualificationExtraction,reopenCompactOranjeReaction98V,reopenInterviewFeedback98V,confirmedFederationCoachReaction,reopenUefaStatusAttributionV98O,reopenUefaNarrativeV98P,scheduleEditorialGroups,retryFederationStorageFailure,reopenReviewedMatchArtworkV71,selectPublicationFixtures,finalizeCheckedRevision,reopenVerifiedHateboerDateV71,reopenUnsupportedDecisionTimeV71,repairUnsupportedDecisionTimestamp,reusableCheckpointPriority,independentReviewRejection,reconcileDeferredPublications,summarizeEditorialFunnel98V,matchGenerationIsCompact,confirmedTrainingCampDeparture,confirmedFederationCoachDeparture,reopenRichSportmonksV132,reopenObservedMatchCopyFailure,preservedOfficialPecEvidence,oneOffVerifiedEditorialDraft,reopenVerifiedManuscriptV109,reopenPolishedManuscriptV110,reopenDuplicateLeadForSpecialistV108,reopenPrematureSkipV107,reopenVerifiedJsonFailureV100,strictRevisionFormat,providerErrorDetails,complete,repairUniqueVerifiedNameTypo,editorialRewriteFeedback,recoverCompleteBodyV91,editorialSourceLinks,recoverCoachCoverageV89,recoverOfficialStatementsV88,recoverVerifiedPhraseRewriteV74,reframeVerifiedClubDecision,recoverIndependentOriginalityV73,recoverFullStoryOverlap,recoverCoachStoryline,verifiedOfficialCoachDecision,verifiedOfficialDisciplinaryDecision,recoverOfficialCoachDecision,recoverLiteralEvidenceRejection,alignPrimaryLiteralFacts,recoverRichVerifiedContext,recoverVerifiedNameRewrite,overlapPhrases,reframeVerifiedStaffPair:(draft,facts,docs)=>reframeVerifiedStaffPair(draft,facts,docs,overlapPhrases),publicationFocus,recoverGeneration,recoverEditorialBrief,recoverMisclassifiedOverlap,reviseDraft,verifyDraft,editorialPriority,nationallyRelevant,primaryAuthority,partnerDocuments,officialPage,sourceText,runExitCode,uploadCover,allowedUrl,plain,extractPage,discoverLinks,validateEvidence,duplicate,overlap,compactSource,pacedGroq,selectModel,evidenceFragments,hydrateEvidence,extractCandidate,run};

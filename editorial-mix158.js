@@ -102,3 +102,30 @@ function extraResearch(index,seen,first,tips,now,canonical,owner){
  }).slice(0,8).map(hit=>hit.url);
 }
 Object.assign(module.exports,{transferTips,extraResearch});
+
+function gallery(title){
+ return /\b(?:best (?:images|pictures|photos)|photo gallery|in pictures|fotoverslag|fotoserie|jaar in beeld|fotoalbum|in beeld|through the lens)\b/.test(words159(title));
+}
+// Research briefs use the live official pages only. They are never a
+// substitute for the source checks or a credential for publication.
+function research(groups,assign){
+ const briefs=[],seen=new Set();
+ for(const group of groups){
+  if(!group.length||group.matchRecord||group.officialFinalCandidate||group.clubPreview||group.internationalPreview||gallery(group[0].title))continue;
+  const key=group.map(d=>d.url).sort().join('|');
+  if(seen.has(key))continue;
+  seen.add(key);
+  const rows=group.map(doc=>sentences({...doc,text:doc.text||''}));
+  const lead=rows[0].slice(0,5);
+  if(!lead.length)continue;
+  const writer=assign({articleKind:'announcement',verifiedFacts:lead});
+  const checks=rows.map(list=>({
+   sentences:list.length,
+   dates:list.filter(s=>/\b(?:20\d\d|januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december)\b/i.test(s)).length,
+   conditions:list.filter(s=>/\b(?:mits|indien|onder voorbehoud|tenzij|subject to|pending|unless)\b/i.test(s)).length
+  }));
+  briefs.push({writer,source:group[0].url,checks,opinionCandidate:suitable(lead)});
+ }
+ return briefs;
+}
+Object.assign(module.exports,{gallery,research});

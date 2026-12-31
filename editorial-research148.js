@@ -11,7 +11,7 @@ function related(a,b){
 }
 // Publisher feeds only steer selection. No RSS passage is evidence or writer input.
 function tips(doc,leads,now){
- return new Set(leads.filter(l=>l&&['nos','vi','vp','vz','bbc','nu'].includes(l.publisher)&&now>=Date.parse(l.publishedAt)&&
+ return new Set(leads.filter(l=>l&&['nos','vi','vp','vz','bbc','nu','guardian','sky'].includes(l.publisher)&&now>=Date.parse(l.publishedAt)&&
   now-Date.parse(l.publishedAt)<36*36e5&&related(doc,{title:l.title})).map(l=>l.publisher)).size;
 }
 function partners(doc,docs,existing,owner){

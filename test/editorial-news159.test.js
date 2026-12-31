@@ -32,3 +32,11 @@ test('new feeds offer headlines only and restrict exact host and path',()=>{
   assert.deepEqual(scout.parse(rss(url.replace(new URL(url).host,new URL(url).host+'.invalid')),source,now),[]);
  }
 });
+test('gallery items are excluded and official research counts conditions without disclosing prose',()=>{
+ const gallery={title:'New contract and goals: best images of 2026',text:'This photographer selected his favourite moments.'};
+ const doc={url:'https://example.org/a',title:'Contract',text:'De club tekent onder voorbehoud van een keuring in 2027.'};
+ const jobs=desk.research([[gallery],[doc],[doc]],writers.assign);
+ assert.equal(jobs.length,1);
+ assert.deepEqual(jobs[0].checks,[{sentences:1,dates:1,conditions:1}]);
+ assert.ok(!JSON.stringify(jobs).includes('keuring'));
+});
