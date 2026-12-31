@@ -15,6 +15,12 @@ const greeting={
  imageRights:'cleared',imageSource:'Veldio',imageCredit:'Veldio · AI-teamportret van de veertien redactieleden',
  sources:[],editorialChecks:{originalSourceReviewed:true,claimsIndependentlyChecked:true,duplicateChecked:true,languageChecked:true}
 };
+const asset="veldio-team-2027";
+greeting.imageAssetId=asset;
+greeting.imageCaption=greeting.imageCredit;
+greeting.imageReview={method:"editorial-team-portrait",generated:true,aiDisclosureVerified:true,sha256:"998a648bdc9c70502287f143266d7f4a975d7591418f198b1acfec971c1b4876"};
+greeting.imageVariants=[{id:asset,url:greeting.imageUrl,caption:greeting.imageCaption,credit:greeting.imageCredit,source:greeting.imageSource,rights:greeting.imageRights,review:greeting.imageReview}];
+greeting.imageRotation={method:"approved-article-v69",count:1,maximum:6,selectedId:asset,context:{category:"redactie"},reason:"Teamportret bij de nieuwjaarsgroet"};
 function include(articles,now=Date.now()){
  if(now<Date.parse(greeting.publishedAt)||articles.some(a=>a.id===greeting.id))return articles;
  return [...articles,greeting];

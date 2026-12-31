@@ -11,6 +11,10 @@ test('New Year greeting appears once, with the team portrait and every member, t
  const [item]=articleEnvelope(selectFeed(rows,{now}),now).articles;
  for(const name of Object.keys(require('../editorial-journalists154').profiles))assert.ok(item.body.at(-1).includes(name));
  assert.equal(item.imageRights,'cleared');
+ assert.equal(item.imageRotation.method,'approved-article-v69');
+ assert.equal(item.imageVariants.length,1);
+ assert.equal(item.imageVariants[0].url,item.imageUrl);
+ assert.equal(item.imageReview.sha256,require('node:crypto').createHash('sha256').update(require('node:fs').readFileSync(require('node:path').join(__dirname,'../public/veldio-2027.webp'))).digest('hex'));
  assert.equal(require('node:fs').readFileSync(require('node:path').join(__dirname,'../public/veldio-2027.webp')).toString('ascii',8,12),'WEBP');
  const later=Date.parse('2027-01-08T00:00:00+01:00');
  assert.equal(selectFeed(rows,{now:later}).length,0);
