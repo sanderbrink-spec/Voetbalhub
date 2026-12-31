@@ -275,7 +275,7 @@ async function getArticles(view = "current") {
   const candidates=await require("./article-storage").readPublished(client,keys);
   const visible = await articleImages.migrate(client, candidates,{fixtures:football47.cachedVerifiedFixtures()});
   const articles = visible.map(article => require("./brand").article(article));
-  return require("./feed-policy").selectFeed(articles, {view});
+  return require("./feed-policy").selectFeed(require('./new-year-2027').include(articles), {view});
 }
 const football47=require("./football-data47").create({redis:client});
 const europeanEditorial=require('./editorial-match55').europeanRegistry({
@@ -436,6 +436,11 @@ async function handle(req, res) {
   }
   if (req.method === "GET" && url.pathname === "/demo-artikelen.json") {
     return send(res,200,{demo:true,notRealNews:true,count:36,articles:require("./editorial-demo-loadtest").records()});
+  }
+  if(url.pathname==='/redactie/veldio-2027.webp' && ['GET','HEAD'].includes(req.method)){
+    const data=await require('node:fs/promises').readFile(require('node:path').join(__dirname,'public','veldio-2027.webp'));
+    res.writeHead(200,{'Content-Type':'image/webp','Content-Length':data.length,'Cache-Control':'public, max-age=86400','X-Content-Type-Options':'nosniff'});
+    return res.end(req.method==='HEAD'?undefined:data);
   }
   const portrait155=url.pathname.match(/^\/redactie\/([a-z]+)\.jpg$/);
   if(portrait155 && (req.method==='GET'||req.method==='HEAD')){

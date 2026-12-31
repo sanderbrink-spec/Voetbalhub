@@ -4,6 +4,7 @@ const policy = require('./feed-policy.json');
 // Visibility only: Redis records, original dates and article text remain intact.
 function archiveReason(article, now = Date.now()) {
   if (Object.hasOwn(policy.archived, article.id)) return policy.archived[article.id];
+  if(article.id==='veldio-nieuwjaar-2027' && now>=Date.parse('2027-01-08T00:00:00+01:00'))return 'Nieuwjaarsgroet 2027';
   const lifecycle = article.feedLifecycle;
   // Never guess a deadline from prose or apply a general age limit to reports.
   if (lifecycle?.kind === 'preview' && Number.isFinite(Date.parse(lifecycle.expiresAt)) &&
