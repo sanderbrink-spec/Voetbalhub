@@ -255,8 +255,8 @@ try:
     )
     if not all(token in manifest for token in (
         "package: name='" + PACKAGE + "'",
-        "versionCode='112'",
-        "versionName='4.72'",
+        "versionCode='113'",
+        "versionName='4.73'",
     )):
         raise AssertionError("Unexpected production package or version")
     if "application-debuggable" in manifest:
@@ -335,7 +335,7 @@ try:
         "status": "PASS",
         "apk": str(APK),
         "package": PACKAGE,
-        "version": "4.72",
+        "version": "4.73",
         "androidApi": 36,
         "checks": checks,
         "articleVariants": variants,
