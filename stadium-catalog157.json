@@ -1,0 +1,382 @@
+{
+  "assets": [
+    {
+      "id": "stadium116-newcastle-report-night",
+      "file": "public/stadium116/stadium116-newcastle-report-night.webp",
+      "sha256": "e992ecbc5f280d0aa90358bd7fdfca4b31996b7d621b1745adc4bce4544dcafc",
+      "categories": [
+        "report"
+      ],
+      "clubs": [
+        "Newcastle United",
+        "*"
+      ],
+      "competitions": [],
+      "keywords": [],
+      "questionIds": [],
+      "imageKind": "report",
+      "stadiumOccupancy": "full",
+      "daypart": "night",
+      "sceneDaypart": "night",
+      "stadiumIdentity": "home:newcastleunited",
+      "homeClubReusable": true,
+      "homeVenueAliases": [
+        "St. James' Park"
+      ],
+      "subject": "St. James' Park",
+      "variant": "report-night",
+      "origin": "Veldio / ChatGPT ImageGen",
+      "rights": "original-ai",
+      "rightsEvidence": "Original Veldio ImageGen output SHA-256 46a216b2083468739c654faf8eb97ec5b4ef4a1cf005231affe2fdb9853baa22",
+      "caption": "AI-illustratie van St. James' Park voor Veldio.",
+      "lastUsed": null,
+      "approval": "approved",
+      "reviewer": "Veldio AI-beeldcontrole 157",
+      "approvedAt": "2026-12-31",
+      "provenance": {
+        "generation": "ChatGPT ImageGen",
+        "sourceSha256": "46a216b2083468739c654faf8eb97ec5b4ef4a1cf005231affe2fdb9853baa22",
+        "nativeDimensions": [
+          1672,
+          941
+        ],
+        "encodedDimensions": [
+          1672,
+          941
+        ],
+        "architectureReference": "https://tothe92.co.uk/groundguide/newcastleunited.html"
+      },
+      "visualReview": {
+        "assetSha256": "e992ecbc5f280d0aa90358bd7fdfca4b31996b7d621b1745adc4bce4544dcafc",
+        "reviewer": "Veldio AI-beeldcontrole 157",
+        "reviewedAt": "2026-12-31",
+        "score": 9,
+        "observations": "Hoge aaneengesloten hoektribunes naast de lage zijde, zwart-wit publiek en Veldio-bal bij avondlicht.",
+        "style": "photorealistic",
+        "clubScope": "home-only",
+        "scopeHome": "newcastleunited",
+        "reviewedStadiumIdentity": "home:newcastleunited",
+        "checked": {
+          "photorealism": true,
+          "clubNames": true,
+          "stadiumContext": true,
+          "rights": true,
+          "aiNotDocumentary": true
+        }
+      },
+      "brandingAudit115": {
+        "assetSha256": "e992ecbc5f280d0aa90358bd7fdfca4b31996b7d621b1745adc4bce4544dcafc",
+        "reviewer": "Veldio AI-beeldcontrole 157",
+        "reviewedAt": "2026-12-31",
+        "status": "passed",
+        "veldioOnly": true,
+        "noOtherText": true,
+        "noThirdPartyLogos": true,
+        "disclosureOutsideImage": true
+      }
+    },
+    {
+      "id": "stadium116-manunited-report-night",
+      "file": "public/stadium116/stadium116-manunited-report-night.webp",
+      "sha256": "8daad16fce4ae5d786cbf9dbd89f440b27e1e215b92e9853bca4f90bb98d3a97",
+      "categories": [
+        "report"
+      ],
+      "clubs": [
+        "Manchester United",
+        "*"
+      ],
+      "competitions": [],
+      "keywords": [],
+      "questionIds": [],
+      "imageKind": "report",
+      "stadiumOccupancy": "full",
+      "daypart": "night",
+      "sceneDaypart": "night",
+      "stadiumIdentity": "home:manchesterunited",
+      "homeClubReusable": true,
+      "homeVenueAliases": [
+        "Old Trafford"
+      ],
+      "subject": "Old Trafford",
+      "variant": "report-night",
+      "origin": "Veldio / ChatGPT ImageGen",
+      "rights": "original-ai",
+      "rightsEvidence": "Original Veldio ImageGen output SHA-256 eb8a2ca1ac05eca713e0c204b1bff189cf45d4c216d507f5dd376e95700cccb8",
+      "caption": "AI-illustratie van Old Trafford voor Veldio.",
+      "lastUsed": null,
+      "approval": "approved",
+      "reviewer": "Veldio AI-beeldcontrole 157",
+      "approvedAt": "2026-12-31",
+      "provenance": {
+        "generation": "ChatGPT ImageGen",
+        "sourceSha256": "eb8a2ca1ac05eca713e0c204b1bff189cf45d4c216d507f5dd376e95700cccb8",
+        "nativeDimensions": [
+          1672,
+          941
+        ],
+        "encodedDimensions": [
+          1672,
+          941
+        ],
+        "architectureReference": "https://en.wikipedia.org/wiki/Old_Trafford"
+      },
+      "visualReview": {
+        "assetSha256": "8daad16fce4ae5d786cbf9dbd89f440b27e1e215b92e9853bca4f90bb98d3a97",
+        "reviewer": "Veldio AI-beeldcontrole 157",
+        "reviewedAt": "2026-12-31",
+        "score": 8.9,
+        "observations": "Volle rode tribunes met witte vakwerkspanten, hoge zijtribune en Veldio-bal onder stadionlicht.",
+        "style": "photorealistic",
+        "clubScope": "home-only",
+        "scopeHome": "manchesterunited",
+        "reviewedStadiumIdentity": "home:manchesterunited",
+        "checked": {
+          "photorealism": true,
+          "clubNames": true,
+          "stadiumContext": true,
+          "rights": true,
+          "aiNotDocumentary": true
+        }
+      },
+      "brandingAudit115": {
+        "assetSha256": "8daad16fce4ae5d786cbf9dbd89f440b27e1e215b92e9853bca4f90bb98d3a97",
+        "reviewer": "Veldio AI-beeldcontrole 157",
+        "reviewedAt": "2026-12-31",
+        "status": "passed",
+        "veldioOnly": true,
+        "noOtherText": true,
+        "noThirdPartyLogos": true,
+        "disclosureOutsideImage": true
+      }
+    },
+    {
+      "id": "stadium116-palace-report-night",
+      "file": "public/stadium116/stadium116-palace-report-night.webp",
+      "sha256": "4c17b8f5df39326208a8625d6a399e712d2234b9a3ee7c0d8f3bc80ea5491997",
+      "categories": [
+        "report"
+      ],
+      "clubs": [
+        "Crystal Palace",
+        "*"
+      ],
+      "competitions": [],
+      "keywords": [],
+      "questionIds": [],
+      "imageKind": "report",
+      "stadiumOccupancy": "full",
+      "daypart": "night",
+      "sceneDaypart": "night",
+      "stadiumIdentity": "home:crystalpalace",
+      "homeClubReusable": true,
+      "homeVenueAliases": [
+        "Selhurst Park"
+      ],
+      "subject": "Selhurst Park",
+      "variant": "report-night",
+      "origin": "Veldio / ChatGPT ImageGen",
+      "rights": "original-ai",
+      "rightsEvidence": "Original Veldio ImageGen output SHA-256 366a0f615851b549995f869b3e49540a36c366675a28899034e34744a22cf10f",
+      "caption": "AI-illustratie van Selhurst Park voor Veldio.",
+      "lastUsed": null,
+      "approval": "approved",
+      "reviewer": "Veldio AI-beeldcontrole 157",
+      "approvedAt": "2026-12-31",
+      "provenance": {
+        "generation": "ChatGPT ImageGen",
+        "sourceSha256": "366a0f615851b549995f869b3e49540a36c366675a28899034e34744a22cf10f",
+        "nativeDimensions": [
+          1672,
+          941
+        ],
+        "encodedDimensions": [
+          1672,
+          941
+        ],
+        "architectureReference": "https://www.youtube.com/watch?v=X0CzXXSJbM4"
+      },
+      "visualReview": {
+        "assetSha256": "4c17b8f5df39326208a8625d6a399e712d2234b9a3ee7c0d8f3bc80ea5491997",
+        "reviewer": "Veldio AI-beeldcontrole 157",
+        "reviewedAt": "2026-12-31",
+        "score": 8.8,
+        "observations": "Twee ringen achter het doel, lage zijtribune met kolommen, rood-blauwe supporters en Veldio-bal bij avondlicht.",
+        "style": "photorealistic",
+        "clubScope": "home-only",
+        "scopeHome": "crystalpalace",
+        "reviewedStadiumIdentity": "home:crystalpalace",
+        "checked": {
+          "photorealism": true,
+          "clubNames": true,
+          "stadiumContext": true,
+          "rights": true,
+          "aiNotDocumentary": true
+        }
+      },
+      "brandingAudit115": {
+        "assetSha256": "4c17b8f5df39326208a8625d6a399e712d2234b9a3ee7c0d8f3bc80ea5491997",
+        "reviewer": "Veldio AI-beeldcontrole 157",
+        "reviewedAt": "2026-12-31",
+        "status": "passed",
+        "veldioOnly": true,
+        "noOtherText": true,
+        "noThirdPartyLogos": true,
+        "disclosureOutsideImage": true
+      }
+    },
+    {
+      "id": "stadium116-ipswich-report-night",
+      "file": "public/stadium116/stadium116-ipswich-report-night.webp",
+      "sha256": "475791e8e8d38f137cb0d8fb7e579d65c0027ff05a0e3056b9d22c097f333f88",
+      "categories": [
+        "report"
+      ],
+      "clubs": [
+        "Ipswich Town",
+        "*"
+      ],
+      "competitions": [],
+      "keywords": [],
+      "questionIds": [],
+      "imageKind": "report",
+      "stadiumOccupancy": "full",
+      "daypart": "night",
+      "sceneDaypart": "night",
+      "stadiumIdentity": "home:ipswichtown",
+      "homeClubReusable": true,
+      "homeVenueAliases": [
+        "Portman Road",
+        "Portman Road Stadium"
+      ],
+      "subject": "Portman Road",
+      "variant": "report-night",
+      "origin": "Veldio / ChatGPT ImageGen",
+      "rights": "original-ai",
+      "rightsEvidence": "Original Veldio ImageGen output SHA-256 5b7dac63070dde91c9229243c19d9de6a529eb510802d05c64f16b1b6c75947c",
+      "caption": "AI-illustratie van Portman Road voor Veldio.",
+      "lastUsed": null,
+      "approval": "approved",
+      "reviewer": "Veldio AI-beeldcontrole 157",
+      "approvedAt": "2026-12-31",
+      "provenance": {
+        "generation": "ChatGPT ImageGen",
+        "sourceSha256": "5b7dac63070dde91c9229243c19d9de6a529eb510802d05c64f16b1b6c75947c",
+        "nativeDimensions": [
+          1672,
+          941
+        ],
+        "encodedDimensions": [
+          1672,
+          941
+        ],
+        "architectureReference": "https://s3.eu-west-1.amazonaws.com/gc-media-assets.gc.ipswichtownfcservices.co.uk/c437f040-9b08-11f1-a736-bb7948c24418.pdf#page=5"
+      },
+      "visualReview": {
+        "assetSha256": "475791e8e8d38f137cb0d8fb7e579d65c0027ff05a0e3056b9d22c097f333f88",
+        "reviewer": "Veldio AI-beeldcontrole 157",
+        "reviewedAt": "2026-12-31",
+        "score": 8.8,
+        "observations": "Blauw-witte volle tribunes, drie ringen achter het doel en witte vakwerkspanten bij avondlicht met Veldio-bal.",
+        "style": "photorealistic",
+        "clubScope": "home-only",
+        "scopeHome": "ipswichtown",
+        "reviewedStadiumIdentity": "home:ipswichtown",
+        "checked": {
+          "photorealism": true,
+          "clubNames": true,
+          "stadiumContext": true,
+          "rights": true,
+          "aiNotDocumentary": true
+        }
+      },
+      "brandingAudit115": {
+        "assetSha256": "475791e8e8d38f137cb0d8fb7e579d65c0027ff05a0e3056b9d22c097f333f88",
+        "reviewer": "Veldio AI-beeldcontrole 157",
+        "reviewedAt": "2026-12-31",
+        "status": "passed",
+        "veldioOnly": true,
+        "noOtherText": true,
+        "noThirdPartyLogos": true,
+        "disclosureOutsideImage": true
+      }
+    },
+    {
+      "id": "stadium116-coventry-report-night",
+      "file": "public/stadium116/stadium116-coventry-report-night.webp",
+      "sha256": "249f9ba8861034c182dc92980f5c1ae5780bb77a0d9fda4addcdea744d07c29a",
+      "categories": [
+        "report"
+      ],
+      "clubs": [
+        "Coventry City",
+        "*"
+      ],
+      "competitions": [],
+      "keywords": [],
+      "questionIds": [],
+      "imageKind": "report",
+      "stadiumOccupancy": "full",
+      "daypart": "night",
+      "sceneDaypart": "night",
+      "stadiumIdentity": "home:coventrycity",
+      "homeClubReusable": true,
+      "homeVenueAliases": [
+        "Coventry Building Society Arena",
+        "The Coventry Building Society Arena",
+        "Ricoh Arena"
+      ],
+      "subject": "Coventry Building Society Arena",
+      "variant": "report-night",
+      "origin": "Veldio / ChatGPT ImageGen",
+      "rights": "original-ai",
+      "rightsEvidence": "Original Veldio ImageGen output SHA-256 54483e34393c53f989e93aec09c7e1b164e23c28f1e26f853da0e024fb98458d",
+      "caption": "AI-illustratie van Coventry Building Society Arena voor Veldio.",
+      "lastUsed": null,
+      "approval": "approved",
+      "reviewer": "Veldio AI-beeldcontrole 157",
+      "approvedAt": "2026-12-31",
+      "provenance": {
+        "generation": "ChatGPT ImageGen",
+        "sourceSha256": "54483e34393c53f989e93aec09c7e1b164e23c28f1e26f853da0e024fb98458d",
+        "nativeDimensions": [
+          1672,
+          941
+        ],
+        "encodedDimensions": [
+          1672,
+          941
+        ],
+        "architectureReference": "https://www.football-stadiums.co.uk/grounds/ricoh-arena/"
+      },
+      "visualReview": {
+        "assetSha256": "249f9ba8861034c182dc92980f5c1ae5780bb77a0d9fda4addcdea744d07c29a",
+        "reviewer": "Veldio AI-beeldcontrole 157",
+        "reviewedAt": "2026-12-31",
+        "score": 8.9,
+        "observations": "Volle lichtblauwe tribunes met doorlopende lage daklijn, glaswand en Veldio-bal onder stadionlicht.",
+        "style": "photorealistic",
+        "clubScope": "home-only",
+        "scopeHome": "coventrycity",
+        "reviewedStadiumIdentity": "home:coventrycity",
+        "checked": {
+          "photorealism": true,
+          "clubNames": true,
+          "stadiumContext": true,
+          "rights": true,
+          "aiNotDocumentary": true
+        }
+      },
+      "brandingAudit115": {
+        "assetSha256": "249f9ba8861034c182dc92980f5c1ae5780bb77a0d9fda4addcdea744d07c29a",
+        "reviewer": "Veldio AI-beeldcontrole 157",
+        "reviewedAt": "2026-12-31",
+        "status": "passed",
+        "veldioOnly": true,
+        "noOtherText": true,
+        "noThirdPartyLogos": true,
+        "disclosureOutsideImage": true
+      }
+    }
+  ]
+}

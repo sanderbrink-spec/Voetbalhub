@@ -5,20 +5,23 @@ const clean=s=>' '+String(s||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerC
 const club=s=>clean(s).replace(/^ (?:afc|fc|sc) | (?:fc|afc) $/g,' ');
 const tokens=s=>new Set(clean(s).trim().split(' ').filter(w=>w.length>=4&&!/^(?:voor|naar|over|door|deze|tegen|nieuws|club|wedstrijd|verslag|meteen|eerste|laatste|nieuwe|video|terug|reactie|seizoen|contract|transfer|samenvatting|heeft|wordt|ajax|feyenoord|twente|eredivisie|[0-9]+)$/.test(w)));
 function reserve(index,seen,leads,docs,matches,now,owner){
- const topics=[...leads.slice(0,200),...docs].filter(d=>{
+ // Filter before ranking. Late feeds must still compete for research slots.
+ const topics=[...leads,...docs].filter(d=>{
   const age=now-Date.parse(d?.publishedAt);
   return age>=0&&age<=48*36e5;
- }).map(d=>tokens(d.title));
+ }).sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt))
+   .slice(0,600).map(d=>tokens(d.title));
  // Prioritize exact names from recent official articles across publishers.
  const people=docs.flatMap(doc=>{
   const age=now-Date.parse(doc.publishedAt);
   if(!(age>=0&&age<=72*36e5)||!articleUrl(doc.url,newsIndexes))return [];
   return require('./editorial-research148').names(doc).map(name=>({name:clean(name),publisher:owner(doc.url)}));
  });
- const hits=[];
+ const hits=[],unique=new Set();
  for(const raw of index){
   const url=articleUrl(raw,newsIndexes);
-  if(!url||seen.has(url))continue;
+  if(!url||seen.has(url)||unique.has(url))continue;
+  unique.add(url);
   const slug=clean(new URL(url).pathname.split('/').filter(Boolean).pop());
   const words=tokens(slug);
   const fixture=matches.some(m=>m&&[m.homeTeam,m.awayTeam].every(t=>t&&slug.includes(club(t))));
@@ -26,8 +29,20 @@ function reserve(index,seen,leads,docs,matches,now,owner){
   const score=person?12:fixture?10:Math.max(0,...topics.map(t=>[...t].filter(w=>words.has(w)).length));
   if(score>=2)hits.push({url,score});
  }
+ // Rotate ties once per quarter hour. Keep exact matches ahead of keyword
+ // hits, with the same per-publisher and total request limits.
+ const buckets=new Map();
+ for(const hit of hits){
+  if(!buckets.has(hit.score))buckets.set(hit.score,[]);
+  buckets.get(hit.score).push(hit);
+ }
+ const ranked=[];
+ for(const bucket of buckets.values()){
+  const start=Math.floor(now/900000)%bucket.length;
+  ranked.push(...bucket.slice(start),...bucket.slice(0,start));
+ }
  const counts=new Map();
- return hits.sort((a,b)=>b.score-a.score).filter(({url})=>{
+ return ranked.sort((a,b)=>b.score-a.score).filter(({url})=>{
   const k=owner(url);counts.set(k,(counts.get(k)||0)+1);return counts.get(k)<=3;
  }).slice(0,12).map(h=>h.url);
 }

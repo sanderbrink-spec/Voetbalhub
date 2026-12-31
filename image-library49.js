@@ -39,7 +39,7 @@ let checked=null;
 function catalog(){
  if(!checked){
   const existing=require('./image-library49.json').assets;
-  const additions=[...require('./stadium-catalog116.json').assets,...require('./stadium-catalog148.json').assets];
+  const additions=[...require('./stadium-catalog116.json').assets,...require('./stadium-catalog148.json').assets,...require('./stadium-catalog157.json').assets];
   const all=validate([...existing,...additions]);
   const hashes=new Set(existing.map(asset=>asset.sha256));
   for(const asset of additions){
