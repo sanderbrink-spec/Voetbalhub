@@ -7,12 +7,12 @@ import android.view.*;
 import android.widget.*;
 /** Shared native design tokens. Artwork is decorative, never a sporting claim. */
 public final class PremiumDesign40 {
- public static final int INK=0xFF050907,SURFACE=0xFF0E2016,GREEN=0xFFA9FF35,WHITE=0xFFF3F8F4,MUTED=0xFFBAC8BE,EDGE=0xFF31523D;
+ public static final int INK=0xFF080F1F,SURFACE=0xFF101B30,GREEN=0xFF69F9AF,WHITE=0xFFFAFBFF,MUTED=0xFFACB7CB,EDGE=0xFF344056;
  public static final int TOUCH=48, SPACING=8, RADIUS=16, TITLE=24, BODY=15;
  public static int dp(Context c,float n){return Math.round(n*c.getResources().getDisplayMetrics().density);}
  public static GradientDrawable panel(Context c,int accent,int radius){GradientDrawable d=new GradientDrawable(GradientDrawable.Orientation.TL_BR,new int[]{SURFACE,INK});d.setCornerRadius(dp(c,radius));d.setStroke(dp(c,1),accent);return d;}
  public static void card(View v,int accent){v.setBackground(panel(v.getContext(),accent,RADIUS));v.setClipToOutline(true);v.setElevation(dp(v.getContext(),1));}
- public static void touch(View v){v.setForeground(new RippleDrawable(ColorStateList.valueOf(0x22A9FF35),null,new ColorDrawable(Color.WHITE)));v.setFocusable(true);}
+ public static void touch(View v){v.setForeground(new RippleDrawable(ColorStateList.valueOf(0x2269F9AF),null,new ColorDrawable(Color.WHITE)));v.setFocusable(true);}
  public static boolean motion(Context c){return android.provider.Settings.Global.getFloat(c.getContentResolver(),android.provider.Settings.Global.ANIMATOR_DURATION_SCALE,1f)>0;}
  public static TextView text(Context c,String value,int size,int color,boolean bold){TextView t=new TextView(c);t.setText(value);t.setTextSize(size);t.setTextColor(color);t.setIncludeFontPadding(false);if(bold)t.setTypeface(Typeface.create("sans-serif",Typeface.BOLD));return t;}
  private static final android.util.LruCache<String,Bitmap> ART=new android.util.LruCache<String,Bitmap>(16*1024*1024){@Override protected int sizeOf(String key,Bitmap bitmap){return bitmap.getByteCount();}};

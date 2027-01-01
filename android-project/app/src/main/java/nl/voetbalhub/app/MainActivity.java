@@ -134,8 +134,8 @@ public class MainActivity extends AppCompatActivity {
         // Behoud de normale Android-balken en reserveer expliciet hun ruimte.
         // Zo vallen de app-header en onderste navigatie niet onder systeemiconen.
         WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
-        getWindow().setStatusBarColor(android.graphics.Color.rgb(5, 8, 7));
-        getWindow().setNavigationBarColor(android.graphics.Color.rgb(5, 8, 7));
+        getWindow().setStatusBarColor(C.BG);
+        getWindow().setNavigationBarColor(C.BG);
         WindowInsetsControllerCompat bars = new WindowInsetsControllerCompat(getWindow(), getWindow().getDecorView());
         bars.show(WindowInsetsCompat.Type.statusBars() | WindowInsetsCompat.Type.navigationBars());
         setContentView(R.layout.activity_main);
@@ -166,7 +166,7 @@ public class MainActivity extends AppCompatActivity {
         findViewById(R.id.logo).setOnClickListener(v -> { articleDisplayLimit = 20; showHome39(); });
         findViewById(R.id.title).setOnClickListener(v -> { articleDisplayLimit = 20; showHome39(); });
         findViewById(R.id.search).setOnClickListener(v -> showSearch());
-        findViewById(R.id.settings).setOnClickListener(v -> showSettings());
+        findViewById(R.id.settings).setOnClickListener(v -> showDestination39("notifications"));
         ImageRegistry39.load(this);
         showHome39();
         newsNotifications39=new NewsNotifications39(this);
@@ -291,50 +291,48 @@ public class MainActivity extends AppCompatActivity {
 
     private void buildChips() {
         chips.removeAllViews();
-        String[][] tabs={{"Topnieuws","Voor jou"},{"Laatste","Laatste nieuws"},
-                {"Eredivisie","Eredivisie"},{"Transfers","Transfers"},
-                {"Europa","Buitenland"},{"Video","Video"}};
+        String[][] tabs={{"Voor jou","Voor jou"},{"Nieuws","Laatste nieuws"},{"Transfers","Transfers"},{"Opinie","Opinie"}};
         for(String[] tab:tabs){
-            String label=tab[0],target=tab[1];
-            boolean selected=target.equals(active)&&!"Video".equals(target);
-            TextView b=tv(label,13,selected?C.BG:C.TEXT,selected);
-            b.setGravity(Gravity.CENTER);
-            b.setPadding(dp(13),0,dp(13),0);
-            b.setBackground(ContextCompat.getDrawable(this,selected?R.drawable.rounded_active:R.drawable.rounded_chip));
-            VeldioChrome.chip(this,b,label,selected);
-            b.setOnClickListener(v->{
-                articleDisplayLimit=20;
-                if("Video".equals(target)){showVideos();return;}
-                active=target;buildChips();showNews();
-            });
-            LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-2,dp(38));
-            lp.setMargins(0,0,dp(8),0);
-            chips.addView(b,lp);
+            String target=tab[1];
+            TextView t=tv(tab[0],15,C.TEXT,false);
+            Magazine.tab(this,t,target.equals(active));
+            t.setOnClickListener(v->selectNews(target));
+            chips.addView(t,new LinearLayout.LayoutParams(-2,-1,1));
         }
+    }
+
+    private void selectNews(String target){
+        active=target;articleDisplayLimit=20;buildChips();showNews();
     }
 
     private void buildNav() {
         nav.removeAllViews();
-        String[] items = {"Nieuws", "Wedstrijden", "Voorspellen", "Mijn Clubs", "Meer"};
-        for (String page : items) {
-            LinearLayout box = new LinearLayout(this);
-            box.setOrientation(LinearLayout.VERTICAL);
-            box.setGravity(Gravity.CENTER);
-            box.setClickable(true);
-            box.setMinimumHeight(dp(48));
-            box.addView(new NavIconView(this, page, page.equals(currentBottomTab)), new LinearLayout.LayoutParams(-1, dp(26)));
-            TextView navLabel = tv(page, 10, page.equals(currentBottomTab) ? C.GREEN : C.MUTED, page.equals(currentBottomTab)); navLabel.setGravity(Gravity.CENTER); box.addView(navLabel, new LinearLayout.LayoutParams(-1, dp(18)));
-            box.setOnClickListener(v -> {
-                switch (page) {
-                    case "Wedstrijden": showDestination39("fixtures"); break;
-                    case "Voorspellen": showDestination39("predictions"); break;
-                    case "Nieuws": showHome39(); break;
-                    case "Mijn Clubs": showFavorites(); break;
-                    default: showMore();
+        String selected="Nieuws".equals(currentBottomTab)?"Home":
+            "Wedstrijden".equals(currentBottomTab)?"Wedstrijden":
+            "Bewaard".equals(currentBottomTab)?"Bewaard":"Profiel";
+        for(String page:new String[]{"Home","Wedstrijden","Bewaard","Profiel"}){
+            LinearLayout box=new LinearLayout(this);
+            box.setOrientation(LinearLayout.VERTICAL);box.setGravity(Gravity.CENTER);
+            boolean on=page.equals(selected);
+            int color=on?C.GREEN:C.TEXT;
+            ImageView icon=new ImageView(this);
+            icon.setScaleType(ImageView.ScaleType.FIT_XY);
+            icon.setImageDrawable(new Magazine.Mark(page,color));
+            box.addView(icon,new LinearLayout.LayoutParams(dp(23),dp(23)));
+            TextView label=tv(page,11,color,on);
+            label.setSingleLine();label.setGravity(Gravity.CENTER);label.setPadding(0,dp(3),0,0);
+            androidx.core.widget.TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(label,8,11,1,android.util.TypedValue.COMPLEX_UNIT_SP);
+            box.addView(label,new LinearLayout.LayoutParams(-1,dp(21)));
+            box.setContentDescription(page);box.setSelected(on);PremiumDesign40.touch(box);
+            box.setOnClickListener(v->{
+                switch(page){
+                    case "Home":showHome39();break;
+                    case "Wedstrijden":showDestination39("fixtures");break;
+                    case "Bewaard":showPersonalHub("saved","");break;
+                    default:showMore();
                 }
             });
-            VeldioChrome.navigation(this,box,page.equals(currentBottomTab));
-            nav.addView(box, new LinearLayout.LayoutParams(0, -1, 1));
+            nav.addView(box,new LinearLayout.LayoutParams(0,-1,1));
         }
     }
 
@@ -416,16 +414,12 @@ public class MainActivity extends AppCompatActivity {
         ScrollView scroll = new RefreshScrollView(this,()->FeedRepository.refresh(true));
         LinearLayout list = new LinearLayout(this);
         list.setOrientation(LinearLayout.VERTICAL);
-        list.setPadding(dp(8),0,dp(8),dp(18));
+        list.setPadding(0,0,0,dp(18));
         if("Voor jou".equals(active)){
-            // Headline news comes first. The carousel and promotional tiles no longer open the app.
-            list.addView(sectionHeader("Topnieuws","VERVERS",this::refreshNews));
-            list.addView(new FeedPanel(this,active,false,this::showEditorialArticle,0,3));
+            list.addView(new FeedPanel(this,active,false,this::showEditorialArticle,0,3)
+                    .magazine(()->selectNews("Laatste nieuws"),this::showColumn));
             list.addView(new MatchStrip40(this,()->showDestination39("fixtures")),
                     new LinearLayout.LayoutParams(-1,dp(142)));
-            list.addView(sectionHeader("Laatste voetbalnieuws","ALLE NIEUWS",()->{
-                active="Laatste nieuws";buildChips();showNews();
-            }));
             list.addView(new FeedPanel(this,active,false,this::showEditorialArticle,3,60));
             list.addView(sectionHeader("Meer Veldio"));
             PremiumDesign40.menuRow(list,"Column","De Derde Helft",
@@ -437,7 +431,7 @@ public class MainActivity extends AppCompatActivity {
         }else{
             addEditorialNewsSection(list,false);
             if(active.equals("Eredivisie"))addEredivisieLiveBlock(list);
-        List<Article> filtered = filterArticles(active);
+        List<Article> filtered = "Opinie".equals(active)?Collections.emptyList():filterArticles(active);
         shown.clear(); shown.addAll(filtered);
         if (filtered.isEmpty()) {
             /* The editorial section owns loading and empty states. */
@@ -1567,7 +1561,7 @@ private void showScores() {
         if (liveScoresRefresh != null) main.removeCallbacks(liveScoresRefresh);
         scoresPageVisible = false; weeklyPreviewVisible = false; eredivisieStatisticsVisible = false;
         personalHubVisible = true;
-        currentBottomTab = "saved".equals(mode) ? "Meer" : ("favorites".equals(mode) || "profile".equals(mode) ? "Mijn Clubs" : "Nieuws");
+        currentBottomTab = "saved".equals(mode) ? "Bewaard" : ("favorites".equals(mode) || "profile".equals(mode) ? "Mijn Clubs" : "Nieuws");
         buildNav(); findViewById(R.id.header).setVisibility(android.view.View.GONE);findViewById(R.id.chipsScroll).setVisibility(android.view.View.GONE);
         content.removeAllViews();personalHub = new PersonalHubView(this, mode, query, this::showEditorialArticle, this::onBackPressed,restoredState);
         content.addView(personalHub, new android.widget.FrameLayout.LayoutParams(-1, -1));
@@ -1673,7 +1667,7 @@ private void showScores() {
         LinearLayout list = new LinearLayout(this);
         list.setOrientation(LinearLayout.VERTICAL);
         list.setPadding(dp(16), dp(16), dp(16), dp(26));
-        list.addView(tv("Meer", 26, C.TEXT, true));
+        list.addView(tv("Profiel", 26, C.TEXT, true));
         list.addView(tv("Instellingen, informatie en extra onderdelen", 14, C.MUTED, false));
         moreSection(list,"Ontdekken");
         PremiumDesign40.menuRow(list,"Competities","Voetbalcentrum","Live, opstellingen, spelers en transfers",()->openArticle(EDITORIAL_API_URL+"/voetbalcentrum","Voetbalcentrum"));
@@ -1681,6 +1675,9 @@ private void showScores() {
         addMoreFeature(list,"Column","De Derde Helft","Wekelijkse column van Sander Brink","column",this::showColumn);
         addMoreFeature(list,"Clubquiz","Voetbalquiz","Test je voetbalkennis","quiz",this::showClubQuiz);
         addMoreFeature(list,"Stadion","Stadion van de Week","Ontdek stadions en hun verhalen","stadium",()->showStadiums(""));
+        PremiumDesign40.menuRow(list,"Competities","Voorspellen","Doe mee met de voorspellingen",()->showDestination39("predictions"));
+        PremiumDesign40.menuRow(list,"Nieuws","Eredivisie","Nieuws van Nederlandse clubs",()->selectNews("Eredivisie"));
+        PremiumDesign40.menuRow(list,"Nieuws","Europa","Nieuws uit het buitenland",()->selectNews("Buitenland"));
         moreSection(list,"Mijn Veldio");
         PremiumDesign40.menuRow(list,"Nieuws","Zoeken","Nieuws, clubs en onderwerpen",this::showSearch);
         PremiumDesign40.menuRow(list,"Nieuws","Leeslijst","Bewaarde artikelen teruglezen",()->showPersonalHub("saved",""));

@@ -65,9 +65,9 @@ def column(row):
 
 
 def centre(device):
-    if not device(text="Meer").wait(timeout=35):
-        raise AssertionError("Meer ontbreekt")
-    device(text="Meer").click()
+    if not device(text="Profiel").wait(timeout=35):
+        raise AssertionError("Profiel ontbreekt")
+    device(text="Profiel").click()
     device(text="Voetbalcentrum").click(timeout=15)
     for label in ("Programma", "Eredivisie"):
         if not device(textContains=label).wait(timeout=65):
@@ -75,6 +75,7 @@ def centre(device):
             raise AssertionError("Voetbalcentrum mist " + label)
     capture(device, "centre-live")
     device.press("back")
+    device(text="Home").click(timeout=15)
     if not device(text="Nieuws").wait(timeout=15):
         raise AssertionError("Navigatie na Voetbalcentrum ontbreekt")
 
@@ -84,8 +85,7 @@ def article_reader(device, suffix, article):
     if not device(text="Nieuws").wait(timeout=25):
         raise AssertionError("News navigation missing")
     device(text="Nieuws").click()
-    if device(text="Laatste").wait(timeout=8):
-        device(text="Laatste").click()
+
     refresh = device(textMatches="(?i)ververs(?:en)?")
     if refresh.wait(timeout=12):
         refresh.click()
@@ -166,9 +166,7 @@ def artwork_rotation(device, article):
                 capture(device, "restart-navigation-missing")
                 raise AssertionError("Nieuwsnavigatie ontbreekt na app-herstart")
             news_tab.click()
-            latest = device(text="Laatste")
-            if latest.wait(timeout=7):
-                latest.click()
+
             for attempt in range(10):
                 if card.wait(timeout=4):
                     break
@@ -225,10 +223,10 @@ def news_cover_inventory(device):
     if not news:
         raise AssertionError("No published news to verify on Android")
     device(text="Nieuws").click()
-    device(text="Laatste").click(timeout=10)
+    device(text="Laatste nieuws").wait(timeout=10)
     verify_visible(news)
     if columns:
-        device(text="Meer").click(timeout=10)
+        device(text="Profiel").click(timeout=10)
         column_entry = device(text="De Derde Helft")
         for _ in range(8):
             if column_entry.wait(timeout=1):
@@ -255,8 +253,8 @@ try:
     )
     if not all(token in manifest for token in (
         "package: name='" + PACKAGE + "'",
-        "versionCode='113'",
-        "versionName='4.73'",
+        "versionCode='114'",
+        "versionName='4.74'",
     )):
         raise AssertionError("Unexpected production package or version")
     if "application-debuggable" in manifest:
@@ -304,8 +302,20 @@ try:
         raise AssertionError("Android screenshot blank or truncated")
     checks.append("Rendered activity UI and saved real emulator screenshot")
 
+    for label in ("Home","Wedstrijden","Bewaard","Profiel","Voor jou","Nieuws","Transfers","Opinie"):
+        assert device(text=label).wait(timeout=25), "Ontbrekende navigatie: "+label
+    assert device(text="Laatste nieuws").wait(timeout=65), "Magazine ontbreekt"
+    device(description="Afbeelding wordt geladen").wait_gone(timeout=12)
+    capture(device,"magazine")
+    device(text="Transfers").click()
+    assert device(text="Transfers",selected=True).wait(timeout=10)
+    device(text="Opinie").click()
+    assert device(text="Opinie",selected=True).wait(timeout=10)
+    device(text="Bewaard").click()
+    device(text="Home").click(timeout=15)
+    checks.append("Magazine, transfers, opinie en leeslijst")
     centre(device)
-    checks.append("Live Voetbalcentrum reached via Meer and closed")
+    checks.append("Live Voetbalcentrum reached via Profiel and closed")
     live = [r for r in live_articles() if not column(r)]
     reader = next(r for r in live if any(str(line).strip() for line in r.get("body", [])))
     rotation = next(r for r in live if r.get("imageVariants") and
@@ -335,7 +345,7 @@ try:
         "status": "PASS",
         "apk": str(APK),
         "package": PACKAGE,
-        "version": "4.73",
+        "version": "4.74",
         "androidApi": 36,
         "checks": checks,
         "articleVariants": variants,

@@ -32,10 +32,10 @@ test('Signed Android build version and source checksums match current package',(
   const actual=crypto.createHash('sha256').update(fs.readFileSync(path.join(root,file))).digest('hex');
   assert.equal(source.files[name],actual, file+' provenance hash');
  }
- assert.match(gradle,/versionCode\s*=\s*113/);
- assert.match(gradle,/versionName\s*=\s*"4\.73"/);
- assert.match(workflow,/versionCode='113'\.\*versionName='4\.73'/);
- assert.match(workflow,/name: Veldio-73/);
+ assert.match(gradle,/versionCode\s*=\s*114/);
+ assert.match(gradle,/versionName\s*=\s*"4\.74"/);
+ assert.match(workflow,/versionCode='114'\.\*versionName='4\.74'/);
+ assert.match(workflow,/name: Veldio-74/);
 });
 
 test('Nieuws is de startpagina en behoudt alle redactionele artikelen',()=>{

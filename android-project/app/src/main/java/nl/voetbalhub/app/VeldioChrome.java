@@ -16,15 +16,7 @@ public final class VeldioChrome {
  private static int dp(Activity a,int n){return Math.round(n*a.getResources().getDisplayMetrics().density);}
  private static GradientDrawable panel(int fill,int stroke,int radius){GradientDrawable d=new GradientDrawable();d.setColor(fill);d.setStroke(1,stroke);d.setCornerRadius(radius);return d;}
  public static void install(Activity a){
-  LinearLayout header=a.findViewById(R.id.header);header.setBackground(new Stadium());
-  header.getLayoutParams().height=dp(a,86);header.setPadding(dp(a,10),dp(a,4),dp(a,10),dp(a,4));
-  ImageView logo=a.findViewById(R.id.logo);logo.getLayoutParams().width=dp(a,60);logo.getLayoutParams().height=dp(a,60);logo.setScaleType(ImageView.ScaleType.FIT_CENTER);logo.setContentDescription("Veldio. Alles voetbal. Eén plek.");
-  LinearLayout identity=(LinearLayout)((TextView)a.findViewById(R.id.title)).getParent();identity.setPadding(dp(a,8),0,dp(a,3),0);
-  TextView title=a.findViewById(R.id.title);title.setTextSize(23);title.setLetterSpacing(.035f);title.setTextColor(0xFFF4FAF6);
-  TextView subtitle=a.findViewById(R.id.subtitle);subtitle.setTextSize(11);subtitle.setTextColor(0xFFCAD7CE);subtitle.setPadding(0,dp(a,3),0,0);
-  for(int id:new int[]{R.id.search,R.id.settings}){ImageButton button=a.findViewById(id);button.getLayoutParams().width=dp(a,PremiumDesign40.TOUCH);button.getLayoutParams().height=dp(a,PremiumDesign40.TOUCH);button.setPadding(dp(a,9),dp(a,9),dp(a,9),dp(a,9));button.setBackground(panel(0xC408130C,0xFF41664C,dp(a,18)));button.setImageTintList(null);button.setImageDrawable(new Icon(id==R.id.search?"search":"settings",0xFFE7F3EB));}
-  View chips=a.findViewById(R.id.chipsScroll);chips.getLayoutParams().height=dp(a,46);chips.setBackgroundColor(0xFF050D08);
-  LinearLayout nav=a.findViewById(R.id.nav);GradientDrawable bg=new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,new int[]{PremiumDesign40.SURFACE,PremiumDesign40.INK});bg.setCornerRadii(new float[]{dp(a,18),dp(a,18),dp(a,18),dp(a,18),0,0,0,0});bg.setStroke(1,PremiumDesign40.EDGE);nav.setBackground(bg);nav.setPadding(dp(a,3),dp(a,5),dp(a,3),dp(a,4));nav.getLayoutParams().height=dp(a,66);
+  Magazine.header(a);
  }
  public static void chip(Activity a,TextView text,String label,boolean active){
   String icon=label.equals("Voor jou")?"home":label.equals("Laatste nieuws")?"news":label.equals("Transfers")?"transfer":label.equals("Eredivisie")?"trophy":label.equals("Video")?"play":"world";
