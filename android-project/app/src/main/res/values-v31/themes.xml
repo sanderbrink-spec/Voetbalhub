@@ -1,0 +1,13 @@
+<resources>
+    <style name="Theme.Veldio" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/vh_bg</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:statusBarColor">#080F1F</item>
+        <item name="android:navigationBarColor">#080F1F</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="colorAccent">#69F9AF</item>
+        <item name="android:windowSplashScreenBackground">@color/vh_bg</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+    </style>
+</resources>

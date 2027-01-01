@@ -25,10 +25,10 @@ public final class VeldioChrome {
  public static void navigation(Activity a,LinearLayout box,boolean active){box.setBackground(panel(active?0xFF1B3320:0x00000000,active?PremiumDesign40.EDGE:0x00000000,dp(a,13)));box.setContentDescription(((TextView)box.getChildAt(1)).getText());box.setSelected(active);PremiumDesign40.touch(box);}
  private static final class Stadium extends Drawable {
   final Paint p=new Paint(3);
-  @Override public void draw(Canvas c){Rect b=getBounds();float w=b.width(),h=b.height();c.save();c.translate(b.left,b.top);p.setShader(new LinearGradient(0,0,w,h,new int[]{0xFF030A06,0xFF0B2113,0xFF0A140C},null,Shader.TileMode.CLAMP));c.drawRect(0,0,w,h,p);p.setShader(null);p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(1);p.setColor(0x303A9951);
+  @Override public void draw(Canvas c){Rect b=getBounds();float w=b.width(),h=b.height();c.save();c.translate(b.left,b.top);p.setShader(new LinearGradient(0,0,w,h,new int[]{0xFF080F1F,0xFF0B2113,0xFF0A140C},null,Shader.TileMode.CLAMP));c.drawRect(0,0,w,h,p);p.setShader(null);p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(1);p.setColor(0x303A9951);
    Path roof=new Path();roof.moveTo(w*.42f,0);roof.quadTo(w*.76f,h*.72f,w,h*.18f);c.drawPath(roof,p);roof.reset();roof.moveTo(w*.4f,0);roof.quadTo(w*.77f,h*.5f,w,h*.03f);c.drawPath(roof,p);
    for(int i=0;i<9;i++){float x=w*(.46f+i*.07f);c.drawLine(x,0,x-w*.055f,h*.29f,p);}p.setColor(0x1C73CE7D);for(int i=0;i<4;i++)c.drawOval(w*.55f,h*(.43f+i*.08f),w*1.2f,h*(1.4f+i*.09f),p);
-   p.setStyle(Paint.Style.FILL);p.setShader(new LinearGradient(w*.3f,0,w*.85f,0,0xFF030A06,0x00030A06,Shader.TileMode.CLAMP));c.drawRect(0,0,w,h,p);p.setShader(null);p.setColor(0xFF235C35);c.drawRect(0,h-1,w,h,p);c.restore();
+   p.setStyle(Paint.Style.FILL);p.setShader(new LinearGradient(w*.3f,0,w*.85f,0,0xFF080F1F,0x00030A06,Shader.TileMode.CLAMP));c.drawRect(0,0,w,h,p);p.setShader(null);p.setColor(0xFF235C35);c.drawRect(0,h-1,w,h,p);c.restore();
   }
   @Override public void setAlpha(int a){} @Override public void setColorFilter(ColorFilter f){} @Override public int getOpacity(){return PixelFormat.OPAQUE;}
  }

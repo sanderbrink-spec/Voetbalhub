@@ -32,11 +32,11 @@ public final class EredivisieStatsView extends LinearLayout {
     }
     public EredivisieStatsView(Activity activity,Runnable back,boolean feature,String restoredState){
         super(activity);this.restoredState=restoredState; this.activity = activity;
-        setOrientation(VERTICAL); setBackgroundColor(0xFF070D0B);
+        setOrientation(VERTICAL); setBackgroundColor(0xFF080F1F);
         TextView header = new TextView(activity); header.setText("‹  Eredivisie");
         header.setTextColor(Color.WHITE); header.setTextSize(22); header.setPadding(20,18,20,18);
         header.setOnClickListener(v -> back.run()); addView(header,new LayoutParams(-1,-2));
-        web = new WebView(activity); web.setBackgroundColor(0xFF070D0B);
+        web = new WebView(activity); web.setBackgroundColor(0xFF080F1F);
         web.getSettings().setJavaScriptEnabled(true);
         web.getSettings().setAllowFileAccess(true);
         web.getSettings().setAllowContentAccess(false);

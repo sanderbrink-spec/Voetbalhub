@@ -874,273 +874,26 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void showIntro() {
-        // Veldio portrait splash with quiet motion and a branded, growing loading bar.
-        final FrameLayout overlay = new FrameLayout(this);
-        overlay.setBackgroundColor(PremiumDesign40.INK);
-        overlay.setElevation(dp(50));
-        overlay.setClickable(true);
-        overlay.setFocusable(true);
-
-        // Exact approved Veldio portrait artwork: center-crop preserves the logo
-        // across tall phones; a very soft animated overlay brings calm motion.
-        ImageView splash = new ImageView(this);
-        splash.setImageResource(R.drawable.intro_veldio_portrait);
-        splash.setScaleType(ImageView.ScaleType.CENTER_CROP);
-        splash.setContentDescription("Veldio. Alles voetbal. Eén plek.");
-        overlay.addView(splash, new FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.MATCH_PARENT));
-
-        VeldioIntroBackdrop backdrop = new VeldioIntroBackdrop(this);
-        backdrop.setAlpha(0.22f);
-        overlay.addView(backdrop, new FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.MATCH_PARENT));
-
-        LinearLayout loader = new LinearLayout(this);
-        loader.setOrientation(LinearLayout.VERTICAL);
-        loader.setGravity(Gravity.CENTER_HORIZONTAL);
-        loader.setPadding(dp(28), dp(12), dp(28), dp(8));
-        loader.setBackgroundColor(0x12020805);
-
-        TextView status = tv("VELDIO WORDT GESTART", 11, 0xFFE1F5E8, true);
-        status.setLetterSpacing(0.12f);
-        status.setGravity(Gravity.CENTER);
-        LinearLayout.LayoutParams statusLp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, dp(22));
-        statusLp.bottomMargin = dp(10);
-        loader.addView(status, statusLp);
-
-        LinearLayout progressRow = new LinearLayout(this);
-        progressRow.setOrientation(LinearLayout.HORIZONTAL);
-        progressRow.setGravity(Gravity.CENTER_VERTICAL);
-        IntroProgressView progressBar = new IntroProgressView(this);
-        LinearLayout.LayoutParams barLp = new LinearLayout.LayoutParams(0, dp(12), 1f);
-        barLp.rightMargin = dp(12);
-        progressRow.addView(progressBar, barLp);
-
-        TextView percent = tv("0%", 16, C.TEXT, true);
-        percent.setGravity(Gravity.CENTER_VERTICAL | Gravity.RIGHT);
-        percent.setMinWidth(dp(42));
-        progressRow.addView(percent, new LinearLayout.LayoutParams(dp(48), dp(28)));
-        loader.addView(progressRow, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, dp(30)));
-
-        FrameLayout.LayoutParams loaderLp = new FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT,
-                Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
-        loaderLp.leftMargin = dp(8);
-        loaderLp.rightMargin = dp(8);
-        loaderLp.bottomMargin = dp(76);
-        overlay.addView(loader, loaderLp);
-
-        addContentView(overlay, new ViewGroup.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.MATCH_PARENT));
-
-        ValueAnimator loadingAnimator = ValueAnimator.ofInt(0, 100);
-        loadingAnimator.setDuration(3000L);
-        loadingAnimator.setInterpolator(new LinearInterpolator());
-        loadingAnimator.addUpdateListener(animation -> {
-            int value = (Integer) animation.getAnimatedValue();
-            progressBar.setProgress(value / 100f);
-            percent.setText(value + "%");
-        });
-        loadingAnimator.addListener(new android.animation.AnimatorListenerAdapter() {
-            @Override public void onAnimationEnd(android.animation.Animator animation) {
-                if (isFinishing() || isDestroyed()) {
-                    backdrop.stop();
-                    ViewParentHelper.remove(overlay);
-                    return;
-                }
-                status.setText("KLAAR OM AF TE TRAPPEN");
-                overlay.animate()
-                        .alpha(0f)
-                        .setDuration(250L)
-                        .setInterpolator(new DecelerateInterpolator())
-                        .withEndAction(() -> {
-                            backdrop.stop();
-                            ViewParentHelper.remove(overlay);
-                        })
-                        .start();
-            }
-        });
-        overlay.setAlpha(1f);
-        overlay.post(backdrop::start);
-        overlay.post(loadingAnimator::start);
-    }
-
-    /** Rounded neon progress track with a soft green glow. */
-    private final class IntroProgressView extends View {
-        private final Paint track = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private final Paint glow = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private final Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private float progress = 0f;
-
-        IntroProgressView(android.content.Context context) {
-            super(context);
-            setLayerType(View.LAYER_TYPE_SOFTWARE, null);
-            track.setColor(0xCC17271E);
-            track.setStyle(Paint.Style.FILL);
-            glow.setColor(C.GREEN);
-            glow.setStyle(Paint.Style.FILL);
-            glow.setShadowLayer(dp(7), 0, 0, 0xCC25F06B);
-            fill.setColor(0xFF25F06B);
-            fill.setStyle(Paint.Style.FILL);
-        }
-
-        void setProgress(float value) {
-            progress = Math.max(0f, Math.min(1f, value));
-            invalidate();
-        }
-
-        @Override protected void onDraw(Canvas canvas) {
-            super.onDraw(canvas);
-            float h = getHeight();
-            float radius = h / 2f;
-            float right = getWidth();
-            RectF full = new RectF(0, 1, right, h - 1);
-            canvas.drawRoundRect(full, radius, radius, track);
-            Paint border = new Paint(Paint.ANTI_ALIAS_FLAG);
-            border.setStyle(Paint.Style.STROKE);
-            border.setStrokeWidth(dp(1));
-            border.setColor(0xFF78F6A2);
-            canvas.drawRoundRect(full, radius, radius, border);
-            if (progress > 0f) {
-                float end = Math.max(h, right * progress);
-                RectF glowRect = new RectF(1, 2, Math.min(right - 1, end), h - 2);
-                canvas.drawRoundRect(glowRect, radius, radius, glow);
-                fill.setShader(new android.graphics.LinearGradient(0, 0,
-                        Math.max(1f, glowRect.right), 0, 0xFF0D9B43, C.GREEN,
-                        android.graphics.Shader.TileMode.CLAMP));
-                canvas.drawRoundRect(glowRect, radius, radius, fill);
-            }
-        }
-    }
-
-    private static final class ViewParentHelper {
-        static void remove(View view) {
-            if (view.getParent() instanceof ViewGroup) {
-                ((ViewGroup) view.getParent()).removeView(view);
-            }
-        }
-    }
-
-    /** Draws a moving neon highlight over the source cards in the splash artwork. */
-    private static class IntroGlowView extends View {
-        private final Paint glowPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private final Paint corePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private ValueAnimator animator;
-        private float progress;
-
-        IntroGlowView(android.content.Context context) {
-            super(context);
-            setLayerType(View.LAYER_TYPE_SOFTWARE, null);
-            setClickable(false);
-            setFocusable(false);
-            glowPaint.setStyle(Paint.Style.STROKE);
-            corePaint.setStyle(Paint.Style.STROKE);
-        }
-
-        private float px(float value) { return value * getResources().getDisplayMetrics().density; }
-
-        void startGlow() {
-            if (animator != null) animator.cancel();
-            animator = ValueAnimator.ofFloat(0f, 1f);
-            animator.setDuration(3000L);
-            animator.setRepeatCount(ValueAnimator.INFINITE);
-            animator.addUpdateListener(a -> {
-                progress = (Float) a.getAnimatedValue();
-                invalidate();
-            });
-            animator.start();
-        }
-
-        void stopGlow() {
-            if (animator != null) {
-                animator.cancel();
-                animator = null;
-            }
-        }
-
-        @Override protected void onDraw(Canvas canvas) {
-            super.onDraw(canvas);
-            float w = getWidth(), h = getHeight();
-            if (w <= 0 || h <= 0) return;
-
-            // All source tiles pulse together. The six animated energy streams run
-            // from the source tiles towards the central Veldio emblem.
-            float[][] cards = {
-                    {0.38f, 0.315f, 0.62f, 0.415f}, // VI
-                    {0.095f, 0.405f, 0.335f, 0.515f}, // ESPN
-                    {0.665f, 0.405f, 0.905f, 0.515f}, // VoetbalPrimeur
-                    {0.095f, 0.585f, 0.335f, 0.695f}, // UEFA
-                    {0.665f, 0.585f, 0.905f, 0.695f}, // VoetbalNieuws
-                    {0.38f, 0.665f, 0.62f, 0.775f}  // Flashscore
-            };
-            float hubX = w * 0.5f, hubY = h * 0.545f;
-            float pulse = (float)(0.5 + 0.5 * Math.sin(progress * Math.PI * 2.0));
-
-            // Persistent, subtle connection rails.
-            Paint rail = new Paint(Paint.ANTI_ALIAS_FLAG);
-            rail.setStyle(Paint.Style.STROKE);
-            rail.setStrokeCap(Paint.Cap.ROUND);
-            rail.setStrokeWidth(px(2.0f));
-            rail.setColor(android.graphics.Color.argb(85, 0, 255, 112));
-            rail.setShadowLayer(px(8), 0, 0, android.graphics.Color.argb(70, 0, 255, 100));
-            for (float[] b : cards) {
-                float sx = (b[0] + b[2]) * 0.5f * w;
-                float sy = (b[1] + b[3]) * 0.5f * h;
-                canvas.drawLine(sx, sy, hubX, hubY, rail);
-            }
-
-            // Each card gets the same breathing neon outline, like a charging dashboard.
-            for (float[] b : cards) {
-                RectF r = new RectF(b[0] * w, b[1] * h, b[2] * w, b[3] * h);
-                int alpha = (int)(115 + 105 * pulse);
-                glowPaint.setColor(android.graphics.Color.argb(alpha, 0, 255, 112));
-                glowPaint.setStrokeWidth(px(2.5f + 1.1f * pulse));
-                glowPaint.setShadowLayer(px(12 + 13 * pulse), 0, 0,
-                        android.graphics.Color.argb((int)(130 + 100 * pulse), 0, 255, 95));
-                canvas.drawRoundRect(r, px(22), px(22), glowPaint);
-                corePaint.setColor(android.graphics.Color.argb((int)(70 + 90 * pulse), 110, 255, 165));
-                corePaint.setStrokeWidth(px(1.2f));
-                corePaint.clearShadowLayer();
-                canvas.drawRoundRect(r, px(22), px(22), corePaint);
-            }
-
-            // Bright energy pulses travel from every source into the central hub at once.
-            Paint stream = new Paint(Paint.ANTI_ALIAS_FLAG);
-            stream.setStyle(Paint.Style.STROKE);
-            stream.setStrokeCap(Paint.Cap.ROUND);
-            stream.setStrokeWidth(px(3.0f));
-            stream.setColor(android.graphics.Color.argb((int)(150 + 100 * pulse), 45, 255, 130));
-            stream.setShadowLayer(px(15), 0, 0, android.graphics.Color.argb(230, 0, 255, 110));
-            Paint charge = new Paint(Paint.ANTI_ALIAS_FLAG);
-            charge.setStyle(Paint.Style.FILL);
-            charge.setColor(android.graphics.Color.WHITE);
-            charge.setShadowLayer(px(15), 0, 0, android.graphics.Color.rgb(0, 255, 110));
-            for (float[] b : cards) {
-                float sx = (b[0] + b[2]) * 0.5f * w;
-                float sy = (b[1] + b[3]) * 0.5f * h;
-                // The illuminated segment length grows and contracts as energy is transferred.
-                float t = 0.28f + 0.62f * progress;
-                canvas.drawLine(sx, sy, sx + (hubX - sx) * t, sy + (hubY - sy) * t, stream);
-                float dotT = progress;
-                float dx = sx + (hubX - sx) * dotT;
-                float dy = sy + (hubY - sy) * dotT;
-                canvas.drawCircle(dx, dy, px(4.0f + 2.2f * pulse), charge);
-            }
-
-            // Central emblem receives the charge and gently brightens.
-            Paint hub = new Paint(Paint.ANTI_ALIAS_FLAG);
-            hub.setStyle(Paint.Style.STROKE);
-            hub.setColor(android.graphics.Color.argb((int)(125 + 115 * pulse), 0, 255, 110));
-            hub.setStrokeWidth(px(2.5f + 1.3f * pulse));
-            hub.setShadowLayer(px(22), 0, 0, android.graphics.Color.argb((int)(150 + 100 * pulse), 0, 255, 100));
-            float radius = Math.min(w, h) * (0.115f + 0.006f * pulse);
-            canvas.drawCircle(hubX, hubY, radius, hub);
-        }
+        if (!PremiumDesign40.motion(this)) return;
+        LinearLayout splash=new LinearLayout(this);
+        splash.setGravity(Gravity.CENTER);
+        splash.setBackgroundColor(C.BG);
+        splash.setClickable(true);
+        splash.setElevation(dp(50));
+        ImageView symbol=new ImageView(this);
+        symbol.setImageDrawable(new Magazine.Mark("logo",C.GREEN));
+        symbol.setScaleType(ImageView.ScaleType.FIT_XY);
+        splash.addView(symbol,new LinearLayout.LayoutParams(dp(78),dp(53)));
+        TextView word=tv("Veldio",44,C.TEXT,true);
+        word.setTextSize(android.util.TypedValue.COMPLEX_UNIT_DIP,44);
+        word.setTypeface(Typeface.create("sans-serif-black",Typeface.ITALIC));
+        word.setLetterSpacing(-.04f);
+        word.setPadding(dp(10),0,dp(8),0);
+        splash.addView(word);
+        addContentView(splash,new ViewGroup.LayoutParams(-1,-1));
+        splash.postDelayed(()->splash.animate().alpha(0f).setDuration(180).withEndAction(()->{
+            if(splash.getParent() instanceof ViewGroup)((ViewGroup)splash.getParent()).removeView(splash);
+        }).start(),620);
     }
 
     private void showVideos(){
@@ -1281,7 +1034,7 @@ private void showScores() {
         }
         String intro = article.optString("standfirst", "").trim();
         if (!intro.isEmpty()) {
-            TextView introText = tv(intro, 16, 0xFFCDDDD2, false); introText.setLineSpacing(dp(5),1.06f);
+            TextView introText = tv(intro, 16, 0xFFD9E1F1, false); introText.setLineSpacing(dp(5),1.06f);
             introText.setTypeface(android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL));
             introText.setPadding(0, dp(7), 0, dp(13));
             page.addView(introText);
@@ -1306,7 +1059,7 @@ private void showScores() {
             page.addView(whyText);
         }
         android.view.View line = new android.view.View(this);
-        line.setBackgroundColor(0xFF244136);
+        line.setBackgroundColor(0xFF344056);
         LinearLayout.LayoutParams lineLp = new LinearLayout.LayoutParams(-1, dp(1));
         lineLp.setMargins(0, dp(8), 0, dp(12));
         page.addView(line, lineLp);
@@ -1608,9 +1361,9 @@ private void showScores() {
     }
     private void addPremiumTile(android.widget.GridLayout grid,String title,String subtitle,Runnable action){
         LinearLayout tile=new LinearLayout(this);tile.setOrientation(LinearLayout.VERTICAL);tile.setGravity(android.view.Gravity.CENTER);tile.setPadding(dp(9),dp(12),dp(9),dp(12));
-        android.graphics.drawable.GradientDrawable bg=new android.graphics.drawable.GradientDrawable(android.graphics.drawable.GradientDrawable.Orientation.TL_BR,new int[]{0xFF142C1D,0xFF030A06});bg.setCornerRadius(dp(15));bg.setStroke(dp(1),0xFF50754A);tile.setBackground(bg);tile.setElevation(dp(2));
+        android.graphics.drawable.GradientDrawable bg=new android.graphics.drawable.GradientDrawable(android.graphics.drawable.GradientDrawable.Orientation.TL_BR,new int[]{0xFF142C1D,0xFF080F1F});bg.setCornerRadius(dp(15));bg.setStroke(dp(1),0xFF50754A);tile.setBackground(bg);tile.setElevation(dp(2));
         NavIconView icon=new NavIconView(this,title,true);tile.addView(icon,new LinearLayout.LayoutParams(dp(34),dp(34)));TextView label=tv(title,15,0xFFF1F8F1,true);label.setGravity(android.view.Gravity.CENTER);label.setMaxLines(2);LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);lp.topMargin=dp(7);tile.addView(label,lp);
-        if(!subtitle.equals(title)){TextView small=tv(subtitle,10,0xFFB1C8B5,false);small.setGravity(android.view.Gravity.CENTER);small.setMaxLines(2);tile.addView(small);}
+        if(!subtitle.equals(title)){TextView small=tv(subtitle,10,0xFFACB7CB,false);small.setGravity(android.view.Gravity.CENTER);small.setMaxLines(2);tile.addView(small);}
         android.util.TypedValue feedback=new android.util.TypedValue();getTheme().resolveAttribute(android.R.attr.selectableItemBackground,feedback,true);tile.setForeground(getDrawable(feedback.resourceId));tile.setFocusable(true);tile.setClickable(true);tile.setOnClickListener(v->action.run());android.widget.GridLayout.LayoutParams gp=new android.widget.GridLayout.LayoutParams();gp.width=0;gp.height=dp(127);gp.columnSpec=android.widget.GridLayout.spec(android.widget.GridLayout.UNDEFINED,1f);gp.setMargins(dp(5),dp(5),dp(5),dp(5));grid.addView(tile,gp);
     }
     private void showHome39(){active="Voor jou";articleDisplayLimit=20;buildChips();showNews();}
@@ -1667,15 +1420,15 @@ private void showScores() {
         LinearLayout list = new LinearLayout(this);
         list.setOrientation(LinearLayout.VERTICAL);
         list.setPadding(dp(16), dp(16), dp(16), dp(26));
-        list.addView(tv("Profiel", 26, C.TEXT, true));
-        list.addView(tv("Instellingen, informatie en extra onderdelen", 14, C.MUTED, false));
+        list.addView(Magazine.strong(this,"Profiel",28,C.TEXT));
+        list.addView(tv("Mijn clubs, voorkeuren en meer", 14, C.MUTED, false));
         moreSection(list,"Ontdekken");
         PremiumDesign40.menuRow(list,"Competities","Voetbalcentrum","Live, opstellingen, spelers en transfers",()->openArticle(EDITORIAL_API_URL+"/voetbalcentrum","Voetbalcentrum"));
         addMoreFeature(list,"Video","Video's","Officiële samenvattingen en interviews","videos",this::showVideos);
         addMoreFeature(list,"Column","De Derde Helft","Wekelijkse column van Sander Brink","column",this::showColumn);
         addMoreFeature(list,"Clubquiz","Voetbalquiz","Test je voetbalkennis","quiz",this::showClubQuiz);
         addMoreFeature(list,"Stadion","Stadion van de Week","Ontdek stadions en hun verhalen","stadium",()->showStadiums(""));
-        PremiumDesign40.menuRow(list,"Competities","Voorspellen","Doe mee met de voorspellingen",()->showDestination39("predictions"));
+        PremiumDesign40.menuRow(list,"Voorspellen","Voorspellen","Doe mee met de voorspellingen",()->showDestination39("predictions"));
         PremiumDesign40.menuRow(list,"Nieuws","Eredivisie","Nieuws van Nederlandse clubs",()->selectNews("Eredivisie"));
         PremiumDesign40.menuRow(list,"Nieuws","Europa","Nieuws uit het buitenland",()->selectNews("Buitenland"));
         moreSection(list,"Mijn Veldio");
@@ -1701,35 +1454,8 @@ private void showScores() {
 
     private void addMoreFeature(LinearLayout list,String icon,String title,String detail,
                                 String artwork,Runnable action){
-        FrameLayout tile=new FrameLayout(this);
-        PremiumDesign40.card(tile,PremiumDesign40.EDGE);
-        PremiumDesign40.touch(tile);
-        ImageView picture=new ImageView(this);
-        picture.setImageBitmap(PremiumDesign40.artwork(this,artwork));
-        picture.setScaleType(ImageView.ScaleType.CENTER_CROP);
-        picture.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        tile.addView(picture,new FrameLayout.LayoutParams(-1,-1));
-        View shade=new View(this);
-        shade.setBackground(new android.graphics.drawable.GradientDrawable(
-                android.graphics.drawable.GradientDrawable.Orientation.LEFT_RIGHT,
-                new int[]{0xFA06140C,0xDF07180E,0x87040B07}));
-        tile.addView(shade,new FrameLayout.LayoutParams(-1,-1));
-        LinearLayout row=new LinearLayout(this);
-        row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setPadding(dp(14),dp(12),dp(12),dp(12));
-        row.addView(new NavIconView(this,icon,true),new LinearLayout.LayoutParams(dp(30),dp(30)));
-        LinearLayout labels=new LinearLayout(this);
-        labels.setOrientation(LinearLayout.VERTICAL);
-        labels.setPadding(dp(12),0,dp(6),0);
-        labels.addView(tv(title,18,C.TEXT,true));
-        labels.addView(tv(detail,12,C.MUTED,false));
-        row.addView(labels,new LinearLayout.LayoutParams(0,-2,1));
-        row.addView(tv("›",24,C.GREEN,true));
-        tile.addView(row,new FrameLayout.LayoutParams(-1,-1));
-        tile.setContentDescription(title+". "+detail);
-        tile.setOnClickListener(v->action.run());
-        LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,dp(106));
-        lp.bottomMargin=dp(10);list.addView(tile,lp);
+        String glyph="Video".equals(icon)?"Video's":"Stadion".equals(icon)?"Stadions":icon;
+        PremiumDesign40.menuRow(list,glyph,title,detail,action);
     }
 
     private void moreSection(LinearLayout list, String title) {
@@ -1747,7 +1473,7 @@ private void showScores() {
 
     private void addSiteCard(LinearLayout list, String title, String subtitle, String url, String iconUrl) {
         LinearLayout card = new LinearLayout(this); card.setGravity(Gravity.CENTER_VERTICAL); card.setPadding(dp(14), dp(11), dp(14), dp(11)); card.setBackground(cardBackground());
-        ImageView icon = new ImageView(this); icon.setScaleType(ImageView.ScaleType.FIT_CENTER); icon.setImageResource(R.drawable.veldio_logo);
+        ImageView icon = new ImageView(this); icon.setScaleType(ImageView.ScaleType.FIT_CENTER); icon.setImageResource(R.drawable.veldio_mark);
         LinearLayout.LayoutParams ip = new LinearLayout.LayoutParams(dp(42), dp(42)); ip.setMargins(0, 0, dp(13), 0); card.addView(icon, ip);
         if (iconUrl != null) loadSiteIcon(icon, iconUrl);
         LinearLayout textBox = new LinearLayout(this); textBox.setOrientation(LinearLayout.VERTICAL);
@@ -1842,7 +1568,7 @@ private void showScores() {
         static final int BG = PremiumDesign40.INK;
         static final int CARD = PremiumDesign40.SURFACE;
         static final int BORDER = PremiumDesign40.EDGE;
-        static final int IMAGE_PLACEHOLDER = 0xFF17211C;
+        static final int IMAGE_PLACEHOLDER = 0xFF101B30;
     }
 
     @Override protected void onPause() {

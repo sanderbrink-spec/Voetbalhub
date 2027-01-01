@@ -127,6 +127,10 @@ final class Magazine {
         return r.optString("category").matches("(?i)opinie|column|de derde helft")||
             r.optString("type").matches("(?i)column|opinion");
     }
+    static String displayTitle(JSONObject r){
+        String title=r.optString("headline","Voetbalnieuws");
+        return label(r).startsWith("GERUCHT")?title.replaceFirst("(?i)^gerucht\\s*[|:]\\s*",""):title;
+    }
     static String label(JSONObject r){
         String s=r.optString("category","Nieuws");
         if(s.equalsIgnoreCase("Geruchten"))s="Gerucht";
@@ -153,7 +157,7 @@ final class Magazine {
     }
     static View hero(Activity a,JSONObject r,Runnable open){
         FrameLayout frame=cover(a);
-        frame.setMinimumHeight(dp(a,Math.min(430,Math.round(a.getResources().getConfiguration().screenWidthDp*.87f))));
+        frame.setMinimumHeight(dp(a,Math.min(430,Math.round(a.getResources().getConfiguration().screenWidthDp*.80f))));
         ImageView image=new ImageView(a);
         image.setScaleType(ImageView.ScaleType.CENTER_CROP);
         frame.addView(image,new FrameLayout.LayoutParams(-1,-1));
@@ -166,7 +170,7 @@ final class Magazine {
         copy.setPadding(dp(a,16),dp(a,56),dp(a,6),dp(a,7));
         copy.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,new int[]{0x00081020,0xA0081020,INK}));
         copy.addView(strong(a,label(r),12,GREEN));
-        TextView title=strong(a,r.optString("headline"),a.getResources().getConfiguration().screenWidthDp<360?22:25,WHITE);
+        TextView title=strong(a,displayTitle(r),a.getResources().getConfiguration().screenWidthDp<360?22:25,WHITE);
         title.setPadding(0,dp(a,4),dp(a,10),dp(a,4));title.setLineSpacing(0,.96f);copy.addView(title);
         LinearLayout line=new LinearLayout(a);line.setGravity(Gravity.CENTER_VERTICAL);
         int face=portrait(a,r);
@@ -192,11 +196,12 @@ final class Magazine {
     }
     static View opinionCard(Activity a,JSONObject r,Runnable open){
         FrameLayout box=cover(a);box.setBackgroundColor(PAPER);box.setMinimumHeight(dp(a,114));
-        int face=portrait(a,r);
+        boolean columnist="Sander Brink".equalsIgnoreCase(author(r));
+        int face=columnist?R.drawable.column_sander_brink_clean:portrait(a,r);
         int width=dp(a,Math.min(180,Math.round(a.getResources().getConfiguration().screenWidthDp*.35f)));
         ImageView photo=new ImageView(a);
         if(face!=0){
-            photo.setScaleType(ImageView.ScaleType.CENTER_CROP);photo.setImageResource(face);
+            photo.setScaleType(columnist?ImageView.ScaleType.FIT_END:ImageView.ScaleType.CENTER_CROP);photo.setImageResource(face);
             box.addView(photo,new FrameLayout.LayoutParams(width,-1,Gravity.END));
             View fade=new View(a);
             fade.setBackground(new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,new int[]{PAPER,0x00CEFBE5,0x00CEFBE5,0x00CEFBE5}));

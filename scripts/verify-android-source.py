@@ -10,7 +10,12 @@ assert actual==expected, f'Android source file set changed: {actual ^ expected}'
 for name,sha in p['files'].items():
  assert digest((root/name).read_bytes())==sha, f'Android source differs from approved recovery: {name}'
 assert p['asset_count']==len(p['assets'])
+updated165={'assets/contact.html','assets/home-features.html','assets/match-preview.html','assets/stadium.html'}
+assert set(p['phase165_restyled_legacy'])==updated165
 for name,sha in p.get('phase45_assets',{}).items():
+ if name in updated165:
+  assert p['phase165_restyled_legacy'][name]==p['assets'][name]
+  continue
  if name not in p.get('phase46_changed_assets',[])+p.get('phase49_changed_assets',[])+p.get('phase50_changed_assets',[])+p.get('phase51_changed_assets',[])+p.get('phase52_changed_assets',[]):assert p['assets'].get(name)==sha, f'Unplanned premium asset change: {name}'
 for name,sha in p['assets'].items():
  assert digest((root/'app/src/main'/name).read_bytes())==sha, f'Phase43 asset mismatch: {name}'

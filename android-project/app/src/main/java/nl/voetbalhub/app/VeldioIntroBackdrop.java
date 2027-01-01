@@ -14,7 +14,7 @@ import android.view.animation.LinearInterpolator;
  * It is transparent and stops when the splash disappears.
  */
 final class VeldioIntroBackdrop extends View {
-    private static final int GREEN = 0xFF25F06B;
+    private static final int GREEN = 0xFF69F9AF;
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint stroke = new Paint(Paint.ANTI_ALIAS_FLAG);
     private ValueAnimator motion;

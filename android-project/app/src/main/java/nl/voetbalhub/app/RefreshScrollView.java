@@ -8,7 +8,7 @@ public final class RefreshScrollView extends ScrollView implements FeedRepositor
  @Override protected void onAttachedToWindow(){super.onAttachedToWindow();FeedRepository.subscribe(getContext(),this);}
  @Override protected void onDetachedFromWindow(){FeedRepository.unsubscribe(this);super.onDetachedFromWindow();}
  public void changed(org.json.JSONObject data,boolean loading,boolean failed){busy=loading;invalidate();}
- @Override protected void dispatchDraw(android.graphics.Canvas canvas){super.dispatchDraw(canvas);if(busy){android.graphics.Paint paint=new android.graphics.Paint(3);paint.setColor(0xFF25F06B);paint.setStyle(android.graphics.Paint.Style.STROKE);float d=getResources().getDisplayMetrics().density;paint.setStrokeWidth(3*d);float x=getWidth()/2f,y=getScrollY()+24*d;canvas.drawArc(x-10*d,y-10*d,x+10*d,y+10*d,(android.os.SystemClock.uptimeMillis()%1000)*.36f,270,false,paint);postInvalidateDelayed(30);}}
+ @Override protected void dispatchDraw(android.graphics.Canvas canvas){super.dispatchDraw(canvas);if(busy){android.graphics.Paint paint=new android.graphics.Paint(3);paint.setColor(0xFF69F9AF);paint.setStyle(android.graphics.Paint.Style.STROKE);float d=getResources().getDisplayMetrics().density;paint.setStrokeWidth(3*d);float x=getWidth()/2f,y=getScrollY()+24*d;canvas.drawArc(x-10*d,y-10*d,x+10*d,y+10*d,(android.os.SystemClock.uptimeMillis()%1000)*.36f,270,false,paint);postInvalidateDelayed(30);}}
  private float x,y;private boolean pulling;private final Runnable refresh;
  public RefreshScrollView(Context c,Runnable refresh){super(c);this.refresh=refresh;}
  private boolean pulled(MotionEvent e){return e.getY()-y>72*getResources().getDisplayMetrics().density&&e.getY()-y>Math.abs(e.getX()-x)*1.5f;}

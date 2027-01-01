@@ -5,8 +5,8 @@
         android:usesCleartextTraffic="false"
         android:allowBackup="false"
         android:label="${appLabel}"
-        android:icon="@drawable/veldio_logo"
-        android:roundIcon="@drawable/veldio_logo"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
         android:supportsRtl="true"
         android:theme="@style/Theme.Veldio">
         <activity android:name=".MainActivity" android:screenOrientation="portrait" android:exported="true" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden">

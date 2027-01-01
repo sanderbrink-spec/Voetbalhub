@@ -68,6 +68,7 @@ def centre(device):
     if not device(text="Profiel").wait(timeout=35):
         raise AssertionError("Profiel ontbreekt")
     device(text="Profiel").click()
+    capture(device,"profiel")
     device(text="Voetbalcentrum").click(timeout=15)
     for label in ("Programma", "Eredivisie"):
         if not device(textContains=label).wait(timeout=65):
@@ -253,8 +254,8 @@ try:
     )
     if not all(token in manifest for token in (
         "package: name='" + PACKAGE + "'",
-        "versionCode='114'",
-        "versionName='4.74'",
+        "versionCode='115'",
+        "versionName='4.75'",
     )):
         raise AssertionError("Unexpected production package or version")
     if "application-debuggable" in manifest:
@@ -311,7 +312,12 @@ try:
     assert device(text="Transfers",selected=True).wait(timeout=10)
     device(text="Opinie").click()
     assert device(text="Opinie",selected=True).wait(timeout=10)
+    device(text="Wedstrijden").click()
+    time.sleep(6)
+    capture(device,"wedstrijden")
     device(text="Bewaard").click()
+    time.sleep(3)
+    capture(device,"bewaard")
     device(text="Home").click(timeout=15)
     checks.append("Magazine, transfers, opinie en leeslijst")
     centre(device)
@@ -345,7 +351,7 @@ try:
         "status": "PASS",
         "apk": str(APK),
         "package": PACKAGE,
-        "version": "4.74",
+        "version": "4.75",
         "androidApi": 36,
         "checks": checks,
         "articleVariants": variants,

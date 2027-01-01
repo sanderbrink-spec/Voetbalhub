@@ -26,6 +26,46 @@ body[data-section=fixtures] main:before{background-image:url('premium40/fixtures
 
 #play figure{margin-block:12px}#play #photo{max-height:120px;object-fit:cover}#play>h2{font-size:clamp(20px,5.5vw,26px);padding:16px;line-height:1.3}#play #answers button{min-height:52px}#next:not([hidden]){position:sticky;bottom:8px;z-index:5;display:block;box-shadow:0 6px 20px #000b}
 
+</style><style>/* Native Magazine palette, also used in offline WebViews. */
+:root,html body{
+ --ink:#080f1f;--surface:#101b30;--muted:#acb7cb;--line:#344056;--border:#344056;
+ --accent:#69f9af;--green:#69f9af;--lime:#69f9af;--ui86-accent:#69f9af;--ui86-line:#344056;--ui86-bg:#080f1f;
+ color-scheme:dark;background:#080f1f!important;color:#fafbff!important;font-family:system-ui,sans-serif!important
+}
+html body :is(header,nav,.bar,.tabs,.fixtures-tools86,.source-details86,.filters50,.match-filter86,.round50,.play-tabs){
+ background:#080f1f!important;border-color:#344056!important;box-shadow:none!important
+}
+html body main::before,html body .fixtures-hero86::before,html body .fixtures-hero86::after{display:none!important}
+html body h1{font-size:27px;line-height:1.15;letter-spacing:-.7px;font-weight:850;margin:0 0 5px}
+html body h2{font-weight:800;letter-spacing:-.45px}
+html body :is(.fixtures-hero86,.prediction-intro,.section50,.hero,.club-atmosphere){
+ background:transparent!important;box-shadow:none!important;border:none!important;border-radius:0!important;
+ min-height:0!important;padding:4px 3px 10px!important;margin:0 0 6px!important
+}
+html body :is(.note,.muted,.status,.date,.hint,.eyebrow + p,.fixture-counter87,.when small,#subtitle,.fixtures-hero86 p,.prediction-intro p){
+ color:#acb7cb!important
+}
+html body :is(.eyebrow,.category,.points,.text-button,.tag,.section-heading a,.event-minute88,.swap-in88,a){color:#69f9af!important}
+html body :is(.panel,.row,.club,.club50,.match,.match50,.tile,.fixture,.card,.empty,.pred-stat86,.history50,.pred-round86,.shirt-stage,.event-group88,.event-card88,.match-events88,.question-card,.result-card,.record,.quiz-rules,.leaderboard,.saved-row,.club-choice,.bar button){
+ background:#101b30!important;border-color:#293952!important;box-shadow:none!important;border-radius:13px!important
+}
+html body :is(button,.pill,select,textarea,input,.back,.secondary,.toggle,.answer){
+ color:#fafbff!important;background:#101b30!important;border-color:#344056!important;box-shadow:none!important;
+ border-radius:11px!important;accent-color:#69f9af
+}
+html body :is(button.primary,button[aria-pressed=true],button.selected,button[aria-current=true],.pill.primary,.answer.correct,.toggle.active){
+ color:#080f1f!important;background:#69f9af!important;border-color:#69f9af!important;font-weight:750
+}
+html body :is(button:disabled,select:disabled){opacity:.5}
+html body :is(.tabs,.filters50,.play-tabs,.scope-tabs){gap:0!important;border-bottom:1px solid #344056!important;padding:0!important}
+html body :is(.tabs,.filters50,.play-tabs,.scope-tabs) button{
+ color:#d5deef!important;background:transparent!important;border:0!important;border-radius:0!important;
+ border-bottom:3px solid transparent!important;min-height:44px!important;padding:5px 2px!important;font-weight:650
+}
+html body :is(.tabs,.filters50,.play-tabs,.scope-tabs) button:is([aria-selected=true],[aria-pressed=true],.active,.selected){
+ color:#69f9af!important;border-bottom-color:#69f9af!important;font-weight:850
+}
+html body .tabs button{flex:1}
 </style></head><body><main id="article"><span class="eyebrow">WEDSTRIJD VAN DE WEEK</span><h1>Voorbeschouwing laden</h1></main><script>
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const format=(s,opts)=>new Intl.DateTimeFormat('nl-NL',{timeZone:'Europe/Amsterdam',...opts}).format(new Date(s));

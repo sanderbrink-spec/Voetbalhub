@@ -36,8 +36,8 @@ public final class PersonalHubView extends LinearLayout {
         this(activity,mode,query,open,back,"");
     }
     public PersonalHubView(Activity activity,String mode,String query,OpenArticle open,Runnable back,String restoredState){
-        super(activity);this.restoredState=restoredState;this.activity=activity;this.mode=mode;this.query=query;this.open=open;this.back=back;setOrientation(VERTICAL);setBackgroundColor(0xFF050807);
-        web=new WebView(activity);web.setBackgroundColor(0xFF050807);web.getSettings().setJavaScriptEnabled(true);web.getSettings().setAllowContentAccess(false);web.getSettings().setAllowFileAccess(true);web.getSettings().setDomStorageEnabled(false);
+        super(activity);this.restoredState=restoredState;this.activity=activity;this.mode=mode;this.query=query;this.open=open;this.back=back;setOrientation(VERTICAL);setBackgroundColor(0xFF080F1F);
+        web=new WebView(activity);web.setBackgroundColor(0xFF080F1F);web.getSettings().setJavaScriptEnabled(true);web.getSettings().setAllowContentAccess(false);web.getSettings().setAllowFileAccess(true);web.getSettings().setDomStorageEnabled(false);
         pageHistory=new WebPageHistory(web);
         web.addJavascriptInterface(new Bridge(),"PersonalHub");web.setWebViewClient(new WebViewClient(){
             @Override public void onPageFinished(WebView view,String url){ready=true;pageHistory.restore(restoredState);deliver();}

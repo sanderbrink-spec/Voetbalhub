@@ -41,7 +41,7 @@ public final class NewsListCard extends LinearLayout {
    time.setSingleLine();meta.addView(time,new LayoutParams(0,-2,1));
   }
   copy.addView(meta);
-  TextView title=Magazine.strong(activity,article.optString("headline","Voetbalnieuws"),15,PremiumDesign40.WHITE);
+  TextView title=Magazine.strong(activity,Magazine.displayTitle(article),15,PremiumDesign40.WHITE);
   title.setPadding(0,dp(4),0,0);copy.addView(title);
   setContentDescription(article.optString("headline","Voetbalnieuws"));setOnClickListener(v->open.run());
   PremiumDesign40.touch(this);

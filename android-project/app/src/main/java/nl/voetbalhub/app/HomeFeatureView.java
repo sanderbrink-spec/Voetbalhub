@@ -42,7 +42,7 @@ public final class HomeFeatureView extends FrameLayout {
     private int dp(float n){return (int)(n*getResources().getDisplayMetrics().density+.5f);}
     public HomeFeatureView(Activity activity,OpenArticle article,OpenMatch match,Runnable column,OpenStadium stadium,Runnable quiz){
         super(activity);this.activity=activity;articleAction=article;matchAction=match;columnAction=column;stadiumAction=stadium;quizAction=quiz;
-        setBackgroundColor(0xFF050C08);
+        setBackgroundColor(0xFF080F1F);
         web=new WebView(activity){
             @Override public boolean onTouchEvent(MotionEvent e){
                 if(e.getActionMasked()==MotionEvent.ACTION_DOWN){startX=e.getX();startY=e.getY();}
@@ -51,7 +51,7 @@ public final class HomeFeatureView extends FrameLayout {
                 return super.onTouchEvent(e);
             }
         };
-        web.setBackgroundColor(0xFF050C08);web.setVerticalScrollBarEnabled(false);web.setHorizontalScrollBarEnabled(false);web.setOverScrollMode(OVER_SCROLL_NEVER);
+        web.setBackgroundColor(0xFF080F1F);web.setVerticalScrollBarEnabled(false);web.setHorizontalScrollBarEnabled(false);web.setOverScrollMode(OVER_SCROLL_NEVER);
         web.getSettings().setJavaScriptEnabled(true);web.getSettings().setAllowContentAccess(false);web.getSettings().setAllowFileAccess(true);web.getSettings().setDomStorageEnabled(false);
         web.getSettings().setJavaScriptCanOpenWindowsAutomatically(false);web.getSettings().setSupportMultipleWindows(false);
         web.addJavascriptInterface(new Bridge(),"HomeHub");

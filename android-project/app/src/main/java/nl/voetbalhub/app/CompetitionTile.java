@@ -11,7 +11,7 @@ public final class CompetitionTile extends android.widget.FrameLayout {
  private int dp(float n){return Math.round(n*getResources().getDisplayMetrics().density);}
  public CompetitionTile(Activity a,String name,String code,int accent,Bitmap arena,Runnable action){
   super(a);setMinimumHeight(dp(162));setFocusable(true);setClickable(true);setContentDescription(name+", openen");
-  GradientDrawable edge=new GradientDrawable();edge.setColor(0xFF07150D);edge.setCornerRadius(dp(18));edge.setStroke(dp(1),accent);setBackground(edge);setClipToOutline(true);setElevation(dp(4));
+  GradientDrawable edge=new GradientDrawable();edge.setColor(0xFF101B30);edge.setCornerRadius(dp(18));edge.setStroke(dp(1),accent);setBackground(edge);setClipToOutline(true);setElevation(dp(4));
   android.widget.ImageView art=new android.widget.ImageView(a);art.setScaleType(android.widget.ImageView.ScaleType.CENTER_CROP);String id=code.equals("ED")?"news":code.equals("KKD")?"fixtures":code.equals("CL")?"competitions":code.equals("EL")?"column":code.equals("CO")?"quiz":"predictions";art.setImageBitmap(PremiumDesign40.artwork(a,id));art.setColorFilter(accent,android.graphics.PorterDuff.Mode.MULTIPLY);addView(art,new LayoutParams(-1,-1));
   LinearLayout copy=new LinearLayout(a);copy.setOrientation(LinearLayout.VERTICAL);copy.setGravity(Gravity.CENTER);copy.setPadding(dp(8),dp(14),dp(8),dp(13));
   View emblem=new CompetitionEmblem42(a,code,accent);emblem.setContentDescription("Eigen competitie-illustratie, geen officieel logo");copy.addView(emblem,new LinearLayout.LayoutParams(dp(64),dp(64)));

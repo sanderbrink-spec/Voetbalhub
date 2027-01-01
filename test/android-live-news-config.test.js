@@ -32,10 +32,10 @@ test('Signed Android build version and source checksums match current package',(
   const actual=crypto.createHash('sha256').update(fs.readFileSync(path.join(root,file))).digest('hex');
   assert.equal(source.files[name],actual, file+' provenance hash');
  }
- assert.match(gradle,/versionCode\s*=\s*114/);
- assert.match(gradle,/versionName\s*=\s*"4\.74"/);
- assert.match(workflow,/versionCode='114'\.\*versionName='4\.74'/);
- assert.match(workflow,/name: Veldio-74/);
+ assert.match(gradle,/versionCode\s*=\s*115/);
+ assert.match(gradle,/versionName\s*=\s*"4\.75"/);
+ assert.match(workflow,/versionCode='115'\.\*versionName='4\.75'/);
+ assert.match(workflow,/name: Veldio-75/);
 });
 
 test('Nieuws is de startpagina en behoudt alle redactionele artikelen',()=>{
@@ -61,8 +61,10 @@ test('Veldio bundles the approved compact competition and match UI',()=>{
  assert.match(fixtures,/\['conferenceleague','UCL','UEFA Conference League'\]/);
  assert.match(fixtures,/match-filter86/);
  assert.match(fixtures,/team87-home/);
- assert.match(fixtures,/aria-label="Veldio versie 4\.71"/);
- assert.match(predictions,/aria-label="Veldio versie 4\.71"/);
+ assert.doesNotMatch(fixtures,/Veldio versie 4\.71/);
+ assert.match(fixtures,/href="magazine165\.css"/);
+ assert.doesNotMatch(predictions,/Veldio versie 4\.71/);
+ assert.match(predictions,/href="magazine165\.css"/);
  assert.match(style,/grid-template-columns:minmax\(0,1fr\) minmax\(72px,80px\) minmax\(0,1fr\)/);
 });
 

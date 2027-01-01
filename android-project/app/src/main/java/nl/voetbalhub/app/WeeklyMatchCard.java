@@ -33,14 +33,14 @@ public final class WeeklyMatchCard extends LinearLayout {
     public interface PreviewAction { void open(String snapshot); }
     private final Runnable openStatistics;
     private final PreviewAction openPreview;
-    private final int green=0xFF25F06B, muted=0xFFA5B4AA;
+    private final int green=0xFF69F9AF, muted=0xFFACB7CB;
     private int dp(int n){return (int)(n*getResources().getDisplayMetrics().density+.5f);}
     private TextView text(String value,int size,int color,boolean bold){TextView t=new TextView(activity);t.setText(value);t.setTextSize(size);t.setTextColor(color);t.setIncludeFontPadding(false);if(bold)t.setTypeface(Typeface.DEFAULT,Typeface.BOLD);return t;}
     public WeeklyMatchCard(Activity activity,Runnable statistics,PreviewAction preview){
         super(activity);this.activity=activity;this.openStatistics=statistics;this.openPreview=preview;
         setOrientation(VERTICAL);setPadding(dp(14),dp(12),dp(14),dp(8));
         GradientDrawable bg=new GradientDrawable(GradientDrawable.Orientation.TL_BR,new int[]{0xFF183227,0xFF0E1C16});
-        bg.setCornerRadius(dp(20));bg.setStroke(dp(1),0xFF365C42);setBackground(bg);
+        bg.setCornerRadius(dp(20));bg.setStroke(dp(1),0xFF344056);setBackground(bg);
         label=text("CLUBSPOTLIGHT",10,green,true);label.setLetterSpacing(.16f);addView(label);
         title=text("FC Groningen",22,0xFFF4F7F3,true);LayoutParams heading=new LayoutParams(-1,-2);heading.topMargin=dp(8);addView(title,heading);
         matchRow=new LinearLayout(activity);matchRow.setGravity(Gravity.CENTER_VERTICAL);matchRow.setVisibility(GONE);

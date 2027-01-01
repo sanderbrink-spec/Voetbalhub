@@ -72,7 +72,7 @@ public final class EditorialPhotos {
    // A brand mark is a loading/unavailable state, never a substitute match photo.
    // Do not display an old or unapproved image from a recycled view.
    view.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
-   view.setImageResource(R.drawable.veldio_logo);
+   view.setImageResource(R.drawable.veldio_mark);
   } else {
    view.setImageDrawable(new TopicArtwork39(article));
    Bitmap local = bitmap(activity, article, width);
@@ -165,7 +165,7 @@ public final class EditorialPhotos {
   SpannableString linked=new SpannableString(text+(source.startsWith("https://")?" · Bron":"")+(license.startsWith("https://")?" · Licentie":""));
   if(source.startsWith("https://")){int start=text.length()+3;linked.setSpan(new URLSpan(source),start,start+4,Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);}
   if(license.startsWith("https://")){int start=linked.length()-8;linked.setSpan(new URLSpan(license),start,linked.length(),Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);}
-  t.setText(linked);t.setTextSize(10);t.setTextColor(0xFFA8B8AD);t.setLinkTextColor(0xFFA9FFBE);t.setMovementMethod(LinkMovementMethod.getInstance());t.setLineSpacing(3,1.04f);int d=Math.round(8*a.getResources().getDisplayMetrics().density);t.setPadding(0,d/2,0,d*2);return t;
+  t.setText(linked);t.setTextSize(10);t.setTextColor(0xFFACB7CB);t.setLinkTextColor(0xFF69F9AF);t.setMovementMethod(LinkMovementMethod.getInstance());t.setLineSpacing(3,1.04f);int d=Math.round(8*a.getResources().getDisplayMetrics().density);t.setPadding(0,d/2,0,d*2);return t;
  }
  public static TextView sources(Activity activity, JSONObject article) {
   JSONArray sources = article.optJSONArray("sources");
@@ -188,8 +188,8 @@ public final class EditorialPhotos {
   TextView text = new TextView(activity);
   text.setText(links);
   text.setTextSize(11);
-  text.setTextColor(0xFFA8B8AD);
-  text.setLinkTextColor(0xFFA9FFBE);
+  text.setTextColor(0xFFACB7CB);
+  text.setLinkTextColor(0xFF69F9AF);
   text.setMovementMethod(LinkMovementMethod.getInstance());
   return text;
  }

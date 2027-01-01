@@ -52,7 +52,7 @@ public final class PremiumDesign40 {
   panel.setOrientation(LinearLayout.VERTICAL);
   panel.setPadding(dp(c, 16), dp(c, 16), dp(c, 16), dp(c, 12));
   ImageView logo = new ImageView(c);
-  logo.setImageResource(R.drawable.veldio_logo);
+  logo.setImageResource(R.drawable.veldio_mark);
   logo.setScaleType(ImageView.ScaleType.FIT_CENTER);
   LinearLayout.LayoutParams logoSize = new LinearLayout.LayoutParams(dp(c, 56), dp(c, 56));
   logoSize.gravity = Gravity.CENTER_HORIZONTAL;
