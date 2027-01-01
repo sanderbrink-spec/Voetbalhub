@@ -33,7 +33,7 @@ test('Android source retains rights checks, request identity, bounded timeout an
  assert.match(photos,/match-rotations65\|article-art69\|news43\|stadium116/);
  assert.match(photos,/if \(!sha\.contentEquals\(actual\)\) return null/);
  assert.match(photos,/ArticleArtwork\.approved\(article\)/);
- assert.match(photos,/view\.setImageResource\(R\.drawable\.veldio_logo\)/);
+ assert.match(photos,/view\.setImageResource\(R\.drawable\.veldio_mark\)/);
  assert.match(photos,/if \(view\.getTag\(\) == request && !activity\.isFinishing\(\)\)/);
  assert.match(photos,/attempt < 2/);
  assert.match(photos,/DeadlineHttp\.watch\(connection, 25000\)/);
