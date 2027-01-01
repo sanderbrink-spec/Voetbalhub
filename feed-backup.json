@@ -1,9 +1,119 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-31T21:03:40.446Z",
-  "count": 58,
-  "sha256": "8081ed5a6aba6cebab89b16e7c41ac9a9164dcf9bc0ee15ad6a80bc14bb9aa42",
+  "generatedAt": "2027-01-01T09:31:02.148Z",
+  "count": 59,
+  "sha256": "e072fef10d67c974e2ff078837712bf76776214b3e2251074a04bbdea8ea79c4",
   "articles": [
+    {
+      "compactVerified": true,
+      "id": "12486aff-244d-42aa-815e-cb2303860380",
+      "articleKind": "announcement",
+      "status": "published",
+      "author": "Lisa · AI-journalist bij Veldio",
+      "journalistId": "lisa",
+      "specialism": "Clubbeleid, transfers en brononderzoek",
+      "headline": "Daniel Farke verlengt contract bij Leeds United tot 2029",
+      "standfirst": "Leeds United maakt bekend dat Daniel Farke zijn contract als hoofdtrainer heeft verlengd tot de zomer van 2029, waarmee hij zijn verbintenis met de club versterkt.",
+      "body": [
+        "Daniel Farke blijft langer aan het roer bij Leeds United na het tekenen van een nieuw contract dat hem tot de zomer van 2029 aan de club bindt. De manager is al drieënhalf jaar actief in West Yorkshire en heeft in die periode voor stabiele resultaten gezorgd.",
+        "Ook zijn assistenten Edmund Riemer, Chris Domogalla en Christopher John hebben hun contracten verlengd. Samen met keeperstrainer Ed Wootten kijkt de club uit naar de voordelen van deze continuïteit achter de schermen."
+      ],
+      "why_it_matters": "",
+      "category": "Nieuws",
+      "publishedAt": "2026-12-31T21:34:15.607Z",
+      "verifiedFacts": [
+        "Leeds United are delighted to confirm Daniel Farke has signed a new contract to extend his time as men’s first team manager at Elland Road.",
+        "Agreeing a new deal until the summer of 2029, the Whites boss has committed his future after spending three-and-a-half-years already in charge in West Yorkshire, which has brought unwavering success.",
+        "Assistants Edmund Riemer, Chris Domogalla and Christopher John have also signed matching extensions.",
+        "Along with goalkeeping coach Ed Wootten, the club is looking forward to seeing the success that continuity behind the scenes can bring."
+      ],
+      "sources": [
+        {
+          "url": "https://www.leedsunited.com/en/news/daniel-farke-signs-new-contract-with-leeds-united"
+        }
+      ],
+      "factSourceIndexes": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/article-art69/contract-1.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "assetSha256": "06ea9160355a5f0f99bdc83bd63b358282b37e8e0f71be567f82026c22254f57",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "d56e8b77b73f685d1007674d1fa163349ef5442682b1da785c9525dfdf74ac8d",
+      "imageAssetId": "veldio69-contract-1",
+      "imageCaption": "Veldio · AI-illustratie bij contractnieuws.",
+      "imageVariants": [
+        {
+          "id": "veldio69-contract-1",
+          "url": "https://voetbalhub-redactie.onrender.com/article-art69/contract-1.webp",
+          "caption": "Veldio · AI-illustratie bij contractnieuws.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "assetSha256": "06ea9160355a5f0f99bdc83bd63b358282b37e8e0f71be567f82026c22254f57",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "veldio69-contract-1",
+        "context": {
+          "category": "contract",
+          "clubs": [],
+          "fixtureId": "",
+          "competition": "Nieuws",
+          "lighting": "neutral",
+          "daypart": "neutral",
+          "venueName": ""
+        },
+        "reason": "exact-topic"
+      },
+      "feedState": "current"
+    },
     {
       "id": "157e4abd-71ef-5a41-a921-462393e55e67",
       "matchId": "sm-19722027",
