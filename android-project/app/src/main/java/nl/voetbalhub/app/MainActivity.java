@@ -35,7 +35,7 @@ import android.widget.*;
 
 import android.util.Log;
 
-import androidx.appcompat.app.AlertDialog;
+
 import androidx.browser.customtabs.CustomTabsIntent;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
@@ -420,14 +420,8 @@ public class MainActivity extends AppCompatActivity {
                     .magazine(()->selectNews("Laatste nieuws"),this::showColumn));
             list.addView(new MatchStrip40(this,()->showDestination39("fixtures")),
                     new LinearLayout.LayoutParams(-1,dp(142)));
+            addDiscovery(list);
             list.addView(new FeedPanel(this,active,false,this::showEditorialArticle,3,60));
-            list.addView(sectionHeader("Meer Veldio"));
-            PremiumDesign40.menuRow(list,"Column","De Derde Helft",
-                    "Wekelijkse column van Sander Brink",this::showColumn);
-            PremiumDesign40.menuRow(list,"Video","Videohighlights",
-                    "Officiële samenvattingen en interviews",this::showVideos);
-            PremiumDesign40.menuRow(list,"Stadion","Stadion van de Week",
-                    "Stadions en hun verhalen",()->showStadiums(""));
         }else{
             addEditorialNewsSection(list,false);
             if(active.equals("Eredivisie"))addEredivisieLiveBlock(list);
@@ -789,7 +783,6 @@ public class MainActivity extends AppCompatActivity {
     private String clean(String s) { return s.replaceAll("\\s+", " ").trim(); }
 
     private void openArticle(String url, String title) {
-        screenHistory.resetExit();
         if (url == null || !(url.startsWith("https://") || url.startsWith("http://"))) {
             Toast.makeText(this, "Deze link is niet geldig", Toast.LENGTH_SHORT).show();
             return;
@@ -972,7 +965,6 @@ private void showScores() {
         Branding.article(article);
         if (!ArticleArtwork.approved(article)) return;
         ArticleArtwork.recordOpen(this, article);
-        screenHistory.resetExit();
         if (homeFeature != null) homeFeature.pauseVideo();
         if (liveScoresRefresh != null) main.removeCallbacks(liveScoresRefresh);
         if (editorialDialog != null && editorialDialog.isShowing()) editorialDialog.dismiss();
@@ -1488,7 +1480,6 @@ private void showScores() {
     }
 
     private void showLegalInfo() {
-        screenHistory.resetExit();
         PremiumDesign40.infoDialog(this, "Bronnen en beeldgebruik", null,
             new String[][] {
                 {"Nieuws", "Eigen redactie en wedstrijddata", "Veldio publiceert eigen artikelen. De competitiepagina gebruikt Eredivisiegegevens en aanvullende wedstrijdgegevens."},
@@ -1498,7 +1489,6 @@ private void showScores() {
     }
 
     private void showAbout() {
-        screenHistory.resetExit();
         PremiumDesign40.infoDialog(this, "Over Veldio", "Alles voetbal. Eén plek.",
             new String[][] {
                 {"Nieuws", "Eigen voetbalnieuws", "Nieuws, clubquiz en De Derde Helft van Sander Brink."},
@@ -1511,7 +1501,6 @@ private void showScores() {
     private void search(String q) { showPersonalHub("search", q); }
 
     private void showSettings() {
-        screenHistory.resetExit();
         Dialog dialog = new Dialog(this);
         LinearLayout panel = PremiumDesign40.dialogPanel(this, "Veldio-snelmenu", "Snel naar belangrijke opties");
         PremiumDesign40.menuRow(panel, "Nieuws", "Nieuws vernieuwen", "Haal het laatste voetbalnieuws op", () -> { dialog.dismiss(); refreshNews(); });
@@ -1532,19 +1521,104 @@ private void showScores() {
     public void onBackPressed() {
         if(videoShelf40!=null&&videoShelf40.closeVideo())return;
         if(clubQuizView!=null&&clubQuizView.back())return;
-        if(editorialDialog!=null&&editorialDialog.isShowing()){screenHistory.resetExit();closeEditorialArticle();return;}
-        if(articleDialog!=null&&articleDialog.isShowing()){screenHistory.resetExit();if(activeWebView!=null&&activeWebView.canGoBack())activeWebView.goBack();else closeArticleView();return;}
-        if(homeFeature!=null&&homeFeature.closeVideo()){screenHistory.resetExit();return;}
-        if(personalHubVisible&&personalHub!=null&&personalHub.handleBack()){screenHistory.resetExit();return;}
-        if(eredivisieStatisticsVisible&&statisticsView!=null&&statisticsView.handleBack()){screenHistory.resetExit();return;}
-        if(previousScreen())return;
-        if(screenHistory.confirmExit(android.os.SystemClock.elapsedRealtime())){
-            if(exitDialog!=null&&exitDialog.isShowing())return;
-            exitDialog=new AlertDialog.Builder(this).setTitle("Veldio afsluiten?")
-                .setMessage("Wil je de app afsluiten?").setNegativeButton("Annuleren",(d,w)->screenHistory.resetExit())
-                .setPositiveButton("Afsluiten",(d,w)->finish()).create();
-            exitDialog.setOnCancelListener(d->screenHistory.resetExit());exitDialog.show();
-        }
+        if(editorialDialog!=null&&editorialDialog.isShowing()){closeEditorialArticle();return;}
+        if(articleDialog!=null&&articleDialog.isShowing()){if(activeWebView!=null&&activeWebView.canGoBack())activeWebView.goBack();else closeArticleView();return;}
+        if(homeFeature!=null&&homeFeature.closeVideo()){return;}
+        if(personalHubVisible&&personalHub!=null&&personalHub.handleBack()){return;}
+        if(eredivisieStatisticsVisible&&statisticsView!=null&&statisticsView.handleBack()){return;}
+        if(!screenHistory.atMainTab() && previousScreen())return;
+        showExit();
+    }
+
+    private void showExit() {
+        if(isFinishing() || (exitDialog!=null && exitDialog.isShowing()))return;
+        Dialog dialog=new Dialog(this);
+        exitDialog=dialog;
+        dialog.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE);
+        LinearLayout panel=new LinearLayout(this);
+        panel.setOrientation(LinearLayout.VERTICAL);
+        panel.setPadding(dp(20),dp(22),dp(20),dp(20));
+        panel.setBackground(PremiumDesign40.panel(this,C.BORDER,24));
+        ImageView mark=new ImageView(this);
+        mark.setImageDrawable(new Magazine.Mark("logo",C.GREEN));
+        mark.setScaleType(ImageView.ScaleType.FIT_XY);
+        panel.addView(mark,new LinearLayout.LayoutParams(dp(44),dp(30)));
+        TextView title=Magazine.strong(this,"Veldio afsluiten?",24,C.TEXT);
+        title.setPadding(0,dp(16),0,dp(20));
+        panel.addView(title);
+        LinearLayout actions=new LinearLayout(this);
+        if(getResources().getConfiguration().fontScale>1.2f ||
+                getResources().getConfiguration().screenWidthDp<350)actions.setOrientation(LinearLayout.VERTICAL);
+        panel.addView(actions);
+        exitButton(actions,"Annuleren",false,dialog::cancel);
+        exitButton(actions,"Afsluiten",true,()->{dialog.dismiss();finish();});
+        ScrollView body=new ScrollView(this);
+        body.addView(panel);
+        dialog.setContentView(body);
+        dialog.setCanceledOnTouchOutside(true);
+        dialog.setOnDismissListener(d->exitDialog=null);
+        android.view.Window window=dialog.getWindow();
+        window.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0));
+        window.setDimAmount(.68f);
+        dialog.show();
+        window.setLayout(Math.min(dp(400),getResources().getDisplayMetrics().widthPixels-dp(32)),-2);
+    }
+
+    private void exitButton(LinearLayout row,String label,boolean primary,Runnable action){
+        TextView button=tv(label,15,primary?C.BG:C.TEXT,true);
+        button.setGravity(Gravity.CENTER);
+        button.setMinHeight(dp(50));
+        GradientDrawable bg=PremiumDesign40.panel(this,primary?C.GREEN:C.BORDER,14);
+        if(primary)bg.setColor(C.GREEN);
+        button.setBackground(bg);
+        PremiumDesign40.touch(button);
+        button.setOnClickListener(v->action.run());
+        boolean stack=row.getOrientation()==LinearLayout.VERTICAL;
+        LinearLayout.LayoutParams lp=stack?new LinearLayout.LayoutParams(-1,-2):new LinearLayout.LayoutParams(0,-2,1);
+        if(primary){if(stack)lp.topMargin=dp(10);else lp.leftMargin=dp(10);}
+        row.addView(button,lp);
+    }
+
+    private void addDiscovery(LinearLayout list){
+        LinearLayout strip=new LinearLayout(this);
+        strip.setPadding(dp(16),0,dp(6),dp(14));
+        HorizontalScrollView scroll=new HorizontalScrollView(this);
+        scroll.setHorizontalScrollBarEnabled(false);
+        scroll.addView(strip);
+        list.addView(sectionHeader("Ontdek Veldio","Alle 8  ›",this::showMore));
+        list.addView(scroll);
+        discoveryCard(strip,"quiz","Voetbalquiz","Test je kennis",this::showClubQuiz);
+        discoveryCard(strip,"videos","Video’s","Bekijk de highlights",this::showVideos);
+        discoveryCard(strip,"predictions","Voorspellen","Vul je uitslag in",()->showDestination39("predictions"));
+        discoveryCard(strip,"column","De Derde Helft","Lees Sanders column",this::showColumn);
+        discoveryCard(strip,"stadium","Stadion van de Week","Kijk binnen",()->showStadiums(""));
+        discoveryCard(strip,"fixtures","Voetbalcentrum","Volg de wedstrijden",()->openArticle(EDITORIAL_API_URL+"/voetbalcentrum","Voetbalcentrum"));
+        discoveryCard(strip,"clubs","Eredivisie","Volg je club",()->selectNews("Eredivisie"));
+        discoveryCard(strip,"competitions","Europa","Lees buitenlands nieuws",()->selectNews("Buitenland"));
+    }
+
+    private void discoveryCard(LinearLayout strip,String art,String title,String hint,Runnable open){
+        FrameLayout tile=new FrameLayout(this);
+        PremiumDesign40.card(tile,C.BORDER);
+        PremiumDesign40.touch(tile);
+        tile.setContentDescription(title+". "+hint);
+        tile.setOnClickListener(v->open.run());
+        ImageView image=new ImageView(this);
+        image.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        image.setImageBitmap(PremiumDesign40.artwork(this,art));
+        tile.addView(image,new FrameLayout.LayoutParams(-1,-1));
+        LinearLayout caption=new LinearLayout(this);
+        caption.setOrientation(LinearLayout.VERTICAL);
+        caption.setGravity(Gravity.BOTTOM);
+        caption.setPadding(dp(12),dp(58),dp(10),dp(12));
+        caption.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
+            new int[]{0x08080F1F,0xCC080F1F,0xFF080F1F}));
+        caption.addView(Magazine.strong(this,title,16,C.TEXT));
+        caption.addView(tv(hint+"  ›",12,C.GREEN,true));
+        tile.addView(caption,new FrameLayout.LayoutParams(-1,-2,Gravity.BOTTOM));
+        LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(dp(166),-2);
+        lp.rightMargin=dp(10);
+        strip.addView(tile,lp);
     }
 
 
@@ -1574,7 +1648,6 @@ private void showScores() {
     @Override protected void onPause() {
         if(videoShelf40!=null)videoShelf40.pauseVideo();
         if(veldioAds!=null)veldioAds.pause();
-        screenHistory.resetExit();
         if (homeFeature != null) homeFeature.pauseVideo();
         
         super.onPause();

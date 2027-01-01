@@ -27,8 +27,8 @@ test('news fallback never prints headlines or fabricated club badges into thumbn
 });
 
 test('updated signed APK advances versionCode to allow a same-certificate update',()=>{
- assert.match(gradle,/versionCode\s*=\s*115\b/);
- assert.match(gradle,/versionName\s*=\s*"4\.75"/);
+ assert.match(gradle,/versionCode\s*=\s*116\b/);
+ assert.match(gradle,/versionName\s*=\s*"4\.76"/);
 });
 
 test('reader and news cards share cover selection and reject generic match imagery',()=>{

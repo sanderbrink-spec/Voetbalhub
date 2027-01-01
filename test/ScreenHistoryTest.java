@@ -13,12 +13,13 @@ public final class ScreenHistoryTest {
   check(h.back()&&h.current().key.equals("more"),"Repeated rendering does not create an extra Back step");
   check(h.back()&&h.current().key.equals("home"),"Third Back returns home");
   check(!h.canGoBack(),"Restoring never re-adds the page just left");
-  check(!h.confirmExit(1000),"First root Back does not show exit prompt");
-  check(h.confirmExit(2000),"Second root Back asks for confirmation");
-  check(!h.confirmExit(2100),"Confirmation consumes the armed state");
-  h.resetExit();check(!h.confirmExit(5000)&&!h.confirmExit(8000),"A slow second Back does not confirm exit");
-  h.enter("clubs",()->{});check(!h.confirmExit(8100),"Navigating resets exit arming");
+  for(String key:new String[]{"news:Voor jou","news:Opinie","destination39:fixtures","personal:saved:","more"}){
+   h.enter(key,()->{});
+   check(h.atMainTab()&&h.canGoBack(),"Main tab offers exit despite earlier visits");
+   h.enter("clubquiz",()->{});
+   check(!h.atMainTab()&&h.back()&&h.current().key.equals(key),"Detail returns to its tab");
+  }
   h.current().scrollY=128;check(h.current().scrollY==128,"Per-screen scroll state retained");
-  System.out.println("ScreenHistory: actual previous screen, duplicate renders, restoration, exit timing and scroll state passed.");
+  System.out.println("ScreenHistory: actual previous screen, duplicate renders, restoration, tab exit and scroll state passed.");
  }
 }
