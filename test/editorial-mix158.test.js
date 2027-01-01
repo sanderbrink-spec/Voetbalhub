@@ -47,3 +47,20 @@ test('source indices preserve full sentences, polarity and terms and reject inve
  assert.equal(select([0]).facts[0].evidence[0].quote,rows[0]);
  for(const x of [[-1],[0,0],[2],['0'],[],null])assert.equal(select(x),null);
 });
+test('misplaced, empty or repeated labels cannot pass as news or opinion',()=>{
+ const valid={headline:'Opinie | Een risico',standfirst:'Feit',body:['Feit','Oordeel | Mijn oordeel']};
+ for(const edit of [{standfirst:'OORDEEL |'},{headline:'Opinie |'},{body:['Opinie | tekst',valid.body[1]]},
+  {body:['Feit','Oordeel | tekst Oordeel |']},{body:['Feit','Oordeel | ']}])
+  assert.equal(mix.format({...valid,...edit}),'invalid');
+ for(const text of ['Oordeel | Ik vind dit verkeerd.','Tekst opinie |','oordeel|'])
+  assert.equal(mix.format({headline:'Nieuws',body:[text,'Feit']}),'invalid');
+ assert.equal(mix.format({...valid,headline:'Nieuws',body:['Het oordeel is bekend.']}),null);
+});
+test('eight research slots reach eight publishers before repeat links and exclude galleries',()=>{
+ const urls=Array.from({length:8},(_,i)=>['verhuurd','vastgelegd','new-contract','in-beeld-contract'].map(slug=>'https://club'+i+'.nl/'+slug)).flat();
+ const owner=u=>new URL(u).host;
+ const result=mix.extraResearch(urls,[],[],[],now,u=>u,owner);
+ assert.equal(result.length,8);
+ assert.equal(new Set(result.map(owner)).size,8);
+ assert.ok(result.every(u=>!u.includes('in-beeld')));
+});

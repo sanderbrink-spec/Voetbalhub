@@ -64,3 +64,44 @@ test('duplicate headlines and matches are rejected before restore', () => {
   b.headline='Andere kop'; a.match=b.match={playedAt:'2026-12-02',homeTeam:'Newcastle',awayTeam:'Manchester United'};
   assert.throws(()=>recovery.buildArchive([a,b]),/DUPLICATE_MATCH/);
 });
+const {include,durableArticles}=require('../new-year-2027');
+const january=Date.parse('2027-01-02');
+const regular=article('8310f6db-a8c7-5eb2-ac21-4391ae4b4a7b');
+test('code greeting remains visible but is never restored into storage',()=>{
+ const rows=include([regular],january);
+ for(const now of [january,Date.parse('2027-01-09')]){
+  const feed=require('../feed-policy').selectFeed(rows,{view:'all',now});
+  const archive=recovery.buildArchive(durableArticles(JSON.parse(JSON.stringify(feed))));
+  assert.deepEqual(recovery.validateArchive(archive).map(a=>a.id),[regular.id]);
+  assert.equal(feed.length,2);
+ }
+});
+test('no other invalid row is filtered out',()=>{
+ const [g]=include([],january);
+ for(const edit of [{id:'unknown'},{imageReview:{}},{feedState:'archived'},{headline:'Anders'}])
+  assert.throws(()=>recovery.buildArchive(durableArticles([regular,{...g,...edit}])),/INVALID_ARTICLE/);
+ assert.throws(()=>durableArticles([g,g]),/DUPLICATE_ID/);
+});
+test('backup job saves new reporting but refuses loss of previously archived IDs',async t=>{
+ const old=process.env.GITHUB_TOKEN;
+ process.env.GITHUB_TOKEN='local-test';
+ const {main}=require('../scripts/feed-backup');
+ if(old===undefined)delete process.env.GITHUB_TOKEN;
+ else process.env.GITHUB_TOKEN=old;
+ const second=article('11021c8b-8f84-4c2e-92b1-84e94fb48a51','Tweede kop');
+ let feed=include([regular,second],january),writes=0;
+ const prior=Buffer.from(JSON.stringify(recovery.buildArchive([regular]))).toString('base64');
+ t.mock.method(global,'fetch',async(url,options)=>{
+  if(options.method==='PUT'){
+   const data=JSON.parse(options.body);
+   assert.equal(data.sha,'previous');
+   assert.deepEqual(recovery.validateArchive(JSON.parse(Buffer.from(data.content,'base64').toString())),[regular,second]);
+   writes++;
+  }
+  return {ok:true,json:async()=>url.includes('?ref=')?{sha:'previous',content:prior}:feed};
+ });
+ await main();
+ feed=include([second],january);
+ await assert.rejects(main(),/mist eerder bewaarde/);
+ assert.equal(writes,1);
+});

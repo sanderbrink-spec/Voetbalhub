@@ -26,10 +26,14 @@ function suitable(facts){
 const brief='Schrijf een opiniestuk over dit besluit. Begin de kop exact met “Opinie | ” binnen de woordlimiet. Open met het controleerbare nieuws en schrijf de feiten en bronvermelding vóór het oordeel. Begin uitsluitend de laatste alinea met “Oordeel |” en neem daarin als auteur een duidelijk standpunt in. Weeg twee concrete bewezen details tegen elkaar af. Leg uit welke afweging zwaarder weegt en waarom. Geen voorspelling, verzonnen motief of nieuwe feitelijke claim. Bij onvoldoende basis schrijf je een gewoon nieuwsbericht zonder beide labels.';
 const review=' Beoordeel de slotafweging als persoonlijke mening. Keur alleen goed als het standpunt helder is, de schrijver een serieus tegenargument weegt en beide kanten rechtstreeks steunen op verschillende gecontroleerde feiten. Wijs verzonnen argumenten, gevolgen of motieven af. Controleer alle feitelijke claims ook in het oordeel. Geef uitsluitend bij een geslaagde afweging ook opinionSupported:true in het JSON-object.';
 function format(draft){
- const headline=/^Opinie\s*\|\s*\S/i.test(draft.headline);
- const closing=/^Oordeel\s*\|\s*\S/i.test(draft.body.at(-1));
- if(headline&&closing&&draft.body.length>=2&&!draft.body.slice(0,-1).some(p=>/^Oordeel\s*\|\s*\S/i.test(p)))return 'Opinie';
- return headline||closing||/^Opinie\b/i.test(draft.headline)?'invalid':null;
+ const markers=text=>String(text||'').match(/\b(?:Opinie|Oordeel)\s*\|/gi)||[];
+ const body=Array.isArray(draft.body)?draft.body:[];
+ const count=[draft.headline,draft.standfirst,draft.intro,...body]
+  .reduce((n,text)=>n+markers(text).length,0);
+ if(!count)return /^Opinie\b/i.test(draft.headline)?'invalid':null;
+ return count===2&&body.length>=2&&/^Opinie\s*\|\s*\S/i.test(draft.headline)&&
+  /^Oordeel\s*\|\s*\S/i.test(body.at(-1))?'Opinie':'invalid';
+
 }
 module.exports={balance,due,suitable,brief,review,format};
 
@@ -87,19 +91,25 @@ function extraResearch(index,seen,first,tips,now,canonical,owner){
   const slug=' '+words159(new URL(url).pathname.split('/').filter(Boolean).at(-1))+' ';
   if(/\b(?:academy|jeugd|tickets|kaartverkoop|highlights|samenvatting|women|vrouwen|liveblog|o1[0-9])\b/.test(slug))continue;
   const player=tips.some(t=>slug.includes(' '+t.player+' '));
-  if(player||/\b(?:verlengt|verlenging|tekent|contract\w*|aangesteld|benoemd|vertrekt|neemt afscheid|keeperstrainer|huur\w*|opgeroepen|selectie|nieuwe trainer|signs|appointment|appointed|extension|joins|on loan|new deal)\b/.test(slug))
+  if(gallery(slug))continue;
+  if(player||/\b(?:verlengt|verlenging|tekent|contract\w*|aangesteld|benoemd|vertrekt|aangetrokken|vastgelegd|verhuurd|gehuurd|versterkt zich|nieuw contract|neemt afscheid|keeperstrainer|huur\w*|opgeroepen|selectie|nieuwe trainer|signs|appointment|appointed|extension|joins|completes signing|loan move|new contract|on loan|new deal)\b/.test(slug))
    hits.push({url,player});
  }
  const offset=Math.floor(now/900000)%Math.max(1,hits.length);
  const ranked=hits.slice(offset).concat(hits.slice(0,offset)).sort((a,b)=>Number(b.player)-Number(a.player));
  const counts=new Map();
  for(const url of first)counts.set(owner(url),(counts.get(owner(url))||0)+1);
- return ranked.filter(({url})=>{
+ // Within each priority, check an uncovered publisher before taking
+ // a second or third link from one site. Keep the existing request budget.
+ const candidates=[];
+ for(const {url,player} of ranked){
   const key=owner(url),n=counts.get(key)||0;
-  if(n>=3)return false;
+  if(n>=3)continue;
   counts.set(key,n+1);
-  return true;
- }).slice(0,8).map(hit=>hit.url);
+  candidates.push({url,player,n});
+ }
+ return candidates.sort((a,b)=>Number(b.player)-Number(a.player)||a.n-b.n)
+  .slice(0,8).map(hit=>hit.url);
 }
 Object.assign(module.exports,{transferTips,extraResearch});
 

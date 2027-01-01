@@ -20,7 +20,7 @@ async function main() {
   if (!token) throw Error('GITHUB_TOKEN ontbreekt.');
   const feed = await json(endpoint);
   const articles = Array.isArray(feed) ? feed : feed.articles;
-  const archive = buildArchive(articles);
+  const archive = buildArchive(require("../new-year-2027").durableArticles(articles));
   let current, sha;
   try {
     const file = await json(api+'?ref='+encodeURIComponent(branch), {headers});

@@ -25,4 +25,21 @@ function include(articles,now=Date.now()){
  if(now<Date.parse(greeting.publishedAt)||articles.some(a=>a.id===greeting.id))return articles;
  return [...articles,greeting];
 }
-module.exports={include};
+// The greeting is supplied by code on every read. Never silently omit a
+// different article, even if it happens to reuse the greeting ID.
+function durableArticles(articles){
+ if(!Array.isArray(articles))throw Error('FEED_BACKUP_INVALID_COUNT');
+ let found=false;
+ return articles.filter(article=>{
+  if(article?.id!==greeting.id)return true;
+  if(found)throw Error('FEED_BACKUP_DUPLICATE_ID');
+  found=true;
+  const {feedState,archiveReason,...content}=article;
+  const valid=feedState==='archived'?archiveReason==='Nieuwjaarsgroet 2027':
+   (feedState===undefined||feedState==='current')&&archiveReason===undefined;
+  if(!valid||!require('node:util').isDeepStrictEqual(content,greeting))
+   throw Error('FEED_BACKUP_INVALID_ARTICLE');
+  return false;
+ });
+}
+module.exports={include,durableArticles};
