@@ -3597,12 +3597,12 @@ async function execute({editorPitches=false,secret,groqKey,githubToken,fetcher=f
    const issues=[...journalists154.issues(pressWriter,payload),...writing150.copyIssues(payload),...newsEvidenceIssues({...payload,articleKind:'announcement'}),...M.factAuditIssues(payload)];
    if(issues.length){note.issueCount=issues.length;return hold('copy_or_fact_check');}
    const review=await made.review();
-   if(!review)return hold('missing_block_evidence');
+   if(!review){if(made.diagnostics)note.review=made.diagnostics;return hold('missing_block_evidence');}
    const assessment=production.assess({review,docs:pair,now,threshold:config.qualityThreshold,copied:pair.some(d=>overlap(d.text,payload.draft))});
    report.assessments.push({topic,revision:0,journalist:pressWriter,...assessment,findings:pair.pitch?reviewerFindings(review):[]});
    if(!assessment.approved)return hold('independent_review');
    Object.assign(payload.editorialChecks,{claimsIndependentlyChecked:true,duplicateChecked:true,languageChecked:true});
-   Object.assign(payload,{editorialScore:assessment.score,journalismScore:assessment.scores.journalism,reliabilityScore:assessment.scores.reliability,reviewNotes:'Mediabericht met toeschrijving. Twee bronnen en alle tekstblokken gecontroleerd.',imageRights:'not_needed'});
+   Object.assign(payload,{editorialScore:assessment.score,journalismScore:assessment.scores.journalism,reliabilityScore:assessment.scores.reliability,reviewNotes:'Mediabericht met toeschrijving. Bronnen en alle tekstblokken gecontroleerd.',imageRights:'not_needed'});
    if(M.publicationIssues(payload).length)return hold('publication_preflight');
    report.counts.approved++;
    if(validationOnly){
