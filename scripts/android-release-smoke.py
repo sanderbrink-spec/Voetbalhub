@@ -268,15 +268,23 @@ try:
         adb("shell", "pm", "grant", PACKAGE, "android.permission.POST_NOTIFICATIONS")
     except subprocess.CalledProcessError:
         pass
+    device = u2.connect()
+    device.screen_on()
+    adb("shell","wm","dismiss-keyguard")
     start = adb("shell", "am", "start", "-W", "-n", PACKAGE + "/" + ACTIVITY)
+    (OUT / "start.txt").write_text(start)
+    (OUT / "startup.png").write_bytes(subprocess.check_output(["adb","exec-out","screencap","-p"],timeout=30))
     if "Error" in start or "Exception" in start:
         raise AssertionError("Android failed to launch Veldio: " + start[-500:])
 
-    device = u2.connect()
     activity = None
     deadline = time.monotonic() + 35
     while time.monotonic() < deadline:
         try:
+            current = adb("shell","dumpsys","activity","activities",timeout=10)
+            resumed = [l for l in current.splitlines() if "ResumedActivity" in l or "topResumedActivity" in l]
+            if any(PACKAGE+"/"+ACTIVITY in line for line in resumed):
+                break
             activity = device.app_current()
             if activity.get("package") == PACKAGE and activity.get("activity", "").endswith("MainActivity"):
                 break
@@ -284,6 +292,8 @@ try:
             pass
         time.sleep(1)
     else:
+        (OUT / "crash.txt").write_text(adb("logcat","-b","crash","-d","-t","150"))
+        capture(device,"startup-failure")
         raise AssertionError("Veldio never reached the foreground: " + repr(activity))
     pid = adb("shell", "pidof", PACKAGE).strip()
     if not pid:
