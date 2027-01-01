@@ -290,6 +290,8 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_6
+          ram-size: 3072M
+          emulator-options: -no-window -gpu swiftshader_indirect -feature -Vulkan -no-snapshot -noaudio -no-boot-anim
           disable-animations: true
           script: adb shell wm size 1080x2340 && adb shell wm density 440 && python3 scripts/android-release-smoke.py apk/Veldio-75.apk
       - uses: actions/upload-artifact@v4
