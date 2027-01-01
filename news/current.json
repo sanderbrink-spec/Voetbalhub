@@ -1,8 +1,1769 @@
 {
   "rightsPolicyVersion": 26,
-  "rightsExpiresAt": 1797839500443,
-  "count": 33,
+  "rightsExpiresAt": 1798971493326,
+  "count": 45,
   "articles": [
+    {
+      "id": "a8def836-9ac3-4c95-adf1-6c8e47afab7e",
+      "articleKind": "background",
+      "imageCategory": "rumour",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Gerucht | Liverpool en Manchester United zouden Paul Wanner volgen",
+      "standfirst": "De belangstelling voor Paul Wanner zou nog bij scouting blijven. Volgens CaughtOffside had PSV op 31 december geen formeel bod ontvangen.",
+      "body": [
+        "Waar komt het bedrag van 45 tot 50 miljoen euro dan vandaan? Bronnen van CaughtOffside schatten dat PSV zo veel zou kunnen vragen. Liverpool en Manchester United kijken volgens het medium naar versterkingen voor 2027, maar van onderhandelingen tussen de clubs was nog geen sprake.",
+        "Bij zijn komst naar Eindhoven kreeg Wanner het rugnummer 10. Earnest Stewart wees destijds op de creativiteit van de aanvallende middenvelder en zag nog volop ruimte voor ontwikkeling. PSV legde hem in augustus 2025 voor vijf jaar vast.",
+        "Bij Bayern München bleef zijn aandeel in het eerste elftal beperkt tot acht optredens. Tijdens twee verhuurperiodes speelde Wanner aanzienlijk vaker. Bayern München telde bij zijn vertrek 28 wedstrijden op huurbasis voor Elversberg en 41 voor Heidenheim."
+      ],
+      "why_it_matters": "",
+      "category": "Geruchten",
+      "publishedAt": "2027-01-01T10:01:11.343Z",
+      "verifiedFacts": [
+        "CaughtOffside: CaughtOffside schrijft dat Liverpool en Manchester United Paul Wanner volgen voor 2027. Volgens het bericht van 31 december is er nog geen formeel bod en onderhandelen de clubs niet. De belangstelling bevindt zich in de scoutingfase. Bronnen van CaughtOffside schatten de mogelijke vraagprijs op 45 tot 50 miljoen euro. Dit is geen bod. De auteur noemt als kwaliteiten zijn linkerbeen, aanspeelbaarheid tussen de linies en inzetbaarheid als acht en tien. Liverpool and Manchester United […] closely monitoring PSV Eindhoven midfielder Paul Wanner […] PSV have received no formal offers and club-to-club negotiations have yet to begin.",
+        "PSV: Bij zijn komst van Bayern München in augustus 2025 tekende de middenvelder in Eindhoven voor vijf jaar. Hij kreeg rugnummer 10. Directeur voetbalzaken Earnest Stewart typeerde hem bij zijn komst als aanvallende, creatieve middenvelder met ruimte om zich verder te ontwikkelen. PSV zegt in dit bericht niets over de Engelse belangstelling. PSV neemt Paul Wanner over van FC Bayern München […] tekent een contract voor vijf jaar in Eindhoven",
+        "FC Bayern München: Bayern München verhuurde Paul Wanner vóór zijn overstap naar PSV aan Elversberg en Heidenheim. Bayern noemt acht optredens voor het eerste elftal, 28 wedstrijden bij Elversberg en 41 bij Heidenheim. Paul Wanner is moving from FC Bayern to PSV Eindhoven […] He spent the last two seasons on loan at Elversberg and Heidenheim"
+      ],
+      "sources": [
+        {
+          "url": "https://www.caughtoffside.com/2026/12/31/liverpool-man-united-are-closely-monitoring-modern-midfielder/"
+        },
+        {
+          "url": "https://www.psv.nl/media/artikel/transfer-psv-neemt-paul-wanner-over-van-fc-bayern-munchen"
+        },
+        {
+          "url": "https://fcbayern.com/en/news/2025/08/paul-wanner-joins-psv-eindhoven"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/article-art69/rumour-1.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "assetSha256": "5be0631dfab34a769d6e220ad1ca6e78ffcdaab28a5038d574022ae433851ed3",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 90,
+      "reliabilityScore": 95,
+      "exemplarReviewHash": "3d311bba53bbf743a4b204a99575d495ef71c3e4fea8c0965c0a1d99549a6979",
+      "imageAssetId": "veldio69-rumour-1",
+      "imageCaption": "Veldio · AI-illustratie bij transfergeruchten.",
+      "imageVariants": [
+        {
+          "id": "veldio69-rumour-1",
+          "url": "https://voetbalhub-redactie.onrender.com/article-art69/rumour-1.webp",
+          "caption": "Veldio · AI-illustratie bij transfergeruchten.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "assetSha256": "5be0631dfab34a769d6e220ad1ca6e78ffcdaab28a5038d574022ae433851ed3",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "veldio69-rumour-1",
+        "context": {
+          "category": "rumour",
+          "clubs": [],
+          "fixtureId": "",
+          "competition": "Geruchten",
+          "lighting": "neutral",
+          "daypart": "neutral",
+          "venueName": ""
+        },
+        "reason": "exact-topic"
+      },
+      "feedState": "current"
+    },
+    {
+      "id": "e365f748-e1f1-41dc-b311-57e8d7d3165c",
+      "articleKind": "background",
+      "imageCategory": "rumour",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Gerucht | Atlético Mineiro in beeld voor Ávila na huurjaar in Argentinië",
+      "standfirst": "Ajax zou voor Gastón Ávila rond de zeven miljoen euro vragen. Volgens FCUpdate heeft Atlético Mineiro de eerste contacten gelegd over een transfer.",
+      "body": [
+        "Het bedrag dat FCUpdate op gezag van UOL Esporte noemt, is een vraagprijs. Dat is dus geen bod van Atlético Mineiro. Het contact zou nog verkennend zijn. Ook River Plate zou belangstelling hebben voor de verdediger.",
+        "Een verkoop zou een andere constructie zijn dan bij zijn laatste overstap. Ajax verhuurde Ávila tot eind 2026 aan Rosario Central, dat ook een koopoptie kreeg. Bij die verhuur zei Marijn Beuker dat de Argentijn op dat moment bij Ajax geen uitzicht had op speeltijd.",
+        "De gemelde vraagprijs ligt ruim onder het bedrag dat Ajax zelf voor Ávila betaalde. In augustus 2023 maakte de club een vaste transfersom van 12,5 miljoen euro bekend. Met bonussen kon de vergoeding voor Royal Antwerp FC oplopen tot 14,5 miljoen euro."
+      ],
+      "why_it_matters": "",
+      "category": "Geruchten",
+      "publishedAt": "2027-01-01T10:00:37.304Z",
+      "verifiedFacts": [
+        "FCUpdate: FCUpdate baseert zich op UOL Esporte. Atlético Mineiro zou verkennend contact hebben gelegd over Gastón Ávila. Ajax zou deze winter een definitieve transfer willen voor circa zeven miljoen euro. Dat is een gemelde vraagprijs, geen melding van een bod. FCUpdate noemt ook belangstelling van River Plate voor de Argentijnse verdediger. De gesprekken bevinden zich nog in een pril stadium. […] een bedrag van om en nabij de zeven miljoen euro verlangen.",
+        "Ajax: Ajax meldde in januari 2026 een huurdeal met Rosario Central inclusief koopoptie. De Argentijnse verdediger Gastón Ávila heeft volgens die aankondiging een contract bij Ajax tot 30 juni 2028. De club noemde Royal Antwerp FC als vorige werkgever en de zomer van 2023 als moment van zijn overstap. Ajax vermeldt acht officiële optredens in het eerste elftal en noemt bij monde van Marijn Beuker toenmalig gebrek aan perspectief op speeltijd. Ajax deed hier geen mededeling over Atlético Mineiro. De verhuur is per direct en loopt tot het eind van dit kalenderjaar. […] een optie tot koop",
+        "Ajax bij de aankoop: Ajax meldde in augustus 2023 een vaste transfersom van 12,5 miljoen euro voor Gastón Ávila en een contract tot en met 30 juni 2028. Inclusief variabelen kon het aankoopbedrag maximaal 14,5 miljoen euro bedragen. De gemelde zeven miljoen is lager dan het vaste aankoopbedrag. tot en met 30 juni 2028. […] Ajax betaalt een transfersom van € 12,5 miljoen aan Royal Antwerp FC."
+      ],
+      "sources": [
+        {
+          "url": "https://www.fcupdate.nl/voetbalnieuws/2026/12/ajax-verlangt-zeven-miljoen-euro-voor-gaston-avila-atletico-mineiro"
+        },
+        {
+          "url": "https://www.ajax.nl/club/pers/persberichten/gaston-avila-op-huurbasis-naar-ca-rosario-central/"
+        },
+        {
+          "url": "https://www.ajax.nl/artikelen/ajax-contracteert-gaston-avila"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/article-art69/rumour-1.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "assetSha256": "5be0631dfab34a769d6e220ad1ca6e78ffcdaab28a5038d574022ae433851ed3",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 90,
+      "reliabilityScore": 95,
+      "exemplarReviewHash": "2b3e515ff9f160da0f59bdac6ced4c3b5257bfb4c35c115c32f4825d8673702d",
+      "imageAssetId": "veldio69-rumour-1",
+      "imageCaption": "Veldio · AI-illustratie bij transfergeruchten.",
+      "imageVariants": [
+        {
+          "id": "veldio69-rumour-1",
+          "url": "https://voetbalhub-redactie.onrender.com/article-art69/rumour-1.webp",
+          "caption": "Veldio · AI-illustratie bij transfergeruchten.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "assetSha256": "5be0631dfab34a769d6e220ad1ca6e78ffcdaab28a5038d574022ae433851ed3",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "veldio69-rumour-1",
+        "context": {
+          "category": "rumour",
+          "clubs": [],
+          "fixtureId": "",
+          "competition": "Geruchten",
+          "lighting": "neutral",
+          "daypart": "neutral",
+          "venueName": ""
+        },
+        "reason": "exact-topic"
+      },
+      "feedState": "current"
+    },
+    {
+      "id": "veldio-nieuwjaar-2027",
+      "status": "published",
+      "articleKind": "background",
+      "publishedAt": "2026-12-31T22:53:00.000Z",
+      "category": "Van de redactie",
+      "author": "Veldio Redactie",
+      "headline": "De beste wensen voor 2027 van het Veldio-team!",
+      "standfirst": "Namens alle veertien AI-journalisten van Veldio wensen we jou en je dierbaren een gezond en gelukkig 2027.",
+      "body": [
+        "Bedankt dat je in 2026 met ons meelas. Of je nu na het laatste fluitsignaal meteen het verslag opent of de volgende ochtend bij de koffie het transfernieuws bijhoudt, we zijn blij dat je er bent.",
+        "Voor 2027 wensen we je een doelpunt in blessuretijd waar je nog weken over praat, een uitwedstrijd die de lange terugreis waard is en vooral veel mooie momenten met de mensen naast je op de tribune of op de bank.",
+        "Gelukkig nieuwjaar van ons allemaal! Roy, Lisa, Mark, Thomas, Bram, Yara, Daan, Nadia, Koen, Feline, Imran, Sophie, Ruben en Eva."
+      ],
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/redactie/veldio-2027.webp",
+      "imageRights": "cleared",
+      "imageSource": "Veldio",
+      "imageCredit": "Veldio · AI-teamportret van de veertien redactieleden",
+      "sources": [],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageAssetId": "veldio-team-2027",
+      "imageCaption": "Veldio · AI-teamportret van de veertien redactieleden",
+      "imageReview": {
+        "method": "editorial-team-portrait",
+        "generated": true,
+        "aiDisclosureVerified": true,
+        "sha256": "998a648bdc9c70502287f143266d7f4a975d7591418f198b1acfec971c1b4876"
+      },
+      "imageVariants": [
+        {
+          "id": "veldio-team-2027",
+          "url": "https://voetbalhub-redactie.onrender.com/redactie/veldio-2027.webp",
+          "caption": "Veldio · AI-teamportret van de veertien redactieleden",
+          "credit": "Veldio · AI-teamportret van de veertien redactieleden",
+          "source": "Veldio",
+          "rights": "cleared",
+          "review": {
+            "method": "editorial-team-portrait",
+            "generated": true,
+            "aiDisclosureVerified": true,
+            "sha256": "998a648bdc9c70502287f143266d7f4a975d7591418f198b1acfec971c1b4876"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "veldio-team-2027",
+        "context": {
+          "category": "redactie"
+        },
+        "reason": "Teamportret bij de nieuwjaarsgroet"
+      },
+      "feedState": "current"
+    },
+    {
+      "id": "157e4abd-71ef-5a41-a921-462393e55e67",
+      "matchId": "sm-19722027",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Feline · AI-journalist bij Veldio",
+      "journalistId": "feline",
+      "specialism": "Eredivisie",
+      "headline": "Chelsea wint overtuigend bij Ipswich en klimt naar zevende plaats",
+      "standfirst": "Chelsea verslaat Ipswich Town met 0-4 in de Premier League en verstevigt zo de zevende plek in de ranglijst.",
+      "body": [
+        "Moisés Caicedo opende de score voor Chelsea in de 37e minuut, waarmee hij de ruststand op 0-1 bracht tegen Ipswich Town.",
+        "Vijf minuten na rust verdubbelde Moisés Caicedo zijn doelpuntentotaal met een treffer in de 50e minuut. Morgan Rogers maakte in de 78e minuut de 0-3 en João Pedro sloot de wedstrijd af met een doelpunt in de 83e minuut.",
+        "Ipswich Town staat na deze nederlaag op de laatste plaats in de Premier League met 13 punten uit 18 wedstrijden. Chelsea klimt naar de zevende positie met 29 punten. Een eerdere ontmoeting tussen beide clubs eindigde in een 2-2 gelijkspel. Emanuel Esseh Emegha ontbrak bij Chelsea vanwege een blessure."
+      ],
+      "why_it_matters": "",
+      "category": "Premier League",
+      "publishedAt": "2026-12-31T21:03:37.766Z",
+      "match": {
+        "homeTeam": "Ipswich Town",
+        "awayTeam": "Chelsea",
+        "homeScore": 0,
+        "awayScore": 4,
+        "playedAt": "2026-12-30",
+        "date": "2026-12-30T20:15:00.000Z",
+        "status": "FT",
+        "venue": {
+          "id": 504,
+          "name": "Portman Road Stadium",
+          "latitude": 52.05498,
+          "longitude": 1.14507
+        },
+        "venueId": 504,
+        "venueName": "Portman Road Stadium"
+      },
+      "verifiedFacts": [
+        "Ipswich Town – Chelsea eindigde in 0-4.",
+        "Premier League, speelronde 18, gespeeld op 2026-12-30.",
+        "Ruststand 0-1.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 37 een doelpunt van Moisés Caicedo, waarna de stand 0-1 was. De Sportmonks-participantregistratie koppelt Moisés Caicedo als doelpuntenmaker aan Chelsea.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 50 een doelpunt van Moisés Caicedo, waarna de stand 0-2 was. De Sportmonks-participantregistratie koppelt Moisés Caicedo als doelpuntenmaker aan Chelsea.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 78 een doelpunt van Morgan Rogers, waarna de stand 0-3 was. De Sportmonks-participantregistratie koppelt Morgan Rogers als doelpuntenmaker aan Chelsea.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 83 een doelpunt van João Pedro, waarna de stand 0-4 was. De Sportmonks-participantregistratie koppelt João Pedro als doelpuntenmaker aan Chelsea.",
+        "Sportmonks registreerde voor Ipswich Town 4 en voor Chelsea 22 bij schoten.",
+        "Sportmonks registreerde voor Ipswich Town 1 en voor Chelsea 13 bij schoten op doel.",
+        "Sportmonks registreerde voor Ipswich Town 1 en voor Chelsea 8 bij hoekschoppen.",
+        "Sportmonks registreerde voor Ipswich Town 35% en voor Chelsea 65% bij balbezit.",
+        "Volgens de Sportmonks-contextregistratie: Ipswich Town staat in de ranglijst van speelronde 18 van de Premier League op plaats 20 met 13 punten.",
+        "Volgens de Sportmonks-contextregistratie: Chelsea staat in de ranglijst van speelronde 18 van de Premier League op plaats 7 met 29 punten.",
+        "Volgens de Sportmonks-contextregistratie: De geregistreerde beginformaties waren 4-2-3-1 voor Ipswich Town en 4-2-3-1 voor Chelsea. Dit bewijst geen tactische oorzaak of wedstrijdverloop.",
+        "Volgens de Sportmonks-analysegegevens: Op 2025-04-13 eindigde een eerdere ontmoeting tussen Chelsea en Ipswich Town in 2-2 in de Premier League.",
+        "Volgens de Sportmonks-afwezigheidsregistratie: Emanuel Esseh Emegha van Chelsea stond bij deze wedstrijd als afwezig geregistreerd wegens een blessure."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "factSourceIndexes": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/stadium116-ipswich-report-night.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "assetSha256": "475791e8e8d38f137cb0d8fb7e579d65c0027ff05a0e3056b9d22c097f333f88",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [
+          "Ipswich Town",
+          "*"
+        ],
+        "imageKind": "report",
+        "stadiumOccupancy": "full",
+        "stadiumIdentity": "home:ipswichtown",
+        "homeClubReusable": true,
+        "imageIdentity": "3af31a74644731524ad3757e115da1cabab8341d405023756bd782cada2092a5",
+        "generated": true,
+        "qualityTier": "contextual-illustration",
+        "visualQualityScore": 8.8,
+        "visualQualityStatus": "premium-reviewed"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "a7a2c338efe9ccb7b20faa317c84c3f5178498a403e6d923f28fefba23338c1e",
+      "imageAssetId": "stadium116-ipswich-report-night",
+      "imageCaption": "AI-illustratie van Portman Road voor Veldio.",
+      "imageVariants": [
+        {
+          "id": "stadium116-ipswich-report-night",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/stadium116-ipswich-report-night.webp",
+          "caption": "AI-illustratie van Portman Road voor Veldio.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "assetSha256": "475791e8e8d38f137cb0d8fb7e579d65c0027ff05a0e3056b9d22c097f333f88",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [
+              "Ipswich Town",
+              "*"
+            ],
+            "imageKind": "report",
+            "stadiumOccupancy": "full",
+            "stadiumIdentity": "home:ipswichtown",
+            "homeClubReusable": true,
+            "imageIdentity": "3af31a74644731524ad3757e115da1cabab8341d405023756bd782cada2092a5",
+            "generated": true,
+            "qualityTier": "contextual-illustration",
+            "visualQualityScore": 8.8,
+            "visualQualityStatus": "premium-reviewed"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-ipswich-report-night",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Ipswich Town",
+            "Chelsea"
+          ],
+          "fixtureId": "sm-19722027",
+          "competition": "Premier League",
+          "fixtureStatus": "FT",
+          "lighting": "night",
+          "daypart": "night",
+          "venueName": "Portman Road Stadium",
+          "venueId": 504,
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "venue:504",
+          "imageIdentity": "3af31a74644731524ad3757e115da1cabab8341d405023756bd782cada2092a5"
+        },
+        "reason": "ordered-fixture"
+      },
+      "feedState": "current"
+    },
+    {
+      "id": "7462038c-5605-553f-a640-13604dbfc14c",
+      "matchId": "sm-19722026",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Feline · AI-journalist bij Veldio",
+      "journalistId": "feline",
+      "specialism": "Eredivisie",
+      "headline": "Rashford en Fernandes bezorgen Manchester United zege op Sunderland",
+      "standfirst": "Manchester United verslaat Sunderland met 2-0 dankzij vroege en late doelpunten van Marcus Rashford en Bruno Fernandes in speelronde 18 van de Premier League.",
+      "body": [
+        "Marcus Rashford opende al in de tweede minuut de score voor Manchester United met een doelpunt dat de toon zette voor de rest van de wedstrijd. Manchester United behield de voorsprong tot de rust en stond daarmee op 1-0 tegen Sunderland.",
+        "Bruno Fernandes miste een strafschop in de 25e minuut, maar maakte dat goed met een doelpunt in de 67e minuut dat de eindstand op 2-0 bracht. Dit doelpunt gaf Manchester United meer zekerheid in de wedstrijd.",
+        "Manchester United staat na deze zege op de 15e plaats in de Premier League met 17 punten, terwijl Sunderland op de 16e plaats blijft staan met eveneens 17 punten. Omar Federico Alderete Fernández ontbrak bij Sunderland vanwege een blessure."
+      ],
+      "why_it_matters": "",
+      "category": "Premier League",
+      "publishedAt": "2026-12-31T19:52:19.194Z",
+      "match": {
+        "homeTeam": "Manchester United",
+        "awayTeam": "Sunderland",
+        "homeScore": 2,
+        "awayScore": 0,
+        "playedAt": "2026-12-30",
+        "date": "2026-12-30T19:30:00.000Z",
+        "status": "FT",
+        "venue": {
+          "id": 206,
+          "name": "Old Trafford",
+          "latitude": 53.463056,
+          "longitude": -2.291389
+        },
+        "venueId": 206,
+        "venueName": "Old Trafford"
+      },
+      "verifiedFacts": [
+        "Manchester United – Sunderland eindigde in 2-0.",
+        "Premier League, speelronde 18, gespeeld op 2026-12-30.",
+        "Ruststand 1-0.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 2 een doelpunt van Marcus Rashford, waarna de stand 1-0 was. De Sportmonks-participantregistratie koppelt Marcus Rashford als doelpuntenmaker aan Manchester United.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 67 een doelpunt van Bruno Fernandes, waarna de stand 2-0 was. De Sportmonks-participantregistratie koppelt Bruno Fernandes als doelpuntenmaker aan Manchester United.",
+        "Volgens de Sportmonks-wedstrijdregistratie miste Bruno Fernandes een strafschop in minuut 25.",
+        "Sportmonks registreerde voor Manchester United 9 en voor Sunderland 6 bij schoten.",
+        "Sportmonks registreerde voor Manchester United 4 en voor Sunderland 0 bij schoten op doel.",
+        "Sportmonks registreerde voor Manchester United 1 en voor Sunderland 5 bij hoekschoppen.",
+        "Sportmonks registreerde voor Manchester United 59% en voor Sunderland 41% bij balbezit.",
+        "Volgens de Sportmonks-contextregistratie: Manchester United staat in de ranglijst van speelronde 18 van de Premier League op plaats 15 met 17 punten.",
+        "Volgens de Sportmonks-contextregistratie: Sunderland staat in de ranglijst van speelronde 18 van de Premier League op plaats 16 met 17 punten.",
+        "Volgens de Sportmonks-contextregistratie: De geregistreerde beginformaties waren 4-2-3-1 voor Manchester United en 3-4-2-1 voor Sunderland. Dit bewijst geen tactische oorzaak of wedstrijdverloop.",
+        "Volgens de Sportmonks-afwezigheidsregistratie: Omar Federico Alderete Fernández van Sunderland stond bij deze wedstrijd als afwezig geregistreerd wegens een blessure."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "factSourceIndexes": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/stadium116-manunited-report-night.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "assetSha256": "8daad16fce4ae5d786cbf9dbd89f440b27e1e215b92e9853bca4f90bb98d3a97",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [
+          "Manchester United",
+          "*"
+        ],
+        "imageKind": "report",
+        "stadiumOccupancy": "full",
+        "stadiumIdentity": "home:manchesterunited",
+        "homeClubReusable": true,
+        "imageIdentity": "8a60a20d6b5c2ae3bdd4f439b0c39893b47bc5e1196be4511c803e1345a7b3f4",
+        "generated": true,
+        "qualityTier": "contextual-illustration",
+        "visualQualityScore": 8.9,
+        "visualQualityStatus": "premium-reviewed"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "9603cab76d00dc3d3f0537e0e205d54b3c71e84fe936098f4055e2904c76dd68",
+      "imageAssetId": "stadium116-manunited-report-night",
+      "imageCaption": "AI-illustratie van Old Trafford voor Veldio.",
+      "imageVariants": [
+        {
+          "id": "stadium116-manunited-report-night",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/stadium116-manunited-report-night.webp",
+          "caption": "AI-illustratie van Old Trafford voor Veldio.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "assetSha256": "8daad16fce4ae5d786cbf9dbd89f440b27e1e215b92e9853bca4f90bb98d3a97",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [
+              "Manchester United",
+              "*"
+            ],
+            "imageKind": "report",
+            "stadiumOccupancy": "full",
+            "stadiumIdentity": "home:manchesterunited",
+            "homeClubReusable": true,
+            "imageIdentity": "8a60a20d6b5c2ae3bdd4f439b0c39893b47bc5e1196be4511c803e1345a7b3f4",
+            "generated": true,
+            "qualityTier": "contextual-illustration",
+            "visualQualityScore": 8.9,
+            "visualQualityStatus": "premium-reviewed"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-manunited-report-night",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Manchester United",
+            "Sunderland"
+          ],
+          "fixtureId": "sm-19722026",
+          "competition": "Premier League",
+          "fixtureStatus": "FT",
+          "lighting": "night",
+          "daypart": "night",
+          "venueName": "Old Trafford",
+          "venueId": 206,
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "venue:206",
+          "imageIdentity": "8a60a20d6b5c2ae3bdd4f439b0c39893b47bc5e1196be4511c803e1345a7b3f4"
+        },
+        "reason": "ordered-fixture"
+      },
+      "feedState": "current"
+    },
+    {
+      "id": "27f74996-9269-5572-a3be-66fd55308e62",
+      "matchId": "sm-19722032",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Feline · AI-journalist bij Veldio",
+      "journalistId": "feline",
+      "specialism": "Eredivisie",
+      "headline": "Brentford wint bij Coventry en verstevigt zesde plaats",
+      "standfirst": "Brentford verslaat Coventry City met 1-3 in de Premier League en behoudt zo de zesde plek in de ranglijst na speelronde 18.",
+      "body": [
+        "Jaidon Anthony opende de score voor Brentford al in de vijfde minuut, waarmee de bezoekers vroeg op voorsprong kwamen. Coventry City reageerde in de 27e minuut via Jack Rudoni met de gelijkmaker. Nog voor de rust zette Igor Thiago Brentford met een benutte strafschop weer op voorsprong, waardoor het 1-2 stond bij de pauze.",
+        "In de tweede helft kreeg Brentford een numeriek voordeel toen Frank Onyeka van Coventry City in de 66e minuut zijn tweede gele kaart ontving en moest vertrekken. Fábio Carvalho maakte in de 87e minuut het derde doelpunt voor Brentford, waarmee de eindstand op 1-3 kwam.",
+        "Coventry City blijft met 16 punten op de zeventiende plaats staan, terwijl Brentford met 29 punten op de zesde plek blijft. Beide teams misten een belangrijke speler door blessures: Taiwo Michael Awoniyi bij Coventry en Aaron Hickey bij Brentford. De beginformaties waren voor beide teams 4-2-3-1."
+      ],
+      "why_it_matters": "",
+      "category": "Premier League",
+      "publishedAt": "2026-12-31T19:50:34.169Z",
+      "match": {
+        "homeTeam": "Coventry City",
+        "awayTeam": "Brentford",
+        "homeScore": 1,
+        "awayScore": 3,
+        "playedAt": "2026-12-30",
+        "date": "2026-12-30T19:30:00.000Z",
+        "status": "FT",
+        "venue": {
+          "id": 270,
+          "name": "The Coventry Building Society Arena",
+          "latitude": 52.44836,
+          "longitude": -1.49664
+        },
+        "venueId": 270,
+        "venueName": "The Coventry Building Society Arena"
+      },
+      "verifiedFacts": [
+        "Coventry City – Brentford eindigde in 1-3.",
+        "Premier League, speelronde 18, gespeeld op 2026-12-30.",
+        "Ruststand 1-2.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 5 een doelpunt van Jaidon Anthony, waarna de stand 0-1 was. De Sportmonks-participantregistratie koppelt Jaidon Anthony als doelpuntenmaker aan Brentford.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 27 een doelpunt van Jack Rudoni, waarna de stand 1-1 was. De Sportmonks-participantregistratie koppelt Jack Rudoni als doelpuntenmaker aan Coventry City.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 45 een benutte strafschop van Igor Thiago, waarna de stand 1-2 was. De Sportmonks-participantregistratie koppelt Igor Thiago als doelpuntenmaker aan Brentford.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 87 een doelpunt van Fábio Carvalho, waarna de stand 1-3 was. De Sportmonks-participantregistratie koppelt Fábio Carvalho als doelpuntenmaker aan Brentford.",
+        "Volgens de Sportmonks-wedstrijdregistratie kreeg Frank Onyeka een tweede gele kaart in minuut 66.",
+        "Sportmonks registreerde voor Coventry City 14 en voor Brentford 17 bij schoten.",
+        "Sportmonks registreerde voor Coventry City 5 en voor Brentford 8 bij schoten op doel.",
+        "Sportmonks registreerde voor Coventry City 2 en voor Brentford 9 bij hoekschoppen.",
+        "Sportmonks registreerde voor Coventry City 29% en voor Brentford 71% bij balbezit.",
+        "Volgens de Sportmonks-contextregistratie: Coventry City staat in de ranglijst van speelronde 18 van de Premier League op plaats 17 met 16 punten.",
+        "Volgens de Sportmonks-contextregistratie: Brentford staat in de ranglijst van speelronde 18 van de Premier League op plaats 6 met 29 punten.",
+        "Volgens de Sportmonks-contextregistratie: De geregistreerde beginformaties waren 4-2-3-1 voor Coventry City en 4-2-3-1 voor Brentford. Dit bewijst geen tactische oorzaak of wedstrijdverloop.",
+        "Volgens de Sportmonks-afwezigheidsregistratie: Taiwo Michael Awoniyi van Coventry City stond bij deze wedstrijd als afwezig geregistreerd wegens een blessure.",
+        "Volgens de Sportmonks-afwezigheidsregistratie: Aaron Hickey van Brentford stond bij deze wedstrijd als afwezig geregistreerd wegens een blessure."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "factSourceIndexes": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/stadium116-coventry-report-night.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "assetSha256": "249f9ba8861034c182dc92980f5c1ae5780bb77a0d9fda4addcdea744d07c29a",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [
+          "Coventry City",
+          "*"
+        ],
+        "imageKind": "report",
+        "stadiumOccupancy": "full",
+        "stadiumIdentity": "home:coventrycity",
+        "homeClubReusable": true,
+        "imageIdentity": "c2fa799bd2f076ac89e3e173a2d24e04f037569d1d2a480f659aa7d3917da40e",
+        "generated": true,
+        "qualityTier": "contextual-illustration",
+        "visualQualityScore": 8.9,
+        "visualQualityStatus": "premium-reviewed"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "87ca768352d7a6658be7db3a68d8128cf427375b337757738e761ea025a3b4ce",
+      "imageAssetId": "stadium116-coventry-report-night",
+      "imageCaption": "AI-illustratie van Coventry Building Society Arena voor Veldio.",
+      "imageVariants": [
+        {
+          "id": "stadium116-coventry-report-night",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/stadium116-coventry-report-night.webp",
+          "caption": "AI-illustratie van Coventry Building Society Arena voor Veldio.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "assetSha256": "249f9ba8861034c182dc92980f5c1ae5780bb77a0d9fda4addcdea744d07c29a",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [
+              "Coventry City",
+              "*"
+            ],
+            "imageKind": "report",
+            "stadiumOccupancy": "full",
+            "stadiumIdentity": "home:coventrycity",
+            "homeClubReusable": true,
+            "imageIdentity": "c2fa799bd2f076ac89e3e173a2d24e04f037569d1d2a480f659aa7d3917da40e",
+            "generated": true,
+            "qualityTier": "contextual-illustration",
+            "visualQualityScore": 8.9,
+            "visualQualityStatus": "premium-reviewed"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-coventry-report-night",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Coventry City",
+            "Brentford"
+          ],
+          "fixtureId": "sm-19722032",
+          "competition": "Premier League",
+          "fixtureStatus": "FT",
+          "lighting": "night",
+          "daypart": "night",
+          "venueName": "The Coventry Building Society Arena",
+          "venueId": 270,
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "venue:270",
+          "imageIdentity": "c2fa799bd2f076ac89e3e173a2d24e04f037569d1d2a480f659aa7d3917da40e"
+        },
+        "reason": "ordered-fixture"
+      },
+      "feedState": "current"
+    },
+    {
+      "id": "00096b81-6dfc-4c61-9217-a1aa59d0c67b",
+      "articleKind": "announcement",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Ilyes Hamache tekent lang contract bij Villarreal CF",
+      "standfirst": "Villarreal CF heeft Ilyes Hamache overgenomen van SC Cambuur en vastgelegd tot medio 2032, waarmee de club investeert in jong talent.",
+      "body": [
+        "Villarreal CF heeft een akkoord bereikt met SC Cambuur over de transfer van Ilyes Hamache. De Frans-Algerijnse vleugelaanvaller heeft een contract getekend dat loopt tot juni 2032. Hiermee verbindt hij zich voor vijf en een half jaar aan de Spaanse club, die momenteel zevende staat in La Liga.",
+        "SC Cambuur meldt dat de transfersom niet openbaar wordt gemaakt, maar bevestigt dat het de hoogste uitgaande transfer ooit is voor de club. Technisch manager Lars Lambooij geeft aan dat het geen voorkeur heeft om spelers in de winterstop te verkopen, maar dat het aanbod van een topclub uit La Liga een bijzondere kans biedt.",
+        "Villarreal benadrukt dat zij met de komst van Hamache investeren in een jonge speler met veel potentie. De vleugelaanvaller moet de creativiteit en aanvallende opties van de club versterken en verder doorgroeien binnen het team, dat bekendstaat als de Yellow Submarine. SC Cambuur zal de transfer financieel benutten voor de clubontwikkeling."
+      ],
+      "why_it_matters": "",
+      "category": "club",
+      "publishedAt": "2026-12-30T13:33:05.190Z",
+      "verifiedFacts": [
+        "De beide clubs hebben overeenstemming bereikt over de directe overgang van de Frans-Algerijnse vleugelaanvaller naar de huidige nummer zeven van La Liga.",
+        "Over de exacte hoogte van de transfersom worden geen mededelingen gedaan, wel is het de hoogste uitgaande transfer ooit voor SC Cambuur.",
+        "“We gaan hem zeker missen, maar dit is een mooie stap voor alle partijen”, zo reageert technisch manager Lars Lambooij desgevraagd.",
+        "“Het heeft nooit onze voorkeur om spelers te verkopen in de winterstop, maar als een club uit de Champions League en top van La Liga zich meldt dan zegt dat veel.",
+        "Villarreal CF have reached an agreement with SC Cambuur for the transfer of Ilyes Hamache, who has signed a five-and-a-half-year contract with the Yellows, keeping him at the club until June 2032.",
+        "With this signing, Villarreal have invested in a young, talented player with great potential for development, who joins the club to continue growing and provide creativity and additional attacking options for the Yellow Submarine."
+      ],
+      "sources": [
+        {
+          "url": "https://www.cambuur.nl/nieuws/recordtransfer-ilyes-hamache-maakt-overstap-naar-villarreal-cf/"
+        },
+        {
+          "url": "https://villarrealcf.es/en/ilyes-hamache-is-now-a-yellow/"
+        }
+      ],
+      "factSourceIndexes": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/article-art69/youth-1.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "assetSha256": "067457f67b66cf0a841bbadeb31ec9dbcde4076390fea95bf3a110ee869326a6",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "3b000ca1162c01439f2b1c8ad709e0630262790381c9946f74c672b2454fab4b",
+      "imageAssetId": "veldio69-youth-1",
+      "imageCaption": "Veldio · AI-illustratie bij jeugdvoetbal.",
+      "imageVariants": [
+        {
+          "id": "veldio69-youth-1",
+          "url": "https://voetbalhub-redactie.onrender.com/article-art69/youth-1.webp",
+          "caption": "Veldio · AI-illustratie bij jeugdvoetbal.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "assetSha256": "067457f67b66cf0a841bbadeb31ec9dbcde4076390fea95bf3a110ee869326a6",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "veldio69-youth-1",
+        "context": {
+          "category": "youth",
+          "clubs": [],
+          "fixtureId": "",
+          "competition": "club",
+          "lighting": "neutral",
+          "daypart": "neutral",
+          "venueName": ""
+        },
+        "reason": "exact-topic"
+      },
+      "feedState": "current"
+    },
+    {
+      "id": "12eb6bd8-1479-4083-b470-87d37a25528a",
+      "articleKind": "announcement",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Dick Schreuder nieuwe hoofdtrainer Sporting Kansas City onder voorbehoud",
+      "standfirst": "Sporting Kansas City stelt Dick Schreuder aan als hoofdcoach, met assistentie van Nick van der Velden en Ahmed Abdulla, onder voorbehoud van P1-visa.",
+      "body": [
+        "Sporting Kansas City heeft Dick Schreuder benoemd tot hoofdtrainer, mits zijn P1-visum wordt toegekend. De 55-jarige coach tekende een contract dat loopt tot 30 juni 2030 en zal begin januari in Kansas City arriveren.",
+        "Naast Schreuder zullen ook Nick van der Velden en Ahmed Abdulla, beiden afkomstig van N.E.C., als assistent-trainers aan de staf worden toegevoegd, eveneens onder voorbehoud van hun P1-visa.",
+        "N.E.C. bevestigt dat Schreuder, die nog een contract had tot de zomer van 2028, de overstap maakt naar de Verenigde Staten. Technisch directeur Carlos Aalbers gaf aan dat het vertrek van Schreuder werd toegestaan vanwege zijn uitgesproken wens om naar Amerika te verhuizen.",
+        "De overgang van Schreuder en zijn assistenten naar Sporting Kansas City is het resultaat van een akkoord tussen beide clubs. Dit betekent een belangrijke personele wijziging voor N.E.C., dat nu op zoek moet naar vervangers voor de vertrekkende stafleden."
+      ],
+      "why_it_matters": "",
+      "category": "club",
+      "publishedAt": "2026-12-30T13:30:46.385Z",
+      "verifiedFacts": [
+        "Patrik Bergabo Copy URL Share on Facebook Share on X Sporting Kansas City announced today that Dick Schreuder has been appointed as the club’s head coach, pending receipt of his P1 visa.",
+        "Schreuder has signed a three-and-a-half-year contract with the club through June 30, 2030 and will arrive in Kansas City in early January.",
+        "In addition, Nick van der Velden and Ahmed Abdulla will accompany Schreuder from N.E.C. as assistant coaches at Sporting KC, pending receipt of their P1 visas.",
+        "N.E.C. en Sporting Kansas City hebben overeenstemming bereikt over de overgang van hoofdtrainer Dick Schreuder.",
+        "De 55-jarige oefenmeester had in Nijmegen nog een contract tot de zomer van 2028.",
+        "Ook assistent-trainers Nick van der Velden en Ahmed Abdulla maken de overstap naar de Verenigde Staten.",
+        "Technisch directeur Carlos Aalbers: “Toen Dick aangaf de stap naar Amerika te willen maken en zijn wens om te vertrekken zo nadrukkelijk aanwezig was, kwam er een moment waarop wij als directie een besluit moesten nemen in het belang van de club, de spelers en de staf.",
+        "Daarom hebben we besloten deze overgang mogelijk te maken."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportingkc.com/news/sporting-kc-appoints-dick-schreuder-as-head-coach"
+        },
+        {
+          "url": "https://www.nec-nijmegen.nl/nieuws/nieuws/dick-schreuder-verlaat-n.e.c..htm"
+        }
+      ],
+      "factSourceIndexes": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/article-art69/tactics-1.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "assetSha256": "0b17e38b0f52a961c1f9424a607a792c4c9911a8aae04a928e31dff15b2ec90b",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "914333f8ff456b3751554ffd4318327159b2cd3c2229a5e84a59ac1b33d5aca1",
+      "imageAssetId": "veldio69-tactics-1",
+      "imageCaption": "Veldio · AI-illustratie bij trainers en tactiek.",
+      "imageVariants": [
+        {
+          "id": "veldio69-tactics-1",
+          "url": "https://voetbalhub-redactie.onrender.com/article-art69/tactics-1.webp",
+          "caption": "Veldio · AI-illustratie bij trainers en tactiek.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "assetSha256": "0b17e38b0f52a961c1f9424a607a792c4c9911a8aae04a928e31dff15b2ec90b",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "veldio69-tactics-1",
+        "context": {
+          "category": "tactics",
+          "clubs": [],
+          "fixtureId": "",
+          "competition": "club",
+          "lighting": "neutral",
+          "daypart": "neutral",
+          "venueName": ""
+        },
+        "reason": "exact-topic"
+      },
+      "feedState": "current"
+    },
+    {
+      "id": "0359e45c-6df1-4340-ba90-29b28ed6dd23",
+      "articleKind": "announcement",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Ilyes Hamache maakt recordtransfer naar Villarreal CF",
+      "standfirst": "Villarreal CF heeft Ilyes Hamache overgenomen van SC Cambuur en vastgelegd tot medio 2032, waarmee Cambuur haar hoogste uitgaande transfer ooit realiseert.",
+      "body": [
+        "Villarreal CF en SC Cambuur hebben een akkoord bereikt over de directe transfer van Ilyes Hamache. De Frans-Algerijnse vleugelaanvaller tekende een contract voor vijf en een half jaar bij de Spaanse club, waardoor hij tot juni 2032 aan Villarreal verbonden is.",
+        "Met de komst van Hamache investeert Villarreal in een jonge speler met veel potentie. De club verwacht dat hij zich verder zal ontwikkelen en extra creativiteit en aanvallende opties zal bieden aan het team, dat momenteel zevende staat in La Liga.",
+        "SC Cambuur maakte bekend dat de transfersom niet openbaar wordt gemaakt, maar bevestigde dat het de hoogste uitgaande transfer in de clubgeschiedenis betreft. Daarmee zet Cambuur een record neer met deze overgang van Hamache naar Villarreal."
+      ],
+      "why_it_matters": "",
+      "category": "club",
+      "publishedAt": "2026-12-30T12:30:39.563Z",
+      "verifiedFacts": [
+        "Villarreal CF have reached an agreement with SC Cambuur for the transfer of Ilyes Hamache, who has signed a five-and-a-half-year contract with the Yellows, keeping him at the club until June 2032.",
+        "With this signing, Villarreal have invested in a young, talented player with great potential for development, who joins the club to continue growing and provide creativity and additional attacking options for the Yellow Submarine.",
+        "De beide clubs hebben overeenstemming bereikt over de directe overgang van de Frans-Algerijnse vleugelaanvaller naar de huidige nummer zeven van La Liga.",
+        "Over de exacte hoogte van de transfersom worden geen mededelingen gedaan, wel is het de hoogste uitgaande transfer ooit voor SC Cambuur."
+      ],
+      "sources": [
+        {
+          "url": "https://villarrealcf.es/en/ilyes-hamache-is-now-a-yellow/"
+        },
+        {
+          "url": "https://www.cambuur.nl/nieuws/recordtransfer-ilyes-hamache-maakt-overstap-naar-villarreal-cf/"
+        }
+      ],
+      "factSourceIndexes": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/article-art69/transfer-1.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "assetSha256": "ffc83c5d1f0c426685ab97476d826d619a4f0dfc4d0a75fc479fc62be314052f",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "89ed288089aa4a25cc4161ed1514b5c37440f19c9da95e8e9e63933c8c266dd2",
+      "imageAssetId": "veldio69-transfer-1",
+      "imageCaption": "Veldio · AI-illustratie bij transfernieuws.",
+      "imageVariants": [
+        {
+          "id": "veldio69-transfer-1",
+          "url": "https://voetbalhub-redactie.onrender.com/article-art69/transfer-1.webp",
+          "caption": "Veldio · AI-illustratie bij transfernieuws.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "assetSha256": "ffc83c5d1f0c426685ab97476d826d619a4f0dfc4d0a75fc479fc62be314052f",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        },
+        {
+          "id": "veldio69-transfer-2",
+          "url": "https://voetbalhub-redactie.onrender.com/article-art69/transfer-2.webp",
+          "caption": "Veldio · AI-illustratie bij transfernieuws.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "assetSha256": "aaa862062a0d41e3d88f15bb22d5ed7ff2e6a72cd4fd4d3fc0cb4d0b8385a7cc",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 2,
+        "maximum": 6,
+        "selectedId": "veldio69-transfer-1",
+        "context": {
+          "category": "transfer",
+          "clubs": [],
+          "fixtureId": "",
+          "competition": "club",
+          "lighting": "neutral",
+          "daypart": "neutral",
+          "venueName": ""
+        },
+        "reason": "exact-topic"
+      },
+      "feedState": "current"
+    },
+    {
+      "id": "59efa8ce-5fe6-5134-abbd-7d50721ffcd3",
+      "matchId": "sm-19722028",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Leeds United wint overtuigend bij Hull City met 0-5",
+      "standfirst": "In de Premier League-speelronde 18 versloeg Leeds United Hull City met 0-5, mede dankzij een vroege strafschop van Dominic Calvert-Lewin.",
+      "body": [
+        "Dominic Calvert-Lewin opende de score voor Leeds United al in de vijfde minuut via een benutte strafschop, waarmee hij de 0-1 op het bord zette. Vlak voor rust breidde James Justin de voorsprong uit in de 37e minuut, gevolgd door een doelpunt van Nico Elvedi in de 40e minuut, waardoor Leeds United met 0-3 de rust in ging.",
+        "In de tweede helft maakte Anton Stach het verschil nog groter door twee doelpunten te scoren, eerst in de 80e minuut en vervolgens in de 87e minuut, waarmee hij de eindstand op 0-5 bracht.",
+        "Hull City staat na deze wedstrijd op de tiende plaats in de Premier League met 25 punten, terwijl Leeds United zich handhaaft op de vierde plek met 30 punten. De beginformaties waren 4-2-3-1 voor Hull City en 3-4-2-1 voor Leeds United, zonder dat dit een directe invloed op het wedstrijdverloop liet zien."
+      ],
+      "why_it_matters": "",
+      "category": "Premier League",
+      "publishedAt": "2026-12-30T12:28:21.405Z",
+      "match": {
+        "homeTeam": "Hull City",
+        "awayTeam": "Leeds United",
+        "homeScore": 0,
+        "awayScore": 5,
+        "playedAt": "2026-12-29",
+        "date": "2026-12-29T19:30:00.000Z",
+        "status": "FT",
+        "venue": {
+          "id": 199,
+          "name": "MKM Stadium",
+          "latitude": 53.74592,
+          "longitude": -0.36806
+        },
+        "venueId": 199,
+        "venueName": "MKM Stadium"
+      },
+      "verifiedFacts": [
+        "Hull City – Leeds United eindigde in 0-5.",
+        "Premier League, speelronde 18, gespeeld op 2026-12-29.",
+        "Ruststand 0-3.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 5 een benutte strafschop van Dominic Calvert-Lewin, waarna de stand 0-1 was. De Sportmonks-participantregistratie koppelt Dominic Calvert-Lewin als doelpuntenmaker aan Leeds United.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 37 een doelpunt van James Justin, waarna de stand 0-2 was. De Sportmonks-participantregistratie koppelt James Justin als doelpuntenmaker aan Leeds United.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 40 een doelpunt van Nico Elvedi, waarna de stand 0-3 was. De Sportmonks-participantregistratie koppelt Nico Elvedi als doelpuntenmaker aan Leeds United.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 80 een doelpunt van Anton Stach, waarna de stand 0-4 was. De Sportmonks-participantregistratie koppelt Anton Stach als doelpuntenmaker aan Leeds United.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 87 een doelpunt van Anton Stach, waarna de stand 0-5 was. De Sportmonks-participantregistratie koppelt Anton Stach als doelpuntenmaker aan Leeds United.",
+        "Sportmonks registreerde voor Hull City 2 en voor Leeds United 15 bij schoten.",
+        "Sportmonks registreerde voor Hull City 2 en voor Leeds United 6 bij schoten op doel.",
+        "Sportmonks registreerde voor Hull City 2 en voor Leeds United 7 bij hoekschoppen.",
+        "Sportmonks registreerde voor Hull City 29% en voor Leeds United 71% bij balbezit.",
+        "Volgens de Sportmonks-contextregistratie: Hull City staat in de ranglijst van speelronde 18 van de Premier League op plaats 10 met 25 punten.",
+        "Volgens de Sportmonks-contextregistratie: Leeds United staat in de ranglijst van speelronde 18 van de Premier League op plaats 4 met 30 punten.",
+        "Volgens de Sportmonks-contextregistratie: De geregistreerde beginformaties waren 4-2-3-1 voor Hull City en 3-4-2-1 voor Leeds United. Dit bewijst geen tactische oorzaak of wedstrijdverloop."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "factSourceIndexes": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/stadium116-hull-report-night.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "assetSha256": "adae8898bf8aca1685232de42050e28f22b529bc14bee0645d863990abb7c4bc",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [
+          "Hull City",
+          "*"
+        ],
+        "imageKind": "report",
+        "stadiumOccupancy": "full",
+        "stadiumIdentity": "home:hullcity",
+        "homeClubReusable": true,
+        "imageIdentity": "e8d9a7c7b479e86e530089381abe2c08ebf4bc8c89b03d715c0993b9850bcf24",
+        "generated": true,
+        "qualityTier": "contextual-illustration",
+        "visualQualityScore": 8.8,
+        "visualQualityStatus": "premium-reviewed"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "f3a9a825abbefa1f31e2fab319d5294120e71155cdf8d5eb5be3bc9d38ce5425",
+      "imageAssetId": "stadium116-hull-report-night",
+      "imageCaption": "AI-illustratie van MKM Stadium voor Veldio.",
+      "imageVariants": [
+        {
+          "id": "stadium116-hull-report-night",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/stadium116-hull-report-night.webp",
+          "caption": "AI-illustratie van MKM Stadium voor Veldio.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "assetSha256": "adae8898bf8aca1685232de42050e28f22b529bc14bee0645d863990abb7c4bc",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [
+              "Hull City",
+              "*"
+            ],
+            "imageKind": "report",
+            "stadiumOccupancy": "full",
+            "stadiumIdentity": "home:hullcity",
+            "homeClubReusable": true,
+            "imageIdentity": "e8d9a7c7b479e86e530089381abe2c08ebf4bc8c89b03d715c0993b9850bcf24",
+            "generated": true,
+            "qualityTier": "contextual-illustration",
+            "visualQualityScore": 8.8,
+            "visualQualityStatus": "premium-reviewed"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-hull-report-night",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Hull City",
+            "Leeds United"
+          ],
+          "fixtureId": "sm-19722028",
+          "competition": "Premier League",
+          "fixtureStatus": "FT",
+          "lighting": "night",
+          "daypart": "night",
+          "venueName": "MKM Stadium",
+          "venueId": 199,
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "venue:199",
+          "imageIdentity": "e8d9a7c7b479e86e530089381abe2c08ebf4bc8c89b03d715c0993b9850bcf24"
+        },
+        "reason": "ordered-fixture"
+      },
+      "feedState": "current"
+    },
+    {
+      "id": "c2d25646-1946-42c4-b13f-cf310e2f5bfc",
+      "articleKind": "announcement",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "N.E.C. versterkt staf met André Kilian als assistent‑trainer",
+      "standfirst": "N.E.C. bevestigt de benoeming van Christian Titz als hoofdtrainer, met een contract tot zomer 2029.",
+      "body": [
+        "Volgens de officiële bekendmaking vult N.E.C. de technische staf aan onder leiding van hoofdtrainer Christian Titz. Als nieuw aangestelde assistent‑trainer treedt André Kilian toe, waarbij hij direct naast Titz zal opereren in de dagelijkse trainingsactiviteiten.",
+        "De officiële mededeling vermeldt dat Kilian sinds 2018 de rechterhand van Titz is geweest, een samenwerking die nu wordt voortgezet met een nieuw contract dat eveneens loopt tot 2029. Deze continuïteit onderstreept de lange termijnvisie van de club.",
+        "Technisch directeur Carlos Aalbers gaf aan dat de club een duidelijk profiel had opgesteld voor de nieuwe trainer en dat Titz hier perfect op aansluit, waardoor hij verwacht dat de speelstijl van N.E.C. verder wordt versterkt."
+      ],
+      "why_it_matters": "",
+      "category": "club",
+      "publishedAt": "2026-12-30T08:33:47.954Z",
+      "verifiedFacts": [
+        "Christian Titz is per direct de nieuwe hoofdtrainer van N.E.C.",
+        "De 55-jarige Duitser is de opvolger van trainer Dick Schreuder en tekent tot de zomer van 2029 in Nijmegen.",
+        "André Kilian versterkt de technische staf van N.E.C. als assistent‑trainer.",
+        "Kilian (links op de foto) is al sinds 2018 de rechterhand van Titz. De 39-jarige Duitser tekent eveneens tot 2029.",
+        "de wens de technische staf de komende weken verder in te vullen. Technisch directeur Carlos Aalbers: “We hebben een duidelijke profielschets gemaakt waaraan onze nieuwe hoofdtrainer moet voldoen. Daarbij hebben we als uitgangspunt gekeken naar een trainer die past bij onze manier van voetballen en de ingezette lijn kan doortrekken. Christian kwam in dat profiel uitstekend naar"
+      ],
+      "sources": [
+        {
+          "url": "https://www.nec-nijmegen.nl/nieuws/nieuws/christian-titz-nieuwe-hoofdtrainer-n.e.c..htm"
+        }
+      ],
+      "factSourceIndexes": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/article-art69/tactics-1.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "assetSha256": "0b17e38b0f52a961c1f9424a607a792c4c9911a8aae04a928e31dff15b2ec90b",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "454147b5529b6296d2ccc75aa7056062eb5d562c70f41cf7453585acc4d7fe39",
+      "imageAssetId": "veldio69-tactics-1",
+      "imageCaption": "Veldio · AI-illustratie bij trainers en tactiek.",
+      "imageVariants": [
+        {
+          "id": "veldio69-tactics-1",
+          "url": "https://voetbalhub-redactie.onrender.com/article-art69/tactics-1.webp",
+          "caption": "Veldio · AI-illustratie bij trainers en tactiek.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "assetSha256": "0b17e38b0f52a961c1f9424a607a792c4c9911a8aae04a928e31dff15b2ec90b",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "veldio69-tactics-1",
+        "context": {
+          "category": "tactics",
+          "clubs": [],
+          "fixtureId": "",
+          "competition": "club",
+          "lighting": "neutral",
+          "daypart": "neutral",
+          "venueName": ""
+        },
+        "reason": "exact-topic"
+      },
+      "feedState": "current"
+    },
+    {
+      "id": "2b026cf2-7312-5b18-ada3-e9112fea8970",
+      "matchId": "sm-19722024",
+      "articleKind": "match_report",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Tottenham en Brighton delen punten na vroege goals",
+      "standfirst": "Tottenham Hotspur en Brighton & Hove Albion speelden gelijk: 1-1. Omar Marmoush opende snel de score, Charalampos Kostoulas maakte gelijk.",
+      "body": [
+        "Omar Marmoush bracht Tottenham Hotspur al in de vierde minuut op voorsprong tegen Brighton & Hove Albion. Zijn vroege doelpunt zette de toon in een wedstrijd die uiteindelijk in een 1-1 gelijkspel eindigde.",
+        "In de 33e minuut zorgde Charalampos Kostoulas voor de gelijkmaker namens Brighton & Hove Albion. Dit doelpunt bleef de rest van de wedstrijd bepalend, want er vielen geen verdere treffers meer.",
+        "Tottenham Hotspur staat na deze wedstrijd op de elfde plaats in de Premier League met 24 punten, terwijl Brighton & Hove Albion derde blijft met 34 punten. Beide teams begonnen met een 4-2-3-1 formatie, maar Brighton moest het doen zonder de geblesseerde Kaoru Mitoma en Evan Ferguson."
+      ],
+      "why_it_matters": "",
+      "category": "Premier League",
+      "publishedAt": "2026-12-30T08:31:53.875Z",
+      "match": {
+        "homeTeam": "Tottenham Hotspur",
+        "awayTeam": "Brighton & Hove Albion",
+        "homeScore": 1,
+        "awayScore": 1,
+        "playedAt": "2026-12-29",
+        "date": "2026-12-29T19:30:00.000Z",
+        "status": "FT",
+        "venue": {
+          "id": 281313,
+          "name": "Tottenham Hotspur Stadium",
+          "latitude": 51.604444,
+          "longitude": -0.066389
+        },
+        "venueId": 281313,
+        "venueName": "Tottenham Hotspur Stadium"
+      },
+      "verifiedFacts": [
+        "Tottenham Hotspur – Brighton & Hove Albion eindigde in 1-1.",
+        "Premier League, speelronde 18, gespeeld op 2026-12-29.",
+        "Ruststand 1-1.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 4 een doelpunt van Omar Marmoush, waarna de stand 1-0 was. De Sportmonks-participantregistratie koppelt Omar Marmoush als doelpuntenmaker aan Tottenham Hotspur.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 33 een doelpunt van Charalampos Kostoulas, waarna de stand 1-1 was. De Sportmonks-participantregistratie koppelt Charalampos Kostoulas als doelpuntenmaker aan Brighton & Hove Albion.",
+        "Sportmonks registreerde voor Tottenham Hotspur 11 en voor Brighton & Hove Albion 15 bij schoten.",
+        "Sportmonks registreerde voor Tottenham Hotspur 3 en voor Brighton & Hove Albion 5 bij schoten op doel.",
+        "Sportmonks registreerde voor Tottenham Hotspur 3 en voor Brighton & Hove Albion 4 bij hoekschoppen.",
+        "Sportmonks registreerde voor Tottenham Hotspur 54% en voor Brighton & Hove Albion 46% bij balbezit.",
+        "Volgens de Sportmonks-contextregistratie: Tottenham Hotspur staat in de ranglijst van speelronde 18 van de Premier League op plaats 11 met 24 punten.",
+        "Volgens de Sportmonks-contextregistratie: Brighton & Hove Albion staat in de ranglijst van speelronde 18 van de Premier League op plaats 3 met 34 punten.",
+        "Volgens de Sportmonks-contextregistratie: De geregistreerde beginformaties waren 4-2-3-1 voor Tottenham Hotspur en 4-2-3-1 voor Brighton & Hove Albion. Dit bewijst geen tactische oorzaak of wedstrijdverloop.",
+        "Volgens de Sportmonks-afwezigheidsregistratie: Kaoru Mitoma van Brighton & Hove Albion stond bij deze wedstrijd als afwezig geregistreerd wegens een blessure.",
+        "Volgens de Sportmonks-afwezigheidsregistratie: Evan Ferguson van Brighton & Hove Albion stond bij deze wedstrijd als afwezig geregistreerd wegens een blessure."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "factSourceIndexes": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/stadium116-tottenham-report-night.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "assetSha256": "e8e7ce6bcb91a8b8ca7ec704b71a1ca2b362bc83deb76ebfa0e314654eb6aa8c",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [
+          "Tottenham Hotspur",
+          "*"
+        ],
+        "imageKind": "report",
+        "stadiumOccupancy": "full",
+        "stadiumIdentity": "home:tottenhamhotspur",
+        "homeClubReusable": true,
+        "imageIdentity": "e250472797763e0281b8ddaaa217884a39859c7f6bb83165414250aef8f0ba85",
+        "generated": true,
+        "qualityTier": "contextual-illustration",
+        "visualQualityScore": 8.8,
+        "visualQualityStatus": "premium-reviewed"
+      },
+      "autoPublish": false,
+      "journalismScore": 88,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "e20cb126d9086aaf96e25ca930ed21cef0ee4d792fa9ef183575e8729d76afa6",
+      "imageAssetId": "stadium116-tottenham-report-night",
+      "imageCaption": "AI-illustratie van Tottenham Hotspur Stadium voor Veldio.",
+      "imageVariants": [
+        {
+          "id": "stadium116-tottenham-report-night",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/stadium116-tottenham-report-night.webp",
+          "caption": "AI-illustratie van Tottenham Hotspur Stadium voor Veldio.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "assetSha256": "e8e7ce6bcb91a8b8ca7ec704b71a1ca2b362bc83deb76ebfa0e314654eb6aa8c",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [
+              "Tottenham Hotspur",
+              "*"
+            ],
+            "imageKind": "report",
+            "stadiumOccupancy": "full",
+            "stadiumIdentity": "home:tottenhamhotspur",
+            "homeClubReusable": true,
+            "imageIdentity": "e250472797763e0281b8ddaaa217884a39859c7f6bb83165414250aef8f0ba85",
+            "generated": true,
+            "qualityTier": "contextual-illustration",
+            "visualQualityScore": 8.8,
+            "visualQualityStatus": "premium-reviewed"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-tottenham-report-night",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Tottenham Hotspur",
+            "Brighton & Hove Albion"
+          ],
+          "fixtureId": "sm-19722024",
+          "competition": "Premier League",
+          "fixtureStatus": "FT",
+          "lighting": "night",
+          "daypart": "night",
+          "venueName": "Tottenham Hotspur Stadium",
+          "venueId": 281313,
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "venue:281313",
+          "imageIdentity": "e250472797763e0281b8ddaaa217884a39859c7f6bb83165414250aef8f0ba85"
+        },
+        "reason": "ordered-fixture"
+      },
+      "feedState": "current"
+    },
     {
       "id": "bcc063e2-fbfe-55a6-a0f0-230df1fa5b77",
       "matchId": "sm-19714548",
@@ -476,7 +2237,7 @@
         "duplicateChecked": true,
         "languageChecked": true
       },
-      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/stadium116-coventry-report-night.webp",
       "imageSource": "Veldio · illustratie",
       "imageCredit": "Veldio",
       "imageRights": "cleared",
@@ -484,27 +2245,35 @@
         "method": "approved-library49",
         "mode": "approved-library",
         "pipelineVersion": 49,
-        "neutralFootballIllustration": true,
-        "imageIdentity": "e70a295fc30dcf6518caab035e239a1dda0d333d75a47eccc4583096d1167a8b",
-        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "assetSha256": "249f9ba8861034c182dc92980f5c1ae5780bb77a0d9fda4addcdea744d07c29a",
         "kitVerified": true,
         "playerIdentityVerified": true,
         "aiDisclosureVerified": true,
-        "clubs": [],
+        "clubs": [
+          "Coventry City",
+          "*"
+        ],
+        "imageKind": "report",
+        "stadiumOccupancy": "full",
+        "stadiumIdentity": "home:coventrycity",
+        "homeClubReusable": true,
+        "imageIdentity": "e70a295fc30dcf6518caab035e239a1dda0d333d75a47eccc4583096d1167a8b",
         "generated": true,
-        "qualityTier": "contextual-illustration"
+        "qualityTier": "contextual-illustration",
+        "visualQualityScore": 8.9,
+        "visualQualityStatus": "premium-reviewed"
       },
       "autoPublish": false,
       "journalismScore": 85,
       "reliabilityScore": 100,
       "exemplarReviewHash": "4c6eff4dbe00d33efbd852ef7a65bf714384a997636c79d36d04df223870223f",
-      "imageAssetId": "stadium116-neutral-football",
-      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageAssetId": "stadium116-coventry-report-night",
+      "imageCaption": "AI-illustratie van Coventry Building Society Arena voor Veldio.",
       "imageVariants": [
         {
-          "id": "stadium116-neutral-football",
-          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
-          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "id": "stadium116-coventry-report-night",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/stadium116-coventry-report-night.webp",
+          "caption": "AI-illustratie van Coventry Building Society Arena voor Veldio.",
           "credit": "Veldio",
           "source": "Veldio · illustratie",
           "rights": "cleared",
@@ -512,15 +2281,23 @@
             "method": "approved-library49",
             "mode": "approved-library",
             "pipelineVersion": 49,
-            "neutralFootballIllustration": true,
-            "imageIdentity": "e70a295fc30dcf6518caab035e239a1dda0d333d75a47eccc4583096d1167a8b",
-            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "assetSha256": "249f9ba8861034c182dc92980f5c1ae5780bb77a0d9fda4addcdea744d07c29a",
             "kitVerified": true,
             "playerIdentityVerified": true,
             "aiDisclosureVerified": true,
-            "clubs": [],
+            "clubs": [
+              "Coventry City",
+              "*"
+            ],
+            "imageKind": "report",
+            "stadiumOccupancy": "full",
+            "stadiumIdentity": "home:coventrycity",
+            "homeClubReusable": true,
+            "imageIdentity": "e70a295fc30dcf6518caab035e239a1dda0d333d75a47eccc4583096d1167a8b",
             "generated": true,
-            "qualityTier": "contextual-illustration"
+            "qualityTier": "contextual-illustration",
+            "visualQualityScore": 8.9,
+            "visualQualityStatus": "premium-reviewed"
           }
         }
       ],
@@ -528,7 +2305,7 @@
         "method": "approved-article-v69",
         "count": 1,
         "maximum": 6,
-        "selectedId": "stadium116-neutral-football",
+        "selectedId": "stadium116-coventry-report-night",
         "context": {
           "category": "report",
           "clubs": [
@@ -547,7 +2324,7 @@
           "stadiumIdentity": "venue:270",
           "imageIdentity": "e70a295fc30dcf6518caab035e239a1dda0d333d75a47eccc4583096d1167a8b"
         },
-        "reason": "approved-neutral-football"
+        "reason": "ordered-fixture"
       },
       "feedState": "current"
     },
@@ -3099,7 +4876,7 @@
         "duplicateChecked": true,
         "languageChecked": true
       },
-      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/stadium116-tottenham-report-night.webp",
       "imageSource": "Veldio · illustratie",
       "imageCredit": "Veldio",
       "imageRights": "cleared",
@@ -3107,27 +4884,35 @@
         "method": "approved-library49",
         "mode": "approved-library",
         "pipelineVersion": 49,
-        "neutralFootballIllustration": true,
-        "imageIdentity": "f10d60b45b00edd4e00d679bae8f18af131949d18ed65310d923e3fa9439ffa0",
-        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "assetSha256": "e8e7ce6bcb91a8b8ca7ec704b71a1ca2b362bc83deb76ebfa0e314654eb6aa8c",
         "kitVerified": true,
         "playerIdentityVerified": true,
         "aiDisclosureVerified": true,
-        "clubs": [],
+        "clubs": [
+          "Tottenham Hotspur",
+          "*"
+        ],
+        "imageKind": "report",
+        "stadiumOccupancy": "full",
+        "stadiumIdentity": "home:tottenhamhotspur",
+        "homeClubReusable": true,
+        "imageIdentity": "f10d60b45b00edd4e00d679bae8f18af131949d18ed65310d923e3fa9439ffa0",
         "generated": true,
-        "qualityTier": "contextual-illustration"
+        "qualityTier": "contextual-illustration",
+        "visualQualityScore": 8.8,
+        "visualQualityStatus": "premium-reviewed"
       },
       "autoPublish": false,
       "journalismScore": 85,
       "reliabilityScore": 100,
       "exemplarReviewHash": "2100050971023d7db9366a41ad8cc11f99b690b1689c6cd4791f339e6db08ef0",
-      "imageAssetId": "stadium116-neutral-football",
-      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageAssetId": "stadium116-tottenham-report-night",
+      "imageCaption": "AI-illustratie van Tottenham Hotspur Stadium voor Veldio.",
       "imageVariants": [
         {
-          "id": "stadium116-neutral-football",
-          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
-          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "id": "stadium116-tottenham-report-night",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/stadium116-tottenham-report-night.webp",
+          "caption": "AI-illustratie van Tottenham Hotspur Stadium voor Veldio.",
           "credit": "Veldio",
           "source": "Veldio · illustratie",
           "rights": "cleared",
@@ -3135,15 +4920,23 @@
             "method": "approved-library49",
             "mode": "approved-library",
             "pipelineVersion": 49,
-            "neutralFootballIllustration": true,
-            "imageIdentity": "f10d60b45b00edd4e00d679bae8f18af131949d18ed65310d923e3fa9439ffa0",
-            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "assetSha256": "e8e7ce6bcb91a8b8ca7ec704b71a1ca2b362bc83deb76ebfa0e314654eb6aa8c",
             "kitVerified": true,
             "playerIdentityVerified": true,
             "aiDisclosureVerified": true,
-            "clubs": [],
+            "clubs": [
+              "Tottenham Hotspur",
+              "*"
+            ],
+            "imageKind": "report",
+            "stadiumOccupancy": "full",
+            "stadiumIdentity": "home:tottenhamhotspur",
+            "homeClubReusable": true,
+            "imageIdentity": "f10d60b45b00edd4e00d679bae8f18af131949d18ed65310d923e3fa9439ffa0",
             "generated": true,
-            "qualityTier": "contextual-illustration"
+            "qualityTier": "contextual-illustration",
+            "visualQualityScore": 8.8,
+            "visualQualityStatus": "premium-reviewed"
           }
         }
       ],
@@ -3151,7 +4944,7 @@
         "method": "approved-article-v69",
         "count": 1,
         "maximum": 6,
-        "selectedId": "stadium116-neutral-football",
+        "selectedId": "stadium116-tottenham-report-night",
         "context": {
           "category": "report",
           "clubs": [
@@ -3170,7 +4963,7 @@
           "stadiumIdentity": "venue:281313",
           "imageIdentity": "f10d60b45b00edd4e00d679bae8f18af131949d18ed65310d923e3fa9439ffa0"
         },
-        "reason": "approved-neutral-football"
+        "reason": "ordered-fixture"
       },
       "feedState": "current"
     },
@@ -4374,6 +6167,6 @@
     }
   ],
   "imagePolicyVersion": 69,
-  "mirroredAt": "2026-12-19T19:51:40.231Z",
+  "mirroredAt": "2027-01-01T22:18:12.900Z",
   "source": "https://voetbalhub-redactie.onrender.com/articles"
 }
