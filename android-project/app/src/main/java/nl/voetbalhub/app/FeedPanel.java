@@ -60,8 +60,8 @@ public final class FeedPanel extends LinearLayout implements FeedRepository.List
     failed?(data!=null&&data.optJSONArray("articles")!=null?"Verbinding tijdelijk onderbroken · laatste gecontroleerde nieuws":"Nieuws tijdelijk niet beschikbaar."):
     loading?(data!=null&&data.optJSONArray("articles")!=null?"Nieuws bijwerken · laatste gecontroleerde nieuws zichtbaar":"Nieuws bijwerken…"):
     (activity.getSharedPreferences("voetbalhub_editorial",0).getLong("last_fetch_at",0)==0?"Opgeslagen selectie · trek omlaag om te vernieuwen":"Nieuws bijgewerkt · trek omlaag om te vernieuwen"));
-  boolean empty=data==null||data.optJSONArray("articles")==null||data.optJSONArray("articles").length()==0;
-  getChildAt(0).setVisibility(startIndex==0&&(failed||slow||empty)?VISIBLE:GONE);
+  boolean noArticles=data==null||data.optJSONArray("articles")==null||data.optJSONArray("articles").length()==0;
+  getChildAt(0).setVisibility(startIndex==0&&(failed||slow||noArticles)?VISIBLE:GONE);
   if(data==null||data.optJSONArray("articles")==null){rows.removeAllViews();rendered="";return;}String fingerprint=data.optJSONArray("articles").toString();if(fingerprint.equals(rendered))return;rendered=fingerprint;
   ScrollView scroll=null;android.view.ViewParent p=getParent();while(p instanceof View){if(p instanceof ScrollView){scroll=(ScrollView)p;break;}p=p.getParent();}final ScrollView sc=scroll;
   String anchor=null;int offset=0;if(sc!=null&&sc.getScrollY()>0)for(int i=0;i<rows.getChildCount();i++){View child=rows.getChildAt(i);int[] pos=new int[2],sp=new int[2];child.getLocationOnScreen(pos);sc.getLocationOnScreen(sp);if(pos[1]+child.getHeight()>sp[1]&&pos[1]<sp[1]+sc.getHeight()){anchor=String.valueOf(child.getTag());offset=pos[1]-sp[1];break;}}
