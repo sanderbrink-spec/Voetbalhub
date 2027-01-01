@@ -263,6 +263,7 @@ try:
     checks.append("Correct signed production package, version and non-debuggable build")
 
     adb("logcat", "-c")
+    diagnostics = subprocess.Popen(["adb","logcat","-v","brief","AndroidRuntime:E","ActivityManager:W","OpenGLRenderer:W","DEBUG:E","libc:F","chromium:E","*:S"], stdout=(OUT/"runtime.txt").open("wb"))
     adb("install", "-r", str(APK), timeout=90)
     try:
         adb("shell", "pm", "grant", PACKAGE, "android.permission.POST_NOTIFICATIONS")
@@ -301,6 +302,7 @@ try:
     checks.append("Release APK installed and main activity running in foreground")
 
     time.sleep(4)
+    (OUT / "after-start.png").write_bytes(subprocess.check_output(["adb","exec-out","screencap","-p"],timeout=20))
     hierarchy = device.dump_hierarchy()
     if PACKAGE not in hierarchy or len(hierarchy) < 150:
         raise AssertionError("No observable Veldio UI hierarchy")
