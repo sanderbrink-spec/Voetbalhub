@@ -43,6 +43,7 @@ function ranked(pairs){
 function available(docs,tried,published,queue,now){
  if(docs.some(d=>tried.has(d.url)||published.some(a=>a.sources?.some(s=>s.url===d.url))))return false;
  return !queue.records.some(j=>j.press152&&!j.single152&&
+  !(docs.pitch?.revises&&j.id===docs.pitch.revises&&j.status==='review'&&j.reason==='press_review_required')&&
   (docs.every(d=>j.urls.includes(d.url))||j.status==='retry'&&docs.some(d=>j.urls.includes(d.url)))&&!queue.due(j,now));
 }
 module.exports={scan,additional,transfer,priority,ranked,available};

@@ -3573,7 +3573,7 @@ async function execute({editorPitches=false,secret,groqKey,githubToken,fetcher=f
   job.press152=true;
   const topic=pair.pitch?.draft.headline||'Mediabericht via '+pair[0].name,route=report.routes.news;
   const note=report.sources.brief152={sources:pair.map(d=>d.name),status:'selection'};
-  if(pair.pitch)note.editorPitch=pair.pitch.key;
+  if(pair.pitch){note.editorPitch=pair.pitch.key;if(pair.pitch.revises)note.revised=true;}
   report.sources.transfers162.attempts.push(note);
   const hold=(reason)=>{
    note.status=reason;route.rejected++;
@@ -3595,7 +3595,7 @@ async function execute({editorPitches=false,secret,groqKey,githubToken,fetcher=f
    const previous=published.filter(a=>!validationOnly||!a.sources?.some(s=>pair.some(d=>d.url===s.url))).concat(report.validated.map(v=>v.article));
    if(duplicate(payload,previous))return hold('duplicate');
    const issues=[...journalists154.issues(pressWriter,payload),...writing150.copyIssues(payload),...newsEvidenceIssues({...payload,articleKind:'announcement'}),...M.factAuditIssues(payload)];
-   if(issues.length){note.issueCount=issues.length;return hold('copy_or_fact_check');}
+   if(issues.length){if(pair.pitch)note.issues=issues.slice(0,3);note.issueCount=issues.length;return hold('copy_or_fact_check');}
    const review=await made.review();
    if(!review){if(made.diagnostics)note.review=made.diagnostics;return hold('missing_block_evidence');}
    const assessment=production.assess({review,docs:pair,now,threshold:config.qualityThreshold,copied:pair.some(d=>overlap(d.text,payload.draft))});

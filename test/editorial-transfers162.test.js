@@ -80,3 +80,11 @@ test('a short surname only prompts investigation with body evidence, matching cl
  assert.equal(short('Visser is in beeld bij PSV.'),false);
  assert.equal(short('Ajax heeft belangstelling voor een aanvaller.'),false);
 });
+test('a revised manuscript cannot reuse an old approval or retry after a second review',()=>{
+ const docs=pitches.pending(now,[]).find(d=>d.pitch.revises);
+ const old={urls:docs.map(d=>d.url),press152:true,id:docs.pitch.revises,status:'review',reason:'press_review_required'};
+ const available=records=>desk.available(docs,new Set(),[],{records,due:()=>false},now);
+ assert.equal(available([old]),true);
+ assert.equal(available([old,{...old,id:'another'}]),false);
+ for(const status of ['published','retry','duplicate'])assert.equal(available([{...old,status}]),false);
+});
