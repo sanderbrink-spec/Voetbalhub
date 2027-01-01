@@ -140,9 +140,10 @@ function assign({articleKind,verifiedFacts=[],match}={}){
  if(/\b(?:benoemd|aangesteld|aanstelling|bestuur|directeur|transfer|overstap|contract|head coach|appointed|signed)\b/i.test(text))return 'Lisa';
  return 'Thomas';
 }
-function brief(name,revision=false){
+function brief(name,revision=false,opinion=false){
  const p=profiles[name];
  return ['Veldio',name,p.beat+'.',p.voice,p.assignment,p.pitfall,revision?p.question:'',
+  opinion?'Gebruik de ik-vorm uitsluitend voor een herkenbaar oordeel. Verzin geen eigen waarneming, citaat of gesprek.':
   'Werk de vraag alleen uit met bewijs. Geen eigen waarneming, verzonnen citaten, ik-vorm, paneldialoog of eigen ondertekening.'].filter(Boolean).join(' ');
 }
 function issues(name,{draft,verifiedFacts=[]}){
