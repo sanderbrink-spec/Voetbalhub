@@ -245,6 +245,8 @@ const capacity153=require('../editorial-capacity153');
 const mix158=require('../editorial-mix158');
 const opinion161=require('../editorial-opinion161');
 const media152=require('../editorial-media152');
+const transfers162=require('../editorial-transfers162');
+const pitches162=require('../editorial-pitches162');
 const sources149=require('../editorial-sources149');
 const writing150=require('../editorial-writing150');
 const desk151=require('../editorial-focus151');
@@ -2452,7 +2454,7 @@ async function investigateScoutRegistration({githubToken,fetcher,now,router,repo
  return {topic,payload,assessment:assessed};
 }
 
-async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),groqIntervalMs,providerRouter,report,focusSourceUrl,discoveryOnly=false,validationOnly=false,singlePublication=false,expectedRevision=process.env.GITHUB_SHA}={}){
+async function execute({editorPitches=false,secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),groqIntervalMs,providerRouter,report,focusSourceUrl,discoveryOnly=false,validationOnly=false,singlePublication=false,expectedRevision=process.env.GITHUB_SHA}={}){
  const fixtureFocus=/^https:\/\/www\.onsoranje\.nl\/teams\/185184\/programma\/wedstrijd\/\d+$/.test(focusSourceUrl||'');
  const scoutFocus=focusSourceUrl==='scout:registrations';
  if(focusSourceUrl&&!scoutFocus&&!fixtureFocus&&!articleUrl(focusSourceUrl,config.newsIndexes))throw Error('Ongeldige gerichte nieuwsbron.');
@@ -2668,9 +2670,10 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
   catch(error){report.sourceErrors.push({source:'Tien nieuwsagents',error:error.message});}
  }
  if(!focusSourceUrl&&!fixtureFocus&&process.env.EDITORIAL_SPORTMONKS_ONLY!=='true'){
-  const [external,press]=await Promise.all([sources149.scout(fetcher,sourceText,now),media152.scan(fetcher,sourceText,now)]);
-  pressItems=press.items;
-  report.sources.media152=press.stats;
+  const [wide,press]=await Promise.all([transfers162.scan(fetcher,sourceText,now),media152.scan(fetcher,sourceText,now)]);
+  const external=wide.tips;
+  pressItems=[...press.items,...wide.items];
+  report.sources.media152=[...press.stats,...wide.stats];
   report.sources.tipFeeds149=external.stats;
   externalTips=external.leads;
  }
@@ -3001,8 +3004,13 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
   groups.unshift(...research.groups);
  }
  const pressPairs=!focusSourceUrl&&!sportmonksOnly&&pressItems.length?
-  media152.pairs(pressItems,discovered.filter(d=>articleUrl(d.url,config.newsIndexes)&&allowedUrl(d.url)),now,validationOnly?[]:published):[];
- if(pressItems.length)report.sources.pressPairs152=pressPairs.length;
+  transfers162.ranked(media152.pairs(pressItems,discovered.filter(d=>articleUrl(d.url,config.newsIndexes)&&allowedUrl(d.url)),now,validationOnly?[]:published)):[];
+ if(!focusSourceUrl&&!fixtureFocus&&!sportmonksOnly&&editorPitches){
+  pressPairs.unshift(...pitches162.pending(now,published));
+ }
+ report.sources.transfers162={leads:pressItems.filter(d=>transfers162.transfer.test(d.title+' '+d.text)).length,
+  pairs:pressPairs.filter(d=>d.pitch||transfers162.priority(d)>0).length,attempts:[]};
+ if(pressItems.length||pressPairs.length)report.sources.pressPairs152=pressPairs.length;
  // Also screen material reloaded directly from the durable queue.
  for(let i=groups.length-1;i>=0;i--){
   const g=groups[i];
@@ -3520,12 +3528,12 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
  const triedPress158=new Set();
  // RSS evidence is ephemeral and never enters the public queue or article.
  async function pressBrief152(pairsOnly=false){
-  if(!pressItems.length||sportmonksOnly||focusSourceUrl||report.published.length>=limit||report.validated.length>=limit)return;
+  if((!pressItems.length&&!pressPairs.length)||sportmonksOnly||focusSourceUrl||report.published.length>=limit||report.validated.length>=limit)return;
   const slots=capacity153.snapshot(router);
   report.sources.writerBudget153=slots;
   const canStartPair=!slots.length||(slots.some(s=>s.requestsLeft>=2&&s.tokensLeft>=6500&&!s.blockedUntil)&&router.hasReviewCapacity(8500));
-  const pair=canStartPair&&pressPairs.find(docs=>!docs.some(d=>triedPress158.has(d.url))&&(validationOnly||!docs.some(d=>published.some(a=>a.sources?.some(s=>s.url===d.url))))&&
-   !durable.queue.records.some(j=>j.press152&&!j.single152&&j.urls.includes(docs[0].url)&&(j.status==='retry'||j.urls.includes(docs[1].url))&&!durable.queue.due(j,now)));
+  const pair=pressPairs.find(docs=>(docs.pitch?(!slots.length||router.hasReviewCapacity(8500)):canStartPair)&&
+   transfers162.available(docs,triedPress158,validationOnly?[]:published,durable.queue,now));
   if(!pair){
    if(pairsOnly)return;
    const item=media152.single(pressItems,now,published,durable.queue.records);
@@ -3563,8 +3571,9 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
   if(!durable.queue.due(job,now))return;
   pair.forEach(d=>triedPress158.add(d.url));
   job.press152=true;
-  const topic='Mediabericht via '+pair[0].name,route=report.routes.news;
+  const topic=pair.pitch?.draft.headline||'Mediabericht via '+pair[0].name,route=report.routes.news;
   const note=report.sources.brief152={sources:pair.map(d=>d.name),status:'selection'};
+  report.sources.transfers162.attempts.push(note);
   const hold=(reason)=>{
    note.status=reason;route.rejected++;
    durable.queue.finish(job,'review',now,{stage:'quality',reason:'press_review_required',category:'journalistic_rejection'});
@@ -3574,7 +3583,7 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
   report.counts.queued++;report.counts.attempted++;report.counts.evidenceChecks++;
   let stage='generation';
   try{
-   const made=await media152.prepare(pair,(messages,task)=>router.complete(messages,{task,requestOptions:{max_completion_tokens:{extraction:1600,writing:1100,review:1700}[task]}}));
+   const made=await (pair.pitch?pitches162:media152).prepare(pair,(messages,task)=>router.complete(messages,{task,requestOptions:{max_completion_tokens:{extraction:1600,writing:1100,review:1700}[task]}}));
    if(!made.payload)return hold(made.reason);
    const payload=made.payload;
    const pressWriter=payload.writer155;
@@ -3583,7 +3592,7 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
    const previous=published.filter(a=>!validationOnly||!a.sources?.some(s=>pair.some(d=>d.url===s.url))).concat(report.validated.map(v=>v.article));
    if(duplicate(payload,previous))return hold('duplicate');
    const issues=[...journalists154.issues(pressWriter,payload),...writing150.copyIssues(payload),...newsEvidenceIssues({...payload,articleKind:'announcement'}),...M.factAuditIssues(payload)];
-   if(issues.length)return hold('copy_or_fact_check');
+   if(issues.length){note.issueCount=issues.length;return hold('copy_or_fact_check');}
    const review=await made.review();
    if(!review)return hold('missing_block_evidence');
    const assessment=production.assess({review,docs:pair,now,threshold:config.qualityThreshold,copied:pair.some(d=>overlap(d.text,payload.draft))});
@@ -3602,6 +3611,7 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
    if(M.publicationIssues(payload).length)return hold('artwork_preflight');
    stage='publication';
    published=(await api('/articles?view=all')).articles;
+   if(pair.pitch&&!pitches162.pending(Date.now(),published).some(d=>d.pitch.key===pair.pitch.key))return hold('expired_or_superseded');
    if(duplicate(payload,published)||published.some(a=>a.sources?.some(s=>pair.some(d=>s.url===d.url))))return hold('duplicate');
    if(published.filter(a=>Number.isFinite(Date.parse(a.publishedAt))&&new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Amsterdam'}).format(new Date(a.publishedAt))===today).length>=config.maxPerDay){note.status='daily_limit';return;}
    published.push(await storeReviewedArticle(payload,assessment,'news',v=>{stage=v;}));
@@ -3619,7 +3629,10 @@ async function execute({secret,groqKey,githubToken,fetcher=fetch,now=Date.now(),
   const room=!budget.length||budget.some(s=>!s.blockedUntil&&s.tokensLeft>=18000&&s.requestsLeft>=5);
   if(room&&!Array.from(jobs.values()).some(({group,job})=>reusableCheckpointPriority(job,group,secret,now)))await pressBrief152(true);
  }
- if(!jobs.size)return report;
+ if(!jobs.size){
+  if(!singlePublication&&triedPress158.size&&pressPairs.length>1)await pressBrief152(true);
+  return report;
+ }
  const model=config.model;
  report.model=model;
  report.modelPolicy={extraction:'low',writing:'medium',revision:'high',review:'high'};
@@ -4124,5 +4137,5 @@ function publicationFocus(env=process.env){
  if(pushCommitMessage(env).includes('[scout-registrations]'))return 'scout:registrations';
  return env.FOCUS_SOURCE_URL||pushCommitMessage(env).match(/^Editorial-Source: (https:\/\/\S+)$/m)?.[1];
 }
-if(require.main===module)focusedProductionRun({secret:process.env.HUB_API_SECRET,groqKey:process.env.GROQ_API_KEY,githubToken:process.env.GITHUB_TOKEN,focusSourceUrl:publicationFocus(),singlePublication:pushCommitMessage(process.env).includes('[publish-one]'),discoveryOnly:process.env.EDITORIAL_DISCOVERY_ONLY==='true',validationOnly:process.env.EDITORIAL_VALIDATION_ONLY==='true'}).then(r=>{console.log(JSON.stringify({status:r.status,outcome:r.outcome,model:r.model,modelPolicy:r.modelPolicy,providers:r.providers,providerTrace:r.providerTrace,scoutResearch:r.scoutResearch?{mediaFeeds:r.scoutResearch.mediaFeeds,revision:r.scoutResearch.revision?.afterReview,assessment:r.scoutResearch.review?.assessment}:undefined,queue:r.queue,counts:r.counts,routes:r.routes,multisource:r.sources?.multisource,expansion149:r.sources?.expansion149,tipFeeds149:r.sources?.tipFeeds149,feeds159:r.sources?.media152,research159:r.sources?.research159,budget159:r.sources?.writerBudget159,press158:{pairs:r.sources?.pressPairs152,brief:r.sources?.brief152},officialCoverage:{nationsLeague:r.sources?.nationsLeagueNews||null,oranje:r.sources?.officialOranjeNews||null},skipped:r.skipped,sourceErrors:r.sourceErrors,processingErrors:r.processingErrors,signals:r.signals,assessments:r.assessments,focusFacts:r.focusFacts,repeatedProcessing:r.repeatedProcessing,validated:r.validated.map(({topic,score,scores,article})=>({topic,score,scores,headline:article.headline})),published:r.published}));process.exitCode=runExitCode(r);}).catch(e=>{console.error(e.message);process.exitCode=1;});
+if(require.main===module)focusedProductionRun({editorPitches:true,secret:process.env.HUB_API_SECRET,groqKey:process.env.GROQ_API_KEY,githubToken:process.env.GITHUB_TOKEN,focusSourceUrl:publicationFocus(),singlePublication:pushCommitMessage(process.env).includes('[publish-one]'),discoveryOnly:process.env.EDITORIAL_DISCOVERY_ONLY==='true',validationOnly:process.env.EDITORIAL_VALIDATION_ONLY==='true'}).then(r=>{console.log(JSON.stringify({status:r.status,outcome:r.outcome,model:r.model,modelPolicy:r.modelPolicy,providers:r.providers,providerTrace:r.providerTrace,scoutResearch:r.scoutResearch?{mediaFeeds:r.scoutResearch.mediaFeeds,revision:r.scoutResearch.revision?.afterReview,assessment:r.scoutResearch.review?.assessment}:undefined,queue:r.queue,counts:r.counts,routes:r.routes,multisource:r.sources?.multisource,expansion149:r.sources?.expansion149,tipFeeds149:r.sources?.tipFeeds149,feeds159:r.sources?.media152,research159:r.sources?.research159,budget159:r.sources?.writerBudget159,transfers162:r.sources?.transfers162,press158:{pairs:r.sources?.pressPairs152,brief:r.sources?.brief152},officialCoverage:{nationsLeague:r.sources?.nationsLeagueNews||null,oranje:r.sources?.officialOranjeNews||null},skipped:r.skipped,sourceErrors:r.sourceErrors,processingErrors:r.processingErrors,signals:r.signals,assessments:r.assessments,focusFacts:r.focusFacts,repeatedProcessing:r.repeatedProcessing,validated:r.validated.map(({topic,score,scores,article})=>({topic,score,scores,headline:article.headline})),published:r.published}));process.exitCode=runExitCode(r);}).catch(e=>{console.error(e.message);process.exitCode=1;});
 module.exports={repairPrimarySentenceBoundaries,reopenPrimaryEvidence136,reopenWithAlternateWriter136,europeanDeskPriority,reopenAvailableArtwork117,reopenFreshVerifiedMatchDraft106B,shouldDraftVerifiedMatchBeforeArtwork,shouldValidateMatchCopyWithoutArtwork,matchArtworkPreflight105A,reopenVerifiedDrawTitleholder105B,reopenVerifiedDrawDepth345,reopenVerifiedDrawName344,reopenVerifiedDrawContext343,reopenVerifiedDrawConditional342,reopenVerifiedDrawPlan341,reopenVerifiedDrawCopy339,reopenUefaCompetitionTitle99C5,independentReviewEvidenceLedger,reopenFreshPrimaryStoryAfterFormat99C4,promotionFromRoundup,reopenVerifiedOfficialFinalWriter,reopenTransientOfficialFinal98Y,reopenOfficialFinalQuality98Y,editorialMatchSnapshot,preflightArtwork,shouldDraftBeforeArtwork,reopenVerifiedPreviewArtwork104B,reopenReviewedClubPreview104C,reopenApprovedClubPreviewArtwork104D,reopenVerifiedClubPreviewStyle104E,reopenVerifiedCoachName104F,reopenVerifiedClubDemonym104G,reopenClubPreviewCopyAndRole104H,reopenPreviewStorageFixture104I,reopenVerifiedSourceSentences104J,repairVerifiedClubPreviewForm,deferArtwork,confirmedUefaQualification,retryUefaQualificationExtraction,reopenCompactOranjeReaction98V,reopenInterviewFeedback98V,confirmedFederationCoachReaction,reopenUefaStatusAttributionV98O,reopenUefaNarrativeV98P,scheduleEditorialGroups,retryFederationStorageFailure,reopenReviewedMatchArtworkV71,selectPublicationFixtures,finalizeCheckedRevision,reopenVerifiedHateboerDateV71,reopenUnsupportedDecisionTimeV71,repairUnsupportedDecisionTimestamp,reusableCheckpointPriority,independentReviewRejection,reconcileDeferredPublications,summarizeEditorialFunnel98V,matchGenerationIsCompact,confirmedTrainingCampDeparture,confirmedFederationCoachDeparture,reopenRichSportmonksV132,reopenObservedMatchCopyFailure,preservedOfficialPecEvidence,oneOffVerifiedEditorialDraft,reopenVerifiedManuscriptV109,reopenPolishedManuscriptV110,reopenDuplicateLeadForSpecialistV108,reopenPrematureSkipV107,reopenVerifiedJsonFailureV100,strictRevisionFormat,providerErrorDetails,complete,repairUniqueVerifiedNameTypo,editorialRewriteFeedback,recoverCompleteBodyV91,editorialSourceLinks,recoverCoachCoverageV89,recoverOfficialStatementsV88,recoverVerifiedPhraseRewriteV74,reframeVerifiedClubDecision,recoverIndependentOriginalityV73,recoverFullStoryOverlap,recoverCoachStoryline,verifiedOfficialCoachDecision,verifiedOfficialDisciplinaryDecision,recoverOfficialCoachDecision,recoverLiteralEvidenceRejection,alignPrimaryLiteralFacts,recoverRichVerifiedContext,recoverVerifiedNameRewrite,overlapPhrases,reframeVerifiedStaffPair:(draft,facts,docs)=>reframeVerifiedStaffPair(draft,facts,docs,overlapPhrases),publicationFocus,recoverGeneration,recoverEditorialBrief,recoverMisclassifiedOverlap,reviseDraft,verifyDraft,editorialPriority,nationallyRelevant,primaryAuthority,partnerDocuments,officialPage,sourceText,runExitCode,uploadCover,allowedUrl,plain,extractPage,discoverLinks,validateEvidence,duplicate,overlap,compactSource,pacedGroq,selectModel,evidenceFragments,hydrateEvidence,extractCandidate,run};

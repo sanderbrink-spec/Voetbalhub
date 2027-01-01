@@ -15,8 +15,8 @@ function parse(xml,source,now){
   const title=field('title'),at=Date.parse(field('pubDate')||field('dc:date'));
   if(!(at<=now&&now-at<24*3600000)||title.length<12||title.length>230)continue;
   let u;try{u=new URL(field('link'));}catch{continue;}
-  if(u.protocol!=='https:'||u.port||u.username||u.password||u.hostname.replace(/^www\./,'')!==source.host||
-   !/^\/(?:nieuws|artikel|news|in-beeld|transfernieuws)\/[^/?#]+/i.test(u.pathname)||/%2f|%5c/i.test(u.pathname))continue;
+  if(u.protocol!=='https:'||u.port||u.username||u.password||(source.articleHost?!source.articleHost.test(u.hostname):u.hostname.replace(/^www\./,'')!==source.host)||
+   !(source.articlePath||/^\/(?:nieuws|artikel|news|in-beeld|transfernieuws)\/[^/?#]+/i).test(u.pathname)||/%2f|%5c/i.test(u.pathname))continue;
   const url=u.origin+u.pathname;
   const text=field('description');
   if(/\b(?:pro only|premium|gesponsord|advertorial|betaalmuur|abonneer je|alleen voor abonnees)\b/i.test(title+' '+text))continue;
@@ -25,8 +25,8 @@ function parse(xml,source,now){
  }
  return [...items.values()];
 }
-async function scan(fetcher,read,now){
- const responses=await Promise.all(feeds.map(async s=>{
+async function scan(fetcher,read,now,selected=feeds){
+ const responses=await Promise.all(selected.map(async s=>{
   try{
    const r=await fetcher(s.url,{redirect:'error',headers:{Accept:'application/rss+xml, application/xml, text/xml','User-Agent':'VeldioEditorial/2.0'},signal:AbortSignal.timeout(10000)});
    if(!r.ok){await r.body?.cancel();if(s.publisher==='vz'&&r.status===404)return discoverZone(fetcher,read,now,s);return {status:'http_'+r.status,rows:[]};}
@@ -34,12 +34,12 @@ async function scan(fetcher,read,now){
    return {status:rows.length?'ok':/<rss\b/i.test(xml)?'empty':'not_rss',rows};
   }catch{return {status:'unavailable',rows:[]};}
  }));
- return {items:responses.flatMap(r=>r.rows),stats:responses.map(({status,rows},i)=>({id:feeds[i].publisher,status,signals:rows.length,descriptions:rows.filter(r=>r.text).length}))};
+ return {items:responses.flatMap(r=>r.rows),stats:responses.map(({status,rows},i)=>({id:selected[i].publisher,status,signals:rows.length,descriptions:rows.filter(r=>r.text).length}))};
 }
 module.exports={feeds,parse,scan};
 
 const norm=s=>String(s||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
-const themes=[/\b(?:trainer|coach|hoofdtrainer|keeperstrainer|technisch directeur|technische staf|assistent|benoemd|head coach|manager|appointed)\b/,/\b(?:transfer|overstap|contractverlenging|verlengt|overname|vertrek|verlaat|vertrekt|tekent|contract|interesse|belangstelling|bieding|bod|versterkt|aangetrokken|huurt|overgenomen|signs|signed|joins|leaves|loan)\b/,/\b(?:blessure|geblesseerd|uitgeschakeld|geblesseerde|injury|herstel)\b/,/\b(?:schorsing|geschorst|suspension)\b/,/\b(?:selectie|opgeroepen|debutant|geselecteerd|opgenomen|squad|called up)\b/];
+const themes=[/\b(?:trainer|coach|hoofdtrainer|keeperstrainer|technisch directeur|technische staf|assistent|benoemd|head coach|manager|appointed)\b/,/\b(?:transfer\w*|huur\w*|verhuur\w*|aast op|op het oog|in beeld|vastleggen|onderhandel\w*|bid|talks|interest|interested|approach|target|signing|linked with|overstap|contractverlenging|verlengt|overname|vertrek|verlaat|vertrekt|tekent|contract|interesse|belangstelling|bieding|bod|versterkt|aangetrokken|huurt|overgenomen|signs|signed|joins|leaves|loan)\b/,/\b(?:blessure|geblesseerd|uitgeschakeld|geblesseerde|injury|herstel)\b/,/\b(?:schorsing|geschorst|suspension)\b/,/\b(?:selectie|opgeroepen|debutant|geselecteerd|opgenomen|squad|called up)\b/];
 const risk=/\b(?:gokken|casino|bookmaker|advertentie|misbruik|arrestatie|verdacht|aangifte|mishandeling|verkrachting|overleden|strafzaak|rechtbank|priv[eé]leven|zelfmoord|zelfdoding|matchfixing|moord|gedetineerd|liveblog|prijsvraag|kortingscode|bettingspecial)\b/i;
 function shared(a,b){
  // Titles help find candidates only. prepare() still demands proof in each body.
@@ -61,7 +61,7 @@ function pairs(items,official,now,published=[]){
   let options=0;
   for(const b of [...confirmations,...publishers]){
    if(a.owner===b.owner||a.url===b.url||!shared(a,b)||norm(a.text)===norm(b.text))continue;
-   if(!b.official&&([a,b].some(d=>/\b(?:volgens|naar verluidt|aldus|meldt|berichtte|zo schrijft|zo weet|overgenomen van|via|bronnen van|naar aanleiding van)\b/i.test(d.text))))continue;
+   if(!b.official&&([a,b].some(d=>/\b(?:volgens|naar verluidt|aldus|meldt|berichtte|zo schrijft|zo weet|overgenomen van|via|bronnen van|naar aanleiding van|according to|as reported by|reports from)\b/i.test(d.text))))continue;
    if(result.some(p=>p[0]===b&&p[1]===a))continue;
    result.push([a,b]);
    if(++options>=3)break;
@@ -107,7 +107,7 @@ async function prepare(docs,complete){
  const uncertain=/\b(?:zou|zouden|mogelijk|interesse|belangstelling|gerucht|overweegt|lijkt|in beeld|wil|denkt aan)\b/i;
  if(selection.rumour&&![draft.headline,draft.standfirst].every(b=>uncertain.test(b)))faults.push('missing_uncertainty');
  if(faults.length)return {reason:faults.join(',')};
- const payload={writer155:writer,articleKind:'background',category:selection.rumour?'Geruchten':'Nieuws',draft,
+ const payload={writer155:writer,...(selection.rumour?{imageCategory:'rumour'}:{}),articleKind:'background',category:selection.rumour?'Geruchten':'Nieuws',draft,
   sources:docs.map(d=>({url:d.url})),verifiedFacts,transferStatus:selection.rumour?'rumour':null,
   editorialChecks:{originalSourceReviewed:true,claimsIndependentlyChecked:false,duplicateChecked:false,languageChecked:false}};
  return {payload,review:async()=>{

@@ -1,0 +1,46 @@
+'use strict';
+const media=require('./editorial-media152');
+const sources=require('./editorial-sources149');
+const additional=[
+ ['fcu','FCUpdate','fcupdate.nl','/rss','Realtimes',/^\/voetbalnieuws\/\d{4}\/\d{2}\/[\w-]+\/?$/],
+ ['sn','SoccerNews','soccernews.nl','/feed/','BetterCollective',/^\/nieuws\/[\w-]+\/?$/],
+ ['vn','VoetbalNieuws','voetbalnieuws.nl','/feed/news.xml','PXR',/^\/(?:nieuws|videos)\/\d+\/[\w.-]+\/?$/],
+ ['fr','FR12','fr12.nl','/rss','clubfeeds',/^\/(?:nieuws|transfers)\/[\w-]+\/?$/],
+ ['as','Ajax Showtime','ajaxshowtime.com','/rss','clubfeeds',/^\/(?:hoofdnieuws|bijzaken-en-geruchten|opinie|voetbalnieuws)\/[\w-]+\/?$/],
+ ['ti','Twente Insite','twenteinsite.nl','/rss','clubfeeds',/^\/fc-twente-nieuws\/[\w-]+\/?$/]
+].map(([publisher,name,host,path,owner,articlePath])=>({publisher,name,host,url:'https://www.'+host+path,owner,articlePath}));
+const agency={nu:['NU.nl','DPG'],nos:['NOS','NOS'],sky:['Sky Sports','Sky'],bbc:['BBC Sport','BBC'],guardian:['The Guardian','Guardian']};
+// Reuse already downloaded public RSS. Only descriptions on exact article
+// paths may enter the media route. Never give search snippets to the writer.
+async function scan(fetcher,read,now){
+ const reports=[];
+ const tips=await sources.scout(fetcher,async response=>{
+  const xml=await read(response);
+  const feed=sources.feeds.find(s=>s.url===response.url);
+  if(feed&&agency[feed.id]){
+   const [name,owner]=agency[feed.id];
+   const rows=media.parse(xml,{publisher:feed.id,name,owner,articleHost:feed.host,articlePath:feed.path},now);
+   reports.push({id:feed.id,rows,status:rows.length?'ok':'empty'});
+  }
+  return xml;
+ },now);
+ const extra=await media.scan(fetcher,read,now,additional);
+ const items=[...extra.items,...reports.flatMap(r=>r.rows)];
+ return {tips,items,stats:extra.stats.concat(reports.map(({id,status,rows})=>({id,status,signals:rows.length,descriptions:rows.filter(r=>r.text).length})))};
+}
+const transfer=/\b(?:transfer\w*|huur\w*|verhuur\w*|interesse|belangstelling|overstap|bieding|bod|aast op|in beeld|op het oog|vastleggen|onderhandel\w*|strijdt om|wil halen|wil huren|wil kopen|loan|bid|talks|target|interested|interest|signing|approach|move for|linked with|signs|wants to sign)\b/i;
+const interest=/\b(?:zou|zouden|mogelijk|belangstelling|interesse|aast op|in beeld|huurbod|op het oog|interested|linked with|reportedly|talks|target|keen on)\b/i;
+function priority(pair){
+ const text=pair.map(d=>d.title+' '+d.text).join(' ');
+ if(!transfer.test(text))return 0;
+ return 1+Number(interest.test(text))*2+Number(/\b(?:ajax|psv|feyenoord|eredivisie|fc groningen|twente|alkmaar|utrecht|heerenveen|go ahead eagles)\b/i.test(text));
+}
+function ranked(pairs){
+ return pairs.slice().sort((a,b)=>priority(b)-priority(a));
+}
+function available(docs,tried,published,queue,now){
+ if(docs.some(d=>tried.has(d.url)||published.some(a=>a.sources?.some(s=>s.url===d.url))))return false;
+ return !queue.records.some(j=>j.press152&&!j.single152&&
+  (docs.every(d=>j.urls.includes(d.url))||j.status==='retry'&&docs.some(d=>j.urls.includes(d.url)))&&!queue.due(j,now));
+}
+module.exports={scan,additional,transfer,priority,ranked,available};
