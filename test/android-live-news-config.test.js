@@ -80,3 +80,18 @@ test('Feed startup reuses only a bounded approved snapshot, keeping rows through
  assert.doesNotMatch(feed,/snapshot=data==null\?new JSONObject\(\)/);
  assert.match(panel,/Verbinding tijdelijk onderbroken/);
 });
+
+test('Magazine launcher, offline screens and native profile use the same brand',()=>{
+ const base='android-project/app/src/main/';
+ const activity=read(activityPath);
+ assert.match(read(base+'AndroidManifest.xml'),/android:icon="@mipmap\/ic_launcher"/);
+ assert.match(read(base+'res/values/colors.xml'),/vh_green">#69F9AF/);
+ assert.match(read(base+'res/values-v31/themes.xml'),/android:windowSplashScreenAnimatedIcon.*ic_launcher_foreground/);
+ assert.doesNotMatch(activity,/intro_veldio_portrait|R\.drawable\.veldio_logo/);
+ assert.match(activity,/Magazine\.Mark\("logo",C.GREEN\)/);
+ for(const page of ['destinations39','match-strip50','predictions49','personal-hub','clubquiz']){
+  assert.ok(read(base+'assets/'+page+'.html').includes('href="magazine165.css"'),page);
+ }
+ const css=read(base+'assets/magazine165.css');
+ assert.ok(css.includes('#080f1f')&&css.includes('#69f9af'));
+});
