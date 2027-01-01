@@ -88,3 +88,23 @@ test('a revised manuscript cannot reuse an old approval or retry after a second 
  assert.equal(available([old,{...old,id:'another'}]),false);
  for(const status of ['published','retry','duplicate'])assert.equal(available([{...old,status}]),false);
 });
+test('163: new transfer phrases and depth ranking still require eligibility',()=>{
+ const make=(owner,text)=>({owner,url:'https://'+owner+'.example/news',title:'',publishedAt:new Date(now).toISOString(),text});
+ const a=make('a','Ajax wil Jan Visser halen. De spits speelt in Engeland en is beschikbaar voor de tweede seizoenshelft.');
+ const b=make('b','Ajax are keen on Jan Visser. The Dutch club is looking for a new striker during the January window.');
+ const c=make('c','Ajax wants to sign Jan Visser. The club is interested in the player for the club and the player is interested in the club.');
+ assert.equal(media.pairs([a,b],[],now).length,1);
+ assert.equal(media.pairs([a,{...b,owner:a.owner}],[],now).length,0);
+ assert.equal(desk.ranked([[a,c],[a,b]])[0][1],b);
+});
+test('163: a new partner only after failed extraction, within the existing queue and publication limits',()=>{
+ const [a,b,c,d]=['a','b','c','d'].map(url=>({url}));
+ const pick=(pairs,failed,published=[],records=[])=>desk.nextPair(pairs,new Set(['a','b']),published,{records,due:()=>false},now,failed);
+ const next=[b,c],fresh=[c,d],failed=[a,b];
+ assert.equal(pick([next]),undefined);
+ assert.equal(pick([[b,a],next],failed),next);
+ assert.equal(pick([next,fresh],failed),fresh);
+ assert.equal(pick([next],failed,[{sources:[b]}]),undefined);
+ assert.equal(pick([next],failed,[],[{press152:true,urls:['c','b'],status:'review'}]),undefined);
+ assert.equal(pick([Object.assign([a,c],{pitch:{}})],failed),undefined);
+});

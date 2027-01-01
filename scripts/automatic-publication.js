@@ -3526,14 +3526,16 @@ async function execute({editorPitches=false,secret,groqKey,githubToken,fetcher=f
  report.queue=editorialRecovery136.summarizeQueue105A(durable.queue.records,now,focusSourceUrl);
  // Try a second, unrelated pair only after the normal desk had its turn.
  const triedPress158=new Set();
+ let failedEvidence163=null;
  // RSS evidence is ephemeral and never enters the public queue or article.
  async function pressBrief152(pairsOnly=false){
   if((!pressItems.length&&!pressPairs.length)||sportmonksOnly||focusSourceUrl||report.published.length>=limit||report.validated.length>=limit)return;
   const slots=capacity153.snapshot(router);
   report.sources.writerBudget153=slots;
   const canStartPair=!slots.length||(slots.some(s=>s.requestsLeft>=2&&s.tokensLeft>=6500&&!s.blockedUntil)&&router.hasReviewCapacity(8500));
-  const pair=pressPairs.find(docs=>(docs.pitch?(!slots.length||router.hasReviewCapacity(8500)):canStartPair)&&
-   transfers162.available(docs,triedPress158,validationOnly?[]:published,durable.queue,now));
+  const candidates=pressPairs.filter(docs=>docs.pitch?(!slots.length||router.hasReviewCapacity(8500)):canStartPair);
+  const pair=transfers162.nextPair(candidates,triedPress158,validationOnly?[]:published,durable.queue,now,failedEvidence163);
+  failedEvidence163=null;
   if(!pair){
    if(pairsOnly)return;
    const item=media152.single(pressItems,now,published,durable.queue.records);
@@ -3587,7 +3589,10 @@ async function execute({editorPitches=false,secret,groqKey,githubToken,fetcher=f
    const completePress=(messages,task)=>router.complete(messages,{task,requestOptions:{max_completion_tokens:{extraction:1600,writing:1100,review:1700}[task]}});
    const context={now,recentHeadlines:published.slice(0,40).map(a=>a.headline)};
    const made=await (pair.pitch?pitches162:media152).prepare(pair,completePress,context);
-   if(!made.payload)return hold(made.reason);
+   if(!made.payload){
+    if(!pair.pitch&&made.reason==='insufficient_distinct_evidence')failedEvidence163=pair;
+    return hold(made.reason);
+   }
    const payload=made.payload;
    const pressWriter=payload.writer155;
    report.counts.selected++;report.counts.generated++;route.selected++;route.generated++;
