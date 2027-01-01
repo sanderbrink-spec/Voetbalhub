@@ -31,6 +31,15 @@ await page.getByRole('button',{name:'Volgende speelronde'}).click();
 assert.equal(await round.inputValue(),'Speelronde 13');
 await round.selectOption('5.Spieltag');
 assert.equal(await detail.count(),1);
+if(width===393){
+ fs.mkdirSync('.browser-output',{recursive:true});
+ await page.screenshot({path:'.browser-output/fixtures165.png'});
+ const savedPage=await browser.newPage({viewport:{width,height:720}});
+ await savedPage.setContent(html('personal-hub.html'));
+ await savedPage.evaluate(()=>setData(JSON.stringify({mode:'saved',articles:[],saved:[],clubs:[],stats:{}})));
+ await savedPage.screenshot({path:'.browser-output/saved165.png'});
+ await savedPage.close();
+}
 const summary=detail.locator('summary');
 assert.equal(await detail.locator('.event-group88 h3').first().isVisible(),false);
 const callsBeforeOpen=calls.length;
