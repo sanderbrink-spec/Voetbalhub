@@ -258,7 +258,7 @@
     "assets/shirts-premium/JPS.svg": "8c47080465a16ab20c8c2d79a5e0a769f008d886a39e11f45f80736e457d2411",
     "assets/shirts-premium/JAZ.svg": "abac4c2bba97f3780905253556f972f4c555d89302d5a72548f2bde4760d141a",
     "assets/shirts-premium/JUT.svg": "d6435b6c4b6dc827227e06d0648fb116e80fea9745d40a01eea9b4873f5779a1",
-    "assets/magazine165.css": "7728cdb5d1f0c6b2f720c000e1401ac5dd2eee99c35f5b604c99c764ee6adcf5"
+    "assets/magazine165.css": "721e9e95f59d313fe43f25ee84a2a30e015e2037156aacc846f234d14017f4e2"
   },
   "files": {
     "build.gradle.kts": "7affc359fa871247e8f608f01aee79617629544e22697bdbdeb4e127a250d007",
@@ -596,7 +596,7 @@
     "app/src/main/res/drawable-nodpi/veldio_ruben.jpg": "fb7e0491d2c5dc03ad71e5b92bf239cf24630200d2d4ce14c90f2267b1628924",
     "app/src/main/res/drawable-nodpi/veldio_eva.jpg": "ed00a78d5aaed3eb0657272cbac28c56ffba4b466178a58bd360ef3ab699592a",
     "app/src/main/java/nl/voetbalhub/app/Magazine.java": "11adc9a455ebd29eb84fbfd6c8d72eba453eecef33d7791e2a38bdf27c7402d7",
-    "app/src/main/assets/magazine165.css": "7728cdb5d1f0c6b2f720c000e1401ac5dd2eee99c35f5b604c99c764ee6adcf5",
+    "app/src/main/assets/magazine165.css": "721e9e95f59d313fe43f25ee84a2a30e015e2037156aacc846f234d14017f4e2",
     "app/src/main/res/values-v31/themes.xml": "84dfa724af25201290b0d5492d364710f779b6e5c8516aef2da7c0470a9fd1b1",
     "app/src/main/res/mipmap-anydpi/ic_launcher.xml": "f40ee22ddfd4e9c41eb4a1fbd12e23862f348c3298cc469df72fbf09f51a08bb",
     "app/src/main/res/mipmap-anydpi-v33/ic_launcher.xml": "64b32de213534fa657e28e4017e89aed19aeeca031ed87557134220bf84373d2",

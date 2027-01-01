@@ -18,7 +18,7 @@ html body :is(.note,.muted,.status,.date,.hint,.eyebrow + p,.fixture-counter87,.
  color:#acb7cb!important
 }
 html body :is(.eyebrow,.category,.points,.text-button,.tag,.section-heading a,.event-minute88,.swap-in88,a){color:#69f9af!important}
-html body :is(.panel,.row,.club,.club50,.match,.match50,.tile,.fixture,.card,.empty,.pred-stat86,.history50,.pred-round86,.shirt-stage,.event-group88,.event-card88,.match-events88,.question-card,.result-card,.record,.quiz-rules,.leaderboard,.saved-row,.club-choice,.bar button){
+html body :is(.panel,.row,.club,.club50,.match,.match50,.tile,.fixture,.card,.empty,.pred-stat86,.history50,.pred-round86,.shirt-stage,.event-group88,.match-events88,.question-card,.result-card,.record,.quiz-rules,.leaderboard,.saved-row,.club-choice,.bar button){
  background:#101b30!important;border-color:#293952!important;box-shadow:none!important;border-radius:13px!important
 }
 html body :is(button,.pill,select,textarea,input,.back,.secondary,.toggle,.answer){
