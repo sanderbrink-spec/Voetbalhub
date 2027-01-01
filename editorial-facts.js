@@ -222,7 +222,24 @@
     [...f.matchAll(/\b([A-ZÀ-Ý][\p{Ll}’-]+) ([A-ZÀ-Ý][\p{Ll}’-]+)\b/gu)].some(m=>
      m[2]===surname&&m[1]!=='Eredivisie'&&article.includes(m[0])));
   };
-  const missingNames=[...new Set(nameOccurrences.filter(entry=>{const name=entry.name;return !verifiedPossessive(entry)&&!verifiedAwardRecipient(entry)&&!verifiedNaast(entry)&&!verifiedClubOpening(entry)&&!verifiedCompetitionOpening(entry)&&!grammaticalStatusName(name)&&!verifiedUefaCompetitionLabel(name)&&!verifiedUefaLeagueOpening(name)&&!verifiedStadiumArticle(name)&&!verifiedLeagueAbbreviation(name)&&!competitionPhrasing.test(name)&&!verifiedCompetitionCompound(name)&&!verifiedLeagueCompound(name)&&!verifiedGeographicArticle(name)&&!sentenceStarters.has(name.split(' ')[0])&&!verifiedUefaStatusGrammar(name)&&!verifiedClubDemonym(name)&&!verifiedMatchClubAlias(name)&&!known.includes(normalize(name));}).map(entry=>entry.name))];
+  // The matcher consumes the role and first name as a single name.
+  // Require the whole identity and role together in a single verified fact.
+  const verifiedCaptain=({name,suffix})=>{
+   const role=/^(?:Kapitein|Aanvoerder) ([A-ZÀ-Ý][\p{Ll}’'-]+)$/u.exec(name);
+   const club=/^([A-ZÀ-Ý][\p{L}’'-]+ [A-ZÀ-Ý][\p{L}’'-]+)-(?:kapitein|aanvoerder)$/u.exec(name);
+   if(!role&&!club)return false;
+   const last=/^ ([A-ZÀ-Ý][\p{Ll}’'-]+)(?![\p{L}’'-]|\s+(?:[A-ZÀ-Ý]|(?:van|de|der|den|ten|ter)\s+[A-ZÀ-Ý]))/u.exec(suffix);
+   if(!last)return false;
+   return facts.some(f=>typeof f==='string'&&[...f.matchAll(/\b(?:aanvoerder|kapitein|captain|skipper) ([A-ZÀ-Ý][\p{Ll}’'-]+) ([A-ZÀ-Ý][\p{Ll}’'-]+)(?![\p{L}’'-])/gu)].some(m=>{
+    if(m[2]!==last[1])return false;
+    if(role)return m[1]===role[1];
+    const before=f.slice(0,m.index),after=f.slice(m.index+m[0].length);
+    return (before===club[1]+' '||before.endsWith(' '+club[1]+' ')||
+     [' van ',' of '].some(pre=>after.startsWith(pre+club[1])&&!/^[\p{L}’'-]/u.test(after.slice(pre.length+club[1].length))))&&
+     article.includes(m[1]+' '+m[2]);
+   }));
+  };
+  const missingNames=[...new Set(nameOccurrences.filter(entry=>{const name=entry.name;return !verifiedCaptain(entry)&&!verifiedPossessive(entry)&&!verifiedAwardRecipient(entry)&&!verifiedNaast(entry)&&!verifiedClubOpening(entry)&&!verifiedCompetitionOpening(entry)&&!grammaticalStatusName(name)&&!verifiedUefaCompetitionLabel(name)&&!verifiedUefaLeagueOpening(name)&&!verifiedStadiumArticle(name)&&!verifiedLeagueAbbreviation(name)&&!competitionPhrasing.test(name)&&!verifiedCompetitionCompound(name)&&!verifiedLeagueCompound(name)&&!verifiedGeographicArticle(name)&&!sentenceStarters.has(name.split(' ')[0])&&!verifiedUefaStatusGrammar(name)&&!verifiedClubDemonym(name)&&!verifiedMatchClubAlias(name)&&!known.includes(normalize(name));}).map(entry=>entry.name))];
   if(missingNames.length)issues.push('Controleer namen die niet in de aangeleverde feiten staan: '+missingNames.join(', ')+'.');
   const quotations=[...article.matchAll(/[“"]([^”"\n]{10,})[”"]/g)].map(m=>m[1]);
   if(quotations.some(q=>!normalize(evidence).includes(normalize(q))))issues.push('Citaat ontbreekt letterlijk in de gecontroleerde feiten. Controleer de uitspraak en de spreker.');
