@@ -5,15 +5,16 @@ const additional=[
  ['fcu','FCUpdate','fcupdate.nl','/rss','Realtimes',/^\/voetbalnieuws\/\d{4}\/\d{2}\/[\w-]+\/?$/],
  ['sn','SoccerNews','soccernews.nl','/feed/','BetterCollective',/^\/nieuws\/[\w-]+\/?$/],
  ['vn','VoetbalNieuws','voetbalnieuws.nl','/feed/news.xml','PXR',/^\/(?:nieuws|videos)\/\d+\/[\w.-]+\/?$/],
- ['fr','FR12','fr12.nl','/rss','clubfeeds',/^\/(?:nieuws|transfers)\/[\w-]+\/?$/],
- ['as','Ajax Showtime','ajaxshowtime.com','/rss','clubfeeds',/^\/(?:hoofdnieuws|bijzaken-en-geruchten|opinie|voetbalnieuws)\/[\w-]+\/?$/],
- ['ti','Twente Insite','twenteinsite.nl','/rss','clubfeeds',/^\/fc-twente-nieuws\/[\w-]+\/?$/]
+ ['fr','FR12','fr12.nl','/feed/rss','clubfeeds',/^\/(?:nieuws|transfers)\/[\w-]+\/?$/],
+ ['as','Ajax Showtime','ajaxshowtime.com','/feed/rss','clubfeeds',/^\/(?:hoofdnieuws|bijzaken-en-geruchten|opinie|voetbalnieuws)\/[\w-]+\/?$/],
+ ['ti','Twente Insite','twenteinsite.nl','/feed/rss','clubfeeds',/^\/fc-twente-nieuws\/[\w-]+\/?$/]
 ].map(([publisher,name,host,path,owner,articlePath])=>({publisher,name,host,url:'https://www.'+host+path,owner,articlePath}));
 const agency={nu:['NU.nl','DPG'],nos:['NOS','NOS'],sky:['Sky Sports','Sky'],bbc:['BBC Sport','BBC'],guardian:['The Guardian','Guardian']};
 // Reuse already downloaded public RSS. Only descriptions on exact article
 // paths may enter the media route. Never give search snippets to the writer.
 async function scan(fetcher,read,now){
  const reports=[];
+ const extraScan=media.scan(fetcher,read,now,additional);
  const tips=await sources.scout(fetcher,async response=>{
   const xml=await read(response);
   const feed=sources.feeds.find(s=>s.url===response.url);
@@ -24,7 +25,7 @@ async function scan(fetcher,read,now){
   }
   return xml;
  },now);
- const extra=await media.scan(fetcher,read,now,additional);
+ const extra=await extraScan;
  const items=[...extra.items,...reports.flatMap(r=>r.rows)];
  return {tips,items,stats:extra.stats.concat(reports.map(({id,status,rows})=>({id,status,signals:rows.length,descriptions:rows.filter(r=>r.text).length})))};
 }
@@ -33,7 +34,8 @@ const interest=/\b(?:zou|zouden|mogelijk|belangstelling|interesse|aast op|in bee
 function priority(pair){
  const text=pair.map(d=>d.title+' '+d.text).join(' ');
  if(!transfer.test(text))return 0;
- return 1+Number(interest.test(text))*2+Number(/\b(?:ajax|psv|feyenoord|eredivisie|fc groningen|twente|alkmaar|utrecht|heerenveen|go ahead eagles)\b/i.test(text));
+ const named=pair.every(d=>/\b\p{Lu}[\p{Ll}’'-]+ (?:van |de )?\p{Lu}[\p{Ll}’'-]{2,}/u.test(d.text));
+ return 1+Number(named)+Number(interest.test(text))*2+4*Number(/\b(?:ajax|psv|feyenoord|eredivisie|fc groningen|twente|alkmaar|utrecht|heerenveen|go ahead eagles)\b/i.test(text));
 }
 function ranked(pairs){
  return pairs.slice().sort((a,b)=>priority(b)-priority(a));

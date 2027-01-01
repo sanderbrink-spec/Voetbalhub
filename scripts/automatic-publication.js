@@ -3573,6 +3573,7 @@ async function execute({editorPitches=false,secret,groqKey,githubToken,fetcher=f
   job.press152=true;
   const topic=pair.pitch?.draft.headline||'Mediabericht via '+pair[0].name,route=report.routes.news;
   const note=report.sources.brief152={sources:pair.map(d=>d.name),status:'selection'};
+  if(pair.pitch)note.editorPitch=pair.pitch.key;
   report.sources.transfers162.attempts.push(note);
   const hold=(reason)=>{
    note.status=reason;route.rejected++;
@@ -3583,7 +3584,9 @@ async function execute({editorPitches=false,secret,groqKey,githubToken,fetcher=f
   report.counts.queued++;report.counts.attempted++;report.counts.evidenceChecks++;
   let stage='generation';
   try{
-   const made=await (pair.pitch?pitches162:media152).prepare(pair,(messages,task)=>router.complete(messages,{task,requestOptions:{max_completion_tokens:{extraction:1600,writing:1100,review:1700}[task]}}));
+   const completePress=(messages,task)=>router.complete(messages,{task,requestOptions:{max_completion_tokens:{extraction:1600,writing:1100,review:1700}[task]}});
+   const context={now,recentHeadlines:published.slice(0,40).map(a=>a.headline)};
+   const made=await (pair.pitch?pitches162:media152).prepare(pair,completePress,context);
    if(!made.payload)return hold(made.reason);
    const payload=made.payload;
    const pressWriter=payload.writer155;
@@ -3596,7 +3599,7 @@ async function execute({editorPitches=false,secret,groqKey,githubToken,fetcher=f
    const review=await made.review();
    if(!review)return hold('missing_block_evidence');
    const assessment=production.assess({review,docs:pair,now,threshold:config.qualityThreshold,copied:pair.some(d=>overlap(d.text,payload.draft))});
-   report.assessments.push({topic,revision:0,journalist:pressWriter,...assessment,findings:[]});
+   report.assessments.push({topic,revision:0,journalist:pressWriter,...assessment,findings:pair.pitch?reviewerFindings(review):[]});
    if(!assessment.approved)return hold('independent_review');
    Object.assign(payload.editorialChecks,{claimsIndependentlyChecked:true,duplicateChecked:true,languageChecked:true});
    Object.assign(payload,{editorialScore:assessment.score,journalismScore:assessment.scores.journalism,reliabilityScore:assessment.scores.reliability,reviewNotes:'Mediabericht met toeschrijving. Twee bronnen en alle tekstblokken gecontroleerd.',imageRights:'not_needed'});
@@ -3630,7 +3633,13 @@ async function execute({editorPitches=false,secret,groqKey,githubToken,fetcher=f
   if(room&&!Array.from(jobs.values()).some(({group,job})=>reusableCheckpointPriority(job,group,secret,now)))await pressBrief152(true);
  }
  if(!jobs.size){
-  if(!singlePublication&&triedPress158.size&&pressPairs.length>1)await pressBrief152(true);
+  if(!singlePublication&&triedPress158.size&&pressPairs.length>1){
+   await pressBrief152(true);
+   // A pre-researched pitch only uses review capacity. Keep the two
+   // automatic searches available within the existing provider ledger.
+   if(!validationOnly&&report.sources.transfers162.attempts.some(a=>a.editorPitch)&&
+      pressPairs.some(d=>!d.pitch))await pressBrief152(true);
+  }
   return report;
  }
  const model=config.model;

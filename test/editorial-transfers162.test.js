@@ -44,7 +44,7 @@ test('cooldowns, rejected reversed pairs, already published URLs and second unre
 });
 test('time-limited reporting pitch needs separate supporting evidence and independent sign-off',async()=>{
  const [docs]=pitches.pending(now,[]);
- assert.equal(pitches.pending(now,[{headline:'Ajax zou Poku huren'}]).length,0);
+ assert.ok(!pitches.pending(now,[{headline:'Ajax zou Poku huren'}]).some(d=>d.pitch.key===docs.pitch.key));
  assert.equal(pitches.pending(now+48*3600000,[]).length,0);
  const blocks=Array.from({length:5},(_,index)=>({index,supported:true,sources:[index<2?0:1]}));
  const review={sourcesVerified:true,factsVerified:true,original:true,blocks};
@@ -56,4 +56,27 @@ test('time-limited reporting pitch needs separate supporting evidence and indepe
  blocks[0].sources=[1];
  assert.equal(await made.review(),null);
  assert.deepEqual(M.publicationIssues({...p,imageRights:'not_needed',editorialChecks:Object.fromEntries(M.checks.map(k=>[k,true]))}),[]);
+});
+test('individual editorial pitches require the designated source for each block and expire separately',async()=>{
+ const rows=pitches.pending(now,[]);
+ assert.equal(rows.length,3);
+ for(const docs of rows){
+  const blocks=(docs.pitch.support||[0,0,1,1,1]).map((n,index)=>({index,sources:[n],supported:true}));
+  const made=pitches.prepare(docs,async()=>({sourcesVerified:true,factsVerified:true,original:true,blocks}));
+  assert.ok(await made.review());
+  assert.deepEqual(M.publicationIssues({...made.payload,imageRights:'not_needed',editorialChecks:Object.fromEntries(M.checks.map(k=>[k,true]))}),[]);
+  blocks.at(-1).sources=[0];
+  assert.equal(await made.review(),null);
+  assert.ok(!pitches.pending(now,[{sources:[docs[0]]}]).some(d=>d.pitch.key===docs.pitch.key));
+  assert.ok(!pitches.pending(Date.parse(docs[0].publishedAt)+48*3600000,[]).some(d=>d.pitch.key===docs.pitch.key));
+ }
+ assert.ok(!pitches.pending(now,[{headline:'Atletico Mineiro informeert naar Avila'}]).some(d=>d.pitch.player==='Ávila'));
+});
+test('a short surname only prompts investigation with body evidence, matching club and no conflicting identity',()=>{
+ const full={title:'',text:'Ajax heeft interesse in Jan Visser.'};
+ const short=text=>media.shared(full,{title:'',text});
+ assert.equal(short('Visser is in beeld bij Ajax.'),true);
+ assert.equal(short('Piet Visser is in beeld bij Ajax.'),false);
+ assert.equal(short('Visser is in beeld bij PSV.'),false);
+ assert.equal(short('Ajax heeft belangstelling voor een aanvaller.'),false);
 });
