@@ -1,9 +1,209 @@
 {
   "version": 1,
-  "generatedAt": "2027-01-01T09:31:02.148Z",
-  "count": 59,
-  "sha256": "e072fef10d67c974e2ff078837712bf76776214b3e2251074a04bbdea8ea79c4",
+  "generatedAt": "2027-01-01T12:56:54.648Z",
+  "count": 61,
+  "sha256": "87ecb886c9fac3ae5d0649a9bfbfbf8343fc7ec895e98bd0051de95ae0d13897",
   "articles": [
+    {
+      "id": "a8def836-9ac3-4c95-adf1-6c8e47afab7e",
+      "articleKind": "background",
+      "imageCategory": "rumour",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Gerucht | Liverpool en Manchester United zouden Paul Wanner volgen",
+      "standfirst": "De belangstelling voor Paul Wanner zou nog bij scouting blijven. Volgens CaughtOffside had PSV op 31 december geen formeel bod ontvangen.",
+      "body": [
+        "Waar komt het bedrag van 45 tot 50 miljoen euro dan vandaan? Bronnen van CaughtOffside schatten dat PSV zo veel zou kunnen vragen. Liverpool en Manchester United kijken volgens het medium naar versterkingen voor 2027, maar van onderhandelingen tussen de clubs was nog geen sprake.",
+        "Bij zijn komst naar Eindhoven kreeg Wanner het rugnummer 10. Earnest Stewart wees destijds op de creativiteit van de aanvallende middenvelder en zag nog volop ruimte voor ontwikkeling. PSV legde hem in augustus 2025 voor vijf jaar vast.",
+        "Bij Bayern München bleef zijn aandeel in het eerste elftal beperkt tot acht optredens. Tijdens twee verhuurperiodes speelde Wanner aanzienlijk vaker. Bayern München telde bij zijn vertrek 28 wedstrijden op huurbasis voor Elversberg en 41 voor Heidenheim."
+      ],
+      "why_it_matters": "",
+      "category": "Geruchten",
+      "publishedAt": "2027-01-01T10:01:11.343Z",
+      "verifiedFacts": [
+        "CaughtOffside: CaughtOffside schrijft dat Liverpool en Manchester United Paul Wanner volgen voor 2027. Volgens het bericht van 31 december is er nog geen formeel bod en onderhandelen de clubs niet. De belangstelling bevindt zich in de scoutingfase. Bronnen van CaughtOffside schatten de mogelijke vraagprijs op 45 tot 50 miljoen euro. Dit is geen bod. De auteur noemt als kwaliteiten zijn linkerbeen, aanspeelbaarheid tussen de linies en inzetbaarheid als acht en tien. Liverpool and Manchester United […] closely monitoring PSV Eindhoven midfielder Paul Wanner […] PSV have received no formal offers and club-to-club negotiations have yet to begin.",
+        "PSV: Bij zijn komst van Bayern München in augustus 2025 tekende de middenvelder in Eindhoven voor vijf jaar. Hij kreeg rugnummer 10. Directeur voetbalzaken Earnest Stewart typeerde hem bij zijn komst als aanvallende, creatieve middenvelder met ruimte om zich verder te ontwikkelen. PSV zegt in dit bericht niets over de Engelse belangstelling. PSV neemt Paul Wanner over van FC Bayern München […] tekent een contract voor vijf jaar in Eindhoven",
+        "FC Bayern München: Bayern München verhuurde Paul Wanner vóór zijn overstap naar PSV aan Elversberg en Heidenheim. Bayern noemt acht optredens voor het eerste elftal, 28 wedstrijden bij Elversberg en 41 bij Heidenheim. Paul Wanner is moving from FC Bayern to PSV Eindhoven […] He spent the last two seasons on loan at Elversberg and Heidenheim"
+      ],
+      "sources": [
+        {
+          "url": "https://www.caughtoffside.com/2026/12/31/liverpool-man-united-are-closely-monitoring-modern-midfielder/"
+        },
+        {
+          "url": "https://www.psv.nl/media/artikel/transfer-psv-neemt-paul-wanner-over-van-fc-bayern-munchen"
+        },
+        {
+          "url": "https://fcbayern.com/en/news/2025/08/paul-wanner-joins-psv-eindhoven"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/article-art69/rumour-1.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "assetSha256": "5be0631dfab34a769d6e220ad1ca6e78ffcdaab28a5038d574022ae433851ed3",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 90,
+      "reliabilityScore": 95,
+      "exemplarReviewHash": "3d311bba53bbf743a4b204a99575d495ef71c3e4fea8c0965c0a1d99549a6979",
+      "imageAssetId": "veldio69-rumour-1",
+      "imageCaption": "Veldio · AI-illustratie bij transfergeruchten.",
+      "imageVariants": [
+        {
+          "id": "veldio69-rumour-1",
+          "url": "https://voetbalhub-redactie.onrender.com/article-art69/rumour-1.webp",
+          "caption": "Veldio · AI-illustratie bij transfergeruchten.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "assetSha256": "5be0631dfab34a769d6e220ad1ca6e78ffcdaab28a5038d574022ae433851ed3",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "veldio69-rumour-1",
+        "context": {
+          "category": "rumour",
+          "clubs": [],
+          "fixtureId": "",
+          "competition": "Geruchten",
+          "lighting": "neutral",
+          "daypart": "neutral",
+          "venueName": ""
+        },
+        "reason": "exact-topic"
+      },
+      "feedState": "current"
+    },
+    {
+      "id": "e365f748-e1f1-41dc-b311-57e8d7d3165c",
+      "articleKind": "background",
+      "imageCategory": "rumour",
+      "status": "published",
+      "author": "Veldio Redactie",
+      "headline": "Gerucht | Atlético Mineiro in beeld voor Ávila na huurjaar in Argentinië",
+      "standfirst": "Ajax zou voor Gastón Ávila rond de zeven miljoen euro vragen. Volgens FCUpdate heeft Atlético Mineiro de eerste contacten gelegd over een transfer.",
+      "body": [
+        "Het bedrag dat FCUpdate op gezag van UOL Esporte noemt, is een vraagprijs. Dat is dus geen bod van Atlético Mineiro. Het contact zou nog verkennend zijn. Ook River Plate zou belangstelling hebben voor de verdediger.",
+        "Een verkoop zou een andere constructie zijn dan bij zijn laatste overstap. Ajax verhuurde Ávila tot eind 2026 aan Rosario Central, dat ook een koopoptie kreeg. Bij die verhuur zei Marijn Beuker dat de Argentijn op dat moment bij Ajax geen uitzicht had op speeltijd.",
+        "De gemelde vraagprijs ligt ruim onder het bedrag dat Ajax zelf voor Ávila betaalde. In augustus 2023 maakte de club een vaste transfersom van 12,5 miljoen euro bekend. Met bonussen kon de vergoeding voor Royal Antwerp FC oplopen tot 14,5 miljoen euro."
+      ],
+      "why_it_matters": "",
+      "category": "Geruchten",
+      "publishedAt": "2027-01-01T10:00:37.304Z",
+      "verifiedFacts": [
+        "FCUpdate: FCUpdate baseert zich op UOL Esporte. Atlético Mineiro zou verkennend contact hebben gelegd over Gastón Ávila. Ajax zou deze winter een definitieve transfer willen voor circa zeven miljoen euro. Dat is een gemelde vraagprijs, geen melding van een bod. FCUpdate noemt ook belangstelling van River Plate voor de Argentijnse verdediger. De gesprekken bevinden zich nog in een pril stadium. […] een bedrag van om en nabij de zeven miljoen euro verlangen.",
+        "Ajax: Ajax meldde in januari 2026 een huurdeal met Rosario Central inclusief koopoptie. De Argentijnse verdediger Gastón Ávila heeft volgens die aankondiging een contract bij Ajax tot 30 juni 2028. De club noemde Royal Antwerp FC als vorige werkgever en de zomer van 2023 als moment van zijn overstap. Ajax vermeldt acht officiële optredens in het eerste elftal en noemt bij monde van Marijn Beuker toenmalig gebrek aan perspectief op speeltijd. Ajax deed hier geen mededeling over Atlético Mineiro. De verhuur is per direct en loopt tot het eind van dit kalenderjaar. […] een optie tot koop",
+        "Ajax bij de aankoop: Ajax meldde in augustus 2023 een vaste transfersom van 12,5 miljoen euro voor Gastón Ávila en een contract tot en met 30 juni 2028. Inclusief variabelen kon het aankoopbedrag maximaal 14,5 miljoen euro bedragen. De gemelde zeven miljoen is lager dan het vaste aankoopbedrag. tot en met 30 juni 2028. […] Ajax betaalt een transfersom van € 12,5 miljoen aan Royal Antwerp FC."
+      ],
+      "sources": [
+        {
+          "url": "https://www.fcupdate.nl/voetbalnieuws/2026/12/ajax-verlangt-zeven-miljoen-euro-voor-gaston-avila-atletico-mineiro"
+        },
+        {
+          "url": "https://www.ajax.nl/club/pers/persberichten/gaston-avila-op-huurbasis-naar-ca-rosario-central/"
+        },
+        {
+          "url": "https://www.ajax.nl/artikelen/ajax-contracteert-gaston-avila"
+        }
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/article-art69/rumour-1.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "assetSha256": "5be0631dfab34a769d6e220ad1ca6e78ffcdaab28a5038d574022ae433851ed3",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 90,
+      "reliabilityScore": 95,
+      "exemplarReviewHash": "2b3e515ff9f160da0f59bdac6ced4c3b5257bfb4c35c115c32f4825d8673702d",
+      "imageAssetId": "veldio69-rumour-1",
+      "imageCaption": "Veldio · AI-illustratie bij transfergeruchten.",
+      "imageVariants": [
+        {
+          "id": "veldio69-rumour-1",
+          "url": "https://voetbalhub-redactie.onrender.com/article-art69/rumour-1.webp",
+          "caption": "Veldio · AI-illustratie bij transfergeruchten.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "assetSha256": "5be0631dfab34a769d6e220ad1ca6e78ffcdaab28a5038d574022ae433851ed3",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "veldio69-rumour-1",
+        "context": {
+          "category": "rumour",
+          "clubs": [],
+          "fixtureId": "",
+          "competition": "Geruchten",
+          "lighting": "neutral",
+          "daypart": "neutral",
+          "venueName": ""
+        },
+        "reason": "exact-topic"
+      },
+      "feedState": "current"
+    },
     {
       "compactVerified": true,
       "id": "12486aff-244d-42aa-815e-cb2303860380",
