@@ -1,9 +1,381 @@
 {
   "version": 1,
-  "generatedAt": "2027-01-02T15:57:59.809Z",
-  "count": 62,
-  "sha256": "fa62059e9b8c96da0aa43d6ac99e04e66ca06efa621fcb573ea10a7542a55679",
+  "generatedAt": "2027-01-02T17:13:10.787Z",
+  "count": 64,
+  "sha256": "9b2484ed0e48fad7187d6ceed499385c768f2b9c5eec504173d2619dc7af3d7a",
   "articles": [
+    {
+      "compactVerified": true,
+      "id": "8b3fbe9d-c274-5987-a83c-483421b43602",
+      "matchId": "sm-19722015",
+      "articleKind": "score_update",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Feline · AI-journalist bij Veldio",
+      "journalistId": "feline",
+      "specialism": "Eredivisie",
+      "headline": "Nottingham Forest klimt naar plek 13 na late zege op Fulham",
+      "standfirst": "Nottingham Forest won met 1-0 van Fulham dankzij een doelpunt van Neco Williams en stijgt naar de dertiende plaats in de Premier League.",
+      "body": [
+        "Neco Williams brak de ban in minuut 73 en zette Nottingham Forest op voorsprong. Direct daarna kreeg Liam Delap een tweede gele kaart, waardoor Fulham met een man minder kwam te staan.",
+        "Met 22 punten uit 19 wedstrijden klimt Nottingham Forest naar de dertiende plaats. Fulham blijft met 13 punten op de negentiende plek staan, wat de druk op de degradatiezone vergroot."
+      ],
+      "why_it_matters": "",
+      "category": "Premier League",
+      "publishedAt": "2027-01-02T17:12:32.039Z",
+      "match": {
+        "homeTeam": "Nottingham Forest",
+        "awayTeam": "Fulham",
+        "homeScore": 1,
+        "awayScore": 0,
+        "playedAt": "2027-01-02",
+        "date": "2027-01-02T15:00:00.000Z",
+        "status": "FT",
+        "venue": {
+          "id": 542,
+          "name": "The City Ground",
+          "latitude": 52.94,
+          "longitude": -1.132778
+        },
+        "venueId": 542,
+        "venueName": "The City Ground"
+      },
+      "verifiedFacts": [
+        "Nottingham Forest – Fulham eindigde in 1-0.",
+        "Premier League, speelronde 19, gespeeld op 2027-01-02.",
+        "Ruststand 0-0.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 73 een doelpunt van Neco Williams, waarna de stand 1-0 was. De Sportmonks-participantregistratie koppelt Neco Williams als doelpuntenmaker aan Nottingham Forest.",
+        "Volgens de Sportmonks-wedstrijdregistratie kreeg Liam Delap een tweede gele kaart in minuut 74.",
+        "Sportmonks registreerde voor Nottingham Forest 15 en voor Fulham 6 bij schoten.",
+        "Sportmonks registreerde voor Nottingham Forest 4 en voor Fulham 2 bij schoten op doel.",
+        "Sportmonks registreerde voor Nottingham Forest 3 en voor Fulham 4 bij hoekschoppen.",
+        "Sportmonks registreerde voor Nottingham Forest 36% en voor Fulham 64% bij balbezit.",
+        "Volgens de Sportmonks-contextregistratie: Nottingham Forest staat in de ranglijst van speelronde 19 van de Premier League op plaats 13 met 22 punten.",
+        "Volgens de Sportmonks-contextregistratie: Fulham staat in de ranglijst van speelronde 19 van de Premier League op plaats 19 met 13 punten.",
+        "Volgens de Sportmonks-contextregistratie: De geregistreerde beginformaties waren 3-4-2-1 voor Nottingham Forest en 3-4-2-1 voor Fulham. Dit bewijst geen tactische oorzaak of wedstrijdverloop.",
+        "Volgens de Sportmonks-afwezigheidsregistratie: Kouassi Ryan Sessegnon van Fulham stond bij deze wedstrijd als afwezig geregistreerd wegens een blessure.",
+        "Volgens de Sportmonks-afwezigheidsregistratie: Oscar Bobb van Fulham stond bij deze wedstrijd als afwezig geregistreerd wegens een blessure.",
+        "Volgens de Sportmonks-afwezigheidsregistratie: Joshua David Steven King van Fulham stond bij deze wedstrijd als afwezig geregistreerd wegens een blessure."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "factSourceIndexes": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "4a523677f0f51815eb980547a24f41c708d05831b9ec8c9e2ba40437404825eb",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "9193d5433a0e350c937dca4c8298464821e912e57194d056f052f905f93689e0",
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "4a523677f0f51815eb980547a24f41c708d05831b9ec8c9e2ba40437404825eb",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Nottingham Forest",
+            "Fulham"
+          ],
+          "fixtureId": "sm-19722015",
+          "competition": "Premier League",
+          "fixtureStatus": "FT",
+          "lighting": "day",
+          "daypart": "twilight",
+          "venueName": "The City Ground",
+          "venueId": 542,
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "venue:542",
+          "imageIdentity": "4a523677f0f51815eb980547a24f41c708d05831b9ec8c9e2ba40437404825eb"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
+    {
+      "compactVerified": true,
+      "id": "a4f114bd-b1c3-5a0f-a6b1-e197a0df0080",
+      "matchId": "sm-19722014",
+      "articleKind": "score_update",
+      "imageCategory": "report",
+      "status": "published",
+      "author": "Feline · AI-journalist bij Veldio",
+      "journalistId": "feline",
+      "specialism": "Eredivisie",
+      "headline": "Hull City klimt naar plek 9 na late zege bij Sunderland",
+      "standfirst": "Hull City wint met 0-1 bij Sunderland dankzij een doelpunt van Semi Ajayi en stijgt naar de negende plaats in de Premier League.",
+      "body": [
+        "Semi Ajayi brak de ban in de 50e minuut met het enige doelpunt van de wedstrijd, waardoor Hull City de volle buit pakte op bezoek bij Sunderland. De thuisploeg bleef met 0 punten achter en staat nu op de zestiende plaats met 17 punten.",
+        "Sunderland en Hull City hielden elkaar in de eerste helft nog in evenwicht, maar na de openingstreffer wist Hull City de voorsprong vast te houden. Sunderland miste drie geblesseerde spelers, terwijl Hull City zonder Nobel Mendy speelde. Hull City staat nu negende met 28 punten, Sunderland blijft zestiende."
+      ],
+      "why_it_matters": "",
+      "category": "Premier League",
+      "publishedAt": "2027-01-02T17:10:48.447Z",
+      "match": {
+        "homeTeam": "Sunderland",
+        "awayTeam": "Hull City",
+        "homeScore": 0,
+        "awayScore": 1,
+        "playedAt": "2027-01-02",
+        "date": "2027-01-02T15:00:00.000Z",
+        "status": "FT",
+        "venue": {
+          "id": 212,
+          "name": "Stadium of Light",
+          "latitude": 54.91404,
+          "longitude": -1.388983
+        },
+        "venueId": 212,
+        "venueName": "Stadium of Light"
+      },
+      "verifiedFacts": [
+        "Sunderland – Hull City eindigde in 0-1.",
+        "Premier League, speelronde 19, gespeeld op 2027-01-02.",
+        "Ruststand 0-0.",
+        "Volgens de Sportmonks-wedstrijdregistratie viel in minuut 50 een doelpunt van Semi Ajayi, waarna de stand 0-1 was. De Sportmonks-participantregistratie koppelt Semi Ajayi als doelpuntenmaker aan Hull City.",
+        "Sportmonks registreerde voor Sunderland 17 en voor Hull City 6 bij schoten.",
+        "Sportmonks registreerde voor Sunderland 3 en voor Hull City 3 bij schoten op doel.",
+        "Sportmonks registreerde voor Sunderland 5 en voor Hull City 1 bij hoekschoppen.",
+        "Sportmonks registreerde voor Sunderland 65% en voor Hull City 35% bij balbezit.",
+        "Volgens de Sportmonks-contextregistratie: Sunderland staat in de ranglijst van speelronde 19 van de Premier League op plaats 16 met 17 punten.",
+        "Volgens de Sportmonks-contextregistratie: Hull City staat in de ranglijst van speelronde 19 van de Premier League op plaats 9 met 28 punten.",
+        "Volgens de Sportmonks-contextregistratie: De geregistreerde beginformaties waren 3-4-2-1 voor Sunderland en 5-3-2 voor Hull City. Dit bewijst geen tactische oorzaak of wedstrijdverloop.",
+        "Volgens de Sportmonks-afwezigheidsregistratie: Omar Federico Alderete Fernández van Sunderland stond bij deze wedstrijd als afwezig geregistreerd wegens een blessure.",
+        "Volgens de Sportmonks-afwezigheidsregistratie: Mouhamadou Diarra van Sunderland stond bij deze wedstrijd als afwezig geregistreerd wegens een blessure.",
+        "Volgens de Sportmonks-afwezigheidsregistratie: Chemsdine Talbi van Sunderland stond bij deze wedstrijd als afwezig geregistreerd wegens een blessure.",
+        "Volgens de Sportmonks-afwezigheidsregistratie: Nobel Mendy van Hull City stond bij deze wedstrijd als afwezig geregistreerd wegens een blessure."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sportmonks.com/football-api/"
+        }
+      ],
+      "factSourceIndexes": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "neutralFootballIllustration": true,
+        "imageIdentity": "f297bb21bb73fa377d89d09ceeaf8a9804c7f83dd7c187762c4a56239289b5b7",
+        "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "1382a738e2d26e75c0b75f9dfbc07bb2ec849cdd5907eadbca9202624159fe62",
+      "imageAssetId": "stadium116-neutral-football",
+      "imageCaption": "AI-illustratie van een voetbal aan de zijlijn.",
+      "imageVariants": [
+        {
+          "id": "stadium116-neutral-football",
+          "url": "https://voetbalhub-redactie.onrender.com/stadium116/neutral-football.webp",
+          "caption": "AI-illustratie van een voetbal aan de zijlijn.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "neutralFootballIllustration": true,
+            "imageIdentity": "f297bb21bb73fa377d89d09ceeaf8a9804c7f83dd7c187762c4a56239289b5b7",
+            "assetSha256": "c29ab5b17618704dbdc24f52e9eba2024a4370e8509c23f5f18169d2316466eb",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "stadium116-neutral-football",
+        "context": {
+          "category": "report",
+          "clubs": [
+            "Sunderland",
+            "Hull City"
+          ],
+          "fixtureId": "sm-19722014",
+          "competition": "Premier League",
+          "fixtureStatus": "FT",
+          "lighting": "day",
+          "daypart": "twilight",
+          "venueName": "Stadium of Light",
+          "venueId": 212,
+          "imageKind": "report",
+          "stadiumOccupancy": "full",
+          "stadiumIdentity": "venue:212",
+          "imageIdentity": "f297bb21bb73fa377d89d09ceeaf8a9804c7f83dd7c187762c4a56239289b5b7"
+        },
+        "reason": "approved-neutral-football"
+      },
+      "feedState": "current"
+    },
     {
       "compactVerified": true,
       "id": "c3c2a93e-5fd3-4ea1-a395-e251cd6a4d07",
