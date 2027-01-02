@@ -1,9 +1,119 @@
 {
   "version": 1,
-  "generatedAt": "2027-01-01T12:56:54.648Z",
-  "count": 61,
-  "sha256": "87ecb886c9fac3ae5d0649a9bfbfbf8343fc7ec895e98bd0051de95ae0d13897",
+  "generatedAt": "2027-01-02T15:57:59.809Z",
+  "count": 62,
+  "sha256": "fa62059e9b8c96da0aa43d6ac99e04e66ca06efa621fcb573ea10a7542a55679",
   "articles": [
+    {
+      "compactVerified": true,
+      "id": "c3c2a93e-5fd3-4ea1-a395-e251cd6a4d07",
+      "articleKind": "announcement",
+      "status": "published",
+      "author": "Feline · AI-journalist bij Veldio",
+      "journalistId": "feline",
+      "specialism": "Eredivisie",
+      "headline": "Sparta Rotterdam legt 18‑jarige Nick Frijlink vast",
+      "standfirst": "Sparta Rotterdam maakt officieel bekend dat de 18‑jarige middenvelder Nick Frijlink een eerste profcontract heeft getekend tot medio 2029. Dat meldt Sparta Rotterdam.",
+      "body": [
+        "Sparta Rotterdam heeft Nick Frijlink, 18‑jarige middenvelder, vastgelegd. Hij ondertekende vanmiddag een verbintenis die loopt tot medio 2029.",
+        "Het contract bevat een optie om met één jaar te verlengen. Frijlink kwam in Katwijk in de kijker, waarna Sparta hem in 2024 naar Rotterdam haalde."
+      ],
+      "why_it_matters": "",
+      "category": "Nieuws",
+      "publishedAt": "2027-01-02T15:56:03.449Z",
+      "verifiedFacts": [
+        "02 januari 2027 - 14:00 Sparta Rotterdam heeft Nick Frijlink vastgelegd.",
+        "De 18-jarige middenvelder zette vanmiddag zijn handtekening onder een verbintenis die loopt tot medio 2029.",
+        "Daarin is ook een optie opgenomen om zijn contract met één jaar te verlengen.",
+        "In Katwijk speelde de verdedigende middenvelder zich in de kijker van Sparta, dat hem in 2024 naar Rotterdam haalde."
+      ],
+      "sources": [
+        {
+          "url": "https://www.sparta-rotterdam.nl/nick-frijlink-tekent-eerste-profcontract-bij-sparta-rotterdam/"
+        }
+      ],
+      "factSourceIndexes": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "editorialChecks": {
+        "originalSourceReviewed": true,
+        "claimsIndependentlyChecked": true,
+        "duplicateChecked": true,
+        "languageChecked": true
+      },
+      "imageUrl": "https://voetbalhub-redactie.onrender.com/editorial/veldio-arena.webp",
+      "imageSource": "Veldio · illustratie",
+      "imageCredit": "Veldio",
+      "imageRights": "cleared",
+      "imageReview": {
+        "method": "approved-library49",
+        "mode": "approved-library",
+        "pipelineVersion": 49,
+        "assetSha256": "9827c7dbb48ac6142389ba4c0edfb6084e876592ef97eb771e2559f7af5ccc4a",
+        "kitVerified": true,
+        "playerIdentityVerified": true,
+        "aiDisclosureVerified": true,
+        "clubs": [],
+        "generated": true,
+        "qualityTier": "contextual-illustration"
+      },
+      "autoPublish": false,
+      "journalismScore": 85,
+      "reliabilityScore": 100,
+      "exemplarReviewHash": "0c0cc99ea0fa45e68b5585ac1b9a4ed05bc4b7baef637649fc08d97be4893c5a",
+      "imageAssetId": "neutral-arena49",
+      "imageCaption": "AI-sfeerillustratie; geen foto van een werkelijk stadion, wedstrijd of persoon.",
+      "imageVariants": [
+        {
+          "id": "neutral-arena49",
+          "url": "https://voetbalhub-redactie.onrender.com/editorial/veldio-arena.webp",
+          "caption": "AI-sfeerillustratie; geen foto van een werkelijk stadion, wedstrijd of persoon.",
+          "credit": "Veldio",
+          "source": "Veldio · illustratie",
+          "rights": "cleared",
+          "review": {
+            "method": "approved-library49",
+            "mode": "approved-library",
+            "pipelineVersion": 49,
+            "assetSha256": "9827c7dbb48ac6142389ba4c0edfb6084e876592ef97eb771e2559f7af5ccc4a",
+            "kitVerified": true,
+            "playerIdentityVerified": true,
+            "aiDisclosureVerified": true,
+            "clubs": [],
+            "generated": true,
+            "qualityTier": "contextual-illustration"
+          }
+        }
+      ],
+      "imageRotation": {
+        "method": "approved-article-v69",
+        "count": 1,
+        "maximum": 6,
+        "selectedId": "neutral-arena49",
+        "context": {
+          "category": "club",
+          "clubs": [],
+          "fixtureId": "",
+          "competition": "Nieuws",
+          "lighting": "neutral",
+          "daypart": "neutral",
+          "venueName": ""
+        },
+        "reason": "exact-topic"
+      },
+      "feedState": "current"
+    },
     {
       "id": "a8def836-9ac3-4c95-adf1-6c8e47afab7e",
       "articleKind": "background",
